@@ -15,7 +15,7 @@ LearnLattice offers free MYP biology resources designed around genuine scientifi
 
 ### Topics Covered
 
-Our biology resources span the core MYP topics: cell structure and function (including an [interactive Cell Explorer game](/resources/cell-explorer-game/)), body systems and homeostasis, ecology and ecosystems (food webs, biodiversity, human impact), genetics and inheritance, and adaptation and natural selection. Each investigation connects to the MYP sciences key concepts: Change, Relationships and Systems.
+Our biology resources span the core MYP topics: cell structure and function (including an [interactive Cell City game](/resources/cell-explorer-game/)), body systems and homeostasis, ecology and ecosystems (food webs, biodiversity, human impact), genetics and inheritance, and adaptation and natural selection. Each investigation connects to the MYP sciences key concepts: Change, Relationships and Systems.
 
 ### How These Resources Work in the Classroom
 

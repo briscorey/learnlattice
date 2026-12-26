@@ -1,44 +1,38 @@
 ---
-layout: "game"
-title: "Particle Party"
+layout: llgame
+play: state-shifter
+title: "States of Matter Game: State Shifter (Grades 6–8)"
 date: 2026-02-12
-description: "Identify states of matter from particle diagrams, predict state changes, explain properties using the particle model, and apply it to everyday phenomena."
-hook: "Identify states of matter from particle diagrams, predict state changes, explain properties using the particle model, and apply it to everyday phenomena."
-subjects:
-  - "Science"
-  - "Chemistry"
-Science_topic: Chemistry
-year_levels:
-  - "MYP Year 1"
-  - "MYP Year 2"
-  - "MYP Year 3"
-  - "Grade 6"
-  - "Grade 7"
-  - "Grade 8"
-difficulty: "approaching"
-duration: "20 minutes"
+lastmod: 2026-12-26
+description: Heat and cool 40 moving particles to melt, freeze, boil and condense through a set of rooms. The particle model is the game.
+hook: Heat and cool Mo, 40 particles with a face.
+seo_title: 'States of Matter Game: Free, No Login (Grades 6–8)'
+seo_description: A free states of matter game. Heat and cool real moving particles to melt, freeze, boil and condense. Three levels, live heating curve, no login.
 resource_types:
-  - "Game"
-key-concepts:
-  - "Change"
-related_concepts:
-  - "Models"
-  - "Energy"
+- Game
+duration: 10 minutes
+subjects:
+- Science
+- Chemistry
+year_levels:
+- Grade 6
+- Grade 7
+- Grade 8
+- MYP Year 1
+- MYP Year 2
+- MYP Year 3
+difficulty: approaching
 tags:
-  - "Particles"
-  - "States of Matter"
-  - "Chemistry"
-  - "Solids Liquids Gases"
-game_url: "/games/particle-party.html?embed=1"
-seo_title: "Particle Party | Free MYP Science Game | Grade 6-8"
-seo_description: "Identify states of matter from particle diagrams, predict state changes, explain properties using the particle model, and apply it to everyday phenomena."
-eal_unit: "particles-and-states"
+- Particles
+- States of Matter
+- Chemistry
+- Solids Liquids Gases
+key-concepts:
+- Change
+related_concepts:
+- Models
+- Energy
 global-contexts:
-  - "Scientific and Technical Innovation"
+- Scientific and Technical Innovation
+eal_unit: particles-and-states
 ---
-
-Particle Party makes the particle model visible. Students identify solids, liquids and gases from particle diagrams, predict what happens during melting, boiling, condensing and freezing, and use particle arrangement and movement to explain properties like shape, flow and compressibility.
-
-**Use it for:** consolidating a states-of-matter unit, or a quick check before students explain an everyday phenomenon in writing.
-
-**Teacher tip:** ask students to sketch the particle diagram on mini whiteboards before they choose an answer. It shows you who really holds the model.

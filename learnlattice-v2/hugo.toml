@@ -297,7 +297,7 @@ summaryLength = 30
   global_contexts = "global-contexts"
 
 [menu]
-  # Six top items (menu spec, Dec 2026). Blog lives in the Assessment menu (Plan) and the footer; About in the footer.
+  # Seven top items (menu spec, Dec 2026; Games came back with the new suite). Blog lives in the Assessment menu (Plan) and the footer; About in the footer.
   [[menu.main]]
     name = "Mathematics"
     identifier = "mathematics"
@@ -314,20 +314,25 @@ summaryLength = 30
     url = "/labs/"
     weight = 3
   [[menu.main]]
+    name = "Games"
+    identifier = "games"
+    url = "/games/"
+    weight = 4
+  [[menu.main]]
     name = "Assessment"
     identifier = "assessment"
     url = "/assessment/"
-    weight = 4
+    weight = 5
   [[menu.main]]
     name = "EAL"
     identifier = "eal"
     url = "/eal/"
-    weight = 5
+    weight = 6
   [[menu.main]]
     name = "Students"
     identifier = "students"
     url = "/students/"
-    weight = 6
+    weight = 7
 
 [permalinks]
   [permalinks.taxonomy]

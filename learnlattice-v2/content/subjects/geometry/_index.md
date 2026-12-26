@@ -16,7 +16,7 @@ Geometry on LearnLattice is visual and hands-on. Students explore spatial relati
 
 ### Topics Covered
 
-Our geometry resources cover angle properties, coordinate geometry, transformations (reflection, rotation, translation), tessellations and symmetry, similarity and scale, circle geometry, and measurement (area, volume, surface area). The [Transform! game](/resources/transform-game/) lets students explore transformations interactively, and [Impossible Shapes](/resources/impossible-shapes-geometry-investigation/) asks whether the angle rules still hold on a sphere.
+Our geometry resources cover angle properties, coordinate geometry, transformations (reflection, rotation, translation), tessellations and symmetry, similarity and scale, circle geometry, and measurement (area, volume, surface area). The [Shape Shift game](/resources/transform-game/) lets students explore transformations interactively, and [Impossible Shapes](/resources/impossible-shapes-geometry-investigation/) asks whether the angle rules still hold on a sphere.
 
 ### Geometry as Investigation
 

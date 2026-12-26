@@ -334,11 +334,6 @@
   contains: ["- Foot length (cm): trace", "(age: older children"]
   forbid: ["correlated. not because", "(age. older", "Describes observations about does height", "central question of Does Height", "squared distances. it typically"]
 
-- page: resources/fraction-fighter-game
-  what: Em-dash damage in stage list repaired
-  contains: ["**Stage 1, See It:**"]
-  forbid: ["**See It**. Identify", "**Real World**. Pizza"]
-
 - page: resources/grade-6-survey-your-school-investigation
   what: Title-inserted template text removed
   forbid: ["What makes survey your school worth investigating?", "related to survey your school", "central question of Survey Your School", "### Part A. Criterion"]

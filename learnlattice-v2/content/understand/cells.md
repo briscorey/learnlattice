@@ -15,7 +15,7 @@ misconceptions:
     truth: "The wall is a rigid outer layer that animal cells do not have. The membrane is a thin layer inside it that controls what enters and leaves."
 next:
   - { title: "Particles and states", url: "/understand/particles-and-states/", icon: "atom", desc: "How diffusion moves particles in and out of cells.", color: "ll-c-sky" }
-  - { title: "Games", url: "/games/", icon: "gamepad", desc: "Explore cells in Cell Explorer and more.", color: "ll-c-pink" }
+  - { title: "Games", url: "/games/", icon: "gamepad", desc: "Explore cells in Cell City and more.", color: "ll-c-pink" }
 ---
 
 Plant cells and animal cells share a nucleus, cytoplasm, a cell membrane and mitochondria. Plant cells also have a **cell wall**, **chloroplasts** and a large permanent **vacuole**.

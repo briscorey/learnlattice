@@ -195,7 +195,7 @@ All five right? You are ready for the assessment below. Missed one? The matching
 <div class="xe-next">
 <a class="xe-card xe-card--main" href="/interactives/percentages.html"><i>Practise</i><b>Percentages interactive</b><span>Convert, compare and find percentages of amounts with instant feedback.</span></a>
 <a class="xe-card" href="/interactives/fractions.html"><i>Practise</i><b>Fractions interactive</b><span>Equivalent fractions, simplifying and comparing, with pictures.</span></a>
-<a class="xe-card" href="/resources/fraction-fighter-game/"><i>Play</i><b>Fraction Fighter</b><span>Five picture stages: see, compare and calculate with fractions.</span></a>
+<a class="xe-card" href="/resources/fraction-fighter-game/"><i>Play</i><b>Potion Pour</b><span>Cut the marks, tie the ribbon and pour the potion.</span></a>
 <a class="xe-card" href="/resources/which-fractions-terminate/"><i>Investigate</i><b>Terminating Decimals</b><span>Why does 1/4 stop at 0.25 while 1/3 goes on forever?</span></a>
 <a class="xe-card" href="/resources/summative-criterion-a-fractions-decimals-percentages/"><i>Assess</i><b>Fractions, Decimals and Percentages assessment</b><span>A Criterion A summative on converting and ordering (Grade 7).</span></a>
 <a class="xe-card" href="/resources/the-discount-shopping-challenge/"><i>Apply</i><b>The Discount Shopping Challenge</b><span>Which laptop offer is really cheapest? Percentages of amounts in a real task (Grades 7–8).</span></a>

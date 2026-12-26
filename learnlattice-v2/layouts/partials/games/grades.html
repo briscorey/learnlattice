@@ -1,0 +1,1 @@
+{{- $n := slice }}{{ range .Params.grades }}{{ $n = $n | append (strings.TrimPrefix "Grade " .) }}{{ end }}{{ if gt (len $n) 1 }}Grades {{ index $n 0 }} to {{ index (last 1 $n) 0 }}{{ else }}Grade {{ index $n 0 }}{{ end -}}

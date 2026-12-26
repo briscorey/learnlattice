@@ -1,0 +1,6081 @@
+{
+ "light": {
+  "id": "light",
+  "name": "Light",
+  "subject": "science",
+  "icon": "ray",
+  "tone": "yellow",
+  "grades": "6 to 9",
+  "cats": [
+   "How light travels",
+   "Reflection",
+   "Refraction and lenses",
+   "Colour",
+   "The EM spectrum"
+  ],
+  "n": 80,
+  "makers": 0,
+  "words": [
+   {
+    "t": "light source",
+    "d": "Something that makes its own light, such as the Sun or a lamp."
+   },
+   {
+    "t": "ray",
+    "d": "A thin, straight line that shows the path of light."
+   },
+   {
+    "t": "shadow",
+    "d": "A dark shape where an object stops the light."
+   },
+   {
+    "t": "transparent",
+    "d": "Lets light pass straight through, so you can see clearly."
+   },
+   {
+    "t": "translucent",
+    "d": "Lets some light through, but you cannot see clearly."
+   },
+   {
+    "t": "opaque",
+    "d": "Lets no light pass through."
+   },
+   {
+    "t": "reflection",
+    "d": "Light bouncing off a surface."
+   },
+   {
+    "t": "normal",
+    "d": "A line drawn at 90° to a surface, used to measure angles."
+   },
+   {
+    "t": "angle of incidence",
+    "d": "The angle between the ray coming in and the normal."
+   },
+   {
+    "t": "diffuse reflection",
+    "d": "Light bouncing off a rough surface in many directions."
+   },
+   {
+    "t": "refraction",
+    "d": "Light changing direction when it passes into a new material."
+   },
+   {
+    "t": "convex lens",
+    "d": "It is thicker in the middle and brings rays together."
+   }
+  ],
+  "qs": [
+   {
+    "c": "How light travels",
+    "l": 1,
+    "q": "How do we see a book?",
+    "a": "Light reflects off the book into our eyes",
+    "x": "We see things that are not light sources because they reflect light into our eyes."
+   },
+   {
+    "c": "How light travels",
+    "l": 2,
+    "q": "Why can you not see your friend around a corner?",
+    "a": "Light travels in straight lines",
+    "x": "Light from your friend goes straight, and the wall blocks it."
+   },
+   {
+    "c": "How light travels",
+    "l": 3,
+    "q": "Light travels about 300 000 km in 1 second in space. How far does it go in 4 seconds?",
+    "a": "1 200 000 km",
+    "x": "Distance = speed × time = 300 000 × 4 = 1 200 000 km."
+   },
+   {
+    "c": "Reflection",
+    "l": 1,
+    "q": "You look at yourself in a flat mirror. Where does your image seem to be?",
+    "a": "Behind the mirror",
+    "x": "The rays seem to come from a point behind the mirror."
+   },
+   {
+    "c": "Reflection",
+    "l": 2,
+    "q": "Why can everyone in a class see the words on a white page?",
+    "a": "The page scatters light all ways",
+    "x": "Diffuse reflection sends light in many directions, so it reaches every seat."
+   },
+   {
+    "c": "Reflection",
+    "l": 3,
+    "q": "The angle of incidence changes from 20° to 30°. How does the angle between the two rays change?",
+    "a": "From 40° to 60°",
+    "x": "The angle between the rays is double the angle of incidence."
+   },
+   {
+    "c": "Refraction and lenses",
+    "l": 1,
+    "q": "What does a convex lens do to parallel rays of light?",
+    "a": "Brings them together",
+    "x": "A convex lens makes parallel rays meet at the focus."
+   },
+   {
+    "c": "Refraction and lenses",
+    "l": 2,
+    "q": "You look down at a fish in a pond. Where does the fish seem to be?",
+    "a": "Nearer the surface than it is",
+    "x": "Refraction makes the water look less deep than it is."
+   },
+   {
+    "c": "Refraction and lenses",
+    "l": 3,
+    "q": "A cup hides a coin from your eye. You pour in water and now you see the coin. Why?",
+    "a": "Light from it bends at the surface",
+    "x": "Light bends away from the normal as it leaves the water, so it now reaches your eye."
+   },
+   {
+    "c": "Colour",
+    "l": 1,
+    "q": "Why does a red apple look red in white light?",
+    "a": "It reflects red light",
+    "x": "The apple reflects red light and absorbs most of the other colours."
+   },
+   {
+    "c": "Colour",
+    "l": 2,
+    "q": "A pure red ball is in a room with only green light. What colour does it look?",
+    "a": "Black",
+    "x": "The ball absorbs green light and there is no red light to reflect, so it looks black."
+   },
+   {
+    "c": "Colour",
+    "l": 3,
+    "q": "Omar says, “A green filter adds green to white light.” What really happens?",
+    "a": "It absorbs the other colours",
+    "x": "The green light was already in the white light. The filter takes the other colours out."
+   },
+   {
+    "c": "The EM spectrum",
+    "l": 1,
+    "q": "Which one is NOT an electromagnetic wave?",
+    "a": "Sound",
+    "x": "Sound is a vibration of particles. It cannot travel through empty space.",
+    "o": [
+     "Sound",
+     "X-rays",
+     "Visible light",
+     "Microwaves"
+    ]
+   },
+   {
+    "c": "The EM spectrum",
+    "l": 2,
+    "q": "You go along the spectrum from radio waves to gamma rays. What happens to the frequency?",
+    "a": "It increases",
+    "x": "Radio waves have the lowest frequency and gamma rays the highest."
+   },
+   {
+    "c": "The EM spectrum",
+    "l": 3,
+    "q": "In space, wave P has half the wavelength of wave Q. What is true about P?",
+    "a": "It has double the frequency",
+    "x": "Speed = frequency × wavelength. The speed is fixed, so half the wavelength means double the frequency."
+   }
+  ]
+ },
+ "forces": {
+  "id": "forces",
+  "name": "Forces",
+  "subject": "science",
+  "icon": "force",
+  "tone": "blue",
+  "grades": "6 to 9",
+  "cats": [
+   "Kinds of force",
+   "Balanced and resultant",
+   "Friction and drag",
+   "Mass and weight",
+   "Forces and motion"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "force",
+    "d": "A push, a pull or a twist."
+   },
+   {
+    "t": "newton",
+    "d": "The unit of force. Its symbol is N."
+   },
+   {
+    "t": "newtonmeter",
+    "d": "A tool with a spring and a scale that measures force."
+   },
+   {
+    "t": "friction",
+    "d": "A force that slows or stops surfaces sliding over each other."
+   },
+   {
+    "t": "air resistance",
+    "d": "A drag force that pushes against an object moving through a gas."
+   },
+   {
+    "t": "gravity",
+    "d": "The force that pulls objects towards a planet, moon or star."
+   },
+   {
+    "t": "mass",
+    "d": "The amount of matter in an object, measured in kilograms."
+   },
+   {
+    "t": "weight",
+    "d": "The pull of gravity on an object, measured in newtons."
+   },
+   {
+    "t": "resultant force",
+    "d": "The one push or pull that has the same effect as all of them together."
+   },
+   {
+    "t": "balanced forces",
+    "d": "Pushes and pulls that cancel out, so the overall effect is zero."
+   },
+   {
+    "t": "tension",
+    "d": "The pull in a stretched rope, string or cable."
+   },
+   {
+    "t": "upthrust",
+    "d": "The upward push of a liquid or a gas on an object."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Kinds of force",
+    "l": 1,
+    "q": "What can a force do to an object?",
+    "a": "Change its speed or shape",
+    "x": "A force can change the speed, the direction or the shape of an object."
+   },
+   {
+    "c": "Kinds of force",
+    "l": 2,
+    "q": "You push a wall with a force of 50 N. What does the wall do?",
+    "a": "It pushes you with 50 N",
+    "x": "Forces come in pairs: same size, opposite directions, on different objects."
+   },
+   {
+    "c": "Kinds of force",
+    "l": 3,
+    "q": "A rocket works in empty space. What pushes the rocket forwards?",
+    "a": "The gas that it throws out",
+    "x": "The rocket pushes gas backwards, and the gas pushes the rocket forwards."
+   },
+   {
+    "c": "Balanced and resultant",
+    "l": 1,
+    "q": "What are balanced forces?",
+    "a": "Forces with a resultant of zero",
+    "x": "Balanced forces cancel out, so the resultant force is 0 N."
+   },
+   {
+    "c": "Balanced and resultant",
+    "l": 2,
+    "q": "A box is pushed with 30 N but does not move. How big is the friction?",
+    "a": "30 N",
+    "x": "The box stays still, so the forces are balanced and friction is 30 N."
+   },
+   {
+    "c": "Balanced and resultant",
+    "l": 3,
+    "q": "A lift goes up at a steady speed. Its weight is 9000 N. Ignore friction. What is the tension in the cable?",
+    "a": "9000 N",
+    "x": "A steady speed means balanced forces, so the tension equals the weight."
+   },
+   {
+    "c": "Friction and drag",
+    "l": 1,
+    "q": "What does friction do?",
+    "a": "Acts against sliding",
+    "x": "Friction acts between touching surfaces and works against sliding."
+   },
+   {
+    "c": "Friction and drag",
+    "l": 2,
+    "q": "Why do people put oil on a bike chain?",
+    "a": "To reduce friction",
+    "x": "A thin layer of oil keeps the metal parts from rubbing hard."
+   },
+   {
+    "c": "Friction and drag",
+    "l": 3,
+    "q": "On the Moon there is no air. A hammer and a feather are dropped together. What happens?",
+    "a": "They land together",
+    "x": "With no air resistance, all objects fall in the same way."
+   },
+   {
+    "c": "Mass and weight",
+    "l": 1,
+    "q": "A bag has a mass of 3 kg. What is its weight on Earth? Use 10 N for each kg.",
+    "a": "30 N",
+    "x": "Weight = 3 × 10 = 30 N."
+   },
+   {
+    "c": "Mass and weight",
+    "l": 2,
+    "q": "Rock P is 2 kg and rock Q is 6 kg. Both are on Earth. How do their weights compare?",
+    "a": "Q weighs 3 times as much",
+    "x": "In the same place, 3 times the mass gives 3 times the weight."
+   },
+   {
+    "c": "Mass and weight",
+    "l": 3,
+    "q": "A 4 kg block weighs 36 N on planet Zed. What is g on Zed?",
+    "a": "9 N/kg",
+    "x": "g = weight ÷ mass = 36 ÷ 4 = 9 N/kg."
+   },
+   {
+    "c": "Forces and motion",
+    "l": 1,
+    "q": "You kick a ball that is at rest. What does the force of your foot do?",
+    "a": "Makes the ball speed up",
+    "x": "A resultant force changes the speed of an object."
+   },
+   {
+    "c": "Forces and motion",
+    "l": 2,
+    "q": "What resultant force gives a 5 kg box an acceleration of 2 m/s²?",
+    "a": "10 N",
+    "x": "F = m × a = 5 × 2 = 10 N."
+   },
+   {
+    "c": "Forces and motion",
+    "l": 3,
+    "q": "Aisha rides 6 km in 0.5 h, rests for 0.5 h, then rides 6 km in 1 h. What is the average speed for the trip?",
+    "a": "6 km/h",
+    "x": "Total distance = 12 km, total time = 2 h, and 12 ÷ 2 = 6 km/h."
+   }
+  ]
+ },
+ "electricity": {
+  "id": "electricity",
+  "name": "Electricity",
+  "subject": "science",
+  "icon": "circuit",
+  "tone": "orange",
+  "grades": "6 to 9",
+  "cats": [
+   "Circuits and symbols",
+   "Charge and current",
+   "Series and parallel",
+   "Voltage and resistance",
+   "Power and safety"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "circuit",
+    "d": "A complete loop that an electric current can flow around."
+   },
+   {
+    "t": "series circuit",
+    "d": "It has only one loop, so the same current flows through every part."
+   },
+   {
+    "t": "parallel circuit",
+    "d": "It has two or more branches, so the current splits and joins again."
+   },
+   {
+    "t": "current",
+    "d": "The flow of electric charge. It is measured in amps (A)."
+   },
+   {
+    "t": "voltage",
+    "d": "The push that makes charge flow. It is measured in volts (V)."
+   },
+   {
+    "t": "resistance",
+    "d": "How hard it is for current to flow through something. The unit is the ohm."
+   },
+   {
+    "t": "ammeter",
+    "d": "A meter that measures current. It goes in series."
+   },
+   {
+    "t": "voltmeter",
+    "d": "It measures the push across a part. It goes in parallel."
+   },
+   {
+    "t": "electron",
+    "d": "A tiny particle with a negative charge. In a wire, these move."
+   },
+   {
+    "t": "cell",
+    "d": "One unit that pushes current around a circuit. It often gives about 1.5 V."
+   },
+   {
+    "t": "battery",
+    "d": "Two or more cells joined together. People also use this word for one cell."
+   },
+   {
+    "t": "switch",
+    "d": "A part that opens or closes a gap in a circuit."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Circuits and symbols",
+    "l": 1,
+    "q": "What does a circuit need before a bulb can light?",
+    "a": "A complete loop with a cell",
+    "x": "Current flows only when there is a push and no gap."
+   },
+   {
+    "c": "Circuits and symbols",
+    "l": 2,
+    "q": "Why are electric wires covered in plastic?",
+    "a": "Plastic is an insulator",
+    "x": "Current cannot pass through the plastic, so we can touch the wire safely."
+   },
+   {
+    "c": "Circuits and symbols",
+    "l": 3,
+    "q": "A torch has two cells. You turn one of them round, so they push opposite ways. What happens?",
+    "a": "The torch does not light",
+    "x": "The two equal voltages cancel, so there is no push: 1.5 − 1.5 = 0 V."
+   },
+   {
+    "c": "Charge and current",
+    "l": 1,
+    "q": "What charge does an electron have?",
+    "a": "Negative",
+    "x": "Electrons are negative and protons are positive."
+   },
+   {
+    "c": "Charge and current",
+    "l": 2,
+    "q": "You rub a plastic rod with a cloth and the rod becomes negative. What happened?",
+    "a": "Electrons moved onto the rod",
+    "x": "Extra electrons make the rod negative. The cloth is left positive."
+   },
+   {
+    "c": "Charge and current",
+    "l": 3,
+    "q": "A current of 0.5 A flows for 1 minute. How much charge passes?",
+    "a": "30 C",
+    "x": "Charge = 0.5 × 60 = 30 C."
+   },
+   {
+    "c": "Series and parallel",
+    "l": 1,
+    "q": "What is a parallel circuit?",
+    "a": "A circuit with branches",
+    "x": "In a parallel circuit, the current splits between branches and joins again."
+   },
+   {
+    "c": "Series and parallel",
+    "l": 2,
+    "q": "Two identical bulbs are in series with a 3 V battery. What is the voltage across each bulb?",
+    "a": "1.5 V",
+    "x": "The bulbs are identical, so each gets half: 3 ÷ 2 = 1.5 V."
+   },
+   {
+    "c": "Series and parallel",
+    "l": 3,
+    "q": "You add another bulb in parallel to an ideal battery. What happens to the current from the battery?",
+    "a": "It increases",
+    "x": "The new branch is an extra path, so more current flows in total."
+   },
+   {
+    "c": "Voltage and resistance",
+    "l": 1,
+    "q": "The voltage stays the same and the resistance gets bigger. What happens to the current?",
+    "a": "It gets smaller",
+    "x": "More resistance means less current."
+   },
+   {
+    "c": "Voltage and resistance",
+    "l": 2,
+    "q": "A 5 Ω resistor has a current of 2 A. What is the voltage across it?",
+    "a": "10 V",
+    "x": "V = I × R = 2 × 5 = 10 V."
+   },
+   {
+    "c": "Voltage and resistance",
+    "l": 3,
+    "q": "A 2 Ω resistor and a 4 Ω resistor are in series with a 12 V battery. What current flows?",
+    "a": "2 A",
+    "x": "Total = 2 + 4 = 6 Ω, and 12 ÷ 6 = 2 A."
+   },
+   {
+    "c": "Power and safety",
+    "l": 1,
+    "q": "You see a wire with its metal showing. What should you do?",
+    "a": "Keep away and tell an adult",
+    "x": "The plastic cover keeps us safe. Without it, you could get a shock."
+   },
+   {
+    "c": "Power and safety",
+    "l": 2,
+    "q": "A 60 W lamp is on for 10 seconds. How much energy does it transfer?",
+    "a": "600 J",
+    "x": "Energy = 60 × 10 = 600 J."
+   },
+   {
+    "c": "Power and safety",
+    "l": 3,
+    "q": "A bird sits on one high-voltage cable and is not hurt. Why?",
+    "a": "There is no voltage across the bird",
+    "x": "Both feet are at the same voltage, so almost no current goes through the bird."
+   }
+  ]
+ },
+ "energy": {
+  "id": "energy",
+  "name": "Energy",
+  "subject": "science",
+  "icon": "bolt",
+  "tone": "yellow",
+  "grades": "6 to 9",
+  "cats": [
+   "Energy stores",
+   "Energy transfers",
+   "Heating and cooling",
+   "Efficiency and power",
+   "Energy resources"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "joule",
+    "d": "The unit of energy. Its symbol is J."
+   },
+   {
+    "t": "kinetic energy",
+    "d": "What a moving object has. It goes up when the speed goes up."
+   },
+   {
+    "t": "gravitational potential energy",
+    "d": "What an object gains when you lift it higher."
+   },
+   {
+    "t": "elastic energy",
+    "d": "What is stored in something stretched or squashed, like a spring."
+   },
+   {
+    "t": "chemical energy",
+    "d": "What is stored in food, fuels and batteries."
+   },
+   {
+    "t": "thermal energy",
+    "d": "What an object stores because its particles move. Hotter means more."
+   },
+   {
+    "t": "transfer",
+    "d": "To move energy from one store or place to another."
+   },
+   {
+    "t": "conservation of energy",
+    "d": "The law that the total amount never changes. It only moves between stores."
+   },
+   {
+    "t": "conduction",
+    "d": "Heating passed along a solid from particle to particle."
+   },
+   {
+    "t": "convection",
+    "d": "Heating by a flow of warm liquid or gas that rises."
+   },
+   {
+    "t": "radiation",
+    "d": "Energy sent out as waves, such as infrared from a fire."
+   },
+   {
+    "t": "insulation",
+    "d": "Material that slows the loss of heat, such as wool or foam."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Energy stores",
+    "l": 1,
+    "q": "What is the unit of energy?",
+    "a": "Joule (J)",
+    "x": "We measure energy in joules, J."
+   },
+   {
+    "c": "Energy stores",
+    "l": 2,
+    "q": "Two cars have the same mass. One goes twice as fast. How does its kinetic energy compare?",
+    "a": "4 times as much",
+    "x": "Kinetic energy = ½ × mass × speed², and 2² = 4."
+   },
+   {
+    "c": "Energy stores",
+    "l": 3,
+    "q": "A battery toy car stops because its battery is flat. Where is the energy now?",
+    "a": "Spread out in the surroundings",
+    "x": "Friction and sound have warmed the car, the floor and the air a little."
+   },
+   {
+    "c": "Energy transfers",
+    "l": 1,
+    "q": "What useful energy transfer does a lamp make?",
+    "a": "Electrical to light",
+    "x": "A lamp transfers energy by light. It also warms the room a little."
+   },
+   {
+    "c": "Energy transfers",
+    "l": 2,
+    "q": "What is the order of the main energy stores when you fire a toy catapult?",
+    "a": "Elastic, then kinetic",
+    "x": "The stretched band transfers its energy to the moving stone."
+   },
+   {
+    "c": "Energy transfers",
+    "l": 3,
+    "q": "A cart has 500 J of energy at the top of a slope and 420 J in its kinetic store at the bottom. What happened?",
+    "a": "80 J warmed the cart and slope",
+    "x": "500 − 420 = 80 J went to thermal stores through friction and air resistance."
+   },
+   {
+    "c": "Heating and cooling",
+    "l": 1,
+    "q": "How does energy travel along a metal spoon in hot soup?",
+    "a": "Conduction",
+    "x": "In conduction, vibrating particles and free electrons pass energy along the solid."
+   },
+   {
+    "c": "Heating and cooling",
+    "l": 2,
+    "q": "Why is the heating part of a kettle at the bottom?",
+    "a": "Hot water rises and mixes",
+    "x": "A convection current carries the energy to all of the water."
+   },
+   {
+    "c": "Heating and cooling",
+    "l": 3,
+    "q": "Two identical cans of water stand in the sun: one is matt black, one is shiny silver. What happens?",
+    "a": "The black can warms faster",
+    "x": "Matt black surfaces absorb infrared and light best."
+   },
+   {
+    "c": "Efficiency and power",
+    "l": 1,
+    "q": "What does “efficient” mean for a machine?",
+    "a": "It wastes little energy",
+    "x": "An efficient machine transfers most of its energy in a useful way."
+   },
+   {
+    "c": "Efficiency and power",
+    "l": 2,
+    "q": "A 50 W fan runs for 1 minute. How much energy does it transfer?",
+    "a": "3000 J",
+    "x": "Energy = power × time = 50 × 60 = 3000 J."
+   },
+   {
+    "c": "Efficiency and power",
+    "l": 3,
+    "q": "Leo says that his new engine is 120% efficient. Why is this wrong?",
+    "a": "More comes out than goes in",
+    "x": "Energy cannot be made, so efficiency can never be more than 100%."
+   },
+   {
+    "c": "Energy resources",
+    "l": 1,
+    "q": "What do solar cells turn into electricity?",
+    "a": "Light",
+    "x": "Solar cells transfer the energy of light into electrical energy."
+   },
+   {
+    "c": "Energy resources",
+    "l": 2,
+    "q": "Nuclear power is not renewable. Why does it still help to slow climate change?",
+    "a": "It gives off no CO₂ as it runs",
+    "x": "Nuclear reactions do not burn anything, so no carbon dioxide forms in the reactor."
+   },
+   {
+    "c": "Energy resources",
+    "l": 3,
+    "q": "A town has sunny days and calm nights. It uses only solar panels. What does it need most?",
+    "a": "A way to store energy",
+    "x": "Batteries or pumped water can store energy in the day and give it back at night."
+   }
+  ]
+ },
+ "waves": {
+  "id": "waves",
+  "name": "Waves and sound",
+  "subject": "science",
+  "icon": "wave",
+  "tone": "teal",
+  "grades": "6 to 9",
+  "cats": [
+   "Describing waves",
+   "Wave speed",
+   "How sound travels",
+   "Pitch and loudness",
+   "Hearing and using sound"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "wave",
+    "d": "A moving vibration that carries energy but not matter."
+   },
+   {
+    "t": "amplitude",
+    "d": "The height of a peak from the middle line."
+   },
+   {
+    "t": "wavelength",
+    "d": "The distance from one peak to the next."
+   },
+   {
+    "t": "frequency",
+    "d": "The number of vibrations each second, measured in hertz."
+   },
+   {
+    "t": "hertz",
+    "d": "A unit that means one vibration each second."
+   },
+   {
+    "t": "period",
+    "d": "The time for one complete vibration."
+   },
+   {
+    "t": "transverse",
+    "d": "The kind of wave where the vibration is at 90° to the direction of travel."
+   },
+   {
+    "t": "longitudinal",
+    "d": "The kind of wave where the vibration is along the direction of travel."
+   },
+   {
+    "t": "compression",
+    "d": "A part of a sound wave where the particles are close together."
+   },
+   {
+    "t": "rarefaction",
+    "d": "A part of a sound wave where the particles are spread out."
+   },
+   {
+    "t": "vibrate",
+    "d": "To move quickly backwards and forwards around one place."
+   },
+   {
+    "t": "pitch",
+    "d": "How high or low a sound is."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Describing waves",
+    "l": 1,
+    "q": "What does a wave carry from one place to another?",
+    "a": "Energy",
+    "x": "Waves transfer energy without transferring matter."
+   },
+   {
+    "c": "Describing waves",
+    "l": 2,
+    "q": "A toy duck floats on a pond. Small waves pass under it. How does the duck move?",
+    "a": "Mostly up and down",
+    "x": "The water moves up and down as the wave passes, and the duck moves with it."
+   },
+   {
+    "c": "Describing waves",
+    "l": 3,
+    "q": "You shake a rope with bigger movements, but at the same rate. What changes?",
+    "a": "Only the amplitude",
+    "x": "Bigger movements give taller waves, and more energy."
+   },
+   {
+    "c": "Wave speed",
+    "l": 1,
+    "q": "How do you work out wave speed?",
+    "a": "Frequency × wavelength",
+    "x": "Speed (m/s) = frequency (Hz) × wavelength (m)."
+   },
+   {
+    "c": "Wave speed",
+    "l": 2,
+    "q": "A sound has a speed of 340 m/s and a frequency of 170 Hz. What is its wavelength?",
+    "a": "2 m",
+    "x": "Wavelength = 340 ÷ 170 = 2 m."
+   },
+   {
+    "c": "Wave speed",
+    "l": 3,
+    "q": "The frequency of a sound in air doubles. What happens to its wavelength?",
+    "a": "It halves",
+    "x": "Speed = frequency × wavelength is fixed, so double one means half the other."
+   },
+   {
+    "c": "How sound travels",
+    "l": 1,
+    "q": "What part of your body vibrates when you speak?",
+    "a": "Vocal cords",
+    "x": "Air from your lungs makes your vocal cords vibrate."
+   },
+   {
+    "c": "How sound travels",
+    "l": 2,
+    "q": "You put your ear on a long metal fence. A friend taps it far away. What do you hear first?",
+    "a": "The tap through the metal",
+    "x": "Sound travels many times faster in metal than in air."
+   },
+   {
+    "c": "How sound travels",
+    "l": 3,
+    "q": "Why do you get a clear echo in an empty hall but not in a room full of people?",
+    "a": "People and clothes absorb sound",
+    "x": "Hard, empty walls reflect sound. Soft clothes and bodies absorb it."
+   },
+   {
+    "c": "Pitch and loudness",
+    "l": 1,
+    "q": "What gives a sound a higher pitch?",
+    "a": "A higher frequency",
+    "x": "More vibrations each second means a higher pitch."
+   },
+   {
+    "c": "Pitch and loudness",
+    "l": 2,
+    "q": "You turn down the volume of a song. What happens to the sound waves?",
+    "a": "The amplitude gets smaller",
+    "x": "A quieter sound has a smaller amplitude and the same pitch."
+   },
+   {
+    "c": "Pitch and loudness",
+    "l": 3,
+    "q": "Note P: 200 Hz, wave height 4 mm. Note Q: 400 Hz, wave height 2 mm. How does Q sound next to P?",
+    "a": "Higher and quieter",
+    "x": "A bigger frequency gives a higher pitch, and a smaller amplitude gives a quieter sound."
+   },
+   {
+    "c": "Hearing and using sound",
+    "l": 1,
+    "q": "How do bats find insects in the dark?",
+    "a": "They listen for echoes",
+    "x": "Bats send out ultrasound and use the echoes. This is echolocation."
+   },
+   {
+    "c": "Hearing and using sound",
+    "l": 2,
+    "q": "How does an ultrasound scan make a picture of the inside of the body?",
+    "a": "It uses echoes from inside",
+    "x": "Sound reflects where one tissue meets another, and a computer uses the echo times."
+   },
+   {
+    "c": "Hearing and using sound",
+    "l": 3,
+    "q": "A bat hears its echo after 0.02 s. Sound goes at 340 m/s. How far away is the moth?",
+    "a": "3.4 m",
+    "x": "340 × 0.02 = 6.8 m there and back, so the moth is 3.4 m away."
+   }
+  ]
+ },
+ "cells": {
+  "id": "cells",
+  "name": "Cells",
+  "subject": "science",
+  "icon": "cell",
+  "tone": "green",
+  "grades": "6 to 9",
+  "cats": [
+   "Parts of a cell",
+   "Plant and animal cells",
+   "Cells with special jobs",
+   "Microscopes and size",
+   "In and out of cells"
+  ],
+  "n": 69,
+  "makers": 0,
+  "words": [
+   {
+    "t": "Nucleus",
+    "d": "The part of a cell that holds DNA and controls the cell."
+   },
+   {
+    "t": "Cell membrane",
+    "d": "The thin layer that controls what goes in and out."
+   },
+   {
+    "t": "Cytoplasm",
+    "d": "The jelly inside a cell where many chemical reactions happen."
+   },
+   {
+    "t": "Cell wall",
+    "d": "A strong layer outside the membrane of a plant cell that gives support."
+   },
+   {
+    "t": "Chloroplast",
+    "d": "A green part of a plant cell where photosynthesis makes food."
+   },
+   {
+    "t": "Vacuole",
+    "d": "A space in a cell filled with liquid. Plant cells have a large one."
+   },
+   {
+    "t": "Mitochondria",
+    "d": "Parts of a cell where respiration releases energy from food."
+   },
+   {
+    "t": "Ribosome",
+    "d": "A tiny part of a cell that makes proteins."
+   },
+   {
+    "t": "Microscope",
+    "d": "An instrument with lenses that makes tiny things look much bigger."
+   },
+   {
+    "t": "Magnification",
+    "d": "How many times bigger an image is than the real thing."
+   },
+   {
+    "t": "Stain",
+    "d": "A coloured liquid added to a slide so that cell parts show up."
+   },
+   {
+    "t": "Slide",
+    "d": "The thin piece of glass that holds a sample under a microscope."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Parts of a cell",
+    "l": 1,
+    "q": "Where is most of the DNA in an animal cell?",
+    "a": "In the nucleus",
+    "x": "The nucleus holds the DNA, which carries the instructions for the cell."
+   },
+   {
+    "c": "Parts of a cell",
+    "l": 2,
+    "q": "Oxygen goes from the blood to a mitochondrion in an animal cell. What does it pass through?",
+    "a": "The membrane, then the cytoplasm",
+    "x": "The membrane is the outer layer, and the mitochondria sit in the cytoplasm."
+   },
+   {
+    "c": "Parts of a cell",
+    "l": 3,
+    "q": "A liver cell has many more mitochondria than a skin cell. What does this suggest?",
+    "a": "The liver cell uses more energy",
+    "x": "Cells that need more energy usually have more mitochondria."
+   },
+   {
+    "c": "Plant and animal cells",
+    "l": 1,
+    "q": "What is the job of a chloroplast?",
+    "a": "To make glucose using light",
+    "x": "Photosynthesis happens in the chloroplasts."
+   },
+   {
+    "c": "Plant and animal cells",
+    "l": 2,
+    "q": "What does a cell wall do that a cell membrane does not?",
+    "a": "It holds the cell in a firm shape",
+    "x": "The wall is strong and stiff. The membrane is thin and bends."
+   },
+   {
+    "c": "Plant and animal cells",
+    "l": 3,
+    "q": "How can a small plant stand up with no bones?",
+    "a": "Its cells are full of water and have strong walls",
+    "x": "Water presses out on the strong cell walls, and this keeps the plant firm."
+   },
+   {
+    "c": "Cells with special jobs",
+    "l": 1,
+    "q": "What is a tissue?",
+    "a": "A group of similar cells that work together",
+    "x": "Similar cells working together make a tissue, such as muscle."
+   },
+   {
+    "c": "Cells with special jobs",
+    "l": 2,
+    "q": "The heart is made of muscle tissue, nerve tissue and other tissues. What is the heart?",
+    "a": "An organ",
+    "x": "Different tissues working together make an organ."
+   },
+   {
+    "c": "Cells with special jobs",
+    "l": 3,
+    "q": "An elephant is far bigger than a mouse. What is the main reason?",
+    "a": "It has many more cells",
+    "x": "Most cells are about the same size in large and small animals. Large animals have more."
+   },
+   {
+    "c": "Microscopes and size",
+    "l": 1,
+    "q": "Why do we often add a stain, such as iodine, to cells on a slide?",
+    "a": "To make the parts show up clearly",
+    "x": "Many cell parts have no colour, so a stain helps us to see them."
+   },
+   {
+    "c": "Microscopes and size",
+    "l": 2,
+    "q": "The eyepiece lens is ×10 and the objective lens is ×40. What is the total magnification?",
+    "a": "×400",
+    "x": "Total magnification = 10 × 40 = 400."
+   },
+   {
+    "c": "Microscopes and size",
+    "l": 3,
+    "q": "A school microscope cannot show details smaller than 0.2 µm. A virus is 0.1 µm wide. What does this mean?",
+    "a": "The virus is too small to see with it",
+    "x": "An electron microscope is needed, because it can show much smaller details."
+   },
+   {
+    "c": "In and out of cells",
+    "l": 1,
+    "q": "A cell membrane is partially permeable. What does this mean?",
+    "a": "Some substances can pass and others cannot",
+    "x": "The membrane lets small molecules such as water through and holds large ones back."
+   },
+   {
+    "c": "In and out of cells",
+    "l": 2,
+    "q": "What happens to an animal cell in pure water?",
+    "a": "It swells and may burst",
+    "x": "Water enters by osmosis, and there is no cell wall to stop the cell from bursting."
+   },
+   {
+    "c": "In and out of cells",
+    "l": 3,
+    "q": "Why does a plant cell not burst in pure water?",
+    "a": "Its strong wall pushes back",
+    "x": "Water enters until the wall pushes back hard enough to stop more from coming in."
+   }
+  ]
+ },
+ "life": {
+  "id": "life",
+  "name": "Life processes",
+  "subject": "science",
+  "icon": "heart-organ",
+  "tone": "pink",
+  "grades": "6 to 9",
+  "cats": [
+   "Breathing, respiration",
+   "Food and digestion",
+   "Heart and blood",
+   "Plants",
+   "Movement and health"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "Respiration",
+    "d": "The reaction in cells that releases energy from food."
+   },
+   {
+    "t": "Breathing",
+    "d": "Moving air into and out of the lungs."
+   },
+   {
+    "t": "Lungs",
+    "d": "The two organs in the chest where gases enter and leave the blood."
+   },
+   {
+    "t": "Diaphragm",
+    "d": "The sheet of muscle under the lungs that helps you to breathe."
+   },
+   {
+    "t": "Alveoli",
+    "d": "Tiny air sacs in the lungs where oxygen enters the blood."
+   },
+   {
+    "t": "Digestion",
+    "d": "Breaking food into molecules small enough to enter the blood."
+   },
+   {
+    "t": "Enzyme",
+    "d": "A protein that speeds up a reaction in living things and is not used up."
+   },
+   {
+    "t": "Small intestine",
+    "d": "The long tube where most digested food passes into the blood."
+   },
+   {
+    "t": "Stomach",
+    "d": "The organ that mixes food with acid and enzymes."
+   },
+   {
+    "t": "Heart",
+    "d": "The muscle that pumps blood around the body."
+   },
+   {
+    "t": "Artery",
+    "d": "A vessel that carries blood away from the heart."
+   },
+   {
+    "t": "Vein",
+    "d": "A vessel that carries blood back to the heart."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Breathing, respiration",
+    "l": 1,
+    "q": "What does aerobic respiration make?",
+    "a": "Carbon dioxide and water",
+    "x": "Glucose + oxygen → carbon dioxide + water. Energy is released."
+   },
+   {
+    "c": "Breathing, respiration",
+    "l": 2,
+    "q": "In a hard sprint, leg muscles may get too little oxygen. What else can they do?",
+    "a": "Respire without oxygen for a short time",
+    "x": "Anaerobic respiration releases less energy and makes lactic acid."
+   },
+   {
+    "c": "Breathing, respiration",
+    "l": 3,
+    "q": "Ella says, “Fish do not breathe air, so they do not respire.” What is wrong?",
+    "a": "Fish cells respire, using oxygen from water",
+    "x": "Gills take in dissolved oxygen. Then the cells use it in respiration."
+   },
+   {
+    "c": "Food and digestion",
+    "l": 1,
+    "q": "What is digestion for?",
+    "a": "Breaking food into small, soluble molecules",
+    "x": "Small, soluble molecules can pass through the gut wall into the blood."
+   },
+   {
+    "c": "Food and digestion",
+    "l": 2,
+    "q": "What does bile do to fat?",
+    "a": "It breaks it into small drops",
+    "x": "Many small drops have more surface, so enzymes can work faster."
+   },
+   {
+    "c": "Food and digestion",
+    "l": 3,
+    "q": "A patient has half of the small intestine removed. What is the most likely problem?",
+    "a": "Less food is absorbed",
+    "x": "The surface for absorbing food is about half as large."
+   },
+   {
+    "c": "Heart and blood",
+    "l": 1,
+    "q": "What is the job of the heart?",
+    "a": "To pump blood",
+    "x": "The heart is a muscle that pumps blood to the lungs and to the rest of the body."
+   },
+   {
+    "c": "Heart and blood",
+    "l": 2,
+    "q": "Why does your pulse rise when you run?",
+    "a": "Muscles need more oxygen and glucose",
+    "x": "A faster heartbeat brings more oxygen and glucose to the muscles."
+   },
+   {
+    "c": "Heart and blood",
+    "l": 3,
+    "q": "Fat builds up in the arteries that feed the heart muscle. What is the danger?",
+    "a": "The heart muscle gets too little oxygen",
+    "x": "Less blood means less oxygen for the muscle. This can cause a heart attack."
+   },
+   {
+    "c": "Plants",
+    "l": 1,
+    "q": "What does photosynthesis make?",
+    "a": "Glucose and oxygen",
+    "x": "The plant keeps the glucose and lets out the oxygen it does not need."
+   },
+   {
+    "c": "Plants",
+    "l": 2,
+    "q": "When do plants respire?",
+    "a": "All day and all night",
+    "x": "Plant cells are alive, so they always need energy from respiration."
+   },
+   {
+    "c": "Plants",
+    "l": 3,
+    "q": "A plant is sealed in a glass jar in the dark. What happens to the carbon dioxide in the jar?",
+    "a": "It goes up, because the plant respires",
+    "x": "In the dark only respiration goes on, and it makes carbon dioxide."
+   },
+   {
+    "c": "Movement and health",
+    "l": 1,
+    "q": "How do muscles move bones?",
+    "a": "They pull on them",
+    "x": "A muscle contracts, gets shorter and pulls the bone."
+   },
+   {
+    "c": "Movement and health",
+    "l": 2,
+    "q": "The hip can move in almost every direction. What type of joint is it?",
+    "a": "Ball and socket",
+    "x": "A round end of one bone sits in a cup in the other bone."
+   },
+   {
+    "c": "Movement and health",
+    "l": 3,
+    "q": "In a survey, people who exercise more also sleep better. Chen says exercise must be the cause. What is the problem?",
+    "a": "Something else could cause both",
+    "x": "A link does not prove a cause. People with less stress may exercise more and sleep better."
+   }
+  ]
+ },
+ "ecosystems": {
+  "id": "ecosystems",
+  "name": "Ecosystems",
+  "subject": "science",
+  "icon": "leaf",
+  "tone": "green",
+  "grades": "6 to 9",
+  "cats": [
+   "Food chains and webs",
+   "Energy and recycling",
+   "Populations",
+   "Habitat and adaptation",
+   "Biodiversity and people"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "Ecosystem",
+    "d": "All the living things in an area, plus the non-living things around them."
+   },
+   {
+    "t": "Habitat",
+    "d": "The place where an organism lives and finds what it needs."
+   },
+   {
+    "t": "Population",
+    "d": "All the members of one species in one place."
+   },
+   {
+    "t": "Food chain",
+    "d": "A line of organisms showing what eats what."
+   },
+   {
+    "t": "Food web",
+    "d": "Many chains of what eats what, joined together."
+   },
+   {
+    "t": "Producer",
+    "d": "A living thing that makes its own food, usually from light."
+   },
+   {
+    "t": "Consumer",
+    "d": "A living thing that gets its energy by eating others."
+   },
+   {
+    "t": "Decomposer",
+    "d": "An organism that breaks down dead things and waste."
+   },
+   {
+    "t": "Predator",
+    "d": "An animal that hunts and eats other animals."
+   },
+   {
+    "t": "Prey",
+    "d": "An animal that is hunted and eaten by another animal."
+   },
+   {
+    "t": "Herbivore",
+    "d": "An animal that eats only plants."
+   },
+   {
+    "t": "Omnivore",
+    "d": "An animal that eats both plants and other animals."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Food chains and webs",
+    "l": 1,
+    "q": "What do we call an animal that is hunted and eaten by another animal?",
+    "a": "Prey",
+    "x": "A mouse is the prey of an owl. The owl is the predator."
+   },
+   {
+    "c": "Food chains and webs",
+    "l": 2,
+    "q": "Amir eats rice, vegetables and fish. What is Amir?",
+    "a": "An omnivore",
+    "x": "An omnivore eats both plants and animals. People are part of food webs too."
+   },
+   {
+    "c": "Food chains and webs",
+    "l": 3,
+    "q": "Priya draws an arrow from a hawk to a mouse. Hawks eat mice. What should Priya change?",
+    "a": "Turn the arrow round",
+    "x": "Energy goes from the mouse to the hawk, so the arrow must point to the hawk."
+   },
+   {
+    "c": "Energy and recycling",
+    "l": 1,
+    "q": "What do plants take in from the soil?",
+    "a": "Water and minerals",
+    "x": "Roots take in water and minerals. Food is made in the green parts."
+   },
+   {
+    "c": "Energy and recycling",
+    "l": 2,
+    "q": "Why do dead leaves rot faster in a warm, wet wood than in a cold, dry place?",
+    "a": "Decomposers work faster there",
+    "x": "Fungi and bacteria grow and respire faster when it is warm and wet."
+   },
+   {
+    "c": "Energy and recycling",
+    "l": 3,
+    "q": "What would happen to a forest if all the decomposers disappeared?",
+    "a": "Minerals would stay in dead things",
+    "x": "Dead material would pile up, and plants would run short of minerals."
+   },
+   {
+    "c": "Populations",
+    "l": 1,
+    "q": "What is a population?",
+    "a": "All of one species living in one place",
+    "x": "All the frogs of one species in a pond are a population."
+   },
+   {
+    "c": "Populations",
+    "l": 2,
+    "q": "The number of rabbits goes up. What is most likely to happen next to the foxes that eat them?",
+    "a": "Their number goes up",
+    "x": "More food means more young foxes survive."
+   },
+   {
+    "c": "Populations",
+    "l": 3,
+    "q": "People remove all the wolves from an island to help the deer. Years later many deer starve. Why?",
+    "a": "Too many deer ate the plants",
+    "x": "With no predators the deer increased until there were not enough plants."
+   },
+   {
+    "c": "Habitat and adaptation",
+    "l": 1,
+    "q": "What is an adaptation?",
+    "a": "A feature that helps a species to survive",
+    "x": "Adaptations are inherited and build up over many generations."
+   },
+   {
+    "c": "Habitat and adaptation",
+    "l": 2,
+    "q": "A fish has gills, fins and a smooth shape. How does the smooth shape help?",
+    "a": "It moves through water with less drag",
+    "x": "A smooth, pointed shape cuts drag, so the fish uses less energy to swim."
+   },
+   {
+    "c": "Habitat and adaptation",
+    "l": 3,
+    "q": "A hare turns white every winter. Now the snow melts weeks earlier. What is the problem?",
+    "a": "White hares show up on brown ground",
+    "x": "The fur no longer matches the ground, so predators see the hares more often."
+   },
+   {
+    "c": "Biodiversity and people",
+    "l": 1,
+    "q": "What does conservation mean?",
+    "a": "Protecting species and their habitats",
+    "x": "Nature reserves, laws and breeding programmes all help to protect wildlife."
+   },
+   {
+    "c": "Biodiversity and people",
+    "l": 2,
+    "q": "Why should quadrats be placed at random in a field?",
+    "a": "So that the sample is fair",
+    "x": "If you choose the places yourself, you may pick the parts you like."
+   },
+   {
+    "c": "Biodiversity and people",
+    "l": 3,
+    "q": "Algae cover a lake, block the light and die. Then the fish die. What kills the fish?",
+    "a": "Decomposers use up the oxygen",
+    "x": "Bacteria feed on the dead algae and plants, respire and take the oxygen from the water."
+   }
+  ]
+ },
+ "genetics": {
+  "id": "genetics",
+  "name": "Genetics",
+  "subject": "science",
+  "icon": "dna",
+  "tone": "purple",
+  "grades": "7 to 10",
+  "cats": [
+   "DNA, genes, chromosomes",
+   "Inheritance",
+   "Punnett squares",
+   "Variation",
+   "Natural selection"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "DNA",
+    "d": "The chemical in the nucleus that carries the instructions for a living thing."
+   },
+   {
+    "t": "Gene",
+    "d": "A section of DNA that affects one or more features."
+   },
+   {
+    "t": "Chromosome",
+    "d": "A long, coiled thread of DNA in the nucleus. Most human cells have 46."
+   },
+   {
+    "t": "Allele",
+    "d": "One version of a gene, such as T for tall or t for short."
+   },
+   {
+    "t": "Dominant",
+    "d": "Describes an allele that shows even when there is only one copy."
+   },
+   {
+    "t": "Recessive",
+    "d": "Describes an allele that shows only when there are two copies."
+   },
+   {
+    "t": "Genotype",
+    "d": "The pair of alleles a living thing has, such as TT, Tt or tt."
+   },
+   {
+    "t": "Phenotype",
+    "d": "A feature you can see or measure, such as tall or short."
+   },
+   {
+    "t": "Homozygous",
+    "d": "Having two copies of the same allele, such as TT or tt."
+   },
+   {
+    "t": "Heterozygous",
+    "d": "Having two different alleles of a gene, such as Tt."
+   },
+   {
+    "t": "Punnett square",
+    "d": "A grid that shows every way the alleles of two parents can combine."
+   },
+   {
+    "t": "Offspring",
+    "d": "The young produced by parents."
+   }
+  ],
+  "qs": [
+   {
+    "c": "DNA, genes, chromosomes",
+    "l": 1,
+    "q": "What is a gene?",
+    "a": "A section of DNA",
+    "x": "A gene is a section of DNA that affects a feature, usually by coding for a protein."
+   },
+   {
+    "c": "DNA, genes, chromosomes",
+    "l": 2,
+    "q": "What is a mutation?",
+    "a": "A change in the DNA",
+    "x": "Mutations happen by chance when DNA is copied. Radiation and some chemicals cause more."
+   },
+   {
+    "c": "DNA, genes, chromosomes",
+    "l": 3,
+    "q": "Nadia says, “A gene is bigger than a chromosome.” What is wrong with this?",
+    "a": "One chromosome contains many genes",
+    "x": "A human chromosome holds from tens to thousands of genes along its length."
+   },
+   {
+    "c": "Inheritance",
+    "l": 1,
+    "q": "What is a phenotype?",
+    "a": "A feature that you can see or measure",
+    "x": "Tall is a phenotype. TT and Tt are genotypes."
+   },
+   {
+    "c": "Inheritance",
+    "l": 2,
+    "q": "Tom lost the tip of a finger in an accident. Will this pass to his children?",
+    "a": "No, his genes did not change",
+    "x": "Changes to the body during life are not passed on in the genes."
+   },
+   {
+    "c": "Inheritance",
+    "l": 3,
+    "q": "Lea says, “Dominant features are always the most common.” Why is this wrong?",
+    "a": "A dominant allele can still be rare",
+    "x": "An extra finger can be caused by a dominant allele, but few people have one."
+   },
+   {
+    "c": "Punnett squares",
+    "l": 1,
+    "q": "What do the letters along the top of a Punnett square stand for?",
+    "a": "The alleles one parent can pass on",
+    "x": "One parent goes along the top and the other goes down the side."
+   },
+   {
+    "c": "Punnett squares",
+    "l": 2,
+    "q": "Two Bb parents have young. What percentage of the young are expected to be Bb?",
+    "a": "50%",
+    "x": "The boxes are BB, Bb, Bb, bb. Two out of four is 50%."
+   },
+   {
+    "c": "Punnett squares",
+    "l": 3,
+    "q": "A tall plant is crossed with a short plant (tt). The young are 48 tall and 52 short. What is the tall parent?",
+    "a": "Tt",
+    "x": "About half and half fits Tt × tt."
+   },
+   {
+    "c": "Variation",
+    "l": 1,
+    "q": "Dogs can be tiny or very large, but they are all one species. Why?",
+    "a": "They can breed and have fertile young",
+    "x": "A species is a group that can breed together and have young that can also breed."
+   },
+   {
+    "c": "Variation",
+    "l": 2,
+    "q": "A hydrangea has blue flowers in one soil. A cutting from it has pink flowers in another. Why?",
+    "a": "The soil changed the colour",
+    "x": "The genes are the same, so the difference comes from the environment."
+   },
+   {
+    "c": "Variation",
+    "l": 3,
+    "q": "How can you test if light, and not genes, changes the height of a plant?",
+    "a": "Grow clones in different amounts of light",
+    "x": "Clones have the same genes, so only the light is different."
+   },
+   {
+    "c": "Natural selection",
+    "l": 1,
+    "q": "What is selective breeding?",
+    "a": "People choose which parents breed",
+    "x": "Farmers have used it to get cows that give more milk and wheat with larger grains."
+   },
+   {
+    "c": "Natural selection",
+    "l": 2,
+    "q": "What does “fittest” mean in “survival of the fittest”?",
+    "a": "Best suited to the environment",
+    "x": "The best suited animals leave more young that survive."
+   },
+   {
+    "c": "Natural selection",
+    "l": 3,
+    "q": "An antibiotic kills most of the bacteria in an infection. Why can resistant bacteria then spread?",
+    "a": "The resistant ones survive and multiply",
+    "x": "Resistance came from a chance mutation. The drug removes the others, so it spreads."
+   }
+  ]
+ },
+ "particles": {
+  "id": "particles",
+  "name": "Particles",
+  "subject": "science",
+  "icon": "particles",
+  "tone": "blue",
+  "grades": "6 to 9",
+  "cats": [
+   "Solids, liquids, gases",
+   "Changes of state",
+   "Diffusion",
+   "Gas pressure",
+   "Heating curves"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "Particle",
+    "d": "A very tiny piece of matter, far too small to see."
+   },
+   {
+    "t": "Solid",
+    "d": "A state with a fixed shape and volume."
+   },
+   {
+    "t": "Liquid",
+    "d": "A state that flows and takes the shape of its container."
+   },
+   {
+    "t": "Gas",
+    "d": "A state that spreads out to fill any space."
+   },
+   {
+    "t": "Melting",
+    "d": "Changing from a solid into a liquid."
+   },
+   {
+    "t": "Freezing",
+    "d": "Changing from a liquid into a solid."
+   },
+   {
+    "t": "Boiling",
+    "d": "Changing from a liquid to a gas all through the liquid, with bubbles."
+   },
+   {
+    "t": "Evaporation",
+    "d": "Changing from a liquid to a gas at the surface only."
+   },
+   {
+    "t": "Condensation",
+    "d": "Changing from a gas into a liquid when cooled."
+   },
+   {
+    "t": "Sublimation",
+    "d": "Changing straight from a solid into a gas, with no liquid."
+   },
+   {
+    "t": "Melting point",
+    "d": "The temperature at which a solid becomes a liquid."
+   },
+   {
+    "t": "Boiling point",
+    "d": "The temperature at which bubbles of gas form all through a liquid."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Solids, liquids, gases",
+    "l": 1,
+    "q": "How do the particles in a solid move?",
+    "a": "They vibrate in fixed places",
+    "x": "Strong forces hold them in place, but they vibrate all the time."
+   },
+   {
+    "c": "Solids, liquids, gases",
+    "l": 2,
+    "q": "You can pour sand. Why is sand still a solid?",
+    "a": "Each grain keeps its own shape",
+    "x": "One grain contains a huge number of particles held in fixed places."
+   },
+   {
+    "c": "Solids, liquids, gases",
+    "l": 3,
+    "q": "At room temperature water is a liquid and oxygen is a gas. What does this suggest?",
+    "a": "Water particles attract each other more",
+    "x": "Stronger forces between particles keep a substance liquid at a higher temperature."
+   },
+   {
+    "c": "Changes of state",
+    "l": 1,
+    "q": "Water in a dish slowly disappears on a warm day. What has happened?",
+    "a": "It evaporated into the air",
+    "x": "Particles leave the surface of the water and mix with the air as a gas."
+   },
+   {
+    "c": "Changes of state",
+    "l": 2,
+    "q": "1 kg of ice melts in a closed jar. What is the mass of the water?",
+    "a": "1 kg",
+    "x": "The same particles are there, so the mass is the same."
+   },
+   {
+    "c": "Changes of state",
+    "l": 3,
+    "q": "High on a mountain, water boils at 70 °C, not 100 °C. Why?",
+    "a": "The air pressure is lower there",
+    "x": "With less air pushing down, bubbles of steam can form at a lower temperature."
+   },
+   {
+    "c": "Diffusion",
+    "l": 1,
+    "q": "What is diffusion?",
+    "a": "Particles spreading out by themselves",
+    "x": "Particles move at random, so they spread from where there are many to where there are few."
+   },
+   {
+    "c": "Diffusion",
+    "l": 2,
+    "q": "Why does ink spread faster in hot water than in cold water?",
+    "a": "The particles move faster",
+    "x": "At a higher temperature particles move faster on average."
+   },
+   {
+    "c": "Diffusion",
+    "l": 3,
+    "q": "Perfume particles move at over 100 m/s, but a smell takes minutes to cross a room. Why?",
+    "a": "They keep bumping into air particles",
+    "x": "Each bump changes the direction, so the path is a long zigzag."
+   },
+   {
+    "c": "Gas pressure",
+    "l": 1,
+    "q": "What happens to gas particles when the gas is heated?",
+    "a": "They move faster",
+    "x": "A higher temperature means a higher average speed."
+   },
+   {
+    "c": "Gas pressure",
+    "l": 2,
+    "q": "Why can a sealed can of gas burst in a fire?",
+    "a": "The particles hit the walls harder",
+    "x": "Faster particles hit harder and more often, so the pressure rises."
+   },
+   {
+    "c": "Gas pressure",
+    "l": 3,
+    "q": "A gas has a volume of 10 cm³ at 300 kPa. It expands to 30 cm³ at the same temperature. What is the pressure?",
+    "a": "100 kPa",
+    "x": "300 × 10 = 3000, and 3000 ÷ 30 = 100 kPa."
+   },
+   {
+    "c": "Heating curves",
+    "l": 1,
+    "q": "What do we usually put on the vertical (up) axis of a heating curve?",
+    "a": "Temperature",
+    "x": "A heating curve shows how the temperature changes over time."
+   },
+   {
+    "c": "Heating curves",
+    "l": 2,
+    "q": "The heater is on, but melting ice stays at 0 °C. What does the energy do?",
+    "a": "It frees particles from their places",
+    "x": "The energy works against the forces that hold the particles in place."
+   },
+   {
+    "c": "Heating curves",
+    "l": 3,
+    "q": "Ravi says, “If you heat something, its temperature always goes up.” What shows that this is wrong?",
+    "a": "The flat parts of a heating curve",
+    "x": "While a pure substance changes state, it takes in energy but its temperature stays the same."
+   }
+  ]
+ },
+ "mixtures": {
+  "id": "mixtures",
+  "name": "Separating mixtures",
+  "subject": "science",
+  "icon": "funnel",
+  "tone": "teal",
+  "grades": "6 to 9",
+  "cats": [
+   "Pure or mixed?",
+   "Dissolving",
+   "Filter and crystallise",
+   "Distillation",
+   "Chromatography"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "Mixture",
+    "d": "Two or more substances together but not joined to each other."
+   },
+   {
+    "t": "Pure",
+    "d": "Made of only one substance, with nothing else in it."
+   },
+   {
+    "t": "Dissolve",
+    "d": "To break into tiny particles and spread through a liquid."
+   },
+   {
+    "t": "Solute",
+    "d": "The substance that goes into the liquid, such as salt in salt water."
+   },
+   {
+    "t": "Solvent",
+    "d": "The liquid that another substance dissolves in, such as water."
+   },
+   {
+    "t": "Solution",
+    "d": "A liquid with another substance dissolved in it."
+   },
+   {
+    "t": "Insoluble",
+    "d": "Not able to dissolve in a liquid, such as sand in water."
+   },
+   {
+    "t": "Saturated",
+    "d": "Describes a solution that cannot hold any more solute."
+   },
+   {
+    "t": "Filtration",
+    "d": "Separating an insoluble solid from a liquid with special paper."
+   },
+   {
+    "t": "Residue",
+    "d": "The solid left behind in the filter paper."
+   },
+   {
+    "t": "Filtrate",
+    "d": "The liquid that passes through the filter paper."
+   },
+   {
+    "t": "Evaporation",
+    "d": "When a liquid changes into a gas at its surface."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Pure or mixed?",
+    "l": 1,
+    "q": "What does “pure” mean in science?",
+    "a": "Only one substance, with nothing mixed in",
+    "x": "A pure substance is one element or one compound."
+   },
+   {
+    "c": "Pure or mixed?",
+    "l": 2,
+    "q": "What kind of substance is sea water?",
+    "a": "A mixture",
+    "x": "Sea water is water with salts and gases dissolved in it."
+   },
+   {
+    "c": "Pure or mixed?",
+    "l": 3,
+    "q": "A pure solid melts at 128 °C. A sample of it melts between 118 °C and 124 °C. What does this show?",
+    "a": "The sample has something else in it",
+    "x": "An impurity lowers the melting point and makes it melt over a range."
+   },
+   {
+    "c": "Dissolving",
+    "l": 1,
+    "q": "Sugar is stirred into tea until you cannot see it. Where is the sugar now?",
+    "a": "Spread through the tea in tiny particles",
+    "x": "The sugar particles are separated and mixed among the water particles."
+   },
+   {
+    "c": "Dissolving",
+    "l": 2,
+    "q": "Why does sugar dissolve faster in hot water?",
+    "a": "Water particles hit the sugar more often",
+    "x": "Hot particles move faster, so they hit harder and more often and pull the sugar apart."
+   },
+   {
+    "c": "Dissolving",
+    "l": 3,
+    "q": "A sugar cube is crushed to powder. How does this change the dissolving at one temperature?",
+    "a": "Faster, but the same amount can dissolve",
+    "x": "Crushing changes the speed. It does not change the solubility."
+   },
+   {
+    "c": "Filter and crystallise",
+    "l": 1,
+    "q": "What can filtering separate?",
+    "a": "Sand from water",
+    "x": "Filtering separates an insoluble solid from a liquid."
+   },
+   {
+    "c": "Filter and crystallise",
+    "l": 2,
+    "q": "Sand and salt are stirred in water and filtered. How do you get clean sand from the paper?",
+    "a": "Rinse it with pure water, then dry it",
+    "x": "Rinsing washes away the salt water that is left between the grains."
+   },
+   {
+    "c": "Filter and crystallise",
+    "l": 3,
+    "q": "Why do you stop heating copper sulfate solution before all of the water has gone?",
+    "a": "So that good crystals can form slowly",
+    "x": "Fast boiling gives a powder, and hot solid can spit out. Slow drying gives larger crystals."
+   },
+   {
+    "c": "Distillation",
+    "l": 1,
+    "q": "What does the condenser do to the hot gas?",
+    "a": "Cools it back to a liquid",
+    "x": "Steam touches the cold tube and turns into water."
+   },
+   {
+    "c": "Distillation",
+    "l": 2,
+    "q": "Salt water can be distilled, or left to evaporate in a dish. What does only distillation give you?",
+    "a": "The water as well",
+    "x": "In a dish the water goes into the air. In distillation it is collected."
+   },
+   {
+    "c": "Distillation",
+    "l": 3,
+    "q": "Many dry countries get drinking water from the sea. Why is distilling it expensive?",
+    "a": "Boiling water takes a lot of energy",
+    "x": "Each kilogram needs over 2 million joules to turn it to steam."
+   },
+   {
+    "c": "Chromatography",
+    "l": 1,
+    "q": "What does a pure dye give on a chromatogram?",
+    "a": "One spot",
+    "x": "There is only one substance, so there is only one spot."
+   },
+   {
+    "c": "Chromatography",
+    "l": 2,
+    "q": "Two dyes start on the same line. Why does one travel further up the paper?",
+    "a": "It clings less to the paper",
+    "x": "A dye that dissolves well and clings little is carried further by the solvent."
+   },
+   {
+    "c": "Chromatography",
+    "l": 3,
+    "q": "After chromatography in water, a spot is still on the start line. What does this suggest?",
+    "a": "It does not dissolve in water",
+    "x": "Try a different solvent, such as ethanol, that may dissolve it."
+   }
+  ]
+ },
+ "acids": {
+  "id": "acids",
+  "name": "Acids and alkalis",
+  "subject": "science",
+  "icon": "pipette",
+  "tone": "pink",
+  "grades": "6 to 9",
+  "cats": [
+   "The pH scale",
+   "Indicators",
+   "Neutralisation",
+   "Salts",
+   "Acids around us"
+  ],
+  "n": 71,
+  "makers": 0,
+  "words": [
+   {
+    "t": "acid",
+    "d": "A substance that makes a solution with a pH below 7."
+   },
+   {
+    "t": "alkali",
+    "d": "A base that dissolves in water and makes a solution with a pH above 7."
+   },
+   {
+    "t": "base",
+    "d": "A substance that reacts with an acid and neutralises it."
+   },
+   {
+    "t": "pH",
+    "d": "A number from 0 to 14 that shows how acidic or alkaline something is."
+   },
+   {
+    "t": "neutral",
+    "d": "Not acidic and not alkaline, with a pH of 7."
+   },
+   {
+    "t": "indicator",
+    "d": "A substance that changes colour to show if something is acidic or alkaline."
+   },
+   {
+    "t": "universal indicator",
+    "d": "A mixture of dyes that shows a different colour for each pH."
+   },
+   {
+    "t": "litmus",
+    "d": "A dye that is red in acids and blue in alkalis."
+   },
+   {
+    "t": "neutralisation",
+    "d": "The reaction of an acid with a base that makes a salt and water."
+   },
+   {
+    "t": "salt",
+    "d": "A new substance made when an acid reacts with a base."
+   },
+   {
+    "t": "hydrochloric acid",
+    "d": "A strong acid, HCl. It is also in your stomach."
+   },
+   {
+    "t": "sodium hydroxide",
+    "d": "A strong alkali, NaOH. It is especially harmful to eyes."
+   }
+  ],
+  "qs": [
+   {
+    "c": "The pH scale",
+    "l": 1,
+    "q": "What is the pH of pure water at room temperature?",
+    "a": "7",
+    "x": "Pure water is neutral, so its pH is 7."
+   },
+   {
+    "c": "The pH scale",
+    "l": 2,
+    "q": "Four solutions have pH values 3, 6, 8 and 13. How many of them are acidic?",
+    "a": "2",
+    "x": "Only 3 and 6 are below 7."
+   },
+   {
+    "c": "The pH scale",
+    "l": 3,
+    "q": "One step down the pH scale is 10 times more acidic. How much more acidic is pH 3 than pH 5?",
+    "a": "100 times",
+    "x": "Two steps make 10 × 10 = 100 times."
+   },
+   {
+    "c": "Indicators",
+    "l": 1,
+    "q": "What does an indicator do?",
+    "a": "It changes colour in acids and alkalis",
+    "x": "The colour of an indicator tells us if a solution is acidic or alkaline."
+   },
+   {
+    "c": "Indicators",
+    "l": 2,
+    "q": "Red litmus stays red in a liquid. What do you know about the liquid?",
+    "a": "It is not alkaline",
+    "x": "Only alkalis turn red litmus blue. Test with blue litmus too."
+   },
+   {
+    "c": "Indicators",
+    "l": 3,
+    "q": "In one liquid, blue litmus stays blue and red litmus stays red. What is the liquid?",
+    "a": "Neutral",
+    "x": "Neither paper changes, so the liquid is not acidic and not alkaline."
+   },
+   {
+    "c": "Neutralisation",
+    "l": 1,
+    "q": "What do we call the reaction between an acid and a base?",
+    "a": "Neutralisation",
+    "x": "The base neutralises the acid."
+   },
+   {
+    "c": "Neutralisation",
+    "l": 2,
+    "q": "Hydrochloric acid + magnesium oxide → ? + water. What is missing?",
+    "a": "Magnesium chloride",
+    "x": "The metal comes from the base, and hydrochloric acid gives a chloride."
+   },
+   {
+    "c": "Neutralisation",
+    "l": 3,
+    "q": "Amina mixes an acid and an alkali. The pH is 4. What should she do to make it neutral?",
+    "a": "Add a little more alkali",
+    "x": "Some acid is left over, so it needs more alkali."
+   },
+   {
+    "c": "Salts",
+    "l": 1,
+    "q": "What is the chemical name for table salt?",
+    "a": "Sodium chloride",
+    "x": "Table salt is sodium chloride, NaCl."
+   },
+   {
+    "c": "Salts",
+    "l": 2,
+    "q": "How can you get copper sulfate crystals from copper sulfate solution?",
+    "a": "Let the water evaporate",
+    "x": "As water leaves, the salt comes out as crystals."
+   },
+   {
+    "c": "Salts",
+    "l": 3,
+    "q": "HCl reacts with KOH. What is the formula of the salt?",
+    "a": "KCl",
+    "x": "HCl + KOH → KCl + H<sub>2</sub>O."
+   },
+   {
+    "c": "Acids around us",
+    "l": 1,
+    "q": "What should you wear when you work with acids in the lab?",
+    "a": "Safety goggles",
+    "x": "A splash of acid or alkali can damage eyes."
+   },
+   {
+    "c": "Acids around us",
+    "l": 2,
+    "q": "A bottle has the word “corrosive” on it. What does this mean?",
+    "a": "It can burn skin and eyes",
+    "x": "Corrosive substances destroy skin and other materials."
+   },
+   {
+    "c": "Acids around us",
+    "l": 3,
+    "q": "Rain in clean air has a pH of about 5.6. Why is it not 7?",
+    "a": "Carbon dioxide dissolves in it",
+    "x": "Carbon dioxide and water make a weak acid called carbonic acid."
+   }
+  ]
+ },
+ "reactions": {
+  "id": "reactions",
+  "name": "Chemical reactions",
+  "subject": "science",
+  "icon": "flask",
+  "tone": "purple",
+  "grades": "6 to 9",
+  "cats": [
+   "Signs of a reaction",
+   "Equations",
+   "Conservation of mass",
+   "Rates of reaction",
+   "Energy and reactivity"
+  ],
+  "n": 71,
+  "makers": 0,
+  "words": [
+   {
+    "t": "chemical reaction",
+    "d": "A change that makes new substances. The atoms are rearranged, not lost."
+   },
+   {
+    "t": "reactant",
+    "d": "A substance you start with, before it changes into something new."
+   },
+   {
+    "t": "product",
+    "d": "A new substance made in a chemical reaction."
+   },
+   {
+    "t": "word equation",
+    "d": "A reaction written with names and an arrow, not with symbols."
+   },
+   {
+    "t": "exothermic",
+    "d": "Giving out heat energy, so the surroundings get warmer."
+   },
+   {
+    "t": "endothermic",
+    "d": "Taking in heat energy, so the surroundings get colder."
+   },
+   {
+    "t": "combustion",
+    "d": "Burning: a fuel reacting with oxygen and giving out heat and light."
+   },
+   {
+    "t": "fuel",
+    "d": "A substance that we burn to release energy."
+   },
+   {
+    "t": "oxidation",
+    "d": "A reaction in which a substance gains oxygen."
+   },
+   {
+    "t": "rust",
+    "d": "The orange-brown solid made when iron reacts with oxygen and water."
+   },
+   {
+    "t": "conservation of mass",
+    "d": "No atoms are made or lost in a reaction, so the total in grams stays the same."
+   },
+   {
+    "t": "rate of reaction",
+    "d": "How fast reactants are used up or products are made."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Signs of a reaction",
+    "l": 1,
+    "q": "What is always made in a chemical reaction?",
+    "a": "A new substance",
+    "x": "A chemical reaction always makes at least one new substance."
+   },
+   {
+    "c": "Signs of a reaction",
+    "l": 2,
+    "q": "Pure water boils and big bubbles rise. Is this a chemical reaction?",
+    "a": "No, the bubbles are water vapour",
+    "x": "Boiling is a change of state. The substance is still water."
+   },
+   {
+    "c": "Signs of a reaction",
+    "l": 3,
+    "q": "A fried egg does not turn back into a liquid when it cools. What does this suggest?",
+    "a": "Heating made new substances",
+    "x": "The proteins in the egg changed. Many chemical changes are hard to turn back."
+   },
+   {
+    "c": "Equations",
+    "l": 1,
+    "q": "Magnesium + oxygen → ?",
+    "a": "Magnesium oxide",
+    "x": "A metal joins with oxygen and makes a metal oxide."
+   },
+   {
+    "c": "Equations",
+    "l": 2,
+    "q": "How many hydrogen atoms are in 3H<sub>2</sub>O?",
+    "a": "6",
+    "x": "3 molecules × 2 hydrogen atoms = 6."
+   },
+   {
+    "c": "Equations",
+    "l": 3,
+    "q": "CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O. How many oxygen atoms are on each side?",
+    "a": "4",
+    "x": "Left: 2 × 2 = 4. Right: 2 in CO<sub>2</sub> and 2 in 2H<sub>2</sub>O."
+   },
+   {
+    "c": "Conservation of mass",
+    "l": 1,
+    "q": "10 g of A reacts with 5 g of B. All of it turns into C. What is the mass of C?",
+    "a": "15 g",
+    "x": "10 g + 5 g = 15 g. No mass is lost."
+   },
+   {
+    "c": "Conservation of mass",
+    "l": 2,
+    "q": "Iron wool burns in an open dish on a balance. What does the reading do?",
+    "a": "It goes up",
+    "x": "Iron + oxygen → iron oxide. Oxygen from the air adds mass to the solid."
+   },
+   {
+    "c": "Conservation of mass",
+    "l": 3,
+    "q": "How can you show that mass is conserved when a candle burns?",
+    "a": "Burn it in a sealed jar on a balance",
+    "x": "In a sealed jar the gases cannot leave, so the reading stays the same."
+   },
+   {
+    "c": "Rates of reaction",
+    "l": 1,
+    "q": "What must particles do before they can react?",
+    "a": "Collide",
+    "x": "Particles react when they hit each other with enough energy."
+   },
+   {
+    "c": "Rates of reaction",
+    "l": 2,
+    "q": "Why does food stay fresh for longer in a fridge?",
+    "a": "Cold slows the reactions",
+    "x": "Cold particles move more slowly, so there are fewer useful collisions."
+   },
+   {
+    "c": "Rates of reaction",
+    "l": 3,
+    "q": "What is the main reason that heating makes a reaction faster?",
+    "a": "More collisions have enough energy",
+    "x": "Hot particles move faster, so more of them reach the activation energy."
+   },
+   {
+    "c": "Energy and reactivity",
+    "l": 1,
+    "q": "What does an exothermic reaction do?",
+    "a": "It gives out heat",
+    "x": "Exo means out. The surroundings get warmer."
+   },
+   {
+    "c": "Energy and reactivity",
+    "l": 2,
+    "q": "Which metal can push zinc out of zinc sulfate solution?",
+    "a": "Magnesium",
+    "x": "Only a more reactive metal can push zinc out of its compound.",
+    "o": [
+     "Iron",
+     "Silver",
+     "Copper",
+     "Magnesium"
+    ]
+   },
+   {
+    "c": "Energy and reactivity",
+    "l": 3,
+    "q": "Iron has a zinc coat. Why does the zinc still protect the iron after a scratch?",
+    "a": "Zinc reacts first",
+    "x": "Zinc is more reactive than iron, so oxygen and water react with the zinc."
+   }
+  ]
+ },
+ "atoms": {
+  "id": "atoms",
+  "name": "Atoms and elements",
+  "subject": "science",
+  "icon": "atom",
+  "tone": "indigo",
+  "grades": "7 to 10",
+  "cats": [
+   "Inside the atom",
+   "Elements and compounds",
+   "The periodic table",
+   "Ions and isotopes",
+   "Formulas"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "atom",
+    "d": "The smallest part of an element. Everything around us is made of them."
+   },
+   {
+    "t": "nucleus",
+    "d": "The tiny, heavy centre of an atom."
+   },
+   {
+    "t": "proton",
+    "d": "A positive particle in the nucleus."
+   },
+   {
+    "t": "neutron",
+    "d": "A particle in the nucleus with no charge."
+   },
+   {
+    "t": "electron",
+    "d": "A very light negative particle that is in a shell around the nucleus."
+   },
+   {
+    "t": "electron shell",
+    "d": "A layer around the nucleus. The first one holds up to 2, the second up to 8."
+   },
+   {
+    "t": "element",
+    "d": "A substance made of only one type of atom."
+   },
+   {
+    "t": "compound",
+    "d": "A substance with two or more different elements joined by bonds."
+   },
+   {
+    "t": "mixture",
+    "d": "Two or more substances together but not joined to each other."
+   },
+   {
+    "t": "molecule",
+    "d": "Two or more atoms joined together by bonds."
+   },
+   {
+    "t": "atomic number",
+    "d": "How many protons are in one atom of an element."
+   },
+   {
+    "t": "mass number",
+    "d": "How many protons and neutrons there are in one atom, added together."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Inside the atom",
+    "l": 1,
+    "q": "Where are the protons in an atom?",
+    "a": "In the nucleus",
+    "x": "Protons and neutrons are together in the nucleus."
+   },
+   {
+    "c": "Inside the atom",
+    "l": 2,
+    "q": "An atom has 9 protons and 10 neutrons. What is its mass number?",
+    "a": "19",
+    "x": "Mass number = protons + neutrons = 9 + 10 = 19."
+   },
+   {
+    "c": "Inside the atom",
+    "l": 3,
+    "q": "What takes up most of the volume of an atom?",
+    "a": "Empty space",
+    "x": "The nucleus is about 10 000 times smaller across than the atom."
+   },
+   {
+    "c": "Elements and compounds",
+    "l": 1,
+    "q": "What is an element?",
+    "a": "A substance with only one type of atom",
+    "x": "All the atoms in an element have the same number of protons."
+   },
+   {
+    "c": "Elements and compounds",
+    "l": 2,
+    "q": "Sodium reacts violently with water. Chlorine is a poisonous gas. What is true of sodium chloride?",
+    "a": "It has properties of its own",
+    "x": "A compound has different properties from the elements in it."
+   },
+   {
+    "c": "Elements and compounds",
+    "l": 3,
+    "q": "A gold ring is shiny and yellow. Is one gold atom shiny and yellow too?",
+    "a": "No, that needs many atoms together",
+    "x": "Colour, shine and hardness are properties of a material, not of one atom."
+   },
+   {
+    "c": "The periodic table",
+    "l": 1,
+    "q": "What do we call the columns (up and down) of the periodic table?",
+    "a": "Groups",
+    "x": "Columns are groups. Rows are periods."
+   },
+   {
+    "c": "The periodic table",
+    "l": 2,
+    "q": "Why do Group 1 metals react in a similar way?",
+    "a": "They each have 1 outer electron",
+    "x": "Outer electrons decide how an element reacts."
+   },
+   {
+    "c": "The periodic table",
+    "l": 3,
+    "q": "Why does neon hardly react?",
+    "a": "Its outer shell is full",
+    "x": "With a full outer shell, neon does not need to gain, lose or share electrons."
+   },
+   {
+    "c": "Ions and isotopes",
+    "l": 1,
+    "q": "What is true of every carbon atom?",
+    "a": "It has 6 protons",
+    "x": "The number of protons decides which element it is."
+   },
+   {
+    "c": "Ions and isotopes",
+    "l": 2,
+    "q": "A chlorine atom has 17 protons. How many electrons does a Cl<sup>−</sup> ion have?",
+    "a": "18",
+    "x": "1− means one more electron than protons: 17 + 1 = 18."
+   },
+   {
+    "c": "Ions and isotopes",
+    "l": 3,
+    "q": "75% of chlorine atoms have mass 35 and 25% have mass 37. What is the relative atomic mass?",
+    "a": "35.5",
+    "x": "0.75 × 35 + 0.25 × 37 = 26.25 + 9.25 = 35.5."
+   },
+   {
+    "c": "Formulas",
+    "l": 1,
+    "q": "What does O<sub>2</sub> mean?",
+    "a": "Two oxygen atoms joined together",
+    "x": "The small low number tells how many atoms are in one molecule."
+   },
+   {
+    "c": "Formulas",
+    "l": 2,
+    "q": "What does 2H<sub>2</sub>O mean?",
+    "a": "Two molecules of water",
+    "x": "A big number in front counts the molecules."
+   },
+   {
+    "c": "Formulas",
+    "l": 3,
+    "q": "Aluminium makes Al<sup>3+</sup> and oxygen makes O<sup>2−</sup>. What is the formula of aluminium oxide?",
+    "a": "Al<sub>2</sub>O<sub>3</sub>",
+    "x": "2 × 3+ = 6+ and 3 × 2− = 6−, so the charges balance."
+   }
+  ]
+ },
+ "density": {
+  "id": "density",
+  "name": "Density",
+  "subject": "science",
+  "icon": "scales",
+  "tone": "teal",
+  "grades": "6 to 9",
+  "cats": [
+   "What density means",
+   "Working out density",
+   "Measuring volume",
+   "Floating and sinking",
+   "Density around us"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "density",
+    "d": "The mass of each cubic centimetre of a material."
+   },
+   {
+    "t": "mass",
+    "d": "How much matter something has, measured in grams or kilograms."
+   },
+   {
+    "t": "volume",
+    "d": "How much space something takes up."
+   },
+   {
+    "t": "float",
+    "d": "To stay at the top of a liquid."
+   },
+   {
+    "t": "sink",
+    "d": "To go down to the bottom of a liquid."
+   },
+   {
+    "t": "upthrust",
+    "d": "The upward push of a liquid or a gas on an object."
+   },
+   {
+    "t": "measuring cylinder",
+    "d": "A tall, thin container with a scale for finding the volume of a liquid."
+   },
+   {
+    "t": "balance",
+    "d": "A machine that measures mass."
+   },
+   {
+    "t": "displacement",
+    "d": "What happens when an object pushes water out of its way."
+   },
+   {
+    "t": "meniscus",
+    "d": "The curved surface of a liquid in a tube."
+   },
+   {
+    "t": "millilitre",
+    "d": "A small unit of volume, the same as 1 cm³."
+   },
+   {
+    "t": "cubic centimetre",
+    "d": "The space inside a cube with sides of 1 cm."
+   }
+  ],
+  "qs": [
+   {
+    "c": "What density means",
+    "l": 1,
+    "q": "What does density tell you?",
+    "a": "The mass in each cm³",
+    "x": "Density = mass ÷ volume, so it is the mass of 1 cm³ of a material."
+   },
+   {
+    "c": "What density means",
+    "l": 2,
+    "q": "Why are most gases much less dense than solids?",
+    "a": "Their particles are far apart",
+    "x": "Wide gaps mean little mass in each cm³."
+   },
+   {
+    "c": "What density means",
+    "l": 3,
+    "q": "Hana says, “This rock is heavier than that coin, so rock is denser than metal.” What did Hana forget?",
+    "a": "To compare the volumes",
+    "x": "You can compare densities only when you know the mass and the volume of both."
+   },
+   {
+    "c": "Working out density",
+    "l": 1,
+    "q": "How do you work out density?",
+    "a": "Mass ÷ volume",
+    "x": "Density = mass ÷ volume."
+   },
+   {
+    "c": "Working out density",
+    "l": 2,
+    "q": "A cube has sides of 2 cm and a mass of 24 g. What is its density?",
+    "a": "3 g/cm³",
+    "x": "Volume = 2 × 2 × 2 = 8 cm³, and 24 ÷ 8 = 3 g/cm³."
+   },
+   {
+    "c": "Working out density",
+    "l": 3,
+    "q": "A material has a density of 5 g/cm³. What is this in kg/m³?",
+    "a": "5000 kg/m³",
+    "x": "1 g/cm³ = 1000 kg/m³, so multiply by 1000."
+   },
+   {
+    "c": "Measuring volume",
+    "l": 1,
+    "q": "What does volume measure?",
+    "a": "The space something takes up",
+    "x": "We measure volume in cm³, m³, mL or L."
+   },
+   {
+    "c": "Measuring volume",
+    "l": 2,
+    "q": "Why do we use water to find the volume of a stone?",
+    "a": "Its shape is not regular",
+    "x": "You cannot measure its sides with a ruler, but it pushes away its own volume of water."
+   },
+   {
+    "c": "Measuring volume",
+    "l": 3,
+    "q": "Five identical marbles raise the water from 40 mL to 55 mL. What is the volume of one marble?",
+    "a": "3 cm³",
+    "x": "55 − 40 = 15 mL, and 15 ÷ 5 = 3 cm³."
+   },
+   {
+    "c": "Floating and sinking",
+    "l": 1,
+    "q": "An object is less dense than water. What does it do in water?",
+    "a": "It floats",
+    "x": "Objects with a density below 1 g/cm³ float in water."
+   },
+   {
+    "c": "Floating and sinking",
+    "l": 2,
+    "q": "A 50 cm³ toy has a mass of 40 g. What does it do in water?",
+    "a": "It floats: 0.8 g/cm³",
+    "x": "40 ÷ 50 = 0.8 g/cm³, which is less than 1 g/cm³."
+   },
+   {
+    "c": "Floating and sinking",
+    "l": 3,
+    "q": "A plastic block has a density of 0.6 g/cm³. How much of it is under the water when it floats?",
+    "a": "60%",
+    "x": "It pushes away water with the same mass as the block, and 0.6 ÷ 1 = 60%."
+   },
+   {
+    "c": "Density around us",
+    "l": 1,
+    "q": "Why does a balloon filled with helium rise in air?",
+    "a": "Helium is less dense than air",
+    "x": "The air pushes up on the balloon with more force than its weight."
+   },
+   {
+    "c": "Density around us",
+    "l": 2,
+    "q": "People float much higher in the Dead Sea than in a lake. Why?",
+    "a": "Its water is very salty",
+    "x": "A lot of salt makes the water about 1.24 g/cm³, so you float high."
+   },
+   {
+    "c": "Density around us",
+    "l": 3,
+    "q": "Water expands by about 9% when it freezes. What happens to its density?",
+    "a": "It goes down",
+    "x": "Same mass ÷ bigger volume = lower density, so ice floats."
+   }
+  ]
+ },
+ "earth": {
+  "id": "earth",
+  "name": "Earth",
+  "subject": "science",
+  "icon": "volcano",
+  "tone": "brown",
+  "grades": "6 to 9",
+  "cats": [
+   "Layers of the Earth",
+   "Plate tectonics",
+   "Rocks",
+   "Weathering and erosion",
+   "Air and climate"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "crust",
+    "d": "The thin, rocky outside layer of the Earth."
+   },
+   {
+    "t": "mantle",
+    "d": "The thick layer of hot, mostly solid rock under the crust."
+   },
+   {
+    "t": "core",
+    "d": "The centre of the Earth, made mostly of iron."
+   },
+   {
+    "t": "tectonic plate",
+    "d": "A huge piece of the Earth’s outer shell that moves very slowly."
+   },
+   {
+    "t": "plate boundary",
+    "d": "The place where two huge moving pieces of the Earth’s shell meet."
+   },
+   {
+    "t": "earthquake",
+    "d": "A sudden shaking of the ground when rocks slip."
+   },
+   {
+    "t": "volcano",
+    "d": "An opening in the crust where melted rock, ash and gas come out."
+   },
+   {
+    "t": "magma",
+    "d": "Melted rock under the ground."
+   },
+   {
+    "t": "igneous",
+    "d": "A type of rock made when magma or lava cools and turns solid."
+   },
+   {
+    "t": "sedimentary",
+    "d": "A type of rock made from bits that settle in layers and are pressed together."
+   },
+   {
+    "t": "metamorphic",
+    "d": "A type of rock that was changed by heat and pressure but did not melt."
+   },
+   {
+    "t": "rock cycle",
+    "d": "The slow changes that turn one type of stone into another, again and again."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Layers of the Earth",
+    "l": 1,
+    "q": "What is the Earth’s core mostly made of?",
+    "a": "Iron and nickel",
+    "x": "The core is mostly iron, with some nickel."
+   },
+   {
+    "c": "Layers of the Earth",
+    "l": 2,
+    "q": "What is most of the mantle like?",
+    "a": "Solid rock that flows very slowly",
+    "x": "It is solid, but over millions of years it moves like very stiff clay."
+   },
+   {
+    "c": "Layers of the Earth",
+    "l": 3,
+    "q": "How do scientists know that the outer core is liquid?",
+    "a": "Some earthquake waves cannot cross it",
+    "x": "S-waves cannot travel through a liquid, and they stop at the outer core."
+   },
+   {
+    "c": "Plate tectonics",
+    "l": 1,
+    "q": "How fast do tectonic plates move?",
+    "a": "A few centimetres a year",
+    "x": "Plates move about as fast as your fingernails grow."
+   },
+   {
+    "c": "Plate tectonics",
+    "l": 2,
+    "q": "Two plates with continents push into each other. What do they form?",
+    "a": "High mountains",
+    "x": "The crust folds and gets thicker. The Himalayas formed in this way."
+   },
+   {
+    "c": "Plate tectonics",
+    "l": 3,
+    "q": "Sea floor is young near a mid-ocean ridge and older far away. What does this show?",
+    "a": "The sea floor is spreading",
+    "x": "New rock forms at the ridge and pushes older rock away on both sides."
+   },
+   {
+    "c": "Rocks",
+    "l": 1,
+    "q": "What do we call melted rock under the ground?",
+    "a": "Magma",
+    "x": "Under the ground it is magma. On the surface it is lava."
+   },
+   {
+    "c": "Rocks",
+    "l": 2,
+    "q": "Granite has large crystals. What does this tell you?",
+    "a": "It cooled slowly underground",
+    "x": "Slow cooling gives crystals more time to grow."
+   },
+   {
+    "c": "Rocks",
+    "l": 3,
+    "q": "Basalt and granite are both igneous. Why does basalt have much smaller crystals?",
+    "a": "It cooled faster",
+    "x": "Lava cools fast at the surface, so crystals have little time to grow."
+   },
+   {
+    "c": "Weathering and erosion",
+    "l": 1,
+    "q": "What is weathering?",
+    "a": "Rock breaking down where it is",
+    "x": "In weathering, the rock breaks down but the pieces are not carried away."
+   },
+   {
+    "c": "Weathering and erosion",
+    "l": 2,
+    "q": "Why are stones in a river often smooth and round?",
+    "a": "They knock against each other",
+    "x": "As the river carries them, their corners wear away."
+   },
+   {
+    "c": "Weathering and erosion",
+    "l": 3,
+    "q": "A large rock breaks into small pieces. Why does it now weather faster in the rain?",
+    "a": "It has more surface area",
+    "x": "More of the rock now touches the rain."
+   },
+   {
+    "c": "Air and climate",
+    "l": 1,
+    "q": "What do greenhouse gases do?",
+    "a": "They keep heat near the Earth",
+    "x": "They absorb some of the infrared that the warm Earth gives out."
+   },
+   {
+    "c": "Air and climate",
+    "l": 2,
+    "q": "How is climate different from weather?",
+    "a": "Climate is a pattern over many years",
+    "x": "Weather is today. Climate is the average over about 30 years."
+   },
+   {
+    "c": "Air and climate",
+    "l": 3,
+    "q": "White sea ice melts and leaves dark water. How does this change the warming?",
+    "a": "It makes warming faster",
+    "x": "Dark water absorbs more sunlight than ice, so the sea warms and more ice melts."
+   }
+  ]
+ },
+ "space": {
+  "id": "space",
+  "name": "Space",
+  "subject": "science",
+  "icon": "planet",
+  "tone": "indigo",
+  "grades": "6 to 9",
+  "cats": [
+   "Day, night and seasons",
+   "The Moon",
+   "The solar system",
+   "Gravity and weight",
+   "Stars and scale"
+  ],
+  "n": 71,
+  "makers": 0,
+  "words": [
+   {
+    "t": "orbit",
+    "d": "The path of one object around another in space."
+   },
+   {
+    "t": "axis",
+    "d": "A line from pole to pole, through the centre. The Earth spins around it."
+   },
+   {
+    "t": "season",
+    "d": "One of the parts of a year, such as summer or winter."
+   },
+   {
+    "t": "equinox",
+    "d": "One of two days in the year when day and night are about equal."
+   },
+   {
+    "t": "phase",
+    "d": "One of the shapes of the bright part of the Moon, such as a crescent."
+   },
+   {
+    "t": "solar eclipse",
+    "d": "When the Moon blocks light from the Sun."
+   },
+   {
+    "t": "lunar eclipse",
+    "d": "When the Earth’s shadow falls on the Moon."
+   },
+   {
+    "t": "planet",
+    "d": "A large, round object that orbits a star, such as Mars."
+   },
+   {
+    "t": "star",
+    "d": "A huge ball of hot gas that makes its own light."
+   },
+   {
+    "t": "solar system",
+    "d": "The Sun and everything that goes around it."
+   },
+   {
+    "t": "galaxy",
+    "d": "A huge group of billions of stars, held together by gravity."
+   },
+   {
+    "t": "universe",
+    "d": "Everything that exists: all of space, time, energy and matter."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Day, night and seasons",
+    "l": 1,
+    "q": "About how long is one full day and night on the Earth?",
+    "a": "24 hours",
+    "x": "The Earth turns once in about 24 hours."
+   },
+   {
+    "c": "Day, night and seasons",
+    "l": 2,
+    "q": "What is special about the two equinox days in a year?",
+    "a": "Day and night are about equal",
+    "x": "Neither pole leans towards the Sun, so day and night each last about 12 hours."
+   },
+   {
+    "c": "Day, night and seasons",
+    "l": 3,
+    "q": "Imagine that the Earth’s axis had no tilt. What would change most?",
+    "a": "There would be almost no seasons",
+    "x": "Both halves would get the same sunlight all year."
+   },
+   {
+    "c": "The Moon",
+    "l": 1,
+    "q": "Why does the Moon look bright?",
+    "a": "It reflects sunlight",
+    "x": "The Sun lights the Moon, and the light reflects to our eyes."
+   },
+   {
+    "c": "The Moon",
+    "l": 2,
+    "q": "What causes the phases of the Moon?",
+    "a": "We see different parts of its lit side",
+    "x": "Half of the Moon is always lit. Our view of that half changes."
+   },
+   {
+    "c": "The Moon",
+    "l": 3,
+    "q": "It is a crescent Moon tonight. How much of the whole Moon is the Sun lighting now?",
+    "a": "Half of it",
+    "x": "The Sun always lights half of the Moon (outside an eclipse). We see only a part of that half."
+   },
+   {
+    "c": "The solar system",
+    "l": 1,
+    "q": "What is at the centre of the solar system?",
+    "a": "The Sun",
+    "x": "The Sun has more than 99% of the mass of the solar system."
+   },
+   {
+    "c": "The solar system",
+    "l": 2,
+    "q": "Planet P is further from the Sun than planet Q. What is true of P?",
+    "a": "Its orbit takes longer",
+    "x": "Mercury takes 88 days. Neptune takes 165 years."
+   },
+   {
+    "c": "The solar system",
+    "l": 3,
+    "q": "Why is Pluto not called a planet now?",
+    "a": "It shares its path with many objects",
+    "x": "A planet must have cleared other objects from its orbit. Pluto has not."
+   },
+   {
+    "c": "Gravity and weight",
+    "l": 1,
+    "q": "What is weight?",
+    "a": "The pull of gravity on an object",
+    "x": "Weight is a force. It depends on where you are."
+   },
+   {
+    "c": "Gravity and weight",
+    "l": 2,
+    "q": "Is there gravity where the International Space Station is, 400 km up?",
+    "a": "Yes, almost as strong as on the ground",
+    "x": "It is still about 90% as strong as on the ground."
+   },
+   {
+    "c": "Gravity and weight",
+    "l": 3,
+    "q": "Why do astronauts float inside the Space Station?",
+    "a": "They and the Station fall together",
+    "x": "They fall around the Earth all the time, so they do not press on the floor."
+   },
+   {
+    "c": "Stars and scale",
+    "l": 1,
+    "q": "What is the name of our galaxy?",
+    "a": "The Milky Way",
+    "x": "The Sun is one of more than 100 billion stars in the Milky Way."
+   },
+   {
+    "c": "Stars and scale",
+    "l": 2,
+    "q": "Why do other stars look so much smaller than the Sun?",
+    "a": "They are much further away",
+    "x": "Even the next nearest star is more than 250 000 times further away than the Sun."
+   },
+   {
+    "c": "Stars and scale",
+    "l": 3,
+    "q": "Light from far galaxies is shifted towards red. What does this tell us?",
+    "a": "They are moving away",
+    "x": "This is called red-shift. It is evidence that the universe is expanding."
+   }
+  ]
+ },
+ "negatives": {
+  "id": "negatives",
+  "name": "Negative numbers",
+  "subject": "maths",
+  "icon": "number-line",
+  "tone": "blue",
+  "grades": "6 to 8",
+  "cats": [
+   "Order and number line",
+   "Adding and subtracting",
+   "Multiplying and dividing",
+   "Powers and mixed sums",
+   "Negatives in real life"
+  ],
+  "n": 19,
+  "makers": 5,
+  "words": [
+   {
+    "t": "negative number",
+    "d": "A number less than zero, like −3."
+   },
+   {
+    "t": "positive number",
+    "d": "A number greater than zero, like 8."
+   },
+   {
+    "t": "zero",
+    "d": "The number between −1 and 1. It has no sign."
+   },
+   {
+    "t": "integer",
+    "d": "A whole number. It can be below zero, zero or above zero."
+   },
+   {
+    "t": "number line",
+    "d": "A straight line marked with values in order, smaller on the left."
+   },
+   {
+    "t": "opposite",
+    "d": "The partner on the other side of zero, the same distance away: 5 and −5."
+   },
+   {
+    "t": "temperature",
+    "d": "How hot or cold something is, measured in °C."
+   },
+   {
+    "t": "freezing point",
+    "d": "For water, this is 0 °C: liquid turns to ice."
+   },
+   {
+    "t": "sea level",
+    "d": "The height called 0 m on maps. Places can be above it or below it."
+   },
+   {
+    "t": "debt",
+    "d": "Money that you must pay back."
+   },
+   {
+    "t": "balance",
+    "d": "How much money is in a bank account. It can go below zero."
+   },
+   {
+    "t": "difference",
+    "d": "What you get when you subtract. It tells you how far apart two numbers are."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Order and number line",
+    "l": 1,
+    "q": "Diego says, “−9 is greater than −4 because 9 is greater than 4.” What is wrong?",
+    "a": "−9 is further below zero, so it is less",
+    "x": "On the number line, −9 is to the left of −4."
+   },
+   {
+    "c": "Order and number line",
+    "l": 2,
+    "q": "How far apart are −10 and −5 on the number line?",
+    "a": "5",
+    "x": "Count the jumps from −10 to −5: 5."
+   },
+   {
+    "c": "Order and number line",
+    "l": 3,
+    "q": "A counter starts at −6. It goes 8 right, then 10 left, then 5 right. Where does it stop?",
+    "a": "−3",
+    "x": "−6 + 8 − 10 + 5 = −3."
+   },
+   {
+    "c": "Adding and subtracting",
+    "l": 1,
+    "q": "You start at −5 and add a positive number. What must happen?",
+    "a": "You move right on the number line",
+    "x": "Adding a positive number always moves right."
+   },
+   {
+    "c": "Adding and subtracting",
+    "l": 2,
+    "q": "Hana writes −3 − 4 = 7 and says, “Two minuses make a plus.” What is wrong?",
+    "a": "Taking 4 from −3 goes further down",
+    "x": "−3 − 4 = −7. “Two minuses” only helps when you take away a negative number."
+   },
+   {
+    "c": "Adding and subtracting",
+    "l": 3,
+    "q": "When does a + b come out smaller than a?",
+    "a": "When b is negative",
+    "x": "Adding a negative number moves left, so the result is smaller."
+   },
+   {
+    "c": "Multiplying and dividing",
+    "l": 1,
+    "q": "What is the value of −8 × 5?",
+    "a": "−40",
+    "x": "8 × 5 = 40, and one negative number makes the answer negative."
+   },
+   {
+    "c": "Multiplying and dividing",
+    "l": 2,
+    "q": "The pattern goes: −2 × 2 = −4, −2 × 1 = −2, −2 × 0 = 0. What is −2 × (−1)?",
+    "a": "2",
+    "x": "The answers go up by 2: −4, −2, 0, 2."
+   },
+   {
+    "c": "Multiplying and dividing",
+    "l": 3,
+    "q": "You multiply five negative numbers together. What do you know about the answer?",
+    "a": "It is negative",
+    "x": "An odd number of negative numbers multiplies to a negative answer."
+   },
+   {
+    "c": "Powers and mixed sums",
+    "l": 1,
+    "q": "What is −5 × 5 + 6?",
+    "a": "−19",
+    "x": "−5 × 5 = −25, then add 6: −19."
+   },
+   {
+    "c": "Powers and mixed sums",
+    "l": 2,
+    "q": "Find −7<sup>2</sup> + 12.",
+    "a": "−37",
+    "x": "−7² means −(7 × 7) = −49, then add 12: −37."
+   },
+   {
+    "c": "Powers and mixed sums",
+    "l": 3,
+    "q": "Why is (−7) × (−7) not equal to −49?",
+    "a": "Two negatives multiply to a positive",
+    "x": "(−7) × (−7) = 49."
+   },
+   {
+    "c": "Negatives in real life",
+    "l": 1,
+    "q": "A freezer goes from −18 °C to −12 °C. Mei says it is colder now, because 12 is less than 18. What is true?",
+    "a": "It is 6 °C warmer",
+    "x": "From −18 up to −12 is 6 degrees."
+   },
+   {
+    "c": "Negatives in real life",
+    "l": 2,
+    "q": "Ravi had a balance of <span style=\"white-space:nowrap\">−£26</span>. After pay day it is £11. How much was paid in?",
+    "a": "£37",
+    "x": "£26 brings it to zero and £11 more makes £37."
+   },
+   {
+    "c": "Negatives in real life",
+    "l": 3,
+    "q": "Four mornings in Nuuk: −3, −8, −6, 1 °C. What is the mean temperature?",
+    "a": "<span style=\"white-space:nowrap\">−4 °C</span>",
+    "x": "The total is −16, and −16 ÷ 4 = −4."
+   }
+  ]
+ },
+ "order": {
+  "id": "order",
+  "name": "Order of operations",
+  "subject": "maths",
+  "icon": "calculator",
+  "tone": "orange",
+  "grades": "6 to 8",
+  "cats": [
+   "What comes first?",
+   "The four operations",
+   "Brackets",
+   "Powers and roots",
+   "Placing brackets"
+  ],
+  "n": 16,
+  "makers": 5,
+  "words": [
+   {
+    "t": "operation",
+    "d": "Something you do to numbers: +, −, × or ÷."
+   },
+   {
+    "t": "brackets",
+    "d": "Marks around a part of a calculation. That part is done first."
+   },
+   {
+    "t": "power",
+    "d": "A small raised number. It shows how many times to multiply a number by itself."
+   },
+   {
+    "t": "squared",
+    "d": "Multiplied by itself, like 6 × 6."
+   },
+   {
+    "t": "cubed",
+    "d": "Three of the same number multiplied: 2 × 2 × 2."
+   },
+   {
+    "t": "square root",
+    "d": "The opposite of squaring. For 49 it is 7."
+   },
+   {
+    "t": "left to right",
+    "d": "The direction to work in when the signs are equal partners."
+   },
+   {
+    "t": "expression",
+    "d": "Numbers and signs with no equals sign, like 3 + 4 × 2."
+   },
+   {
+    "t": "sum",
+    "d": "The answer when you add."
+   },
+   {
+    "t": "difference",
+    "d": "The answer when you subtract."
+   },
+   {
+    "t": "product",
+    "d": "The answer when you multiply."
+   },
+   {
+    "t": "quotient",
+    "d": "The answer when you divide."
+   }
+  ],
+  "qs": [
+   {
+    "c": "What comes first?",
+    "l": 1,
+    "q": "2 × (6 + 3): where do you start?",
+    "a": "6 + 3",
+    "x": "Brackets come first: 6 + 3."
+   },
+   {
+    "c": "What comes first?",
+    "l": 2,
+    "q": "What is the next line of working for 24 ÷ 4 × 2?",
+    "a": "6 × 2",
+    "x": "Only × and ÷, so work from left to right: 24 ÷ 4 = 6."
+   },
+   {
+    "c": "What comes first?",
+    "l": 3,
+    "q": "What is the next line of working for 3 + 3 × (6 − 1)<sup>2</sup>?",
+    "a": "3 + 3 × 5<sup>2</sup>",
+    "x": "Do the bracket first: 6 − 1 = 5."
+   },
+   {
+    "c": "The four operations",
+    "l": 1,
+    "q": "Sofia presses 2 + 3 × 4 = on a simple calculator and gets 20. Why?",
+    "a": "It added 2 + 3 first",
+    "x": "Some calculators work from left to right. The right answer is 14."
+   },
+   {
+    "c": "The four operations",
+    "l": 2,
+    "q": "Lucas buys 4 pens at £3 each and 5 notebooks at £4 each. How much is it in total?",
+    "a": "£32",
+    "x": "4 × 3 = 12 and 5 × 4 = 20. The total is £32."
+   },
+   {
+    "c": "The four operations",
+    "l": 3,
+    "q": "6 + 3 × □ = 21. What number is in the box?",
+    "a": "5",
+    "x": "21 − 6 = 15, and 15 ÷ 3 = 5."
+   },
+   {
+    "c": "Brackets",
+    "l": 1,
+    "q": "Work out (5 + 4) × 9.",
+    "a": "81",
+    "x": "5 + 4 = 9, then 9 × 9 = 81."
+   },
+   {
+    "c": "Brackets",
+    "l": 2,
+    "q": "Find 27 − (9 + 8).",
+    "a": "10",
+    "x": "9 + 8 = 17, then 27 − 17 = 10."
+   },
+   {
+    "c": "Brackets",
+    "l": 3,
+    "q": "Kofi types 24 ÷ 4 + 2 for “24 divided by the sum of 4 and 2”. What should Kofi type?",
+    "a": "24 ÷ (4 + 2)",
+    "x": "The sum is one number, so it needs brackets: 24 ÷ 6 = 4."
+   },
+   {
+    "c": "Powers and roots",
+    "l": 1,
+    "q": "What does 5<sup>2</sup> mean?",
+    "a": "5 × 5",
+    "x": "5² = 5 × 5 = 25."
+   },
+   {
+    "c": "Powers and roots",
+    "l": 2,
+    "q": "Find (2 + 2)<sup>2</sup>.",
+    "a": "16",
+    "x": "2 + 2 = 4, and 4² = 16."
+   },
+   {
+    "c": "Powers and roots",
+    "l": 3,
+    "q": "Zainab says (3 + 4)<sup>2</sup> = 3<sup>2</sup> + 4<sup>2</sup>. Is this true?",
+    "a": "No: it is 49 and 25",
+    "x": "The bracket is first: 7² = 49. Squaring each number first gives 25."
+   },
+   {
+    "c": "Placing brackets",
+    "l": 1,
+    "q": "Why do we need brackets in (6 + 4) × 3?",
+    "a": "To make the adding come first",
+    "x": "With brackets it is 10 × 3 = 30."
+   },
+   {
+    "c": "Placing brackets",
+    "l": 2,
+    "q": "Where do the brackets go so that 11 + 8 × 3 + 5 = 152?",
+    "a": "(11 + 8) × (3 + 5)",
+    "x": "With brackets: (11 + 8) × (3 + 5) = 152. With no brackets it is 40."
+   },
+   {
+    "c": "Placing brackets",
+    "l": 3,
+    "q": "Put ONE pair of brackets in 9 + 6 × 4 + 2. What is the greatest answer you can make?",
+    "a": "62",
+    "x": "The greatest is (9 + 6) × 4 + 2 = 62."
+   }
+  ]
+ },
+ "factors": {
+  "id": "factors",
+  "name": "Factors and multiples",
+  "subject": "maths",
+  "icon": "abacus",
+  "tone": "green",
+  "grades": "6 to 8",
+  "cats": [
+   "Factors and multiples",
+   "Prime numbers",
+   "Highest common factor",
+   "Lowest common multiple",
+   "Prime factors"
+  ],
+  "n": 17,
+  "makers": 5,
+  "words": [
+   {
+    "t": "factor",
+    "d": "A whole number that divides into another with nothing left over: 4 for 12."
+   },
+   {
+    "t": "multiple",
+    "d": "A number in the times table of another: 15 for 5."
+   },
+   {
+    "t": "prime number",
+    "d": "A number with exactly two factors, like 7."
+   },
+   {
+    "t": "composite number",
+    "d": "A number with more than two factors, like 12."
+   },
+   {
+    "t": "common factor",
+    "d": "It divides into both numbers: 3 for 12 and 15."
+   },
+   {
+    "t": "highest common factor",
+    "d": "The biggest number that divides into both: 6 for 12 and 18."
+   },
+   {
+    "t": "common multiple",
+    "d": "A number in both times tables: 24 for 4 and 6."
+   },
+   {
+    "t": "lowest common multiple",
+    "d": "The first number in both times tables: 12 for 4 and 6."
+   },
+   {
+    "t": "prime factor",
+    "d": "It divides into a number and cannot be split again: 2, 3 and 5 for 30."
+   },
+   {
+    "t": "factor tree",
+    "d": "A picture that splits a number into branches until all the ends are prime."
+   },
+   {
+    "t": "product",
+    "d": "The answer when you multiply."
+   },
+   {
+    "t": "remainder",
+    "d": "What is left over when you divide."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Factors and multiples",
+    "l": 1,
+    "q": "How many factors does 21 have?",
+    "a": "4",
+    "x": "The factors are 1, 3, 7, 21."
+   },
+   {
+    "c": "Factors and multiples",
+    "l": 2,
+    "q": "What is the smallest multiple of 8 greater than 110?",
+    "a": "112",
+    "x": "8 × 14 = 112. The next one down is 104."
+   },
+   {
+    "c": "Factors and multiples",
+    "l": 3,
+    "q": "I am between 49 and 138. I am a multiple of 9 and of 10. What number am I?",
+    "a": "90",
+    "x": "The multiples of both go up in 90s. Only 90 is between 49 and 138."
+   },
+   {
+    "c": "Prime numbers",
+    "l": 1,
+    "q": "Why is 1 not a prime number?",
+    "a": "It has only one factor",
+    "x": "A prime has exactly two factors: 1 and itself."
+   },
+   {
+    "c": "Prime numbers",
+    "l": 2,
+    "q": "How many prime numbers are there between 40 and 50?",
+    "a": "3",
+    "x": "They are 41, 43, 47."
+   },
+   {
+    "c": "Prime numbers",
+    "l": 3,
+    "q": "Two different primes, both greater than 2, are added. What is always true about the total?",
+    "a": "It is even",
+    "x": "Every prime greater than 2 is odd, and odd + odd = even."
+   },
+   {
+    "c": "Highest common factor",
+    "l": 1,
+    "q": "Two numbers have an HCF of 1. What does this mean?",
+    "a": "Only 1 divides into both of them",
+    "x": "The highest common factor is 1, so nothing bigger is shared."
+   },
+   {
+    "c": "Highest common factor",
+    "l": 2,
+    "q": "<span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>24</span><span>30</span></span>:</span> what is the biggest number you can divide the top and the bottom by?",
+    "a": "6",
+    "x": "24 = 6 × 4 and 30 = 6 × 5. Nothing bigger divides into both."
+   },
+   {
+    "c": "Highest common factor",
+    "l": 3,
+    "q": "a is a factor of b. What is the HCF of a and b?",
+    "a": "a",
+    "x": "a divides into itself and into b, and no factor of a is bigger than a."
+   },
+   {
+    "c": "Lowest common multiple",
+    "l": 1,
+    "q": "Why do we not ask for the HIGHEST common multiple?",
+    "a": "Multiples go on for ever",
+    "x": "You can always add the LCM again to get a bigger common multiple."
+   },
+   {
+    "c": "Lowest common multiple",
+    "l": 2,
+    "q": "When is the LCM of two numbers equal to their product?",
+    "a": "When their HCF is 1",
+    "x": "If they share no factor but 1, no smaller common multiple exists."
+   },
+   {
+    "c": "Lowest common multiple",
+    "l": 3,
+    "q": "A = 2<sup>2</sup> × 3 and B = 2 × 5. What is the LCM of A and B?",
+    "a": "60",
+    "x": "Take the bigger power of each prime: 2<sup>2</sup> × 3 × 5 = 60."
+   },
+   {
+    "c": "Prime factors",
+    "l": 1,
+    "q": "The prime factors of a number are 3 × 3 × 5. What is the number?",
+    "a": "45",
+    "x": "3 × 3 × 5 = 45."
+   },
+   {
+    "c": "Prime factors",
+    "l": 2,
+    "q": "N = 2 × 3 × 5 × 7. What is the remainder when N + 1 is divided by 5?",
+    "a": "1",
+    "x": "N divides by 5 exactly, so N + 1 leaves 1."
+   },
+   {
+    "c": "Prime factors",
+    "l": 3,
+    "q": "18 = 2 × 3<sup>2</sup>. What is the smallest number you can multiply 18 by to get a square number?",
+    "a": "2",
+    "x": "Every prime needs an even power. 18 × 2 = 36 = 6²."
+   }
+  ]
+ },
+ "fractions": {
+  "id": "fractions",
+  "name": "Fractions",
+  "subject": "maths",
+  "icon": "fraction",
+  "tone": "orange",
+  "grades": "6 to 8",
+  "cats": [
+   "Equivalent and ordering",
+   "Adding and subtracting",
+   "Multiplying",
+   "Dividing",
+   "Fractions of amounts"
+  ],
+  "n": 16,
+  "makers": 5,
+  "words": [
+   {
+    "t": "numerator",
+    "d": "The top number of a fraction: how many pieces you have."
+   },
+   {
+    "t": "denominator",
+    "d": "The bottom number of a fraction: how many equal pieces make one whole."
+   },
+   {
+    "t": "equivalent fractions",
+    "d": "They look different but have the same value, like 3/4 and 15/20."
+   },
+   {
+    "t": "mixed number",
+    "d": "A whole number and a fraction together, like 2 1/3."
+   },
+   {
+    "t": "improper fraction",
+    "d": "The top number is bigger than or equal to the bottom, like 7/4."
+   },
+   {
+    "t": "common denominator",
+    "d": "A bottom number that two fractions share, so you can add or compare them."
+   },
+   {
+    "t": "reciprocal",
+    "d": "A fraction turned upside down: for 3/4 it is 4/3."
+   },
+   {
+    "t": "simplest form",
+    "d": "It cannot be divided down any more, like 2/3."
+   },
+   {
+    "t": "whole",
+    "d": "All of something. In numbers it is 1, or 100%."
+   },
+   {
+    "t": "half",
+    "d": "One of two equal parts."
+   },
+   {
+    "t": "quarter",
+    "d": "One of four equal parts."
+   },
+   {
+    "t": "unit fraction",
+    "d": "A fraction with 1 on top, like 1/6."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Equivalent and ordering",
+    "l": 1,
+    "q": "What is the simplest form of <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>6</span><span>9</span></span>?</span>",
+    "a": "<span class=\"llg-fr\"><span>2</span><span>3</span></span>",
+    "x": "Divide the top and the bottom by 3: <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>2</span><span>3</span></span>.</span>"
+   },
+   {
+    "c": "Equivalent and ordering",
+    "l": 2,
+    "q": "Aiko says <span class=\"llg-fr\"><span>1</span><span>8</span></span> is greater than <span class=\"llg-fr\"><span>1</span><span>5</span></span> because 8 is greater than 5. What is wrong?",
+    "a": "More parts means smaller parts",
+    "x": "One of 8 equal parts is smaller than one of 5 equal parts."
+   },
+   {
+    "c": "Equivalent and ordering",
+    "l": 3,
+    "q": "<span class=\"llg-fr\"><span>2</span><span>20</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>□</span></span>.</span> What number is in the box?",
+    "a": "30",
+    "x": "Simplify first: <span class=\"llg-fr\"><span>2</span><span>20</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>10</span></span>.</span> Then multiply both by 3."
+   },
+   {
+    "c": "Adding and subtracting",
+    "l": 1,
+    "q": "Find <span class=\"llg-fr\"><span>1</span><span>2</span></span> + <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>8</span></span>.</span>",
+    "a": "<span class=\"llg-fr\"><span>7</span><span>8</span></span>",
+    "x": "<span class=\"llg-fr\"><span>1</span><span>2</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>4</span><span>8</span></span>,</span> and <span class=\"llg-fr\"><span>4</span><span>8</span></span> + <span class=\"llg-fr\"><span>3</span><span>8</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>7</span><span>8</span></span>.</span>"
+   },
+   {
+    "c": "Adding and subtracting",
+    "l": 2,
+    "q": "Diego writes <span class=\"llg-fr\"><span>1</span><span>2</span></span> + <span class=\"llg-fr\"><span>1</span><span>3</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>2</span><span>5</span></span>.</span> How do you know this is wrong?",
+    "a": "It is less than <span class=\"llg-fr\"><span>1</span><span>2</span></span>",
+    "x": "You added to a half, so the answer must be more than a half. It is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>5</span><span>6</span></span>.</span>"
+   },
+   {
+    "c": "Adding and subtracting",
+    "l": 3,
+    "q": "Why do we need the same denominator to add fractions?",
+    "a": "So that all the parts are the same size",
+    "x": "You can only count parts together when they are the same size."
+   },
+   {
+    "c": "Multiplying",
+    "l": 1,
+    "q": "What does <span class=\"llg-fr\"><span>1</span><span>2</span></span> × <span class=\"llg-fr\"><span>1</span><span>4</span></span> mean?",
+    "a": "Half of a quarter",
+    "x": "× with fractions means “of”. Half of a quarter is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>8</span></span>.</span>"
+   },
+   {
+    "c": "Multiplying",
+    "l": 2,
+    "q": "<span class=\"llg-fr\"><span>4</span><span>5</span></span> of a field is planted. <span class=\"llg-fr\"><span>2</span><span>5</span></span> of that part is rice. What fraction of the field is rice?",
+    "a": "<span class=\"llg-fr\"><span>8</span><span>25</span></span>",
+    "x": "<span class=\"llg-fr\"><span>2</span><span>5</span></span> × <span class=\"llg-fr\"><span>4</span><span>5</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>8</span><span>25</span></span>.</span>"
+   },
+   {
+    "c": "Multiplying",
+    "l": 3,
+    "q": "What is the value of <span class=\"llg-fr\"><span>2</span><span>5</span></span> × <span class=\"llg-fr\"><span>1</span><span>3</span></span> × <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>5</span></span>?</span>",
+    "a": "<span class=\"llg-fr\"><span>2</span><span>25</span></span>",
+    "x": "Tops: 6. Bottoms: 75. <span class=\"llg-fr\"><span>6</span><span>75</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>2</span><span>25</span></span>.</span>"
+   },
+   {
+    "c": "Dividing",
+    "l": 1,
+    "q": "9 kg of rice fill bags of <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>2</span></span> kg</span> each. How many bags is that?",
+    "a": "18",
+    "x": "9 ÷ <span class=\"llg-fr\"><span>1</span><span>2</span></span> = 9 × 2 = 18."
+   },
+   {
+    "c": "Dividing",
+    "l": 2,
+    "q": "What is the reciprocal of 5?",
+    "a": "<span class=\"llg-fr\"><span>1</span><span>5</span></span>",
+    "x": "5 = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>5</span><span>1</span></span>,</span> and upside down it is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>5</span></span>.</span> They multiply to 1."
+   },
+   {
+    "c": "Dividing",
+    "l": 3,
+    "q": "<span class=\"llg-fr\"><span>3</span><span>5</span></span> of a number is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>35</span></span>.</span> What is the number?",
+    "a": "<span class=\"llg-fr\"><span>1</span><span>7</span></span>",
+    "x": "<span class=\"llg-fr\"><span>3</span><span>35</span></span> ÷ <span class=\"llg-fr\"><span>3</span><span>5</span></span> = <span class=\"llg-fr\"><span>3</span><span>35</span></span> × <span class=\"llg-fr\"><span>5</span><span>3</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>7</span></span>.</span>"
+   },
+   {
+    "c": "Fractions of amounts",
+    "l": 1,
+    "q": "There are 40 seats on a bus. <span class=\"llg-fr\"><span>1</span><span>5</span></span> of them are full. How many seats are full?",
+    "a": "8",
+    "x": "40 ÷ 5 = 8."
+   },
+   {
+    "c": "Fractions of amounts",
+    "l": 2,
+    "q": "Lucas eats <span class=\"llg-fr\"><span>1</span><span>2</span></span> of a small pizza. Thandi eats <span class=\"llg-fr\"><span>1</span><span>2</span></span> of a large pizza. Who eats more?",
+    "a": "Thandi, because the whole is bigger",
+    "x": "A fraction is always a fraction OF something."
+   },
+   {
+    "c": "Fractions of amounts",
+    "l": 3,
+    "q": "How do you find <span class=\"llg-fr\"><span>3</span><span>4</span></span> of an amount?",
+    "a": "Divide by 4, then multiply by 3",
+    "x": "The bottom number shares the amount. The top number says how many parts."
+   }
+  ]
+ },
+ "percentages": {
+  "id": "percentages",
+  "name": "Percentages",
+  "subject": "maths",
+  "icon": "percent",
+  "tone": "pink",
+  "grades": "6 to 9",
+  "cats": [
+   "Percentage of an amount",
+   "Converting",
+   "Percentage increase",
+   "Percentage decrease",
+   "Write as a percentage"
+  ],
+  "n": 17,
+  "makers": 5,
+  "words": [
+   {
+    "t": "percentage",
+    "d": "An amount out of 100. 35% means 35 out of 100."
+   },
+   {
+    "t": "decimal",
+    "d": "A number with a point, like 0.75, that shows tenths and hundredths."
+   },
+   {
+    "t": "fraction",
+    "d": "A part of a whole, written with a top and a bottom number, like 3/4."
+   },
+   {
+    "t": "increase",
+    "d": "To make bigger."
+   },
+   {
+    "t": "decrease",
+    "d": "To make smaller."
+   },
+   {
+    "t": "multiplier",
+    "d": "For 30% off it is 0.7: one step gives the new amount."
+   },
+   {
+    "t": "discount",
+    "d": "Money taken off a price."
+   },
+   {
+    "t": "sale",
+    "d": "A time when a shop sells things for less."
+   },
+   {
+    "t": "tax",
+    "d": "Money added to a price or taken from pay for the government."
+   },
+   {
+    "t": "interest",
+    "d": "Extra money that a bank pays you, or that you pay on a loan."
+   },
+   {
+    "t": "profit",
+    "d": "The money you gain when you sell for more than you paid."
+   },
+   {
+    "t": "loss",
+    "d": "The money that is gone when you sell for less than you paid."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Percentage of an amount",
+    "l": 1,
+    "q": "What does “per cent” mean?",
+    "a": "Out of every 100",
+    "x": "35% means 35 out of every 100."
+   },
+   {
+    "c": "Percentage of an amount",
+    "l": 2,
+    "q": "Yusuf gives 9% of £600 to charity. How much is that?",
+    "a": "£54",
+    "x": "1% is 6, so 9% is 6 × 9 = 54."
+   },
+   {
+    "c": "Percentage of an amount",
+    "l": 3,
+    "q": "20% of a number is 24. What is the number?",
+    "a": "120",
+    "x": "100% is 5 lots of 20%: 24 × 5 = 120."
+   },
+   {
+    "c": "Converting",
+    "l": 1,
+    "q": "Write 0.4 as a percentage.",
+    "a": "40%",
+    "x": "0.4 × 100 = 40, so 40%."
+   },
+   {
+    "c": "Converting",
+    "l": 2,
+    "q": "Leila writes 0.7 = 7%. What is the mistake?",
+    "a": "7 tenths is 70 hundredths",
+    "x": "0.7 = 0.70 = 70%."
+   },
+   {
+    "c": "Converting",
+    "l": 3,
+    "q": "Write 1.83 as a percentage.",
+    "a": "183%",
+    "x": "1.83 × 100 = 183, so 183%."
+   },
+   {
+    "c": "Percentage increase",
+    "l": 1,
+    "q": "What do you get when you increase 200 by 20%?",
+    "a": "240",
+    "x": "10% is 20, so 20% is 20 × 2 = 40. 200 + 40 = 240."
+   },
+   {
+    "c": "Percentage increase",
+    "l": 2,
+    "q": "A club has 280 members. The number goes up by 75%. How many members now?",
+    "a": "490",
+    "x": "A quarter is 70, and three quarters is 210. 280 + 210 = 490."
+   },
+   {
+    "c": "Percentage increase",
+    "l": 3,
+    "q": "A price goes up by 10% and then down by 10%. How does it end?",
+    "a": "1% lower than at the start",
+    "x": "£100 → £110 → £99. The second 10% is of £110."
+   },
+   {
+    "c": "Percentage decrease",
+    "l": 1,
+    "q": "Decrease 300 by 25%.",
+    "a": "225",
+    "x": "A quarter of 300 is 75. 300 − 75 = 225."
+   },
+   {
+    "c": "Percentage decrease",
+    "l": 2,
+    "q": "A village has 220 people. The number goes down by 75%. How many people now?",
+    "a": "55",
+    "x": "A quarter is 55, and three quarters is 165. 220 − 165 = 55."
+   },
+   {
+    "c": "Percentage decrease",
+    "l": 3,
+    "q": "A price goes down by 20% to £144. What was the old price?",
+    "a": "£180",
+    "x": "£144 is 80%, so 144 ÷ 0.8 = 180."
+   },
+   {
+    "c": "Write as a percentage",
+    "l": 1,
+    "q": "A is 25% of B. What percentage of A is B?",
+    "a": "400%",
+    "x": "B is 4 times A. If A = 10, then B = 40, which is 400% of 10."
+   },
+   {
+    "c": "Write as a percentage",
+    "l": 2,
+    "q": "28 of 35 seeds grow. What percentage of the seeds grow?",
+    "a": "80%",
+    "x": "<span class=\"llg-fr\"><span>28</span><span>35</span></span> = <span class=\"llg-fr\"><span>4</span><span>5</span></span> = 80%."
+   },
+   {
+    "c": "Write as a percentage",
+    "l": 3,
+    "q": "Write 3 as a percentage of 24.",
+    "a": "12.5%",
+    "x": "3 ÷ 24 = 0.125, and × 100 gives 12.5%."
+   }
+  ]
+ },
+ "ratio": {
+  "id": "ratio",
+  "name": "Ratio",
+  "subject": "maths",
+  "icon": "ratio",
+  "tone": "yellow",
+  "grades": "6 to 9",
+  "cats": [
+   "Writing and simplifying",
+   "Sharing in a ratio",
+   "Finding a missing part",
+   "Recipes and maps",
+   "Rates and best value"
+  ],
+  "n": 16,
+  "makers": 5,
+  "words": [
+   {
+    "t": "ratio",
+    "d": "A way to compare amounts, like 3 : 5, said '3 to 5'."
+   },
+   {
+    "t": "part",
+    "d": "One of the equal pieces that a ratio counts. In 2 : 3 there are five."
+   },
+   {
+    "t": "share",
+    "d": "To split an amount between people."
+   },
+   {
+    "t": "simplest form",
+    "d": "It cannot be divided down any more, like 2 : 3."
+   },
+   {
+    "t": "equivalent",
+    "d": "Different numbers, but the same value: 2 : 3 and 4 : 6."
+   },
+   {
+    "t": "scale",
+    "d": "It tells you what 1 cm on a map stands for."
+   },
+   {
+    "t": "map",
+    "d": "A small drawing of a real place, seen from above."
+   },
+   {
+    "t": "recipe",
+    "d": "A list of food and steps that tells you how to cook something."
+   },
+   {
+    "t": "ingredient",
+    "d": "One of the foods that you need to cook a dish."
+   },
+   {
+    "t": "rate",
+    "d": "How much of one thing there is for each one of another, like km in an hour."
+   },
+   {
+    "t": "per",
+    "d": "For each. £3 ... kg means £3 for each kilogram."
+   },
+   {
+    "t": "unit price",
+    "d": "The cost of one item, or of 1 kg."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Writing and simplifying",
+    "l": 1,
+    "q": "Simplify 18 : 42.",
+    "a": "3 : 7",
+    "x": "Divide both sides by 6: 3 : 7."
+   },
+   {
+    "c": "Writing and simplifying",
+    "l": 2,
+    "q": "Sofia simplifies 6 : 9 by taking 3 off both sides and gets 3 : 6. What is wrong?",
+    "a": "You must divide, not subtract",
+    "x": "Divide both sides by 3: 6 : 9 = 2 : 3."
+   },
+   {
+    "c": "Writing and simplifying",
+    "l": 3,
+    "q": "Write <span class=\"llg-fr\"><span>3</span><span>5</span></span> : <span class=\"llg-fr\"><span>5</span><span>7</span></span> as whole numbers in the simplest form.",
+    "a": "21 : 25",
+    "x": "Multiply both by 35: 21 : 25."
+   },
+   {
+    "c": "Sharing in a ratio",
+    "l": 1,
+    "q": "You share 20 sweets in the ratio 1 : 4. What do you do first?",
+    "a": "Add 1 and 4 to find the parts",
+    "x": "1 + 4 = 5 parts, so one part is 20 ÷ 5 = 4 sweets."
+   },
+   {
+    "c": "Sharing in a ratio",
+    "l": 2,
+    "q": "Yusuf and Nia share money in the ratio 2 : 5. What fraction does Yusuf have of what Nia has?",
+    "a": "<span class=\"llg-fr\"><span>2</span><span>5</span></span>",
+    "x": "For every 5 parts for Nia, Yusuf has 2."
+   },
+   {
+    "c": "Sharing in a ratio",
+    "l": 3,
+    "q": "The ratio of girls to boys in a school is 1 : 1. What must be true?",
+    "a": "Half of the students are girls",
+    "x": "There are 2 equal parts, and one part is girls."
+   },
+   {
+    "c": "Finding a missing part",
+    "l": 1,
+    "q": "In 2 : 7 = 6 : □, what do you do to 7?",
+    "a": "Multiply it by 3",
+    "x": "2 × 3 = 6, so 7 × 3 = 21."
+   },
+   {
+    "c": "Finding a missing part",
+    "l": 2,
+    "q": "Orange paint is red and yellow, 3 : 5. Ravi adds 2 more cups of each. Is it the same orange?",
+    "a": "No, it is redder",
+    "x": "Red goes from 3 out of 8 to 5 out of 12, which is a bigger part."
+   },
+   {
+    "c": "Finding a missing part",
+    "l": 3,
+    "q": "The ratio of novels to comics is 4 : 7. There are 12 more comics than novels. How many comics are there?",
+    "a": "28",
+    "x": "12 is 3 parts, so one part is 4 and 7 parts are 28."
+   },
+   {
+    "c": "Recipes and maps",
+    "l": 1,
+    "q": "A map has the scale 1 : 1000. What does it mean?",
+    "a": "1 cm on the map is 1000 cm in real life",
+    "x": "Both numbers use the same unit, so 1 cm stands for 1000 cm, which is 10 m."
+   },
+   {
+    "c": "Recipes and maps",
+    "l": 2,
+    "q": "A cake for 6 needs 3 eggs. Chloe says a cake for 8 needs 5 eggs. What did Chloe do wrong?",
+    "a": "Added 2 to both numbers",
+    "x": "1 egg is for 2 people, so 8 ÷ 2 = 4 eggs."
+   },
+   {
+    "c": "Recipes and maps",
+    "l": 3,
+    "q": "A map has the scale 1 : 50 000. Two villages are 9 cm apart on the map. How far is it really?",
+    "a": "4.5 km",
+    "x": "9 × 50 000 = 450 000 cm = 4.5 km."
+   },
+   {
+    "c": "Rates and best value",
+    "l": 1,
+    "q": "5 machines make 5 toys in 5 minutes. How long do 100 machines take to make 100 toys?",
+    "a": "5 minutes",
+    "x": "Each machine makes 1 toy in 5 minutes, so 100 machines make 100 toys in 5 minutes."
+   },
+   {
+    "c": "Rates and best value",
+    "l": 2,
+    "q": "7 juices cost $17.50. How much do 2 juices cost?",
+    "a": "$5",
+    "x": "1 costs $17.50 ÷ 7 = $2.50, so 2 cost $5."
+   },
+   {
+    "c": "Rates and best value",
+    "l": 3,
+    "q": "2 pumps empty a pool in 10 hours. How long do 5 pumps take, at the same rate?",
+    "a": "4 hours",
+    "x": "1 would take 2 × 10 = 20 hours, so 5 take 20 ÷ 5 = 4."
+   }
+  ]
+ },
+ "expressions": {
+  "id": "expressions",
+  "name": "Algebraic expressions",
+  "subject": "maths",
+  "icon": "variable-x",
+  "tone": "purple",
+  "grades": "6 to 9",
+  "cats": [
+   "Writing expressions",
+   "Simplifying",
+   "Substituting",
+   "Powers",
+   "Formulas"
+  ],
+  "n": 19,
+  "makers": 5,
+  "words": [
+   {
+    "t": "expression",
+    "d": "Numbers, letters and signs together, with no equals sign, like 3x + 15."
+   },
+   {
+    "t": "equation",
+    "d": "Two expressions joined by an equals sign, like 3x + 15 = 21."
+   },
+   {
+    "t": "variable",
+    "d": "A letter, like x or n, that stands for a number that can change."
+   },
+   {
+    "t": "term",
+    "d": "One part of an expression, such as 3x or −4."
+   },
+   {
+    "t": "coefficient",
+    "d": "The number in front of a letter. In 5x it is the 5."
+   },
+   {
+    "t": "constant",
+    "d": "A term with no letter, so its value never changes, like +7."
+   },
+   {
+    "t": "like terms",
+    "d": "Parts with exactly the same letters and powers, such as 3x and 5x."
+   },
+   {
+    "t": "simplify",
+    "d": "To write an expression in a shorter way by collecting like terms."
+   },
+   {
+    "t": "substitute",
+    "d": "To put a number in place of a letter."
+   },
+   {
+    "t": "value",
+    "d": "The number that a letter or an expression stands for or is equal to."
+   },
+   {
+    "t": "formula",
+    "d": "A rule written with letters that links quantities, like A = lw."
+   },
+   {
+    "t": "subject",
+    "d": "The letter on its own on one side of a formula."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Writing expressions",
+    "l": 1,
+    "q": "How do we write this in algebra: “5 times <em class=\"llg-v\">n</em>”?",
+    "a": "5<em class=\"llg-v\">n</em>",
+    "x": "5<em class=\"llg-v\">n</em> means 5 times <em class=\"llg-v\">n</em>."
+   },
+   {
+    "c": "Writing expressions",
+    "l": 2,
+    "q": "A pen costs <em class=\"llg-v\">p</em> cents and a ruler costs <em class=\"llg-v\">r</em> cents. What do 2 pens and 5 rulers cost?",
+    "a": "2<em class=\"llg-v\">p</em>&nbsp;+&nbsp;5<em class=\"llg-v\">r</em>",
+    "x": "2 pens cost 2<em class=\"llg-v\">p</em> and 5 rulers cost 5<em class=\"llg-v\">r</em>."
+   },
+   {
+    "c": "Writing expressions",
+    "l": 3,
+    "q": "2 friends share <em class=\"llg-v\">k</em> nuts equally. Then each friend eats 1. How many nuts does each friend have left?",
+    "a": "<span class=\"llg-fr\"><span><em class=\"llg-v\">k</em></span><span>2</span></span>&nbsp;−&nbsp;1",
+    "x": "Share first: <em class=\"llg-v\">k</em> divided by 2. Then take away 1."
+   },
+   {
+    "c": "Simplifying",
+    "l": 1,
+    "q": "Simplify <em class=\"llg-v\">p</em>&nbsp;+&nbsp;<em class=\"llg-v\">p</em>&nbsp;+&nbsp;<em class=\"llg-v\">p</em>&nbsp;+&nbsp;<em class=\"llg-v\">p</em>.",
+    "a": "4<em class=\"llg-v\">p</em>",
+    "x": "Adding <em class=\"llg-v\">p</em> again and again is multiplying: 4 lots of <em class=\"llg-v\">p</em>."
+   },
+   {
+    "c": "Simplifying",
+    "l": 2,
+    "q": "What is missing? 3<em class=\"llg-v\">t</em> + ? = <em class=\"llg-v\">t</em>",
+    "a": "−2<em class=\"llg-v\">t</em>",
+    "x": "From 3 to 1 is a change of −2."
+   },
+   {
+    "c": "Simplifying",
+    "l": 3,
+    "q": "Simplify 7<em class=\"llg-v\">n</em>&nbsp;×&nbsp;8<em class=\"llg-v\">n</em>.",
+    "a": "56<em class=\"llg-v\">n</em><sup>2</sup>",
+    "x": "Numbers first: 7 × 8 = 56. Then <em class=\"llg-v\">n</em>&nbsp;×&nbsp;<em class=\"llg-v\">n</em>&nbsp;=&nbsp;<em class=\"llg-v\">n</em><sup>2</sup>."
+   },
+   {
+    "c": "Substituting",
+    "l": 1,
+    "q": "If <em class=\"llg-v\">k</em>&nbsp;=&nbsp;8, what is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span><em class=\"llg-v\">k</em></span><span>2</span></span>?</span>",
+    "a": "4",
+    "x": "8 ÷ 2 = 4."
+   },
+   {
+    "c": "Substituting",
+    "l": 2,
+    "q": "If <em class=\"llg-v\">x</em>&nbsp;=&nbsp;−7, what is 2<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1?",
+    "a": "−13",
+    "x": "2 × −7 = −14, then add 1."
+   },
+   {
+    "c": "Substituting",
+    "l": 3,
+    "q": "Find the value when <em class=\"llg-v\">y</em>&nbsp;=&nbsp;−7: 4&nbsp;−&nbsp;2<em class=\"llg-v\">y</em>",
+    "a": "18",
+    "x": "2 × −7 = −14, and taking away a negative adds."
+   },
+   {
+    "c": "Powers",
+    "l": 1,
+    "q": "Write <em class=\"llg-v\">y</em>&nbsp;×&nbsp;<em class=\"llg-v\">y</em>&nbsp;×&nbsp;<em class=\"llg-v\">y</em>&nbsp;×&nbsp;<em class=\"llg-v\">y</em>&nbsp;×&nbsp;<em class=\"llg-v\">y</em>&nbsp;×&nbsp;<em class=\"llg-v\">y</em> as a power.",
+    "a": "<em class=\"llg-v\">y</em><sup>6</sup>",
+    "x": "The small number counts how many are multiplied: 6."
+   },
+   {
+    "c": "Powers",
+    "l": 2,
+    "q": "Simplify (<em class=\"llg-v\">p</em><sup>5</sup>)<sup>6</sup>.",
+    "a": "<em class=\"llg-v\">p</em><sup>30</sup>",
+    "x": "6 groups with 5 in each make 30."
+   },
+   {
+    "c": "Powers",
+    "l": 3,
+    "q": "Simplify (3<em class=\"llg-v\">y</em><sup>7</sup>)<sup>2</sup>.",
+    "a": "9<em class=\"llg-v\">y</em><sup>14</sup>",
+    "x": "Both parts get the power: 9 and <em class=\"llg-v\">y</em><sup>14</sup>."
+   },
+   {
+    "c": "Formulas",
+    "l": 1,
+    "q": "An equilateral triangle has sides of <em class=\"llg-v\">s</em> cm. Its perimeter is <em class=\"llg-v\">P</em>&nbsp;=&nbsp;3<em class=\"llg-v\">s</em>. Find <em class=\"llg-v\">P</em> when <em class=\"llg-v\">s</em>&nbsp;=&nbsp;11.",
+    "a": "33",
+    "x": "3 × 11 = 33."
+   },
+   {
+    "c": "Formulas",
+    "l": 2,
+    "q": "The cost of hiring a boat is <em class=\"llg-v\">C</em>&nbsp;=&nbsp;7<em class=\"llg-v\">h</em>&nbsp;+&nbsp;45, for <em class=\"llg-v\">h</em> hours. Ravi paid $80. How many hours was that?",
+    "a": "5",
+    "x": "80 − 45 = 35, and 35 ÷ 7 = 5."
+   },
+   {
+    "c": "Formulas",
+    "l": 3,
+    "q": "In <em class=\"llg-v\">d</em>&nbsp;=&nbsp;<em class=\"llg-v\">s</em><em class=\"llg-v\">t</em>, the speed <em class=\"llg-v\">s</em> doubles and the time <em class=\"llg-v\">t</em> halves. What happens to <em class=\"llg-v\">d</em>?",
+    "a": "It stays the same",
+    "x": "2 × one half = 1, so the distance does not change."
+   }
+  ]
+ },
+ "brackets": {
+  "id": "brackets",
+  "name": "Expanding and factorising",
+  "subject": "maths",
+  "icon": "brackets",
+  "tone": "purple",
+  "grades": "7 to 10",
+  "cats": [
+   "Expanding one bracket",
+   "Expanding two brackets",
+   "Factorising: the HCF",
+   "Factorising quadratics",
+   "Spotting mistakes"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "expand",
+    "d": "To multiply out, so the expression has no brackets."
+   },
+   {
+    "t": "factorise",
+    "d": "To put an expression back into brackets: the reverse of expanding."
+   },
+   {
+    "t": "brackets",
+    "d": "The symbols ( ) that keep terms together as one group."
+   },
+   {
+    "t": "highest common factor",
+    "d": "The biggest number or term that divides exactly into all the terms."
+   },
+   {
+    "t": "factor",
+    "d": "A number or term that divides exactly into another one."
+   },
+   {
+    "t": "common",
+    "d": "Shared by two or more things, like a factor of both terms."
+   },
+   {
+    "t": "quadratic",
+    "d": "An expression where the highest power of the letter is 2, like x² + 5x + 6."
+   },
+   {
+    "t": "coefficient",
+    "d": "The number in front of a letter. In 5x it is the 5."
+   },
+   {
+    "t": "constant",
+    "d": "A term with no letter, so its value never changes, like +7."
+   },
+   {
+    "t": "term",
+    "d": "One part of an expression, such as 3x or −4."
+   },
+   {
+    "t": "like terms",
+    "d": "Parts with exactly the same letters and powers, such as 3x and 5x."
+   },
+   {
+    "t": "simplify",
+    "d": "To write an expression in a shorter way by collecting like terms."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Expanding one bracket",
+    "l": 1,
+    "q": "What does “expand” mean?",
+    "a": "Multiply out the brackets",
+    "x": "Expanding takes the brackets away and keeps the value the same."
+   },
+   {
+    "c": "Expanding one bracket",
+    "l": 2,
+    "q": "Multiply out 3(3<em class=\"llg-v\">y</em>&nbsp;−&nbsp;7).",
+    "a": "9<em class=\"llg-v\">y</em>&nbsp;−&nbsp;21",
+    "x": "3 × 3<em class=\"llg-v\">y</em> = 9<em class=\"llg-v\">y</em> and 3 × −7 = −21."
+   },
+   {
+    "c": "Expanding one bracket",
+    "l": 3,
+    "q": "Expand and simplify 9(<em class=\"llg-v\">p</em>&nbsp;+&nbsp;7)&nbsp;+&nbsp;6(<em class=\"llg-v\">p</em>&nbsp;−&nbsp;2).",
+    "a": "15<em class=\"llg-v\">p</em>&nbsp;+&nbsp;51",
+    "x": "9<em class=\"llg-v\">p</em>&nbsp;+&nbsp;63 and 6<em class=\"llg-v\">p</em>&nbsp;−&nbsp;12, then collect like terms."
+   },
+   {
+    "c": "Expanding two brackets",
+    "l": 1,
+    "q": "Expand and simplify (<em class=\"llg-v\">x</em>&nbsp;+&nbsp;3)(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;7).",
+    "a": "<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;10<em class=\"llg-v\">x</em>&nbsp;+&nbsp;21",
+    "x": "The four products are <em class=\"llg-v\">x</em><sup>2</sup>, 7<em class=\"llg-v\">x</em>, 3<em class=\"llg-v\">x</em> and 21."
+   },
+   {
+    "c": "Expanding two brackets",
+    "l": 2,
+    "q": "Multiply out (<em class=\"llg-v\">x</em>&nbsp;−&nbsp;7)<sup>2</sup>.",
+    "a": "<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;−&nbsp;14<em class=\"llg-v\">x</em>&nbsp;+&nbsp;49",
+    "x": "Squared means times itself: (<em class=\"llg-v\">x</em>&nbsp;−&nbsp;7)(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;7)."
+   },
+   {
+    "c": "Expanding two brackets",
+    "l": 3,
+    "q": "What is (<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1)<sup>2</sup>&nbsp;−&nbsp;(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;1)<sup>2</sup>?",
+    "a": "4<em class=\"llg-v\">x</em>",
+    "x": "<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;2<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1 take away <em class=\"llg-v\">x</em><sup>2</sup>&nbsp;−&nbsp;2<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1 leaves 4<em class=\"llg-v\">x</em>."
+   },
+   {
+    "c": "Factorising: the HCF",
+    "l": 1,
+    "q": "How can you check that you factorised correctly?",
+    "a": "Expand your answer",
+    "x": "Expanding undoes factorising, so you must get back to the start."
+   },
+   {
+    "c": "Factorising: the HCF",
+    "l": 2,
+    "q": "What goes in the brackets? 7<em class=\"llg-v\">y</em><sup>2</sup>&nbsp;+&nbsp;21<em class=\"llg-v\">y</em> = 7<em class=\"llg-v\">y</em>(?)",
+    "a": "<em class=\"llg-v\">y</em>&nbsp;+&nbsp;3",
+    "x": "Divide each term by 7<em class=\"llg-v\">y</em>."
+   },
+   {
+    "c": "Factorising: the HCF",
+    "l": 3,
+    "q": "<em class=\"llg-v\">n</em> is a whole number. Why is 6<em class=\"llg-v\">n</em>&nbsp;+&nbsp;9 always a multiple of 3?",
+    "a": "It is equal to 3(2<em class=\"llg-v\">n</em>&nbsp;+&nbsp;3)",
+    "x": "It is 3 times a whole number."
+   },
+   {
+    "c": "Factorising quadratics",
+    "l": 1,
+    "q": "What is special about <em class=\"llg-v\">x</em><sup>2</sup>&nbsp;−&nbsp;25?",
+    "a": "It is a difference of two squares",
+    "x": "<em class=\"llg-v\">x</em><sup>2</sup> is a square and 25 is a square, with a minus between them."
+   },
+   {
+    "c": "Factorising quadratics",
+    "l": 2,
+    "q": "<em class=\"llg-v\">y</em><sup>2</sup>&nbsp;−&nbsp;4<em class=\"llg-v\">y</em>&nbsp;+&nbsp;3 = (<em class=\"llg-v\">y</em>&nbsp;−&nbsp;3)(?) What goes in the second bracket?",
+    "a": "<em class=\"llg-v\">y</em>&nbsp;−&nbsp;1",
+    "x": "−3 × −1 = 3 and −3 + (−1) = −4."
+   },
+   {
+    "c": "Factorising quadratics",
+    "l": 3,
+    "q": "Factorise 9<em class=\"llg-v\">y</em><sup>2</sup>&nbsp;−&nbsp;16.",
+    "a": "(3<em class=\"llg-v\">y</em>&nbsp;+&nbsp;4)(3<em class=\"llg-v\">y</em>&nbsp;−&nbsp;4)",
+    "x": "9<em class=\"llg-v\">y</em><sup>2</sup> is 3<em class=\"llg-v\">y</em> squared, and 16 is 4 squared."
+   },
+   {
+    "c": "Spotting mistakes",
+    "l": 1,
+    "q": "Omar writes 4(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;9) = 4<em class=\"llg-v\">x</em>&nbsp;+&nbsp;36. What went wrong?",
+    "a": "The minus sign was lost",
+    "x": "It should be 4<em class=\"llg-v\">x</em>&nbsp;−&nbsp;36."
+   },
+   {
+    "c": "Spotting mistakes",
+    "l": 2,
+    "q": "Wei factorises 5<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5 as 5(<em class=\"llg-v\">x</em>). What did Wei forget?",
+    "a": "5 ÷ 5 = 1, so + 1 must stay",
+    "x": "5(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1) = 5<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5."
+   },
+   {
+    "c": "Spotting mistakes",
+    "l": 3,
+    "q": "Sofia says 4<em class=\"llg-v\">x</em>&nbsp;+&nbsp;8 = 2(2<em class=\"llg-v\">x</em>&nbsp;+&nbsp;4) is factorised fully. What would you say?",
+    "a": "Equal, but 2 is still a common factor",
+    "x": "Take out the biggest factor: 4(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;2)."
+   }
+  ]
+ },
+ "equations": {
+  "id": "equations",
+  "name": "Equations",
+  "subject": "maths",
+  "icon": "balance",
+  "tone": "teal",
+  "grades": "6 to 9",
+  "cats": [
+   "One step",
+   "Two steps",
+   "Letters on both sides",
+   "Brackets and fractions",
+   "Word problems"
+  ],
+  "n": 17,
+  "makers": 5,
+  "words": [
+   {
+    "t": "equation",
+    "d": "Two expressions joined by an equals sign, like 3x + 15 = 21."
+   },
+   {
+    "t": "expression",
+    "d": "Numbers, letters and signs together, with no equals sign, like 3x + 15."
+   },
+   {
+    "t": "solve",
+    "d": "To find the value of the letter that makes both sides equal."
+   },
+   {
+    "t": "solution",
+    "d": "The value of the letter that makes an equation true."
+   },
+   {
+    "t": "unknown",
+    "d": "The letter in an equation whose value you need to find."
+   },
+   {
+    "t": "inverse operation",
+    "d": "The operation that undoes another: − undoes +, and ÷ undoes ×."
+   },
+   {
+    "t": "both sides",
+    "d": "The left part and the right part of an equation."
+   },
+   {
+    "t": "balance",
+    "d": "To keep left and right equal by doing the same thing to each."
+   },
+   {
+    "t": "substitute",
+    "d": "To put a number in place of a letter."
+   },
+   {
+    "t": "coefficient",
+    "d": "The number in front of a letter. In 5x it is the 5."
+   },
+   {
+    "t": "constant",
+    "d": "A term with no letter, so its value never changes, like +7."
+   },
+   {
+    "t": "term",
+    "d": "One part of an expression, such as 3x or −4."
+   }
+  ],
+  "qs": [
+   {
+    "c": "One step",
+    "l": 1,
+    "q": "What does the equals sign tell us?",
+    "a": "Both sides have the same value",
+    "x": "An equation is like a level scale."
+   },
+   {
+    "c": "One step",
+    "l": 2,
+    "q": "Solve <em class=\"llg-v\">y</em>&nbsp;−&nbsp;11&nbsp;=&nbsp;−16.",
+    "a": "<em class=\"llg-v\">y</em>&nbsp;=&nbsp;−5",
+    "x": "−16 + 11 = −5."
+   },
+   {
+    "c": "One step",
+    "l": 3,
+    "q": "Yuki solves <span class=\"llg-fr\"><span><em class=\"llg-v\">x</em></span><span>3</span></span>&nbsp;=&nbsp;12 and gets 4. What went wrong?",
+    "a": "12 was divided by 3, not multiplied",
+    "x": "To undo ÷ 3, multiply both sides by 3: <em class=\"llg-v\">x</em>&nbsp;=&nbsp;36."
+   },
+   {
+    "c": "Two steps",
+    "l": 1,
+    "q": "Find the value of the letter: 8<em class=\"llg-v\">x</em>&nbsp;+&nbsp;12&nbsp;=&nbsp;68",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;7",
+    "x": "First subtract 12 to get 8<em class=\"llg-v\">x</em>&nbsp;=&nbsp;56. Then divide by 8."
+   },
+   {
+    "c": "Two steps",
+    "l": 2,
+    "q": "Find the value of the letter: 8<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1&nbsp;=&nbsp;−55",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;−7",
+    "x": "First subtract 1 to get 8<em class=\"llg-v\">x</em>&nbsp;=&nbsp;−56. Then divide by 8."
+   },
+   {
+    "c": "Two steps",
+    "l": 3,
+    "q": "Solve <span class=\"llg-fr\"><span>2<em class=\"llg-v\">x</em></span><span>5</span></span>&nbsp;−&nbsp;4&nbsp;=&nbsp;−2.",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;5",
+    "x": "First add 4. Then × 5 and ÷ 2."
+   },
+   {
+    "c": "Letters on both sides",
+    "l": 1,
+    "q": "8<em class=\"llg-v\">k</em>&nbsp;+&nbsp;9&nbsp;=&nbsp;5<em class=\"llg-v\">k</em>&nbsp;+&nbsp;12. You take 5<em class=\"llg-v\">k</em> off both sides. What is left?",
+    "a": "3<em class=\"llg-v\">k</em>&nbsp;+&nbsp;9&nbsp;=&nbsp;12",
+    "x": "8<em class=\"llg-v\">k</em>&nbsp;−&nbsp;5<em class=\"llg-v\">k</em>&nbsp;=&nbsp;3<em class=\"llg-v\">k</em>, and no letter is left on the right."
+   },
+   {
+    "c": "Letters on both sides",
+    "l": 2,
+    "q": "What is the solution of <em class=\"llg-v\">x</em>&nbsp;+&nbsp;3&nbsp;=&nbsp;<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5?",
+    "a": "There is no solution",
+    "x": "Take <em class=\"llg-v\">x</em> off both sides: 3 = 5 is never true."
+   },
+   {
+    "c": "Letters on both sides",
+    "l": 3,
+    "q": "Find the value of the letter: −5<em class=\"llg-v\">p</em>&nbsp;+&nbsp;6 = 2<em class=\"llg-v\">p</em>&nbsp;+&nbsp;48",
+    "a": "<em class=\"llg-v\">p</em>&nbsp;=&nbsp;−6",
+    "x": "Collect the letters on one side: −7<em class=\"llg-v\">p</em>&nbsp;=&nbsp;42."
+   },
+   {
+    "c": "Brackets and fractions",
+    "l": 1,
+    "q": "Solve 2(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;1)&nbsp;=&nbsp;12.",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;7",
+    "x": "12 ÷ 2 = 6, then add 1."
+   },
+   {
+    "c": "Brackets and fractions",
+    "l": 2,
+    "q": "Find the value of the letter: 8(2<em class=\"llg-v\">n</em>&nbsp;+&nbsp;5)&nbsp;=&nbsp;−40",
+    "a": "<em class=\"llg-v\">n</em>&nbsp;=&nbsp;−5",
+    "x": "Divide by 8 to get 2<em class=\"llg-v\">n</em>&nbsp;+&nbsp;5&nbsp;=&nbsp;−5. Then solve."
+   },
+   {
+    "c": "Brackets and fractions",
+    "l": 3,
+    "q": "Noor multiplies <span class=\"llg-fr\"><span><em class=\"llg-v\">x</em></span><span>2</span></span>&nbsp;+&nbsp;3&nbsp;=&nbsp;7 by 2 and gets <em class=\"llg-v\">x</em>&nbsp;+&nbsp;3&nbsp;=&nbsp;14. What went wrong?",
+    "a": "The 3 was not multiplied by 2",
+    "x": "Every term is multiplied: <em class=\"llg-v\">x</em>&nbsp;+&nbsp;6&nbsp;=&nbsp;14, so <em class=\"llg-v\">x</em>&nbsp;=&nbsp;8."
+   },
+   {
+    "c": "Word problems",
+    "l": 1,
+    "q": "Lena is 7 years older than Yuki. Lena is 12. How old is Yuki?",
+    "a": "5",
+    "x": "<em class=\"llg-v\">x</em>&nbsp;+&nbsp;7&nbsp;=&nbsp;12, so <em class=\"llg-v\">x</em>&nbsp;=&nbsp;5."
+   },
+   {
+    "c": "Word problems",
+    "l": 2,
+    "q": "The angles of a triangle are <em class=\"llg-v\">x</em>°, <em class=\"llg-v\">x</em>° + 20° and 110°. What is <em class=\"llg-v\">x</em>?",
+    "a": "25",
+    "x": "2<em class=\"llg-v\">x</em>&nbsp;+&nbsp;130&nbsp;=&nbsp;180, so 2<em class=\"llg-v\">x</em>&nbsp;=&nbsp;50."
+   },
+   {
+    "c": "Word problems",
+    "l": 3,
+    "q": "You solve an equation about people and get <em class=\"llg-v\">x</em>&nbsp;=&nbsp;4.5. What should you do?",
+    "a": "Check it: people come in whole numbers",
+    "x": "The answer must fit the story, not only the equation."
+   }
+  ]
+ },
+ "sequences": {
+  "id": "sequences",
+  "name": "Sequences",
+  "subject": "maths",
+  "icon": "sequence",
+  "tone": "indigo",
+  "grades": "6 to 9",
+  "cats": [
+   "Next terms",
+   "Term-to-term rules",
+   "The nth term",
+   "Growing patterns",
+   "Special sequences"
+  ],
+  "n": 16,
+  "makers": 5,
+  "words": [
+   {
+    "t": "sequence",
+    "d": "A list of numbers or shapes in order that follows a rule."
+   },
+   {
+    "t": "nth term",
+    "d": "A rule that gives any number in a list straight from its position."
+   },
+   {
+    "t": "term",
+    "d": "One number in a sequence, like 14 in 5, 8, 11, 14."
+   },
+   {
+    "t": "position",
+    "d": "Where a number is in the list: 1st, 2nd, 3rd and so on."
+   },
+   {
+    "t": "common difference",
+    "d": "The amount a linear sequence goes up or down by each time."
+   },
+   {
+    "t": "linear sequence",
+    "d": "One that goes up or down by the same amount each time."
+   },
+   {
+    "t": "geometric sequence",
+    "d": "One where you multiply by the same number each time."
+   },
+   {
+    "t": "term-to-term rule",
+    "d": "It tells you how to get the next number from the one before."
+   },
+   {
+    "t": "first term",
+    "d": "The number at the start of a sequence."
+   },
+   {
+    "t": "square number",
+    "d": "What you get from a whole number times itself: 1, 4, 9, 16."
+   },
+   {
+    "t": "cube number",
+    "d": "What you get from n × n × n: 1, 8, 27, 64."
+   },
+   {
+    "t": "triangular number",
+    "d": "A number that can be drawn as rows of 1, 2, 3 and more dots: 1, 3, 6, 10."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Next terms",
+    "l": 1,
+    "q": "The same number is added each time. What is missing? 7,&nbsp;12,&nbsp;?,&nbsp;22,&nbsp;27",
+    "a": "17",
+    "x": "The step is 5: 12 + 5 = 17."
+   },
+   {
+    "c": "Next terms",
+    "l": 2,
+    "q": "The pattern goes on. What is the next term? 26,&nbsp;19,&nbsp;12,&nbsp;5,&nbsp;−2,&nbsp;?",
+    "a": "−9",
+    "x": "It goes down by 7 each time: −2 − 7 = −9."
+   },
+   {
+    "c": "Next terms",
+    "l": 3,
+    "q": "A sequence starts 2, 4. What is the 3rd term?",
+    "a": "We cannot be sure",
+    "x": "Two terms fit many rules. We need the rule or more terms."
+   },
+   {
+    "c": "Term-to-term rules",
+    "l": 1,
+    "q": "What two things do you need to write a sequence with a term-to-term rule?",
+    "a": "The first term and the rule",
+    "x": "Start at the first term, then use the rule again and again."
+   },
+   {
+    "c": "Term-to-term rules",
+    "l": 2,
+    "q": "Two sequences both use the rule “add 5”. Must they be the same?",
+    "a": "No, the first terms can differ",
+    "x": "The start matters too."
+   },
+   {
+    "c": "Term-to-term rules",
+    "l": 3,
+    "q": "“Multiply by 3, then add <em class=\"llg-v\">k</em>” gives 6,&nbsp;19,&nbsp;58. What is <em class=\"llg-v\">k</em>?",
+    "a": "1",
+    "x": "6 × 3 = 18, and 19 − 18 = 1."
+   },
+   {
+    "c": "The nth term",
+    "l": 1,
+    "q": "What does <em class=\"llg-v\">n</em> stand for in the <em class=\"llg-v\">n</em>th term?",
+    "a": "The position of the term",
+    "x": "<em class=\"llg-v\">n</em>&nbsp;=&nbsp;1 is the first term, <em class=\"llg-v\">n</em>&nbsp;=&nbsp;2 is the second."
+   },
+   {
+    "c": "The nth term",
+    "l": 2,
+    "q": "Ravi says the <em class=\"llg-v\">n</em>th term of 5,&nbsp;8,&nbsp;11,&nbsp;14 is <em class=\"llg-v\">n</em>&nbsp;+&nbsp;3. What went wrong?",
+    "a": "The step 3 must multiply <em class=\"llg-v\">n</em>",
+    "x": "Start with 3<em class=\"llg-v\">n</em>, then add 2: 3<em class=\"llg-v\">n</em>&nbsp;+&nbsp;2."
+   },
+   {
+    "c": "The nth term",
+    "l": 3,
+    "q": "The <em class=\"llg-v\">n</em>th term is 7<em class=\"llg-v\">n</em>&nbsp;−&nbsp;2. Is 100 in the sequence?",
+    "a": "No, 102 is not a multiple of 7",
+    "x": "7<em class=\"llg-v\">n</em>&nbsp;−&nbsp;2&nbsp;=&nbsp;100 gives 7<em class=\"llg-v\">n</em>&nbsp;=&nbsp;102, and <em class=\"llg-v\">n</em> is not a whole number."
+   },
+   {
+    "c": "Growing patterns",
+    "l": 1,
+    "q": "A pattern has the rule 4<em class=\"llg-v\">n</em>&nbsp;+&nbsp;1. What does the 1 show?",
+    "a": "A part that never changes",
+    "x": "The 4<em class=\"llg-v\">n</em> part grows. The 1 stays the same."
+   },
+   {
+    "c": "Growing patterns",
+    "l": 2,
+    "q": "Pattern 1 has 7 beads, Pattern 2 has 10 and Pattern 3 has 13. How many are in Pattern&nbsp;<em class=\"llg-v\">n</em>?",
+    "a": "3<em class=\"llg-v\">n</em>&nbsp;+&nbsp;4",
+    "x": "It goes up by 3, so start with 3<em class=\"llg-v\">n</em>. Then add 4."
+   },
+   {
+    "c": "Growing patterns",
+    "l": 3,
+    "q": "A row of <em class=\"llg-v\">n</em> squares has 3<em class=\"llg-v\">n</em>&nbsp;+&nbsp;1 sticks. Hana says 2 rows of 5 have the same as 1 row of 10. Is that right?",
+    "a": "No, 2 rows need 1 more stick",
+    "x": "16 + 16 = 32, but 3 × 10 + 1 = 31."
+   },
+   {
+    "c": "Special sequences",
+    "l": 1,
+    "q": "What is the 4th square number?",
+    "a": "16",
+    "x": "4 × 4 = 16."
+   },
+   {
+    "c": "Special sequences",
+    "l": 2,
+    "q": "How much bigger is 5 squared than 4 squared?",
+    "a": "9",
+    "x": "25 − 16 = 9."
+   },
+   {
+    "c": "Special sequences",
+    "l": 3,
+    "q": "What is the <em class=\"llg-v\">n</em>th term of 5,&nbsp;20,&nbsp;80? Each term is multiplied by 4.",
+    "a": "5&nbsp;×&nbsp;4<sup><em class=\"llg-v\">n</em>&nbsp;−&nbsp;1</sup>",
+    "x": "After the first term there are <em class=\"llg-v\">n</em>&nbsp;−&nbsp;1 steps of × 4."
+   }
+  ]
+ },
+ "graphs": {
+  "id": "graphs",
+  "name": "Straight line graphs",
+  "subject": "maths",
+  "icon": "graph",
+  "tone": "blue",
+  "grades": "7 to 10",
+  "cats": [
+   "Coordinates",
+   "Gradient",
+   "Intercepts",
+   "Equation: y = mx + c",
+   "Real-life graphs"
+  ],
+  "n": 17,
+  "makers": 5,
+  "words": [
+   {
+    "t": "gradient",
+    "d": "A number that tells how steep a line is: up divided by across."
+   },
+   {
+    "t": "y-intercept",
+    "d": "The place where a line crosses the vertical axis."
+   },
+   {
+    "t": "x-intercept",
+    "d": "The place where a line crosses the horizontal axis."
+   },
+   {
+    "t": "coordinates",
+    "d": "Two numbers that give the place of a point, like (3, 5)."
+   },
+   {
+    "t": "axis",
+    "d": "One of the two number lines that a graph is measured from."
+   },
+   {
+    "t": "origin",
+    "d": "The point (0, 0), where the two number lines of a graph cross."
+   },
+   {
+    "t": "parallel",
+    "d": "Lines with the same steepness, so they never meet."
+   },
+   {
+    "t": "steep",
+    "d": "Going up or down a lot in a short distance."
+   },
+   {
+    "t": "linear",
+    "d": "Having a graph that is a straight line."
+   },
+   {
+    "t": "horizontal",
+    "d": "Flat, going from left to right like the ground."
+   },
+   {
+    "t": "vertical",
+    "d": "Going straight up and down, like a wall."
+   },
+   {
+    "t": "quadrant",
+    "d": "One of the four parts that the axes cut a grid into."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Coordinates",
+    "l": 1,
+    "q": "In (4,&nbsp;7), what does the 4 tell you?",
+    "a": "How far to go across",
+    "x": "The first number is <em class=\"llg-v\">x</em>: across. The second is <em class=\"llg-v\">y</em>: up or down."
+   },
+   {
+    "c": "Coordinates",
+    "l": 2,
+    "q": "What is the midpoint of (−5,&nbsp;3) and (1,&nbsp;5)?",
+    "a": "(−2,&nbsp;4)",
+    "x": "Add the <em class=\"llg-v\">x</em> numbers and halve. Do the same with <em class=\"llg-v\">y</em>."
+   },
+   {
+    "c": "Coordinates",
+    "l": 3,
+    "q": "The midpoint of KT is (−1,&nbsp;−1). K is (−5,&nbsp;0). Where is T?",
+    "a": "(3,&nbsp;−2)",
+    "x": "From K to the middle <em class=\"llg-v\">x</em> changes by 4 and <em class=\"llg-v\">y</em> by −1. Do that again."
+   },
+   {
+    "c": "Gradient",
+    "l": 1,
+    "q": "What is the gradient of a flat, horizontal line?",
+    "a": "0",
+    "x": "It goes up 0 for every step across."
+   },
+   {
+    "c": "Gradient",
+    "l": 2,
+    "q": "Wei finds the gradient from (1,&nbsp;2) to (3,&nbsp;8) like this: 2 ÷ 6. What went wrong?",
+    "a": "The fraction is upside down",
+    "x": "Up goes on top: 6 ÷ 2 = 3."
+   },
+   {
+    "c": "Gradient",
+    "l": 3,
+    "q": "What is the gradient of a line that goes up 1 for every 1 across, on equal axes?",
+    "a": "1",
+    "x": "1 ÷ 1 = 1. It makes an angle of 45° with the <span style=\"white-space:nowrap\"><em class=\"llg-v\">x</em>-axis</span>."
+   },
+   {
+    "c": "Intercepts",
+    "l": 1,
+    "q": "Where does <em class=\"llg-v\">y</em>&nbsp;=&nbsp;3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;4 cross the <span style=\"white-space:nowrap\"><em class=\"llg-v\">y</em>-axis</span>?",
+    "a": "(0,&nbsp;4)",
+    "x": "Put <em class=\"llg-v\">x</em>&nbsp;=&nbsp;0: <em class=\"llg-v\">y</em> is 4."
+   },
+   {
+    "c": "Intercepts",
+    "l": 2,
+    "q": "How many times can a straight line cross the <span style=\"white-space:nowrap\"><em class=\"llg-v\">y</em>-axis</span> if it is not vertical?",
+    "a": "Exactly once",
+    "x": "There is one value of <em class=\"llg-v\">y</em> for <em class=\"llg-v\">x</em>&nbsp;=&nbsp;0."
+   },
+   {
+    "c": "Intercepts",
+    "l": 3,
+    "q": "A line crosses the axes at (0,&nbsp;6) and (3,&nbsp;0). What is its gradient?",
+    "a": "−2",
+    "x": "It goes down 6 for 3 across: −6 ÷ 3 = −2."
+   },
+   {
+    "c": "Equation: y = mx + c",
+    "l": 1,
+    "q": "A line is <em class=\"llg-v\">y</em>&nbsp;=&nbsp;5<em class=\"llg-v\">x</em>&nbsp;+&nbsp;6. What is <em class=\"llg-v\">y</em> when <em class=\"llg-v\">x</em>&nbsp;=&nbsp;2?",
+    "a": "16",
+    "x": "5 × 2 + 6 = 16."
+   },
+   {
+    "c": "Equation: y = mx + c",
+    "l": 2,
+    "q": "Where do <em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">x</em>&nbsp;+&nbsp;4 and <em class=\"llg-v\">y</em>&nbsp;=&nbsp;2<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1 cross?",
+    "a": "(3,&nbsp;7)",
+    "x": "<em class=\"llg-v\">x</em>&nbsp;+&nbsp;4&nbsp;=&nbsp;2<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1 gives <em class=\"llg-v\">x</em>&nbsp;=&nbsp;3, and then <em class=\"llg-v\">y</em>&nbsp;=&nbsp;7."
+   },
+   {
+    "c": "Equation: y = mx + c",
+    "l": 3,
+    "q": "Write 4<em class=\"llg-v\">y</em>&nbsp;=&nbsp;4<em class=\"llg-v\">x</em>&nbsp;−&nbsp;12 in the form <em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">m</em><em class=\"llg-v\">x</em>&nbsp;+&nbsp;<em class=\"llg-v\">c</em>.",
+    "a": "<em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">x</em>&nbsp;−&nbsp;3",
+    "x": "Divide every term by 4."
+   },
+   {
+    "c": "Real-life graphs",
+    "l": 1,
+    "q": "On a distance-time graph, what does a flat part mean?",
+    "a": "The person is not moving",
+    "x": "Time goes on, but the distance does not change."
+   },
+   {
+    "c": "Real-life graphs",
+    "l": 2,
+    "q": "A tank has 36 litres. It loses 4 litres every minute. What is the gradient of its graph?",
+    "a": "−4",
+    "x": "Each minute the graph goes down by 4."
+   },
+   {
+    "c": "Real-life graphs",
+    "l": 3,
+    "q": "A distance-time graph shows a vertical line. Why is that impossible?",
+    "a": "You would move in no time at all",
+    "x": "Up a vertical line the distance changes and the time does not."
+   }
+  ]
+ },
+ "area": {
+  "id": "area",
+  "name": "Area and perimeter",
+  "subject": "maths",
+  "icon": "shapes",
+  "tone": "green",
+  "grades": "6 to 9",
+  "cats": [
+   "Rectangles and L shapes",
+   "Triangles",
+   "Parallelogram, trapezium",
+   "Circles",
+   "Perimeter against area"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "Area",
+    "d": "How much flat space a shape covers"
+   },
+   {
+    "t": "Perimeter",
+    "d": "The distance all the way around the edge of a shape"
+   },
+   {
+    "t": "Rectangle",
+    "d": "A shape with four sides and four right angles"
+   },
+   {
+    "t": "Triangle",
+    "d": "A shape with three straight sides"
+   },
+   {
+    "t": "Parallelogram",
+    "d": "A four-sided shape with two pairs of parallel sides"
+   },
+   {
+    "t": "Trapezium",
+    "d": "A four-sided shape with one pair of parallel sides"
+   },
+   {
+    "t": "Rhombus",
+    "d": "A four-sided shape with all sides equal and corners that need not be 90°"
+   },
+   {
+    "t": "Kite",
+    "d": "A four-sided shape with two pairs of equal sides that are next to each other"
+   },
+   {
+    "t": "Compound shape",
+    "d": "A shape made by joining two or more shapes together"
+   },
+   {
+    "t": "Base",
+    "d": "The side of a shape that we measure the height from"
+   },
+   {
+    "t": "Height",
+    "d": "How tall a shape is, measured at a right angle"
+   },
+   {
+    "t": "Radius",
+    "d": "The distance from the centre of a circle to its edge"
+   }
+  ],
+  "qs": [
+   {
+    "c": "Rectangles and L shapes",
+    "l": 1,
+    "q": "Mia splits an L shape into two rectangles in two different ways. What happens to the area?",
+    "a": "It stays the same",
+    "x": "Cutting a shape does not change how much space it covers."
+   },
+   {
+    "c": "Rectangles and L shapes",
+    "l": 2,
+    "q": "Omar says a 6 cm by 4 cm rectangle has an area of 20 cm². What did Omar do?",
+    "a": "Added all four sides",
+    "x": "6 + 4 + 6 + 4 = 20 is the perimeter. The area is 24 cm²."
+   },
+   {
+    "c": "Rectangles and L shapes",
+    "l": 3,
+    "q": "How many cm² are there in 1 m²?",
+    "a": "10 000",
+    "x": "1 m² is 100 rows of 100 square centimetres."
+   },
+   {
+    "c": "Triangles",
+    "l": 1,
+    "q": "Why do we divide by 2 for the area of a triangle?",
+    "a": "Two equal triangles make a parallelogram",
+    "x": "A second copy, turned round, completes a parallelogram with the same base and height."
+   },
+   {
+    "c": "Triangles",
+    "l": 2,
+    "q": "The top corner of a triangle slides sideways, parallel to the base. What happens to the area?",
+    "a": "It stays the same",
+    "x": "Same base and same height give the same area."
+   },
+   {
+    "c": "Triangles",
+    "l": 3,
+    "q": "What is the height of a triangle?",
+    "a": "The distance at a right angle to the base",
+    "x": "The height always meets the base, or the base made longer, at 90°."
+   },
+   {
+    "c": "Parallelogram, trapezium",
+    "l": 1,
+    "q": "In the trapezium formula, what happens if the two parallel sides are equal?",
+    "a": "It becomes base × height",
+    "x": "Half of (b + b) × h is b × h: the shape is a parallelogram."
+   },
+   {
+    "c": "Parallelogram, trapezium",
+    "l": 2,
+    "q": "A rectangle made of four rods is pushed over into a parallelogram. What changes?",
+    "a": "The area gets smaller",
+    "x": "The rods stay the same length, but the height falls, so the area falls."
+   },
+   {
+    "c": "Parallelogram, trapezium",
+    "l": 3,
+    "q": "How can a parallelogram be made into a rectangle with the same area?",
+    "a": "Cut a triangle off one end and move it",
+    "x": "The moved triangle fills the gap at the other end, so nothing is lost."
+   },
+   {
+    "c": "Circles",
+    "l": 1,
+    "q": "What does π tell us?",
+    "a": "Circumference ÷ diameter",
+    "x": "In every circle the circumference is about 3.14 times the diameter."
+   },
+   {
+    "c": "Circles",
+    "l": 2,
+    "q": "The radius of a circle doubles. What happens to its circumference?",
+    "a": "It doubles",
+    "x": "C = π × diameter, so doubling the diameter doubles C."
+   },
+   {
+    "c": "Perimeter against area",
+    "l": 1,
+    "q": "A rectangle has sides of whole centimetres and an area of 12 cm². What is its greatest possible perimeter?",
+    "a": "26 cm",
+    "x": "The long thin one, 12 by 1, has the most edge: 2 × 13 = 26."
+   },
+   {
+    "c": "Perimeter against area",
+    "l": 2,
+    "q": "A small bite is cut out of the middle of one side of a square. What happens?",
+    "a": "Area falls, perimeter grows",
+    "x": "The edge around the bite is longer than the straight piece it replaces."
+   },
+   {
+    "c": "Perimeter against area",
+    "l": 3,
+    "q": "Two shapes have the same area. What can you say about their perimeters?",
+    "a": "They may be different",
+    "x": "Area does not fix the perimeter. A long thin shape has more edge."
+   }
+  ]
+ },
+ "angles": {
+  "id": "angles",
+  "name": "Angles",
+  "subject": "maths",
+  "icon": "angle",
+  "tone": "brown",
+  "grades": "6 to 9",
+  "cats": [
+   "Types and estimating",
+   "Lines and points",
+   "Triangles",
+   "Parallel lines",
+   "Polygons"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "Angle",
+    "d": "The amount of turn between two lines that meet"
+   },
+   {
+    "t": "Degree",
+    "d": "A small unit of turn: 360 of them make a full turn"
+   },
+   {
+    "t": "Acute",
+    "d": "Describes a turn smaller than 90°"
+   },
+   {
+    "t": "Right angle",
+    "d": "A quarter turn, like the corner of a page"
+   },
+   {
+    "t": "Obtuse",
+    "d": "Describes a turn between 90° and 180°"
+   },
+   {
+    "t": "Reflex",
+    "d": "Describes a turn of more than 180°"
+   },
+   {
+    "t": "Protractor",
+    "d": "A tool for measuring how far two lines are turned apart"
+   },
+   {
+    "t": "Vertex",
+    "d": "The point where two sides of a shape meet"
+   },
+   {
+    "t": "Parallel",
+    "d": "Always the same distance apart and never meeting"
+   },
+   {
+    "t": "Perpendicular",
+    "d": "Meeting at 90°"
+   },
+   {
+    "t": "Transversal",
+    "d": "A line that crosses two or more other lines"
+   },
+   {
+    "t": "Corresponding angles",
+    "d": "Equal pairs in the same place at each crossing of parallel lines"
+   }
+  ],
+  "qs": [
+   {
+    "c": "Types and estimating",
+    "l": 1,
+    "q": "Ben measures an acute angle and reads 125°. What went wrong?",
+    "a": "Ben read the wrong scale",
+    "x": "The other scale shows 55°, because 180 − 125 = 55."
+   },
+   {
+    "c": "Types and estimating",
+    "l": 2,
+    "q": "You make the two lines of an angle longer. What happens to the angle?",
+    "a": "It stays the same",
+    "x": "An angle is an amount of turn. The length of the lines does not matter."
+   },
+   {
+    "c": "Types and estimating",
+    "l": 3,
+    "q": "Two acute angles are added. What can the total be?",
+    "a": "Acute, right or obtuse",
+    "x": "The total can be anything between 0° and 180°."
+   },
+   {
+    "c": "Lines and points",
+    "l": 1,
+    "q": "What do angles around a point add up to?",
+    "a": "360°",
+    "x": "All the way round is one full turn, 360°."
+   },
+   {
+    "c": "Lines and points",
+    "l": 2,
+    "q": "Two straight lines cross. One angle is a right angle. What about the other three?",
+    "a": "All three are right angles",
+    "x": "Opposite angles are equal, and angles on a line add up to 180°."
+   },
+   {
+    "c": "Lines and points",
+    "l": 3,
+    "q": "Angles of 65°, 50° and 75° meet at a point on a line. Do they fill one side of a straight line?",
+    "a": "No, they add up to 190°",
+    "x": "On a straight line the angles must add up to exactly 180°."
+   },
+   {
+    "c": "Triangles",
+    "l": 1,
+    "q": "Why do the angles of any triangle add up to 180°?",
+    "a": "They fit together on a straight line",
+    "x": "A line through one corner, parallel to the other side, shows the three angles in a row."
+   },
+   {
+    "c": "Triangles",
+    "l": 2,
+    "q": "Can a triangle have two obtuse angles?",
+    "a": "No, they already make more than 180°",
+    "x": "Each obtuse angle is more than 90°, so two are more than 180°."
+   },
+   {
+    "c": "Triangles",
+    "l": 3,
+    "q": "One angle of an isosceles triangle is 40°. What can the other two be?",
+    "a": "70° and 70°, or 40° and 100°",
+    "x": "The 40° angle may be the different one or one of the equal pair."
+   },
+   {
+    "c": "Parallel lines",
+    "l": 1,
+    "q": "What are parallel lines?",
+    "a": "Lines that never meet",
+    "x": "Parallel lines stay the same distance apart."
+   },
+   {
+    "c": "Parallel lines",
+    "l": 2,
+    "q": "Two alternate angles measure 71° and 69°. What does this tell you?",
+    "a": "The two lines are not parallel",
+    "x": "Alternate angles are equal only when the lines are parallel."
+   },
+   {
+    "c": "Polygons",
+    "l": 1,
+    "q": "What is special about a regular polygon?",
+    "a": "All sides and all angles are equal",
+    "x": "Both the sides and the angles must be equal."
+   },
+   {
+    "c": "Polygons",
+    "l": 2,
+    "q": "A rhombus has angles of 60° and 120°. Why is it not a regular polygon?",
+    "a": "Its angles are not all equal",
+    "x": "A regular polygon needs equal sides and equal angles."
+   },
+   {
+    "c": "Polygons",
+    "l": 3,
+    "q": "The interior angles of a polygon add up to 2160°. How many sides does it have?",
+    "a": "14",
+    "x": "2160 ÷ 180 = 12 triangles, and 12 + 2 = 14 sides."
+   }
+  ]
+ },
+ "pythagoras": {
+  "id": "pythagoras",
+  "name": "Pythagoras",
+  "subject": "maths",
+  "icon": "triangle-right",
+  "tone": "red",
+  "grades": "7 to 10",
+  "cats": [
+   "The longest side",
+   "A shorter side",
+   "Triples and right angles",
+   "Problems",
+   "Coordinates, isosceles"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "Hypotenuse",
+    "d": "The longest side of a triangle with a 90° corner"
+   },
+   {
+    "t": "Right angle",
+    "d": "A quarter turn, like the corner of a page"
+   },
+   {
+    "t": "Square number",
+    "d": "A whole number multiplied by itself"
+   },
+   {
+    "t": "Square root",
+    "d": "The number that, multiplied by itself, gives the number you have"
+   },
+   {
+    "t": "Theorem",
+    "d": "A rule in maths that has been proved"
+   },
+   {
+    "t": "Pythagoras",
+    "d": "A Greek thinker linked with the rule about squares on a triangle"
+   },
+   {
+    "t": "Triple",
+    "d": "Three whole numbers that fit a² + b² = c²"
+   },
+   {
+    "t": "Isosceles",
+    "d": "Describes a triangle with two equal sides"
+   },
+   {
+    "t": "Equilateral",
+    "d": "Describes a triangle with three equal sides"
+   },
+   {
+    "t": "Diagonal",
+    "d": "A straight line from one corner to a corner that is not next to it"
+   },
+   {
+    "t": "Height",
+    "d": "How tall a shape is, measured at 90° to its base"
+   },
+   {
+    "t": "Opposite",
+    "d": "On the other side of a shape, facing it"
+   }
+  ],
+  "qs": [
+   {
+    "c": "The longest side",
+    "l": 1,
+    "q": "Leo writes 5² + 12² = 17² = 289. What did Leo do wrong?",
+    "a": "Added the sides before squaring",
+    "x": "25 + 144 = 169, so the longest side is 13, not 17."
+   },
+   {
+    "c": "The longest side",
+    "l": 2,
+    "q": "Both shorter sides of a right-angled triangle are doubled. What happens to the longest side?",
+    "a": "It doubles",
+    "x": "The triangle keeps its shape, so all three sides double: 3, 4, 5 becomes 6, 8, 10."
+   },
+   {
+    "c": "A shorter side",
+    "l": 1,
+    "q": "When do you subtract the squares?",
+    "a": "When you want a shorter side",
+    "x": "The square on a shorter side is the largest square minus the other one."
+   },
+   {
+    "c": "A shorter side",
+    "l": 2,
+    "q": "Zoe finds a shorter side of 15 cm. The longest side is 12 cm. How do you know this is wrong?",
+    "a": "A shorter side cannot be more than 12 cm",
+    "x": "Zoe probably added the squares. Always check that the hypotenuse is the longest."
+   },
+   {
+    "c": "A shorter side",
+    "l": 3,
+    "q": "The longest side is √20 cm and one side is 2 cm. How long is the third side?",
+    "a": "4 cm",
+    "x": "(√20)² = 20, and 20 − 4 = 16, so the side is 4 cm."
+   },
+   {
+    "c": "Triples and right angles",
+    "l": 1,
+    "q": "What is a Pythagorean triple?",
+    "a": "Three whole numbers with a² + b² = c²",
+    "x": "5, 12, 13 is one, because 25 + 144 = 169."
+   },
+   {
+    "c": "Triples and right angles",
+    "l": 2,
+    "q": "Is a triangle with sides 1, 1 and √2 right-angled?",
+    "a": "Yes, because 1 + 1 = 2",
+    "x": "1² + 1² = 2 and (√2)² = 2. It is half of a square."
+   },
+   {
+    "c": "Triples and right angles",
+    "l": 3,
+    "q": "Builders use a rope with 12 equal gaps to make a right angle. Why does it work?",
+    "a": "It makes sides of 3, 4 and 5",
+    "x": "3 + 4 + 5 = 12, and 9 + 16 = 25."
+   },
+   {
+    "c": "Problems",
+    "l": 1,
+    "q": "What should you draw first in a Pythagoras problem?",
+    "a": "The right-angled triangle",
+    "x": "A sketch with the right angle marked shows which side is the longest."
+   },
+   {
+    "c": "Problems",
+    "l": 2,
+    "q": "Will a 13 cm pencil lie flat in a box with a base 12 cm by 6 cm?",
+    "a": "Yes, the diagonal is more than 13 cm",
+    "x": "12² + 6² = 180, which is more than 13² = 169."
+   },
+   {
+    "c": "Coordinates, isosceles",
+    "l": 1,
+    "q": "Why can we use Pythagoras on a grid?",
+    "a": "Across and up meet at a right angle",
+    "x": "The steps across and up are the two shorter sides."
+   },
+   {
+    "c": "Coordinates, isosceles",
+    "l": 2,
+    "q": "Does it matter if you go from A to B or from B to A when you find the distance?",
+    "a": "No, the squares are the same",
+    "x": "(−3)² and 3² are both 9."
+   },
+   {
+    "c": "Coordinates, isosceles",
+    "l": 3,
+    "q": "Why does the height of an isosceles triangle cut the base in half?",
+    "a": "The two halves are mirror images",
+    "x": "The line of symmetry goes from the top to the middle of the base."
+   }
+  ]
+ },
+ "transformations": {
+  "id": "transformations",
+  "name": "Transformations",
+  "subject": "maths",
+  "icon": "mirror",
+  "tone": "teal",
+  "grades": "7 to 10",
+  "cats": [
+   "Translation",
+   "Reflection",
+   "Rotation",
+   "Enlargement",
+   "Describing the move"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "Translation",
+    "d": "A slide: every point moves the same distance the same way"
+   },
+   {
+    "t": "Reflection",
+    "d": "A flip over a line, like in a mirror"
+   },
+   {
+    "t": "Rotation",
+    "d": "A turn about a fixed point"
+   },
+   {
+    "t": "Enlargement",
+    "d": "A change of size that keeps the same shape"
+   },
+   {
+    "t": "Vector",
+    "d": "Two numbers that say how far to move across and up"
+   },
+   {
+    "t": "Mirror line",
+    "d": "Every point and its image are the same distance from this"
+   },
+   {
+    "t": "Scale factor",
+    "d": "The number that multiplies every length in an enlargement"
+   },
+   {
+    "t": "Image",
+    "d": "The shape you get after a transformation"
+   },
+   {
+    "t": "Object",
+    "d": "The shape before a transformation"
+   },
+   {
+    "t": "Clockwise",
+    "d": "The direction in which the hands of a watch turn"
+   },
+   {
+    "t": "Anticlockwise",
+    "d": "Turning against the hands of a watch"
+   },
+   {
+    "t": "Centre of rotation",
+    "d": "The fixed point that a shape turns about"
+   }
+  ],
+  "qs": [
+   {
+    "c": "Translation",
+    "l": 1,
+    "q": "A shape is translated and lands exactly on itself. What was the vector?",
+    "a": "Zero across and zero up",
+    "x": "Only a move of 0 across and 0 up leaves every point where it was."
+   },
+   {
+    "c": "Translation",
+    "l": 2,
+    "q": "How do you find the vector between a shape and its image?",
+    "a": "Follow one corner to the same corner",
+    "x": "Every point makes the same move, so one pair of matching corners is enough."
+   },
+   {
+    "c": "Translation",
+    "l": 3,
+    "q": "What changes when a shape is translated?",
+    "a": "Only its position",
+    "x": "A translation slides every point the same way and the same distance."
+   },
+   {
+    "c": "Reflection",
+    "l": 1,
+    "q": "Where is the image of a point that is on the mirror line?",
+    "a": "In the same place",
+    "x": "Its distance from the line is 0 on both sides."
+   },
+   {
+    "c": "Reflection",
+    "l": 2,
+    "q": "A clock is seen in a mirror and looks like 3 o’clock. What time is it?",
+    "a": "9 o’clock",
+    "x": "The hand that points right in the mirror really points left."
+   },
+   {
+    "c": "Reflection",
+    "l": 3,
+    "q": "Reflect (1, 7) in <i class=\"llg-v\">x</i> = −2, then reflect the image in <i class=\"llg-v\">x</i> = −5. Where does it end?",
+    "a": "(−5, 7)",
+    "x": "First image: (−5, 7). Two parallel mirrors make a slide of 2 × 3 = 6."
+   },
+   {
+    "c": "Rotation",
+    "l": 1,
+    "q": "Ana turns a shape about its own middle. Raj turns it about (0, 0) by the same angle. What is the same?",
+    "a": "The way the image faces",
+    "x": "The angle decides how it faces. The centre decides where it is."
+   },
+   {
+    "c": "Rotation",
+    "l": 3,
+    "q": "A shape turns 120° clockwise, then 210° anticlockwise about the same centre. Which single turn does the same?",
+    "a": "90° anticlockwise",
+    "x": "120 − 210 = −90. With full turns of 360° this is 90° anticlockwise.",
+    "o": [
+     "90° clockwise",
+     "60° anticlockwise",
+     "90° anticlockwise",
+     "120° anticlockwise"
+    ]
+   },
+   {
+    "c": "Enlargement",
+    "l": 1,
+    "q": "What stays the same in an enlargement?",
+    "a": "The angles",
+    "x": "The image has the same shape, so its angles do not change."
+   },
+   {
+    "c": "Enlargement",
+    "l": 2,
+    "q": "Kai adds 3 cm to each side of a 2 cm by 6 cm rectangle. Is it an enlargement?",
+    "a": "No, the shape changes",
+    "x": "5 ÷ 2 = 2.5 but 9 ÷ 6 = 1.5, so the sides did not grow by one factor."
+   },
+   {
+    "c": "Enlargement",
+    "l": 3,
+    "q": "A shape has an area of 4 cm². Its enlargement has an area of 64 cm². What is the scale factor?",
+    "a": "4",
+    "x": "64 ÷ 4 = 16, and √16 = 4."
+   },
+   {
+    "c": "Describing the move",
+    "l": 1,
+    "q": "A square is reflected in the <span style=\"white-space:nowrap\"><i class=\"llg-v\">y</i>-axis</span>. Why could it look like a translation?",
+    "a": "A square is its own mirror image",
+    "x": "Label the corners to see the difference."
+   },
+   {
+    "c": "Describing the move",
+    "l": 2,
+    "q": "What do you need to describe a reflection?",
+    "a": "The mirror line",
+    "x": "The mirror line tells you where every point goes."
+   },
+   {
+    "c": "Describing the move",
+    "l": 3,
+    "q": "Tia writes: “It is a rotation of 90° clockwise.” What is missing?",
+    "a": "The centre of rotation",
+    "x": "A full description needs the angle, the direction and the centre."
+   }
+  ]
+ },
+ "averages": {
+  "id": "averages",
+  "name": "Averages",
+  "subject": "maths",
+  "icon": "histogram",
+  "tone": "pink",
+  "grades": "6 to 9",
+  "cats": [
+   "The mean",
+   "The median",
+   "Mode and range",
+   "Frequency tables",
+   "Choosing an average"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "Average",
+    "d": "One number that stands for a whole set of numbers"
+   },
+   {
+    "t": "Mean",
+    "d": "The total shared equally: add all, then divide by how many"
+   },
+   {
+    "t": "Median",
+    "d": "The middle value when the numbers are in order"
+   },
+   {
+    "t": "Mode",
+    "d": "The value that appears most often"
+   },
+   {
+    "t": "Range",
+    "d": "The largest value minus the smallest value"
+   },
+   {
+    "t": "Outlier",
+    "d": "A value that is far away from all the others"
+   },
+   {
+    "t": "Frequency",
+    "d": "How many times something happens"
+   },
+   {
+    "t": "Data",
+    "d": "Facts and numbers that you collect"
+   },
+   {
+    "t": "Tally",
+    "d": "A way to count with small lines in groups of five"
+   },
+   {
+    "t": "Bar chart",
+    "d": "A picture where the height shows how many"
+   },
+   {
+    "t": "Dot plot",
+    "d": "A number line with one spot for each value"
+   },
+   {
+    "t": "Survey",
+    "d": "Asking many people the same questions"
+   }
+  ],
+  "qs": [
+   {
+    "c": "The mean",
+    "l": 1,
+    "q": "What does the mean tell you?",
+    "a": "What each gets if all is shared equally",
+    "x": "Add everything together, then share it equally."
+   },
+   {
+    "c": "The mean",
+    "l": 2,
+    "q": "Can the mean be a number that is not in the list?",
+    "a": "Yes, 1 and 2 have a mean of 1.5",
+    "x": "The mean is an equal share, so it can fall between the numbers."
+   },
+   {
+    "c": "The mean",
+    "l": 3,
+    "q": "Ravi finds the mean of 4, 0, 5, 3 by working out 12 ÷ 3 = 4. What went wrong?",
+    "a": "Ravi did not count the 0",
+    "x": "0 is a value too: 12 ÷ 4 = 3."
+   },
+   {
+    "c": "The median",
+    "l": 1,
+    "q": "What do you do first to find a median?",
+    "a": "Put the numbers in order",
+    "x": "The middle means nothing until the numbers are in order."
+   },
+   {
+    "c": "The median",
+    "l": 2,
+    "q": "What does the median do to an ordered list?",
+    "a": "Splits it into two equal halves",
+    "x": "As many values lie on one side of it as on the other."
+   },
+   {
+    "c": "The median",
+    "l": 3,
+    "q": "Nia earns more than the median pay at work. What do you know?",
+    "a": "At least half earn less than Nia",
+    "x": "Half of the values are at the median or below it."
+   },
+   {
+    "c": "Mode and range",
+    "l": 1,
+    "q": "A list has a range of 0. What does this tell you?",
+    "a": "All the numbers are equal",
+    "x": "Largest − smallest = 0, so the largest and the smallest are the same."
+   },
+   {
+    "c": "Mode and range",
+    "l": 2,
+    "q": "The range of some ages is 24 years. The youngest is 21. What is the oldest?",
+    "a": "45",
+    "x": "21 + 24 = 45."
+   },
+   {
+    "c": "Mode and range",
+    "l": 3,
+    "q": "What is the mode of 2, 5, 7, 9?",
+    "a": "There is no mode",
+    "x": "Every number appears once, so none is the most common."
+   },
+   {
+    "c": "Frequency tables",
+    "l": 1,
+    "q": "Why is a mean from a grouped table only an estimate?",
+    "a": "The exact values are not known",
+    "x": "We use the middle of each group because we cannot see the real values."
+   },
+   {
+    "c": "Frequency tables",
+    "l": 2,
+    "q": "A table shows 3 pets with a frequency of 4. What does it mean?",
+    "a": "4 students have 3 pets each",
+    "x": "That column stands for 4 × 3 = 12 pets."
+   },
+   {
+    "c": "Frequency tables",
+    "l": 3,
+    "q": "What does “frequency” mean in a table?",
+    "a": "How many times something happens",
+    "x": "A frequency of 5 means that the value was seen 5 times."
+   },
+   {
+    "c": "Choosing an average",
+    "l": 1,
+    "q": "One very rich person moves to a small village. What changes most?",
+    "a": "The mean income",
+    "x": "One very large value adds a lot to the total, so the mean jumps."
+   },
+   {
+    "c": "Choosing an average",
+    "l": 2,
+    "q": "Two classes have the same mean score. Are their results the same?",
+    "a": "No, the spread can be different",
+    "x": "Look at the range as well as the mean."
+   },
+   {
+    "c": "Choosing an average",
+    "l": 3,
+    "q": "Route A has a mean walk of 21 min and a range of 12 min. Route B has 23 and 4. Which is true?",
+    "a": "Route B is slower but more regular",
+    "x": "The mean tells you about the usual time. The range tells you about the spread.",
+    "o": [
+     "Route B is faster and more regular",
+     "Route A is faster and more regular",
+     "Route B is slower but more regular",
+     "Route A is slower but more regular"
+    ]
+   }
+  ]
+ },
+ "probability": {
+  "id": "probability",
+  "name": "Probability",
+  "subject": "maths",
+  "icon": "dice",
+  "tone": "red",
+  "grades": "6 to 10",
+  "cats": [
+   "Words and the scale",
+   "Simple probability",
+   "Expected results",
+   "Two events",
+   "Experiments, fairness"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "Probability",
+    "d": "A number from 0 to 1 that says how likely something is"
+   },
+   {
+    "t": "Certain",
+    "d": "It will happen: probability 1"
+   },
+   {
+    "t": "Impossible",
+    "d": "It cannot happen: probability 0"
+   },
+   {
+    "t": "Likely",
+    "d": "It has more than an even chance"
+   },
+   {
+    "t": "Unlikely",
+    "d": "It has less than an even chance"
+   },
+   {
+    "t": "Even chance",
+    "d": "As likely to happen as not to happen"
+   },
+   {
+    "t": "Outcome",
+    "d": "One possible result"
+   },
+   {
+    "t": "Event",
+    "d": "Something that may happen, like rolling an even number"
+   },
+   {
+    "t": "Fair",
+    "d": "Every result is equally likely"
+   },
+   {
+    "t": "Biased",
+    "d": "Some results are more likely than they should be"
+   },
+   {
+    "t": "Random",
+    "d": "With no pattern, so you cannot know what comes next"
+   },
+   {
+    "t": "Spinner",
+    "d": "A wheel with coloured parts and an arrow that turns"
+   }
+  ],
+  "qs": [
+   {
+    "c": "Words and the scale",
+    "l": 1,
+    "q": "What does a probability of 1 mean?",
+    "a": "It will certainly happen",
+    "x": "1 is the top of the scale: certain."
+   },
+   {
+    "c": "Words and the scale",
+    "l": 2,
+    "q": "The chance of rain is 80% and it stays dry. Was the forecast wrong?",
+    "a": "No, dry had a 20% chance",
+    "x": "Likely is not certain. 20% events do happen."
+   },
+   {
+    "c": "Words and the scale",
+    "l": 3,
+    "q": "Lena says: “Tomorrow it snows or it does not, so the chance is one half.” What is wrong?",
+    "a": "The two are not equally likely",
+    "x": "Count outcomes only when they are equally likely."
+   },
+   {
+    "c": "Simple probability",
+    "l": 1,
+    "q": "What does “fair” mean for a dice?",
+    "a": "All six numbers are equally likely",
+    "x": "Each number has the same probability on every roll."
+   },
+   {
+    "c": "Simple probability",
+    "l": 2,
+    "q": "Cards are numbered 1 to 10. You take one without looking. What is the probability of a square number?",
+    "a": "<span class=\"llg-fr\"><span>3</span><span>10</span></span>",
+    "x": "1, 4, 9 fit: <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>10</span></span>.</span>"
+   },
+   {
+    "c": "Simple probability",
+    "l": 3,
+    "q": "A bag has 3 red and 5 blue counters. Eli says P(red) = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>5</span></span>.</span> What did Eli do?",
+    "a": "Compared red with blue, not with all",
+    "x": "There are 8 counters in all, so P(red) = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>8</span></span>.</span>"
+   },
+   {
+    "c": "Expected results",
+    "l": 1,
+    "q": "You expect 10 sixes in 60 rolls. Can you get 13?",
+    "a": "Yes, results vary",
+    "x": "The expected number is what you get on average, not every time."
+   },
+   {
+    "c": "Expected results",
+    "l": 2,
+    "q": "How do you find an expected number of results?",
+    "a": "Probability × number of tries",
+    "x": "For 60 rolls and a six: <span class=\"llg-fr\"><span>1</span><span>6</span></span> × 60 = 10."
+   },
+   {
+    "c": "Expected results",
+    "l": 3,
+    "q": "P(red) is <span class=\"llg-fr\"><span>4</span><span>5</span></span> on spinner A and <span class=\"llg-fr\"><span>2</span><span>9</span></span> on B. Each is spun 90 times. How many more red do you expect on A?",
+    "a": "52",
+    "x": "72 on A and 20 on B: 72 − 20 = 52."
+   },
+   {
+    "c": "Two events",
+    "l": 1,
+    "q": "Why is a total of 7 more likely than 2 with two dice?",
+    "a": "More pairs make 7",
+    "x": "Six pairs make 7, but only 1 and 1 makes 2."
+   },
+   {
+    "c": "Two events",
+    "l": 2,
+    "q": "P(bus is late) = <span class=\"llg-fr\"><span>3</span><span>4</span></span> and P(train is late) = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>2</span><span>5</span></span>.</span> They do not affect each other. What is the probability that both are late?",
+    "a": "<span class=\"llg-fr\"><span>3</span><span>10</span></span>",
+    "x": "<span class=\"llg-fr\"><span>3</span><span>4</span></span> × <span class=\"llg-fr\"><span>2</span><span>5</span></span> = <span class=\"llg-fr\"><span>6</span><span>20</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>10</span></span>.</span>"
+   },
+   {
+    "c": "Two events",
+    "l": 3,
+    "q": "When do you multiply the probabilities of two events?",
+    "a": "When both must happen",
+    "x": "Both together are less likely than one alone, and multiplying makes it smaller."
+   },
+   {
+    "c": "Experiments, fairness",
+    "l": 1,
+    "q": "What is an experiment in probability?",
+    "a": "Trying many times and counting",
+    "x": "The results give an estimate of the probability."
+   },
+   {
+    "c": "Experiments, fairness",
+    "l": 2,
+    "q": "What happens to the relative frequency of heads when you toss a fair coin more and more?",
+    "a": "It settles close to 0.5",
+    "x": "With many tosses one more result changes the fraction very little."
+   },
+   {
+    "c": "Experiments, fairness",
+    "l": 3,
+    "q": "Why do we need an experiment for a bent coin?",
+    "a": "We cannot assume equal chances",
+    "x": "With no equal parts to count, we use the relative frequency."
+   }
+  ]
+ },
+ "quadratics": {
+  "id": "quadratics",
+  "name": "Quadratics",
+  "subject": "maths",
+  "icon": "parabola",
+  "tone": "indigo",
+  "grades": "9 to 10",
+  "cats": [
+   "Expand and factorise",
+   "Solving",
+   "The graph",
+   "Formula, discriminant",
+   "Problems"
+  ],
+  "n": 17,
+  "makers": 5,
+  "words": [
+   {
+    "t": "quadratic",
+    "d": "With x² as the highest power, like x² + 5x + 6."
+   },
+   {
+    "t": "parabola",
+    "d": "The U-shaped curve you get from y = x²."
+   },
+   {
+    "t": "root",
+    "d": "A value of x that makes the equation equal to 0."
+   },
+   {
+    "t": "vertex",
+    "d": "The turning point of the curve: its lowest or highest place."
+   },
+   {
+    "t": "line of symmetry",
+    "d": "The vertical mirror that cuts the curve into two equal halves."
+   },
+   {
+    "t": "factorise",
+    "d": "To put an expression back into brackets: the reverse of expanding."
+   },
+   {
+    "t": "expand",
+    "d": "To multiply out, so the expression has no brackets."
+   },
+   {
+    "t": "discriminant",
+    "d": "The number b² − 4ac. It tells how many solutions there are."
+   },
+   {
+    "t": "quadratic formula",
+    "d": "It gives the solutions from a, b and c every time."
+   },
+   {
+    "t": "completing the square",
+    "d": "Writing x² + 6x + 10 as (x + 3)² + 1."
+   },
+   {
+    "t": "square root",
+    "d": "The number that, times itself, gives this number: √25 = 5."
+   },
+   {
+    "t": "coefficient",
+    "d": "The number in front of a letter. In 5x it is the 5."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Expand and factorise",
+    "l": 1,
+    "q": "Multiply out (<em class=\"llg-v\">x</em>&nbsp;+&nbsp;3)(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1).",
+    "a": "<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;4<em class=\"llg-v\">x</em>&nbsp;+&nbsp;3",
+    "x": "3 + 1 = 4 and 3 × 1 = 3."
+   },
+   {
+    "c": "Expand and factorise",
+    "l": 2,
+    "q": "Write <em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;11<em class=\"llg-v\">x</em>&nbsp;+&nbsp;24 with brackets.",
+    "a": "(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;8)(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;3)",
+    "x": "8 and 3 multiply to 24 and add to 11."
+   },
+   {
+    "c": "Expand and factorise",
+    "l": 3,
+    "q": "Factorise 3<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;−&nbsp;7<em class=\"llg-v\">x</em>&nbsp;−&nbsp;6.",
+    "a": "(3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;2)(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;3)",
+    "x": "The middle terms −9<em class=\"llg-v\">x</em> and 2<em class=\"llg-v\">x</em> make −7<em class=\"llg-v\">x</em>."
+   },
+   {
+    "c": "Solving",
+    "l": 1,
+    "q": "Solve <em class=\"llg-v\">x</em><sup>2</sup>&nbsp;=&nbsp;16.",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;4 or <em class=\"llg-v\">x</em>&nbsp;=&nbsp;−4",
+    "x": "Both 4 and −4 make 16 when you square them."
+   },
+   {
+    "c": "Solving",
+    "l": 2,
+    "q": "One solution of <em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;6<em class=\"llg-v\">x</em>&nbsp;−&nbsp;16 = 0 is <em class=\"llg-v\">x</em>&nbsp;=&nbsp;−8. What is the other one?",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;2",
+    "x": "−8 × 2 = −16, the last number."
+   },
+   {
+    "c": "Solving",
+    "l": 3,
+    "q": "Hana solves (<em class=\"llg-v\">x</em>&nbsp;−&nbsp;2)(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;5) = 4 with <em class=\"llg-v\">x</em>&nbsp;−&nbsp;2&nbsp;=&nbsp;4 or <em class=\"llg-v\">x</em>&nbsp;−&nbsp;5&nbsp;=&nbsp;4. What went wrong?",
+    "a": "The right side must be 0 first",
+    "x": "Only 0 forces one factor to be 0. Expand, then make one side 0."
+   },
+   {
+    "c": "The graph",
+    "l": 1,
+    "q": "What does the graph of <em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;7<em class=\"llg-v\">x</em>&nbsp;+&nbsp;8 look like?",
+    "a": "A curve that opens up",
+    "x": "The number in front of <em class=\"llg-v\">x</em><sup>2</sup> is positive."
+   },
+   {
+    "c": "The graph",
+    "l": 2,
+    "q": "What is the line of symmetry of <em class=\"llg-v\">y</em> = (<em class=\"llg-v\">x</em>&nbsp;+&nbsp;7)(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;9)?",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;1",
+    "x": "It is half way between the roots −7 and 9."
+   },
+   {
+    "c": "The graph",
+    "l": 3,
+    "q": "How is <em class=\"llg-v\">y</em>&nbsp;=&nbsp;3<em class=\"llg-v\">x</em><sup>2</sup> different from <em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">x</em><sup>2</sup>?",
+    "a": "It is narrower",
+    "x": "Each height is 3 times as big, so the curve is steeper."
+   },
+   {
+    "c": "Formula, discriminant",
+    "l": 1,
+    "q": "Before you use the formula, what must the equation look like?",
+    "a": "<em class=\"llg-v\">a</em><em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;<em class=\"llg-v\">b</em><em class=\"llg-v\">x</em>&nbsp;+&nbsp;<em class=\"llg-v\">c</em> = 0",
+    "x": "One side must be 0 before you read <em class=\"llg-v\">a</em>, <em class=\"llg-v\">b</em> and <em class=\"llg-v\">c</em>."
+   },
+   {
+    "c": "Formula, discriminant",
+    "l": 2,
+    "q": "Find <em class=\"llg-v\">b</em><sup>2</sup>&nbsp;−&nbsp;4<em class=\"llg-v\">a</em><em class=\"llg-v\">c</em>: 2<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;−&nbsp;9<em class=\"llg-v\">x</em>&nbsp;+&nbsp;4 = 0",
+    "a": "49",
+    "x": "81 − 4 × 2 × 4 = 49."
+   },
+   {
+    "c": "Formula, discriminant",
+    "l": 3,
+    "q": "In <em class=\"llg-v\">x</em><sup>2</sup>&nbsp;−&nbsp;6<em class=\"llg-v\">x</em>&nbsp;+&nbsp;2&nbsp;=&nbsp;0, Kofi starts the formula with −6&nbsp;±&nbsp;…. What went wrong?",
+    "a": "−<em class=\"llg-v\">b</em> is 6, not −6",
+    "x": "The formula starts with −<em class=\"llg-v\">b</em>, and <em class=\"llg-v\">b</em> is already negative."
+   },
+   {
+    "c": "Problems",
+    "l": 1,
+    "q": "A ball is at a height of 15 m after 1 second and again after 3 seconds. When is it highest?",
+    "a": "After 2 seconds",
+    "x": "The path is symmetrical, so the top is half way between 1 and 3."
+   },
+   {
+    "c": "Problems",
+    "l": 2,
+    "q": "You solve for the width of a garden and get <em class=\"llg-v\">x</em>&nbsp;=&nbsp;6 or <em class=\"llg-v\">x</em>&nbsp;=&nbsp;−9. What is the answer?",
+    "a": "Only 6",
+    "x": "Both solve the equation, but only 6 fits a real garden."
+   },
+   {
+    "c": "Problems",
+    "l": 3,
+    "q": "In a league each team plays every other team once: <span class=\"llg-fr\"><span><em class=\"llg-v\">n</em>(<em class=\"llg-v\">n</em>&nbsp;−&nbsp;1)</span><span>2</span></span> games. There are 28 games. How many teams?",
+    "a": "8",
+    "x": "8 × 7 = 56, and half of it is 28."
+   }
+  ]
+ }
+}

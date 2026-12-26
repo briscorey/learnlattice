@@ -260,7 +260,7 @@ pages:
 - {page: "resources/can-you-find-a-planet", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/catalase-and-temperature-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/catching-the-picture-criterion-c", type: task, score: 96, missing: [hook, words]}
-- {page: "resources/cell-explorer-game", type: game, score: 77, missing: [next, covers, kitlite]}
+- {page: "resources/cell-explorer-game", type: game, score: 100, missing: []}
 - {page: "resources/cell-systems-and-microscopy-inquiry", type: task, score: 24, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/cells-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/change-classifier-game", type: game, score: 100, missing: []}
@@ -383,15 +383,15 @@ pages:
 - {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 100, missing: []}
 - {page: "resources/pandemic-math-modeling-disease-transmission", type: task, score: 37, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/parallax-in-the-playground", type: task, score: 98, missing: [lab]}
-- {page: "resources/particle-party-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
-- {page: "resources/pattern-lab-game", type: game, score: 38, missing: [lesson, how, next, words, covers]}
+- {page: "resources/particle-party-game", type: game, score: 100, missing: []}
+- {page: "resources/pattern-lab-game", type: game, score: 100, missing: []}
 - {page: "resources/pea-plant-ratios-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/photosynthesis-and-cellular-respiration-comparison", type: task, score: 24, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/planetary-data-and-habitable-zones-investigation", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/planning-a-school-trip-budget", type: task, score: 100, missing: []}
 - {page: "resources/population-prediction-idu", type: idu, score: 46, missing: [assess, lessons, pack, summary, visual]}
 - {page: "resources/pressure-and-depth-investigation", type: task, score: 42, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/probability-lab-game", type: game, score: 32, missing: [lesson, how, next, words, covers]}
+- {page: "resources/probability-lab-game", type: game, score: 100, missing: []}
 - {page: "resources/quadratics-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/rates-of-reaction-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/ratio-recipe-investigation", type: task, score: 84, missing: [samples, rubric, words, kit]}
@@ -469,7 +469,7 @@ pages:
 - {page: "resources/three-act-the-shrinking-photo", type: three-act, score: 47, missing: [pack, answers, summary, visual, sheet]}
 - {page: "resources/three-act-the-ticket-price", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
 - {page: "resources/three-act-the-water-tank", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
-- {page: "resources/transform-game", type: game, score: 31, missing: [lesson, how, next, words, covers]}
+- {page: "resources/transform-game", type: game, score: 100, missing: []}
 - {page: "resources/trigonometry-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/understand-compound-interest", type: explainer, score: 100, missing: []}
 - {page: "resources/understand-expanding-brackets", type: explainer, score: 96, missing: [words-key, words]}

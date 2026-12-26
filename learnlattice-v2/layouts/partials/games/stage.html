@@ -1,0 +1,6 @@
+{{- /* The game itself: engine, topics, its file. Call: {{ partial "games/stage.html" (dict "page" . "g" <page of content/games>) }} */ -}}
+{{- $js := printf "/js/games/%s.js" .g.Params.game -}}
+<div class="gp-stage"><div class="llg" data-game="{{ .g.Params.game }}" data-v="{{ partialCached "asset-dir-version.html" "/js/games/packs" "/js/games/packs" }}"><noscript><p style="margin:auto;padding:30px;text-align:center">This game needs JavaScript. The questions and answers are below, ready to print.</p></noscript></div></div>
+<script defer src="{{ partialCached "asset.html" "/js/games/engine.js" "/js/games/engine.js" }}"></script>
+<script defer src="{{ partialCached "asset.html" "/js/games/topics.js" "/js/games/topics.js" }}"></script>
+<script defer src="{{ partialCached "asset.html" $js $js }}"></script>

@@ -31,7 +31,7 @@ related:
   - title: "Which fraction is bigger?"
     url: "/interactives/fractions.html"
     note: "Interactive: two fraction bars side by side"
-  - title: "Fraction Fighter"
+  - title: "Potion Pour"
     url: "/resources/fraction-fighter-game/"
     note: "Five-minute warm-up game"
   - title: "The Fairness Problem"

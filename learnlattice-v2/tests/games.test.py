@@ -4,6 +4,7 @@ Run: python3 tests/games.test.py"""
 import glob
 import os
 import re
+import subprocess
 import unittest
 
 import yaml
@@ -42,8 +43,38 @@ class Games(unittest.TestCase):
             self.assertEqual(set(right), set(range(len(items))) if isinstance(right[0], int) else set(items))
         self.assertTrue('"number"==typeof t.correct[a]' in s)
 
-    def test_the_quiz_does_not_name_the_glowing_part(self):
-        self.assertTrue('"quiz"!==mode&&LB.push' in script(os.path.join(ROOT, "static/games/cell-explorer.html")))
+    # ── the games suite (static/js/games, docs/games.md) ──
+    def run_tool(self, *cmd):
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-1500:])
+
+    def test_suite_pages(self):
+        self.run_tool("python3", "tools/check_game_pages.py")
+        js = {os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "static/js/games/*.js"))} - {"engine", "topics", "download"}
+        md = {os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "content/games/*.md"))} - {"_index"}
+        self.assertEqual(js, md, "every game needs its file and its page")
+
+    def test_suite_question_sets(self):
+        self.run_tool("node", "tools/check_game_packs.js")
+
+    def test_suite_generated_files(self):
+        self.run_tool("node", "tools/gen_game_data.js", "--check")
+        self.run_tool("python3", "tools/gen_game_topics.py", "--check")
+
+    def test_suite_covers_are_valid(self):
+        import xml.dom.minidom
+        for f in glob.glob(os.path.join(ROOT, "static/img/games/covers/*.svg")):
+            xml.dom.minidom.parse(f)
+
+    def test_suite_manners(self):
+        """A game keeps no data, calls nothing outside and can be finished by the test robot."""
+        for f in glob.glob(os.path.join(ROOT, "static/js/games/*.js")):
+            n, t = os.path.basename(f), read(f)
+            if n in ("engine.js", "topics.js", "download.js"):
+                continue
+            for bad in ("localStorage", "sessionStorage", "fetch(", "XMLHttpRequest", "document.cookie", "https://", "—"):
+                self.assertNotIn(bad, t.replace("http://www.w3.org", ""), n)
+            self.assertIn("bot", t, n)
 
     def test_start_screens(self):
         for p in GAMES:

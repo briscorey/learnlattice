@@ -22,7 +22,7 @@
   {{- $u := .RelPermalink -}}
   {{- /* Taxonomy pages: only the hub taxonomies (subjects, grades, key concepts, global contexts), never tags or types */ -}}
   {{- $okKind := or (in (slice "page" "section") .Kind) (and (in (slice "taxonomy" "term") .Kind) (in (slice "subjects" "year-levels" "key-concepts" "global-contexts") .Section)) -}}
-  {{- $skip := or (not $okKind) (partial "is-hidden.html" .) (in $retired $u) -}}
+  {{- $skip := or (not $okKind) (partial "is-hidden.html" .) (in $retired $u) (not $u) -}}
   {{- with .Params.sitemap }}{{ if .disable }}{{ $skip = true }}{{ end }}{{ end -}}
   {{- if or (eq $u "/pages/") (eq $u "/resources/") (hasPrefix $u "/review/") (in $u "/admin/") (hasSuffix $u "/online/") (in $u "thanks") (hasPrefix $u "/welcome") (eq $u "/privacy/") (hasPrefix $u "/year-levels/myp-year-") -}}{{ $skip = true }}{{ end -}}
   {{- if not $skip -}}
@@ -104,14 +104,16 @@
     {{- else if eq $sec "sequences" -}}
       {{- $type = "Unit plan" -}}
     {{- else if eq $sec "games" -}}
-      {{- $type = "Hub" }}{{ $kw = $kw | append "games warm-ups" -}}
+      {{- $type = cond (or .Params.game .Params.topic) "Game" "Hub" }}{{ $kw = $kw | append "game games play review no prep" -}}
+      {{- with .Params.grades }}{{ range . }}{{ $grades = $grades | append (int (strings.TrimPrefix "Grade " .)) }}{{ end }}{{ end -}}
+      {{- if eq .Params.subject "maths" }}{{ $subj = slice "Mathematics" }}{{ end -}}
     {{- else if hasPrefix $u "/students/" -}}
       {{- $type = "Student tool" }}{{ $kw = $kw | append "students revision" -}}
     {{- end -}}
     {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | truncate 120 "…" | htmlUnescape -}}
     {{- /* Grades: whole numbers known to data/grades.yaml (all of them, live or soon), ascending, "8|9|10" */ -}}
     {{- $g := slice }}{{ range $grades }}{{ $n := int . }}{{ if and (in $known $n) (not (in $g $n)) }}{{ $g = $g | append $n }}{{ end }}{{ end -}}
-    {{- $rows = $rows | append (jsonify (slice .Title $u $type (delimit (uniq $subj) "|") (delimit (sort $g) "|") $sum (delimit (uniq $kw) " ") (delimit ($p.Params.search_terms | default slice) "|"))) -}}
+    {{- $rows = $rows | append (jsonify (slice (cond (and (eq $sec "games") (isset .Params "topic")) (printf "Review games: %s" (replace .Title " Review Games" "")) .Title) $u $type (delimit (uniq $subj) "|") (delimit (sort $g) "|") $sum (delimit (uniq $kw) " ") (delimit ($p.Params.search_terms | default slice) "|"))) -}}
   {{- end -}}
 {{- end -}}
 {{- /* Static worked examples and interactives (no Hugo page of their own) */ -}}
