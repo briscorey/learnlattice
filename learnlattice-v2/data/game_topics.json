@@ -82,9 +82,9 @@
    {
     "c": "How light travels",
     "l": 3,
-    "q": "Light travels about 300 000 km in 1 second in space. How far does it go in 4 seconds?",
-    "a": "1 200 000 km",
-    "x": "Distance = speed × time = 300 000 × 4 = 1 200 000 km."
+    "q": "Light travels about 300 000 km in 1 second in space. How far does it go in 4 seconds?",
+    "a": "1 200 000 km",
+    "x": "Distance = speed × time = 300 000 × 4 = 1 200 000 km."
    },
    {
     "c": "Reflection",
@@ -264,20 +264,20 @@
     "l": 1,
     "q": "What are balanced forces?",
     "a": "Forces with a resultant of zero",
-    "x": "Balanced forces cancel out, so the resultant force is 0 N."
+    "x": "Balanced forces cancel out, so the resultant force is 0 N."
    },
    {
     "c": "Balanced and resultant",
     "l": 2,
-    "q": "A box is pushed with 30 N but does not move. How big is the friction?",
-    "a": "30 N",
-    "x": "The box stays still, so the forces are balanced and friction is 30 N."
+    "q": "A box is pushed with 30 N but does not move. How big is the friction?",
+    "a": "30 N",
+    "x": "The box stays still, so the forces are balanced and friction is 30 N."
    },
    {
     "c": "Balanced and resultant",
     "l": 3,
-    "q": "A lift goes up at a steady speed. Its weight is 9000 N. Ignore friction. What is the tension in the cable?",
-    "a": "9000 N",
+    "q": "A lift goes up at a steady speed. Its weight is 9000 N. Ignore friction. What is the tension in the cable?",
+    "a": "9000 N",
     "x": "A steady speed means balanced forces, so the tension equals the weight."
    },
    {
@@ -304,23 +304,23 @@
    {
     "c": "Mass and weight",
     "l": 1,
-    "q": "A bag has a mass of 3 kg. What is its weight on Earth? Use 10 N for each kg.",
-    "a": "30 N",
-    "x": "Weight = 3 × 10 = 30 N."
+    "q": "A bag has a mass of 3 kg. What is its weight on Earth? Use 10 N for each kg.",
+    "a": "30 N",
+    "x": "Weight = 3 × 10 = 30 N."
    },
    {
     "c": "Mass and weight",
     "l": 2,
-    "q": "A label says “Weight: 500 g”. What should a scientist write?",
-    "a": "Mass: 500 g",
-    "x": "Grams measure mass. The weight of this packet is about 5 N."
+    "q": "A label says “Weight: 500 g”. What should a scientist write?",
+    "a": "Mass: 500 g",
+    "x": "Grams measure mass. The weight of this packet is about 5 N."
    },
    {
     "c": "Mass and weight",
     "l": 3,
-    "q": "A 4 kg block weighs 36 N on planet Zed. What is g on Zed?",
-    "a": "9 N/kg",
-    "x": "g = weight ÷ mass = 36 ÷ 4 = 9 N/kg."
+    "q": "A 4 kg block weighs 36 N on planet Zed. What is g on Zed?",
+    "a": "9 N/kg",
+    "x": "g = weight ÷ mass = 36 ÷ 4 = 9 N/kg."
    },
    {
     "c": "Forces and motion",
@@ -332,16 +332,16 @@
    {
     "c": "Forces and motion",
     "l": 2,
-    "q": "What resultant force gives a 5 kg box an acceleration of 2 m/s²?",
-    "a": "10 N",
-    "x": "F = m × a = 5 × 2 = 10 N."
+    "q": "What resultant force gives a 5 kg box an acceleration of 2 m/s²?",
+    "a": "10 N",
+    "x": "F = m × a = 5 × 2 = 10 N."
    },
    {
     "c": "Forces and motion",
     "l": 3,
-    "q": "Aisha rides 6 km in 0.5 h, rests for 0.5 h, then rides 6 km in 1 h. What is the average speed for the trip?",
-    "a": "6 km/h",
-    "x": "Total distance = 12 km, total time = 2 h, and 12 ÷ 2 = 6 km/h."
+    "q": "Aisha rides 6 km in 0.5 h, rests for 0.5 h, then rides 6 km in 1 h. What is the average speed for the trip?",
+    "a": "6 km/h",
+    "x": "Total distance = 12 km, total time = 2 h, and 12 ÷ 2 = 6 km/h."
    }
   ]
  },
@@ -399,7 +399,7 @@
    },
    {
     "t": "cell",
-    "d": "One unit that pushes current around a circuit. It often gives about 1.5 V."
+    "d": "One unit that pushes current around a circuit. It often gives about 1.5 V."
    },
    {
     "t": "battery",
@@ -430,7 +430,7 @@
     "l": 3,
     "q": "A torch has two cells. You turn one of them round, so they push opposite ways. What happens?",
     "a": "The torch does not light",
-    "x": "The two equal voltages cancel, so there is no push: 1.5 − 1.5 = 0 V."
+    "x": "The two equal voltages cancel, so there is no push: 1.5 − 1.5 = 0 V."
    },
    {
     "c": "Charge and current",
@@ -449,9 +449,9 @@
    {
     "c": "Charge and current",
     "l": 3,
-    "q": "A current of 0.5 A flows for 1 minute. How much charge passes?",
-    "a": "30 C",
-    "x": "Charge = 0.5 × 60 = 30 C."
+    "q": "A current of 0.5 A flows for 1 minute. How much charge passes?",
+    "a": "30 C",
+    "x": "Charge = 0.5 × 60 = 30 C."
    },
    {
     "c": "Series and parallel",
@@ -463,9 +463,9 @@
    {
     "c": "Series and parallel",
     "l": 2,
-    "q": "Two identical bulbs are in series with a 3 V battery. What is the voltage across each bulb?",
-    "a": "1.5 V",
-    "x": "The bulbs are identical, so each gets half: 3 ÷ 2 = 1.5 V."
+    "q": "Two identical bulbs are in series with a 3 V battery. What is the voltage across each bulb?",
+    "a": "1.5 V",
+    "x": "The bulbs are identical, so each gets half: 3 ÷ 2 = 1.5 V."
    },
    {
     "c": "Series and parallel",
@@ -484,30 +484,30 @@
    {
     "c": "Voltage and resistance",
     "l": 2,
-    "q": "A 6 V battery is connected to a 3 Ω resistor. What current flows?",
-    "a": "2 A",
-    "x": "I = V ÷ R = 6 ÷ 3 = 2 A."
+    "q": "A 6 V battery is connected to a 3 Ω resistor. What current flows?",
+    "a": "2 A",
+    "x": "I = V ÷ R = 6 ÷ 3 = 2 A."
    },
    {
     "c": "Voltage and resistance",
     "l": 3,
-    "q": "A 2 Ω resistor and a 4 Ω resistor are in series with a 12 V battery. What current flows?",
-    "a": "2 A",
-    "x": "Total = 2 + 4 = 6 Ω, and 12 ÷ 6 = 2 A."
+    "q": "A 2 Ω resistor and a 4 Ω resistor are in series with a 12 V battery. What current flows?",
+    "a": "2 A",
+    "x": "Total = 2 + 4 = 6 Ω, and 12 ÷ 6 = 2 A."
    },
    {
     "c": "Power and safety",
     "l": 1,
     "q": "Which appliance usually has the highest power?",
     "a": "A kettle",
-    "x": "A kettle uses about 2000 W or more, because it heats water quickly."
+    "x": "A kettle uses about 2000 W or more, because it heats water quickly."
    },
    {
     "c": "Power and safety",
     "l": 2,
-    "q": "A 60 W lamp is on for 10 seconds. How much energy does it transfer?",
-    "a": "600 J",
-    "x": "Energy = 60 × 10 = 600 J."
+    "q": "A 60 W lamp is on for 10 seconds. How much energy does it transfer?",
+    "a": "600 J",
+    "x": "Energy = 60 × 10 = 600 J."
    },
    {
     "c": "Power and safety",
@@ -622,9 +622,9 @@
    {
     "c": "Energy transfers",
     "l": 3,
-    "q": "A cart has 500 J of energy at the top of a slope and 420 J in its kinetic store at the bottom. What happened?",
-    "a": "80 J warmed the cart and slope",
-    "x": "500 − 420 = 80 J went to thermal stores through friction and air resistance."
+    "q": "A cart has 500 J of energy at the top of a slope and 420 J in its kinetic store at the bottom. What happened?",
+    "a": "80 J warmed the cart and slope",
+    "x": "500 − 420 = 80 J went to thermal stores through friction and air resistance."
    },
    {
     "c": "Heating and cooling",
@@ -788,9 +788,9 @@
    {
     "c": "Wave speed",
     "l": 2,
-    "q": "A sound has a speed of 340 m/s and a frequency of 170 Hz. What is its wavelength?",
-    "a": "2 m",
-    "x": "Wavelength = 340 ÷ 170 = 2 m."
+    "q": "A sound has a speed of 340 m/s and a frequency of 170 Hz. What is its wavelength?",
+    "a": "2 m",
+    "x": "Wavelength = 340 ÷ 170 = 2 m."
    },
    {
     "c": "Wave speed",
@@ -825,7 +825,7 @@
     "l": 1,
     "q": "What unit is used for the loudness of sounds?",
     "a": "Decibel (dB)",
-    "x": "A whisper is about 30 dB. A rock concert is about 110 dB."
+    "x": "A whisper is about 30 dB. A rock concert is about 110 dB."
    },
    {
     "c": "Pitch and loudness",
@@ -837,7 +837,7 @@
    {
     "c": "Pitch and loudness",
     "l": 3,
-    "q": "Note P: 200 Hz, wave height 4 mm. Note Q: 400 Hz, wave height 2 mm. How does Q sound next to P?",
+    "q": "Note P: 200 Hz, wave height 4 mm. Note Q: 400 Hz, wave height 2 mm. How does Q sound next to P?",
     "a": "Higher and quieter",
     "x": "A bigger frequency gives a higher pitch, and a smaller amplitude gives a quieter sound."
    },
@@ -858,9 +858,9 @@
    {
     "c": "Hearing and using sound",
     "l": 3,
-    "q": "A bat hears its echo after 0.02 s. Sound goes at 340 m/s. How far away is the moth?",
-    "a": "3.4 m",
-    "x": "340 × 0.02 = 6.8 m there and back, so the moth is 3.4 m away."
+    "q": "A bat hears its echo after 0.02 s. Sound goes at 340 m/s. How far away is the moth?",
+    "a": "3.4 m",
+    "x": "340 × 0.02 = 6.8 m there and back, so the moth is 3.4 m away."
    }
   ]
  },
@@ -1010,7 +1010,7 @@
    {
     "c": "Microscopes and size",
     "l": 3,
-    "q": "A school microscope cannot show details smaller than 0.2 µm. A virus is 0.1 µm wide. What does this mean?",
+    "q": "A school microscope cannot show details smaller than 0.2 µm. A virus is 0.1 µm wide. What does this mean?",
     "a": "The virus is too small to see with it",
     "x": "An electron microscope is needed, because it can show much smaller details."
    },
@@ -1377,7 +1377,7 @@
    {
     "c": "Biodiversity and people",
     "l": 3,
-    "q": "Ten quadrats of 1 m² hold 30 buttercups in total. The field is 500 m². Estimate the number in the field.",
+    "q": "Ten quadrats of 1 m² hold 30 buttercups in total. The field is 500 m². Estimate the number in the field.",
     "a": "1500",
     "x": "30 ÷ 10 = 3 in each square metre, and 3 × 500 = 1500."
    }
@@ -1660,7 +1660,7 @@
    {
     "c": "Changes of state",
     "l": 3,
-    "q": "High on a mountain, water boils at 70 °C, not 100 °C. Why?",
+    "q": "High on a mountain, water boils at 70 °C, not 100 °C. Why?",
     "a": "The air pressure is lower there",
     "x": "With less air pushing down, bubbles of steam can form at a lower temperature."
    },
@@ -1681,7 +1681,7 @@
    {
     "c": "Diffusion",
     "l": 3,
-    "q": "Perfume particles move at over 100 m/s, but a smell takes minutes to cross a room. Why?",
+    "q": "Perfume particles move at over 100 m/s, but a smell takes minutes to cross a room. Why?",
     "a": "They keep bumping into air particles",
     "x": "Each bump changes the direction, so the path is a long zigzag."
    },
@@ -1702,9 +1702,9 @@
    {
     "c": "Gas pressure",
     "l": 3,
-    "q": "A gas has a volume of 10 cm³ at 300 kPa. It expands to 30 cm³ at the same temperature. What is the pressure?",
-    "a": "100 kPa",
-    "x": "300 × 10 = 3000, and 3000 ÷ 30 = 100 kPa."
+    "q": "A gas has a volume of 10 cm³ at 300 kPa. It expands to 30 cm³ at the same temperature. What is the pressure?",
+    "a": "100 kPa",
+    "x": "300 × 10 = 3000, and 3000 ÷ 30 = 100 kPa."
    },
    {
     "c": "Heating curves",
@@ -1716,7 +1716,7 @@
    {
     "c": "Heating curves",
     "l": 2,
-    "q": "The heater is on, but melting ice stays at 0 °C. What does the energy do?",
+    "q": "The heater is on, but melting ice stays at 0 °C. What does the energy do?",
     "a": "It frees particles from their places",
     "x": "The energy works against the forces that hold the particles in place."
    },
@@ -1812,7 +1812,7 @@
    {
     "c": "Pure or mixed?",
     "l": 3,
-    "q": "A pure solid melts at 128 °C. A sample of it melts between 118 °C and 124 °C. What does this show?",
+    "q": "A pure solid melts at 128 °C. A sample of it melts between 118 °C and 124 °C. What does this show?",
     "a": "The sample has something else in it",
     "x": "An impurity lowers the melting point and makes it melt over a range."
    },
@@ -2200,9 +2200,9 @@
    {
     "c": "Conservation of mass",
     "l": 3,
-    "q": "16 g of methane reacts with 64 g of oxygen. It makes 44 g of carbon dioxide. What mass of water is made?",
-    "a": "36 g",
-    "x": "16 + 64 = 80 g in total. 80 − 44 = 36 g of water."
+    "q": "16 g of methane reacts with 64 g of oxygen. It makes 44 g of carbon dioxide. What mass of water is made?",
+    "a": "36 g",
+    "x": "16 + 64 = 80 g in total. 80 − 44 = 36 g of water."
    },
    {
     "c": "Rates of reaction",
@@ -2333,7 +2333,7 @@
     "l": 3,
     "q": "What takes up most of the volume of an atom?",
     "a": "Empty space",
-    "x": "The nucleus is about 10 000 times smaller across than the atom."
+    "x": "The nucleus is about 10 000 times smaller across than the atom."
    },
    {
     "c": "Elements and compounds",
@@ -2479,11 +2479,11 @@
    },
    {
     "t": "millilitre",
-    "d": "A small unit of volume, the same as 1 cm³."
+    "d": "A small unit of volume, the same as 1 cm³."
    },
    {
     "t": "cubic centimetre",
-    "d": "The space inside a cube with sides of 1 cm."
+    "d": "The space inside a cube with sides of 1 cm."
    }
   ],
   "qs": [
@@ -2518,23 +2518,23 @@
    {
     "c": "Working out density",
     "l": 2,
-    "q": "A cube has sides of 2 cm and a mass of 24 g. What is its density?",
-    "a": "3 g/cm³",
-    "x": "Volume = 2 × 2 × 2 = 8 cm³, and 24 ÷ 8 = 3 g/cm³."
+    "q": "A cube has sides of 2 cm and a mass of 24 g. What is its density?",
+    "a": "3 g/cm³",
+    "x": "Volume = 2 × 2 × 2 = 8 cm³, and 24 ÷ 8 = 3 g/cm³."
    },
    {
     "c": "Working out density",
     "l": 3,
-    "q": "A material has a density of 5 g/cm³. What is this in kg/m³?",
-    "a": "5000 kg/m³",
-    "x": "1 g/cm³ = 1000 kg/m³, so multiply by 1000."
+    "q": "A material has a density of 5 g/cm³. What is this in kg/m³?",
+    "a": "5000 kg/m³",
+    "x": "1 g/cm³ = 1000 kg/m³, so multiply by 1000."
    },
    {
     "c": "Measuring volume",
     "l": 1,
-    "q": "What is the volume of a box that is 4 cm × 3 cm × 2 cm?",
-    "a": "24 cm³",
-    "x": "Volume = 4 × 3 × 2 = 24 cm³."
+    "q": "What is the volume of a box that is 4 cm × 3 cm × 2 cm?",
+    "a": "24 cm³",
+    "x": "Volume = 4 × 3 × 2 = 24 cm³."
    },
    {
     "c": "Measuring volume",
@@ -2546,28 +2546,28 @@
    {
     "c": "Measuring volume",
     "l": 3,
-    "q": "Five identical marbles raise the water from 40 mL to 55 mL. What is the volume of one marble?",
-    "a": "3 cm³",
-    "x": "55 − 40 = 15 mL, and 15 ÷ 5 = 3 cm³."
+    "q": "Five identical marbles raise the water from 40 mL to 55 mL. What is the volume of one marble?",
+    "a": "3 cm³",
+    "x": "55 − 40 = 15 mL, and 15 ÷ 5 = 3 cm³."
    },
    {
     "c": "Floating and sinking",
     "l": 1,
     "q": "Which material sinks in water?",
-    "a": "Iron, 7.9 g/cm³",
-    "x": "Iron is denser than water, which is 1 g/cm³."
+    "a": "Iron, 7.9 g/cm³",
+    "x": "Iron is denser than water, which is 1 g/cm³."
    },
    {
     "c": "Floating and sinking",
     "l": 2,
-    "q": "A 50 cm³ toy has a mass of 40 g. What does it do in water?",
-    "a": "It floats: 0.8 g/cm³",
-    "x": "40 ÷ 50 = 0.8 g/cm³, which is less than 1 g/cm³."
+    "q": "A 50 cm³ toy has a mass of 40 g. What does it do in water?",
+    "a": "It floats: 0.8 g/cm³",
+    "x": "40 ÷ 50 = 0.8 g/cm³, which is less than 1 g/cm³."
    },
    {
     "c": "Floating and sinking",
     "l": 3,
-    "q": "A plastic block has a density of 0.6 g/cm³. How much of it is under the water when it floats?",
+    "q": "A plastic block has a density of 0.6 g/cm³. How much of it is under the water when it floats?",
     "a": "60%",
     "x": "It pushes away water with the same mass as the block, and 0.6 ÷ 1 = 60%."
    },
@@ -2583,7 +2583,7 @@
     "l": 2,
     "q": "People float much higher in the Dead Sea than in a lake. Why?",
     "a": "Its water is very salty",
-    "x": "A lot of salt makes the water about 1.24 g/cm³, so you float high."
+    "x": "A lot of salt makes the water about 1.24 g/cm³, so you float high."
    },
    {
     "c": "Density around us",
@@ -2665,7 +2665,7 @@
     "l": 1,
     "q": "Which part of the Earth is the hottest?",
     "a": "The inner core",
-    "x": "It gets hotter towards the centre: more than 5000 °C."
+    "x": "It gets hotter towards the centre: more than 5000 °C."
    },
    {
     "c": "Layers of the Earth",
@@ -2698,9 +2698,9 @@
    {
     "c": "Plate tectonics",
     "l": 3,
-    "q": "A plate moves 5 cm each year. How far does it move in 1 million years?",
-    "a": "50 km",
-    "x": "5 cm × 1 000 000 = 5 000 000 cm = 50 000 m = 50 km."
+    "q": "A plate moves 5 cm each year. How far does it move in 1 million years?",
+    "a": "50 km",
+    "x": "5 cm × 1 000 000 = 5 000 000 cm = 50 000 m = 50 km."
    },
    {
     "c": "Rocks",
@@ -2906,7 +2906,7 @@
    {
     "c": "Gravity and weight",
     "l": 2,
-    "q": "Is there gravity where the International Space Station is, 400 km up?",
+    "q": "Is there gravity where the International Space Station is, 400 km up?",
     "a": "Yes, almost as strong as on the ground",
     "x": "It is still about 90% as strong as on the ground."
    },
@@ -2929,7 +2929,7 @@
     "l": 2,
     "q": "Why do other stars look so much smaller than the Sun?",
     "a": "They are much further away",
-    "x": "Even the next nearest star is more than 250 000 times further away than the Sun."
+    "x": "Even the next nearest star is more than 250 000 times further away than the Sun."
    },
    {
     "c": "Stars and scale",
@@ -2986,11 +2986,11 @@
    },
    {
     "t": "freezing point",
-    "d": "For water, this is 0 °C: liquid turns to ice."
+    "d": "For water, this is 0 °C: liquid turns to ice."
    },
    {
     "t": "sea level",
-    "d": "The height called 0 m on maps. Places can be above it or below it."
+    "d": "The height called 0 m on maps. Places can be above it or below it."
    },
    {
     "t": "debt",
@@ -3037,9 +3037,9 @@
    {
     "c": "Adding and subtracting",
     "l": 2,
-    "q": "Hana writes −3 − 4 = 7 and says, \"Two minuses make a plus.\" What is wrong?",
+    "q": "Hana writes −3 − 4 = 7 and says, “Two minuses make a plus.” What is wrong?",
     "a": "Taking 4 from −3 goes further down",
-    "x": "−3 − 4 = −7. \"Two minuses\" only helps when you take away a negative number."
+    "x": "−3 − 4 = −7. “Two minuses” only helps when you take away a negative number."
    },
    {
     "c": "Adding and subtracting",
@@ -3095,14 +3095,14 @@
     "l": 1,
     "q": "Which one would you write as a negative number?",
     "a": "20 metres below sea level",
-    "x": "Below sea level is below zero, so we write −20 m."
+    "x": "Below sea level is below zero, so we write −20 m."
    },
    {
     "c": "Negatives in real life",
     "l": 2,
-    "q": "A kite is 15 m above the lake. A diver is 30 m below the surface. How far apart are their heights?",
-    "a": "45 m",
-    "x": "15 down to zero and 30 more: 45 m."
+    "q": "A kite is 15 m above the lake. A diver is 30 m below the surface. How far apart are their heights?",
+    "a": "45 m",
+    "x": "15 down to zero and 30 more: 45 m."
    },
    {
     "c": "Negatives in real life",
@@ -3369,7 +3369,7 @@
    {
     "c": "Factors and multiples",
     "l": 3,
-    "q": "Nia says, \"Bigger numbers always have more factors.\" Which pair shows that this is false?",
+    "q": "Nia says, “Bigger numbers always have more factors.” Which pair shows that this is false?",
     "a": "12 and 13",
     "x": "12 has 6 factors, but 13 has only 2."
    },
@@ -3537,40 +3537,40 @@
     "l": 2,
     "q": "Write <span class=\"llg-fr\"><span>16</span><span>56</span></span> in its simplest form.",
     "a": "<span class=\"llg-fr\"><span>2</span><span>7</span></span>",
-    "x": "Divide the top and the bottom by 8: <span class=\"llg-fr\"><span>2</span><span>7</span></span>."
+    "x": "Divide the top and the bottom by 8: <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>2</span><span>7</span></span>.</span>"
    },
    {
     "c": "Equivalent and ordering",
     "l": 3,
-    "q": "Which fraction is between <span class=\"llg-fr\"><span>1</span><span>6</span></span> and <span class=\"llg-fr\"><span>5</span><span>12</span></span>?",
+    "q": "Which fraction is between <span class=\"llg-fr\"><span>1</span><span>6</span></span> and <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>5</span><span>12</span></span>?</span>",
     "a": "<span class=\"llg-fr\"><span>1</span><span>4</span></span>",
-    "x": "As 12ths: <span class=\"llg-fr\"><span>3</span><span>12</span></span> is between <span class=\"llg-fr\"><span>2</span><span>12</span></span> and <span class=\"llg-fr\"><span>5</span><span>12</span></span>."
+    "x": "As 12ths: <span class=\"llg-fr\"><span>3</span><span>12</span></span> is between <span class=\"llg-fr\"><span>2</span><span>12</span></span> and <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>5</span><span>12</span></span>.</span>"
    },
    {
     "c": "Adding and subtracting",
     "l": 1,
-    "q": "Find <span class=\"llg-fr\"><span>2</span><span>5</span></span> + <span class=\"llg-fr\"><span>7</span><span>15</span></span>.",
+    "q": "Find <span class=\"llg-fr\"><span>2</span><span>5</span></span> + <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>7</span><span>15</span></span>.</span>",
     "a": "<span class=\"llg-fr\"><span>13</span><span>15</span></span>",
-    "x": "<span class=\"llg-fr\"><span>2</span><span>5</span></span> = <span class=\"llg-fr\"><span>6</span><span>15</span></span>, and <span class=\"llg-fr\"><span>6</span><span>15</span></span> + <span class=\"llg-fr\"><span>7</span><span>15</span></span> = <span class=\"llg-fr\"><span>13</span><span>15</span></span>."
+    "x": "<span class=\"llg-fr\"><span>2</span><span>5</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>6</span><span>15</span></span>,</span> and <span class=\"llg-fr\"><span>6</span><span>15</span></span> + <span class=\"llg-fr\"><span>7</span><span>15</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>13</span><span>15</span></span>.</span>"
    },
    {
     "c": "Adding and subtracting",
     "l": 2,
-    "q": "Diego writes <span class=\"llg-fr\"><span>1</span><span>2</span></span> + <span class=\"llg-fr\"><span>1</span><span>3</span></span> = <span class=\"llg-fr\"><span>2</span><span>5</span></span>. How do you know this is wrong?",
+    "q": "Diego writes <span class=\"llg-fr\"><span>1</span><span>2</span></span> + <span class=\"llg-fr\"><span>1</span><span>3</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>2</span><span>5</span></span>.</span> How do you know this is wrong?",
     "a": "It is less than <span class=\"llg-fr\"><span>1</span><span>2</span></span>",
-    "x": "You added to a half, so the answer must be more than a half. It is <span class=\"llg-fr\"><span>5</span><span>6</span></span>."
+    "x": "You added to a half, so the answer must be more than a half. It is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>5</span><span>6</span></span>.</span>"
    },
    {
     "c": "Adding and subtracting",
     "l": 3,
-    "q": "<span class=\"llg-fr\"><span>1</span><span>5</span></span> + □ = <span class=\"llg-fr\"><span>8</span><span>15</span></span>. What fraction is in the box?",
+    "q": "<span class=\"llg-fr\"><span>1</span><span>5</span></span> + □ = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>8</span><span>15</span></span>.</span> What fraction is in the box?",
     "a": "<span class=\"llg-fr\"><span>1</span><span>3</span></span>",
-    "x": "<span class=\"llg-fr\"><span>8</span><span>15</span></span> − <span class=\"llg-fr\"><span>3</span><span>15</span></span> = <span class=\"llg-fr\"><span>5</span><span>15</span></span> = <span class=\"llg-fr\"><span>1</span><span>3</span></span>."
+    "x": "<span class=\"llg-fr\"><span>8</span><span>15</span></span> − <span class=\"llg-fr\"><span>3</span><span>15</span></span> = <span class=\"llg-fr\"><span>5</span><span>15</span></span> = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>3</span></span>.</span>"
    },
    {
     "c": "Multiplying",
     "l": 1,
-    "q": "Fatima says, \"Multiplying always makes a number bigger.\" Which one shows that this is false?",
+    "q": "Fatima says, “Multiplying always makes a number bigger.” Which one shows that this is false?",
     "a": "10 × <span class=\"llg-fr\"><span>1</span><span>2</span></span>",
     "x": "Multiplying by a fraction less than 1 makes a positive number smaller: 5."
    },
@@ -3584,7 +3584,7 @@
    {
     "c": "Multiplying",
     "l": 3,
-    "q": "Fatima says, \"Multiplying always makes a number bigger.\" Which one shows that this is false?",
+    "q": "Fatima says, “Multiplying always makes a number bigger.” Which one shows that this is false?",
     "a": "10 × <span class=\"llg-fr\"><span>1</span><span>2</span></span>",
     "x": "Multiplying by a fraction less than 1 makes a positive number smaller: 5."
    },
@@ -3600,7 +3600,7 @@
     "l": 2,
     "q": "What is the reciprocal of 5?",
     "a": "<span class=\"llg-fr\"><span>1</span><span>5</span></span>",
-    "x": "5 = <span class=\"llg-fr\"><span>5</span><span>1</span></span>, and upside down it is <span class=\"llg-fr\"><span>1</span><span>5</span></span>. They multiply to 1."
+    "x": "5 = <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>5</span><span>1</span></span>,</span> and upside down it is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>5</span></span>.</span> They multiply to 1."
    },
    {
     "c": "Dividing",
@@ -3701,7 +3701,7 @@
    {
     "c": "Percentage of an amount",
     "l": 1,
-    "q": "What does \"per cent\" mean?",
+    "q": "What does “per cent” mean?",
     "a": "Out of every 100",
     "x": "35% means 35 out of every 100."
    },
@@ -3715,16 +3715,16 @@
    {
     "c": "Percentage of an amount",
     "l": 3,
-    "q": "20% of a number is 20. What is the number?",
-    "a": "100",
-    "x": "100% is 5 lots of 20%: 20 × 5 = 100."
+    "q": "20% of a number is 24. What is the number?",
+    "a": "120",
+    "x": "100% is 5 lots of 20%: 24 × 5 = 120."
    },
    {
     "c": "Converting",
     "l": 1,
     "q": "Which one is NOT equal to a half?",
     "a": "5%",
-    "x": "5% is <span class=\"llg-fr\"><span>5</span><span>100</span></span>, which is only <span class=\"llg-fr\"><span>1</span><span>20</span></span>."
+    "x": "5% is <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>5</span><span>100</span></span>,</span> which is only <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>20</span></span>.</span>"
    },
    {
     "c": "Converting",
@@ -3736,7 +3736,7 @@
    {
     "c": "Converting",
     "l": 3,
-    "q": "Which one is closest to <span class=\"llg-fr\"><span>1</span><span>3</span></span>?",
+    "q": "Which one is closest to <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>1</span><span>3</span></span>?</span>",
     "a": "33%",
     "x": "100 ÷ 3 = 33.333…, so <span class=\"llg-fr\"><span>1</span><span>3</span></span> is a little more than 33%."
    },
@@ -3827,7 +3827,7 @@
    },
    {
     "t": "part",
-    "d": "One of the equal pieces that a ratio counts. In 2 : 3 there are five."
+    "d": "One of the equal pieces that a ratio counts. In 2 : 3 there are five."
    },
    {
     "t": "share",
@@ -3835,15 +3835,15 @@
    },
    {
     "t": "simplest form",
-    "d": "It cannot be divided down any more, like 2 : 3."
+    "d": "It cannot be divided down any more, like 2 : 3."
    },
    {
     "t": "equivalent",
-    "d": "Different numbers, but the same value: 2 : 3 and 4 : 6."
+    "d": "Different numbers, but the same value: 2 : 3 and 4 : 6."
    },
    {
     "t": "scale",
-    "d": "It tells you what 1 cm on a map stands for."
+    "d": "It tells you what 1 cm on a map stands for."
    },
    {
     "t": "map",
@@ -3867,35 +3867,35 @@
    },
    {
     "t": "unit price",
-    "d": "The cost of one item, or of 1 kg."
+    "d": "The cost of one item, or of 1 kg."
    }
   ],
   "qs": [
    {
     "c": "Writing and simplifying",
     "l": 1,
-    "q": "Simplify 18 : 42.",
-    "a": "3 : 7",
-    "x": "Divide both sides by 6: 3 : 7."
+    "q": "Simplify 18 : 42.",
+    "a": "3 : 7",
+    "x": "Divide both sides by 6: 3 : 7."
    },
    {
     "c": "Writing and simplifying",
     "l": 2,
-    "q": "Sofia simplifies 6 : 9 by taking 3 off both sides and gets 3 : 6. What is wrong?",
+    "q": "Sofia simplifies 6 : 9 by taking 3 off both sides and gets 3 : 6. What is wrong?",
     "a": "You must divide, not subtract",
-    "x": "Divide both sides by 3: 6 : 9 = 2 : 3."
+    "x": "Divide both sides by 3: 6 : 9 = 2 : 3."
    },
    {
     "c": "Writing and simplifying",
     "l": 3,
-    "q": "Which ratio is NOT equal to the others: 4 : 6, 10 : 15, 14 : 21 or 16 : 20?",
-    "a": "16 : 20",
-    "x": "16 : 20 = 4 : 5. The others are all 2 : 3."
+    "q": "Which ratio is NOT equal to the others: 4 : 6, 10 : 15, 14 : 21 or 16 : 20?",
+    "a": "16 : 20",
+    "x": "16 : 20 = 4 : 5. The others are all 2 : 3."
    },
    {
     "c": "Sharing in a ratio",
     "l": 1,
-    "q": "You share 20 sweets in the ratio 1 : 4. What do you do first?",
+    "q": "You share 20 sweets in the ratio 1 : 4. What do you do first?",
     "a": "Add 1 and 4 to find the parts",
     "x": "1 + 4 = 5 parts, so one part is 20 ÷ 5 = 4 sweets."
    },
@@ -3909,28 +3909,28 @@
    {
     "c": "Sharing in a ratio",
     "l": 3,
-    "q": "Sofia and Omar share dumplings in the ratio 9 : 7. Sofia gets 6 more. How many does Omar get?",
+    "q": "Sofia and Omar share dumplings in the ratio 9 : 7. Sofia gets 6 more. How many does Omar get?",
     "a": "21",
     "x": "6 is 2 parts, so one part is 3. The answer is 21."
    },
    {
     "c": "Finding a missing part",
     "l": 1,
-    "q": "9 : □ = 1 : 7. What number is in the box?",
+    "q": "9 : □ = 1 : 7. What number is in the box?",
     "a": "63",
     "x": "Both sides are multiplied by 9: 7 × 9 = 63."
    },
    {
     "c": "Finding a missing part",
     "l": 2,
-    "q": "A bag has red and green counters in the ratio 4 : 7. There are 16 red ones. How many counters are in the bag?",
+    "q": "A bag has red and green counters in the ratio 4 : 7. There are 16 red ones. How many counters are in the bag?",
     "a": "44",
     "x": "One part is 16 ÷ 4 = 4. There are 11 parts: 44."
    },
    {
     "c": "Finding a missing part",
     "l": 3,
-    "q": "The ratio of novels to comics is 7 : 2. There are 25 more novels than comics. How many novels are there?",
+    "q": "The ratio of novels to comics is 7 : 2. There are 25 more novels than comics. How many novels are there?",
     "a": "35",
     "x": "25 is 5 parts, so one part is 5 and 7 parts are 35."
    },
@@ -3951,29 +3951,29 @@
    {
     "c": "Recipes and maps",
     "l": 3,
-    "q": "A model car has the scale 1 : 20. How many times bigger is the area of the real door?",
+    "q": "A model car has the scale 1 : 20. How many times bigger is the area of the real door?",
     "a": "400 times",
     "x": "Length and height are both 20 times bigger, and 20 × 20 = 400."
    },
    {
     "c": "Rates and best value",
     "l": 1,
-    "q": "What does \"60 km per hour\" mean?",
-    "a": "60 km in every 1 hour",
-    "x": "\"Per\" means \"for each\"."
+    "q": "What does “60 km per hour” mean?",
+    "a": "60 km in every 1 hour",
+    "x": "“Per” means “for each”."
    },
    {
     "c": "Rates and best value",
     "l": 2,
-    "q": "What does \"60 km per hour\" mean?",
-    "a": "60 km in every 1 hour",
-    "x": "\"Per\" means \"for each\"."
+    "q": "What does “60 km per hour” mean?",
+    "a": "60 km in every 1 hour",
+    "x": "“Per” means “for each”."
    },
    {
     "c": "Rates and best value",
     "l": 3,
-    "q": "Tomatoes: 8 kg for €4.80, 6 kg for €4.80, 2 kg for €1 or 4 kg for €2.80. Which is the best value?",
-    "a": "2 kg for €1",
+    "q": "Tomatoes: 8 kg for €4.80, 6 kg for €4.80, 2 kg for €1 or 4 kg for €2.80. Which is the best value?",
+    "a": "2 kg for €1",
     "x": "Divide each price by the number you get: the best is €0.50 for 1."
    }
   ]
@@ -4089,14 +4089,14 @@
    {
     "c": "Substituting",
     "l": 1,
-    "q": "Zara says 5<em class=\"llg-v\">x</em> is 52 when <em class=\"llg-v\">x</em> = 2. What did Zara forget?",
+    "q": "Zara says 5<em class=\"llg-v\">x</em> is 52 when <em class=\"llg-v\">x</em>&nbsp;=&nbsp;2. What did Zara forget?",
     "a": "5<em class=\"llg-v\">x</em> means 5 times <em class=\"llg-v\">x</em>",
     "x": "There is a hidden × sign: 5 × 2 = 10."
    },
    {
     "c": "Substituting",
     "l": 2,
-    "q": "Zara says 5<em class=\"llg-v\">x</em> is 52 when <em class=\"llg-v\">x</em> = 2. What did Zara forget?",
+    "q": "Zara says 5<em class=\"llg-v\">x</em> is 52 when <em class=\"llg-v\">x</em>&nbsp;=&nbsp;2. What did Zara forget?",
     "a": "5<em class=\"llg-v\">x</em> means 5 times <em class=\"llg-v\">x</em>",
     "x": "There is a hidden × sign: 5 × 2 = 10."
    },
@@ -4124,21 +4124,21 @@
    {
     "c": "Powers",
     "l": 3,
-    "q": "Ravi writes (3<em class=\"llg-v\">x</em><sup>2</sup>)<sup>2</sup> = 3<em class=\"llg-v\">x</em><sup>4</sup>. What went wrong?",
+    "q": "Ravi writes (3<em class=\"llg-v\">x</em><sup>2</sup>)<sup>2</sup>&nbsp;=&nbsp;3<em class=\"llg-v\">x</em><sup>4</sup>. What went wrong?",
     "a": "The 3 was not squared",
     "x": "Everything in the brackets is squared: 9<em class=\"llg-v\">x</em><sup>4</sup>."
    },
    {
     "c": "Formulas",
     "l": 1,
-    "q": "Noor uses the formula <em class=\"llg-v\">c</em> = <em class=\"llg-v\">t</em>&nbsp;−&nbsp;3. What is <em class=\"llg-v\">c</em> when <em class=\"llg-v\">t</em> = 10?",
+    "q": "Noor uses the formula <em class=\"llg-v\">c</em>&nbsp;=&nbsp;<em class=\"llg-v\">t</em>&nbsp;−&nbsp;3. What is <em class=\"llg-v\">c</em> when <em class=\"llg-v\">t</em>&nbsp;=&nbsp;10?",
     "a": "7",
     "x": "10 − 3 = 7."
    },
    {
     "c": "Formulas",
     "l": 2,
-    "q": "The cost is <em class=\"llg-v\">C</em> = 8<em class=\"llg-v\">n</em>&nbsp;+&nbsp;5. What does the 5 tell us?",
+    "q": "The cost is <em class=\"llg-v\">C</em>&nbsp;=&nbsp;8<em class=\"llg-v\">n</em>&nbsp;+&nbsp;5. What does the 5 tell us?",
     "a": "You pay $5 once, for any <em class=\"llg-v\">n</em>",
     "x": "The 5 has no letter, so it does not change."
    },
@@ -4146,7 +4146,7 @@
     "c": "Formulas",
     "l": 3,
     "q": "Which formula has <em class=\"llg-v\">t</em> as its subject?",
-    "a": "<em class=\"llg-v\">t</em> = <span class=\"llg-fr\"><span><em class=\"llg-v\">d</em></span><span><em class=\"llg-v\">s</em></span></span>",
+    "a": "<em class=\"llg-v\">t</em>&nbsp;=&nbsp;<span class=\"llg-fr\"><span><em class=\"llg-v\">d</em></span><span><em class=\"llg-v\">s</em></span></span>",
     "x": "The subject is alone on one side and nowhere else."
    }
   ]
@@ -4249,7 +4249,7 @@
     "c": "Expanding two brackets",
     "l": 2,
     "q": "Omar says (<em class=\"llg-v\">x</em>&nbsp;+&nbsp;3)<sup>2</sup> = <em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;9. Which value of <em class=\"llg-v\">x</em> shows this is false?",
-    "a": "<em class=\"llg-v\">x</em> = 1",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;=&nbsp;1",
     "x": "With 1, the left side is 16 and the right side is 10."
    },
    {
@@ -4393,86 +4393,86 @@
    {
     "c": "One step",
     "l": 1,
-    "q": "Which equation is the same as 12 = <em class=\"llg-v\">x</em>&nbsp;+&nbsp;5?",
-    "a": "<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5 = 12",
+    "q": "Which equation is the same as 12&nbsp;=&nbsp;<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5?",
+    "a": "<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5&nbsp;=&nbsp;12",
     "x": "We can swap the two whole sides. They are still equal."
    },
    {
     "c": "One step",
     "l": 2,
     "q": "Which equation has no whole number solution?",
-    "a": "4<em class=\"llg-v\">x</em> = 10",
+    "a": "4<em class=\"llg-v\">x</em>&nbsp;=&nbsp;10",
     "x": "10 ÷ 4 = 2.5, which is not a whole number."
    },
    {
     "c": "One step",
     "l": 3,
-    "q": "Yuki solves <span class=\"llg-fr\"><span><em class=\"llg-v\">x</em></span><span>3</span></span> = 12 and gets 4. What went wrong?",
+    "q": "Yuki solves <span class=\"llg-fr\"><span><em class=\"llg-v\">x</em></span><span>3</span></span>&nbsp;=&nbsp;12 and gets 4. What went wrong?",
     "a": "12 was divided by 3, not multiplied",
-    "x": "To undo ÷ 3, multiply both sides by 3: <em class=\"llg-v\">x</em> = 36."
+    "x": "To undo ÷ 3, multiply both sides by 3: <em class=\"llg-v\">x</em>&nbsp;=&nbsp;36."
    },
    {
     "c": "Two steps",
     "l": 1,
-    "q": "9<em class=\"llg-v\">n</em>&nbsp;+&nbsp;9 = 99. What do we do to both sides to get 9<em class=\"llg-v\">n</em> alone?",
+    "q": "9<em class=\"llg-v\">n</em>&nbsp;+&nbsp;9&nbsp;=&nbsp;99. What do we do to both sides to get 9<em class=\"llg-v\">n</em> alone?",
     "a": "Subtract 9",
-    "x": "Subtract 9, and 9<em class=\"llg-v\">n</em> = 90 is left."
+    "x": "Subtract 9, and 9<em class=\"llg-v\">n</em>&nbsp;=&nbsp;90 is left."
    },
    {
     "c": "Two steps",
     "l": 2,
-    "q": "Which equation has the same solution as 3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;4 = 19?",
-    "a": "6<em class=\"llg-v\">x</em>&nbsp;+&nbsp;8 = 38",
-    "x": "Every term was doubled, so the two sides stay equal: <em class=\"llg-v\">x</em> = 5."
+    "q": "Which equation has the same solution as 3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;4&nbsp;=&nbsp;19?",
+    "a": "6<em class=\"llg-v\">x</em>&nbsp;+&nbsp;8&nbsp;=&nbsp;38",
+    "x": "Every term was doubled, so the two sides stay equal: <em class=\"llg-v\">x</em>&nbsp;=&nbsp;5."
    },
    {
     "c": "Two steps",
     "l": 3,
-    "q": "Which value makes this true? <span class=\"llg-fr\"><span>2<em class=\"llg-v\">p</em></span><span>3</span></span>&nbsp;+&nbsp;2 = 4",
-    "a": "<em class=\"llg-v\">p</em> = 3",
+    "q": "Which value makes this true? <span class=\"llg-fr\"><span>2<em class=\"llg-v\">p</em></span><span>3</span></span>&nbsp;+&nbsp;2&nbsp;=&nbsp;4",
+    "a": "<em class=\"llg-v\">p</em>&nbsp;=&nbsp;3",
     "x": "First subtract 2. Then × 3 and ÷ 2."
    },
    {
     "c": "Letters on both sides",
     "l": 1,
-    "q": "Two bags weigh the same. One has 9 equal boxes and 4 kg. The other has 4 boxes and 29 kg. How heavy is one box?",
-    "a": "5 kg",
-    "x": "Take 4 boxes and 4 kg off each: 5 boxes are 25 kg."
+    "q": "Two bags weigh the same. One has 9 equal boxes and 4 kg. The other has 4 boxes and 29 kg. How heavy is one box?",
+    "a": "5 kg",
+    "x": "Take 4 boxes and 4 kg off each: 5 boxes are 25 kg."
    },
    {
     "c": "Letters on both sides",
     "l": 2,
-    "q": "Which first step is best for 3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5 = 7<em class=\"llg-v\">x</em>&nbsp;−&nbsp;3?",
+    "q": "Which first step is best for 3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5&nbsp;=&nbsp;7<em class=\"llg-v\">x</em>&nbsp;−&nbsp;3?",
     "a": "Subtract 3<em class=\"llg-v\">x</em> from both sides",
-    "x": "It leaves <em class=\"llg-v\">x</em> on one side only: 5 = 4<em class=\"llg-v\">x</em>&nbsp;−&nbsp;3."
+    "x": "It leaves <em class=\"llg-v\">x</em> on one side only: 5&nbsp;=&nbsp;4<em class=\"llg-v\">x</em>&nbsp;−&nbsp;3."
    },
    {
     "c": "Letters on both sides",
     "l": 3,
-    "q": "Solve −<em class=\"llg-v\">k</em>&nbsp;+&nbsp;2 = <em class=\"llg-v\">k</em>&nbsp;−&nbsp;10.",
-    "a": "<em class=\"llg-v\">k</em> = 6",
-    "x": "Collect the letters on one side: −2<em class=\"llg-v\">k</em> = −12."
+    "q": "Solve −<em class=\"llg-v\">k</em>&nbsp;+&nbsp;2&nbsp;=&nbsp;<em class=\"llg-v\">k</em>&nbsp;−&nbsp;10.",
+    "a": "<em class=\"llg-v\">k</em>&nbsp;=&nbsp;6",
+    "x": "Collect the letters on one side: −2<em class=\"llg-v\">k</em>&nbsp;=&nbsp;−12."
    },
    {
     "c": "Brackets and fractions",
     "l": 1,
-    "q": "Solve 2(<em class=\"llg-v\">p</em>&nbsp;+&nbsp;5) = 26.",
-    "a": "<em class=\"llg-v\">p</em> = 8",
+    "q": "Solve 2(<em class=\"llg-v\">p</em>&nbsp;+&nbsp;5)&nbsp;=&nbsp;26.",
+    "a": "<em class=\"llg-v\">p</em>&nbsp;=&nbsp;8",
     "x": "26 ÷ 2 = 13, then subtract 5."
    },
    {
     "c": "Brackets and fractions",
     "l": 2,
-    "q": "Which two first steps both work for 5(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;2) = 30?",
+    "q": "Which two first steps both work for 5(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;2)&nbsp;=&nbsp;30?",
     "a": "Expand, or divide by 5",
-    "x": "You get 5<em class=\"llg-v\">x</em>&nbsp;−&nbsp;10 = 30 or <em class=\"llg-v\">x</em>&nbsp;−&nbsp;2 = 6. Both give <em class=\"llg-v\">x</em> = 8."
+    "x": "You get 5<em class=\"llg-v\">x</em>&nbsp;−&nbsp;10&nbsp;=&nbsp;30 or <em class=\"llg-v\">x</em>&nbsp;−&nbsp;2&nbsp;=&nbsp;6. Both give <em class=\"llg-v\">x</em>&nbsp;=&nbsp;8."
    },
    {
     "c": "Brackets and fractions",
     "l": 3,
-    "q": "Which two first steps both work for 5(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;2) = 30?",
+    "q": "Which two first steps both work for 5(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;2)&nbsp;=&nbsp;30?",
     "a": "Expand, or divide by 5",
-    "x": "You get 5<em class=\"llg-v\">x</em>&nbsp;−&nbsp;10 = 30 or <em class=\"llg-v\">x</em>&nbsp;−&nbsp;2 = 6. Both give <em class=\"llg-v\">x</em> = 8."
+    "x": "You get 5<em class=\"llg-v\">x</em>&nbsp;−&nbsp;10&nbsp;=&nbsp;30 or <em class=\"llg-v\">x</em>&nbsp;−&nbsp;2&nbsp;=&nbsp;6. Both give <em class=\"llg-v\">x</em>&nbsp;=&nbsp;8."
    },
    {
     "c": "Word problems",
@@ -4484,16 +4484,16 @@
    {
     "c": "Word problems",
     "l": 2,
-    "q": "Which story fits 3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;2 = 14?",
+    "q": "Which story fits 3<em class=\"llg-v\">x</em>&nbsp;+&nbsp;2&nbsp;=&nbsp;14?",
     "a": "3 pens and a $2 bag cost $14",
     "x": "3 pens cost 3<em class=\"llg-v\">x</em>, and the bag adds 2."
    },
    {
     "c": "Word problems",
     "l": 3,
-    "q": "A square has sides of 3<em class=\"llg-v\">x</em>&nbsp;−&nbsp;1 cm. Its perimeter is 68 cm. What is <em class=\"llg-v\">x</em>?",
+    "q": "A square has sides of 3<em class=\"llg-v\">x</em>&nbsp;−&nbsp;1 cm. Its perimeter is 68 cm. What is <em class=\"llg-v\">x</em>?",
     "a": "6",
-    "x": "Each side is 68 ÷ 4 = 17, so 3<em class=\"llg-v\">x</em>&nbsp;−&nbsp;1 = 17."
+    "x": "Each side is 68 ÷ 4 = 17, so 3<em class=\"llg-v\">x</em>&nbsp;−&nbsp;1&nbsp;=&nbsp;17."
    }
   ]
  },
@@ -4617,7 +4617,7 @@
     "l": 2,
     "q": "Why is the <em class=\"llg-v\">n</em>th term better than “add 3” for the 200th term?",
     "a": "It gives the term in one step",
-    "x": "Put <em class=\"llg-v\">n</em> = 200 in the rule. No need to list 199 terms."
+    "x": "Put <em class=\"llg-v\">n</em>&nbsp;=&nbsp;200 in the rule. No need to list 199 terms."
    },
    {
     "c": "The nth term",
@@ -4753,7 +4753,7 @@
    {
     "c": "Coordinates",
     "l": 3,
-    "q": "Which point is on the line <em class=\"llg-v\">y</em> = 4<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5?",
+    "q": "Which point is on the line <em class=\"llg-v\">y</em>&nbsp;=&nbsp;4<em class=\"llg-v\">x</em>&nbsp;+&nbsp;5?",
     "a": "(−4,&nbsp;−11)",
     "x": "4 × −4 + 5 = −11."
    },
@@ -4761,7 +4761,7 @@
     "c": "Gradient",
     "l": 1,
     "q": "Four roofs are drawn as lines on one grid. Which line is the steepest?",
-    "a": "<em class=\"llg-v\">y</em> = 6<em class=\"llg-v\">x</em>&nbsp;+&nbsp;8",
+    "a": "<em class=\"llg-v\">y</em>&nbsp;=&nbsp;6<em class=\"llg-v\">x</em>&nbsp;+&nbsp;8",
     "x": "The number in front of <em class=\"llg-v\">x</em> is the gradient. 6 is the biggest."
    },
    {
@@ -4776,13 +4776,13 @@
     "l": 3,
     "q": "What is the gradient of a line that goes up 1 for every 1 across, on equal axes?",
     "a": "1",
-    "x": "1 ÷ 1 = 1. It makes an angle of 45° with the <em class=\"llg-v\">x</em>-axis."
+    "x": "1 ÷ 1 = 1. It makes an angle of 45° with the <span style=\"white-space:nowrap\"><em class=\"llg-v\">x</em>-axis</span>."
    },
    {
     "c": "Intercepts",
     "l": 1,
     "q": "Which line goes through (0,&nbsp;0)?",
-    "a": "<em class=\"llg-v\">y</em> = 4<em class=\"llg-v\">x</em>",
+    "a": "<em class=\"llg-v\">y</em>&nbsp;=&nbsp;4<em class=\"llg-v\">x</em>",
     "x": "With no number at the end, <em class=\"llg-v\">y</em> is 0 when <em class=\"llg-v\">x</em> is 0."
    },
    {
@@ -4802,21 +4802,21 @@
    {
     "c": "Equation: y = mx + c",
     "l": 1,
-    "q": "What is the gradient of <em class=\"llg-v\">y</em> = 4<em class=\"llg-v\">x</em>&nbsp;+&nbsp;3?",
+    "q": "What is the gradient of <em class=\"llg-v\">y</em>&nbsp;=&nbsp;4<em class=\"llg-v\">x</em>&nbsp;+&nbsp;3?",
     "a": "4",
     "x": "The gradient is the number in front of <em class=\"llg-v\">x</em>."
    },
    {
     "c": "Equation: y = mx + c",
     "l": 2,
-    "q": "In <em class=\"llg-v\">y</em> = <em class=\"llg-v\">m</em><em class=\"llg-v\">x</em>&nbsp;+&nbsp;<em class=\"llg-v\">c</em>, what does <em class=\"llg-v\">c</em> tell you?",
-    "a": "Where it crosses the <em class=\"llg-v\">y</em>-axis",
-    "x": "When <em class=\"llg-v\">x</em> = 0, <em class=\"llg-v\">y</em> = <em class=\"llg-v\">c</em>."
+    "q": "In <em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">m</em><em class=\"llg-v\">x</em>&nbsp;+&nbsp;<em class=\"llg-v\">c</em>, what does <em class=\"llg-v\">c</em> tell you?",
+    "a": "Where it crosses the <span style=\"white-space:nowrap\"><em class=\"llg-v\">y</em>-axis</span>",
+    "x": "When <em class=\"llg-v\">x</em>&nbsp;=&nbsp;0, <em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">c</em>."
    },
    {
     "c": "Equation: y = mx + c",
     "l": 3,
-    "q": "What does the line <em class=\"llg-v\">y</em> = 3 look like?",
+    "q": "What does the line <em class=\"llg-v\">y</em>&nbsp;=&nbsp;3 look like?",
     "a": "Horizontal, at height 3",
     "x": "<em class=\"llg-v\">y</em> is 3 for every <em class=\"llg-v\">x</em>, so the line is flat."
    },
@@ -4926,9 +4926,9 @@
    {
     "c": "Rectangles and L shapes",
     "l": 3,
-    "q": "How many cm² are there in 1 m²?",
+    "q": "How many cm² are there in 1 m²?",
     "a": "10 000",
-    "x": "1 m² is 100 rows of 100 square centimetres."
+    "x": "1 m² is 100 rows of 100 square centimetres."
    },
    {
     "c": "Triangles",
@@ -4982,14 +4982,14 @@
    {
     "c": "Circles",
     "l": 2,
-    "q": "Which is greater for a circle with a radius of 1 cm: the number for its area or for its circumference?",
+    "q": "Which is greater for a circle with a radius of 1 cm: the number for its area or for its circumference?",
     "a": "The circumference",
     "x": "Circumference is 2π and area is π."
    },
    {
     "c": "Circles",
     "l": 3,
-    "q": "One pizza has a diameter of 40 cm. Two others have diameters of 20 cm. Which is more pizza?",
+    "q": "One pizza has a diameter of 40 cm. Two others have diameters of 20 cm. Which is more pizza?",
     "a": "The one large pizza",
     "x": "Large: π × 20² = 400π. Two small: 2 × π × 10² = 200π."
    },
@@ -5010,8 +5010,8 @@
    {
     "c": "Perimeter against area",
     "l": 3,
-    "q": "A rectangle has sides of whole centimetres and an area of 12 cm². What is its greatest possible perimeter?",
-    "a": "26 cm",
+    "q": "A rectangle has sides of whole centimetres and an area of 12 cm². What is its greatest possible perimeter?",
+    "a": "26 cm",
     "x": "The long thin one, 12 by 1, has the most edge: 2 × 13 = 26."
    }
   ]
@@ -5279,23 +5279,23 @@
    {
     "c": "A shorter side",
     "l": 1,
-    "q": "The longest side is √20 cm and one side is 2 cm. How long is the third side?",
-    "a": "4 cm",
-    "x": "(√20)² = 20, and 20 − 4 = 16, so the side is 4 cm."
+    "q": "The longest side is √20 cm and one side is 2 cm. How long is the third side?",
+    "a": "4 cm",
+    "x": "(√20)² = 20, and 20 − 4 = 16, so the side is 4 cm."
    },
    {
     "c": "A shorter side",
     "l": 2,
-    "q": "The longest side is √20 cm and one side is 2 cm. How long is the third side?",
-    "a": "4 cm",
-    "x": "(√20)² = 20, and 20 − 4 = 16, so the side is 4 cm."
+    "q": "The longest side is √20 cm and one side is 2 cm. How long is the third side?",
+    "a": "4 cm",
+    "x": "(√20)² = 20, and 20 − 4 = 16, so the side is 4 cm."
    },
    {
     "c": "A shorter side",
     "l": 3,
-    "q": "The longest side is √20 cm and one side is 2 cm. How long is the third side?",
-    "a": "4 cm",
-    "x": "(√20)² = 20, and 20 − 4 = 16, so the side is 4 cm."
+    "q": "The longest side is √20 cm and one side is 2 cm. How long is the third side?",
+    "a": "4 cm",
+    "x": "(√20)² = 20, and 20 − 4 = 16, so the side is 4 cm."
    },
    {
     "c": "Triples and right angles",
@@ -5356,7 +5356,7 @@
    {
     "c": "Coordinates, isosceles",
     "l": 3,
-    "q": "Points A(0, 0), B(4, 3) and C(5, 0) make a triangle. Which two sides are equal?",
+    "q": "Points A(0, 0), B(4, 3) and C(5, 0) make a triangle. Which two sides are equal?",
     "a": "AB and AC",
     "x": "AB = √(4² + 3²) = 5 and AC = 5."
    }
@@ -5445,7 +5445,7 @@
    {
     "c": "Translation",
     "l": 3,
-    "q": "A shape is translated by <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;padding:0 .3em;border:solid currentColor;border-width:0 .09em;border-radius:.55em\"><span style=\"position:absolute;opacity:0\">(</span><span>−5</span><span style=\"position:absolute;opacity:0\">, </span><span>−3</span><span style=\"position:absolute;opacity:0\">)</span></span> and then by <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;padding:0 .3em;border:solid currentColor;border-width:0 .09em;border-radius:.55em\"><span style=\"position:absolute;opacity:0\">(</span><span>4</span><span style=\"position:absolute;opacity:0\">, </span><span>−3</span><span style=\"position:absolute;opacity:0\">)</span></span>. Which single vector does the same?",
+    "q": "A shape is translated by <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;padding:0 .3em;border:solid currentColor;border-width:0 .09em;border-radius:.55em\"><span style=\"position:absolute;opacity:0\">(</span><span>−5</span><span style=\"position:absolute;opacity:0\">, </span><span>−3</span><span style=\"position:absolute;opacity:0\">)</span></span> and then by <span style=\"white-space:nowrap\"><span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;padding:0 .3em;border:solid currentColor;border-width:0 .09em;border-radius:.55em\"><span style=\"position:absolute;opacity:0\">(</span><span>4</span><span style=\"position:absolute;opacity:0\">, </span><span>−3</span><span style=\"position:absolute;opacity:0\">)</span></span>.</span> Which single vector does the same?",
     "a": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;padding:0 .3em;border:solid currentColor;border-width:0 .09em;border-radius:.55em\"><span style=\"position:absolute;opacity:0\">(</span><span>−1</span><span style=\"position:absolute;opacity:0\">, </span><span>−6</span><span style=\"position:absolute;opacity:0\">)</span></span>",
     "x": "Across: −5 + 4 = −1. Up: −3 − 3 = −6."
    },
@@ -5453,15 +5453,15 @@
     "c": "Reflection",
     "l": 1,
     "q": "Which line is the mirror line <i class=\"llg-v\">x</i> = 3?",
-    "a": "The vertical line through 3 on the <i class=\"llg-v\">x</i>-axis",
-    "x": "All its points have <i class=\"llg-v\">x</i> = 3, such as (3, 0), (3, 1) and (3, 2)."
+    "a": "The vertical line through 3 on the <span style=\"white-space:nowrap\"><i class=\"llg-v\">x</i>-axis</span>",
+    "x": "All its points have <i class=\"llg-v\">x</i> = 3, such as (3, 0), (3, 1) and (3, 2)."
    },
    {
     "c": "Reflection",
     "l": 2,
     "q": "Which line is the mirror line <i class=\"llg-v\">x</i> = 3?",
-    "a": "The vertical line through 3 on the <i class=\"llg-v\">x</i>-axis",
-    "x": "All its points have <i class=\"llg-v\">x</i> = 3, such as (3, 0), (3, 1) and (3, 2)."
+    "a": "The vertical line through 3 on the <span style=\"white-space:nowrap\"><i class=\"llg-v\">x</i>-axis</span>",
+    "x": "All its points have <i class=\"llg-v\">x</i> = 3, such as (3, 0), (3, 1) and (3, 2)."
    },
    {
     "c": "Reflection",
@@ -5501,14 +5501,14 @@
    {
     "c": "Enlargement",
     "l": 2,
-    "q": "A poster has an area of 10 cm². It is enlarged by scale factor 4. What is its new area?",
-    "a": "160 cm²",
+    "q": "A poster has an area of 10 cm². It is enlarged by scale factor 4. What is its new area?",
+    "a": "160 cm²",
     "x": "The area grows 4 × 4 = 16 times: 10 × 16 = 160."
    },
    {
     "c": "Enlargement",
     "l": 3,
-    "q": "Kai adds 3 cm to each side of a 2 cm by 6 cm rectangle. Is it an enlargement?",
+    "q": "Kai adds 3 cm to each side of a 2 cm by 6 cm rectangle. Is it an enlargement?",
     "a": "No, the shape changes",
     "x": "5 ÷ 2 = 2.5 but 9 ÷ 6 = 1.5, so the sides did not grow by one factor."
    },
@@ -5702,7 +5702,7 @@
    {
     "c": "Choosing an average",
     "l": 3,
-    "q": "Route A has a mean walk of 13 min and a range of 19 min. Route B has 14 and 2. Which is true?",
+    "q": "Route A has a mean walk of 13 min and a range of 19 min. Route B has 14 and 2. Which is true?",
     "a": "Route B is slower but more regular",
     "x": "The mean tells you about the usual time. The range tells you about the spread."
    }
@@ -5807,7 +5807,7 @@
     "l": 2,
     "q": "Cards are numbered 1 to 10. You take one without looking. What is the probability of a square number?",
     "a": "<span class=\"llg-fr\"><span>3</span><span>10</span></span>",
-    "x": "1, 4, 9 fit: <span class=\"llg-fr\"><span>3</span><span>10</span></span>."
+    "x": "1, 4, 9 fit: <span style=\"white-space:nowrap\"><span class=\"llg-fr\"><span>3</span><span>10</span></span>.</span>"
    },
    {
     "c": "Simple probability",
@@ -5978,7 +5978,7 @@
    {
     "c": "Solving",
     "l": 2,
-    "q": "Hana solves (<em class=\"llg-v\">x</em>&nbsp;−&nbsp;2)(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;5) = 4 with <em class=\"llg-v\">x</em>&nbsp;−&nbsp;2 = 4 or <em class=\"llg-v\">x</em>&nbsp;−&nbsp;5 = 4. What went wrong?",
+    "q": "Hana solves (<em class=\"llg-v\">x</em>&nbsp;−&nbsp;2)(<em class=\"llg-v\">x</em>&nbsp;−&nbsp;5) = 4 with <em class=\"llg-v\">x</em>&nbsp;−&nbsp;2&nbsp;=&nbsp;4 or <em class=\"llg-v\">x</em>&nbsp;−&nbsp;5&nbsp;=&nbsp;4. What went wrong?",
     "a": "The right side must be 0 first",
     "x": "Only 0 forces one factor to be 0. Expand, then make one side 0."
    },
@@ -5986,20 +5986,20 @@
     "c": "Solving",
     "l": 3,
     "q": "Which equation has no real solutions?",
-    "a": "<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;9 = 0",
-    "x": "<em class=\"llg-v\">x</em><sup>2</sup> = −9 is impossible: a real square is never negative."
+    "a": "<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;+&nbsp;9&nbsp;=&nbsp;0",
+    "x": "<em class=\"llg-v\">x</em><sup>2</sup>&nbsp;=&nbsp;−9 is impossible: a real square is never negative."
    },
    {
     "c": "The graph",
     "l": 1,
-    "q": "How is <em class=\"llg-v\">y</em> = 3<em class=\"llg-v\">x</em><sup>2</sup> different from <em class=\"llg-v\">y</em> = <em class=\"llg-v\">x</em><sup>2</sup>?",
+    "q": "How is <em class=\"llg-v\">y</em>&nbsp;=&nbsp;3<em class=\"llg-v\">x</em><sup>2</sup> different from <em class=\"llg-v\">y</em>&nbsp;=&nbsp;<em class=\"llg-v\">x</em><sup>2</sup>?",
     "a": "It is narrower",
     "x": "Each height is 3 times as big, so the curve is steeper."
    },
    {
     "c": "The graph",
     "l": 2,
-    "q": "A parabola opens up and its lowest point is (2,&nbsp;3). How many times does it cross the <em class=\"llg-v\">x</em>-axis?",
+    "q": "A parabola opens up and its lowest point is (2,&nbsp;3). How many times does it cross the <span style=\"white-space:nowrap\"><em class=\"llg-v\">x</em>-axis</span>?",
     "a": "Never",
     "x": "Every point is at height 3 or more."
    },
@@ -6008,7 +6008,7 @@
     "l": 3,
     "q": "A parabola has roots 1 and 7. Point (2,&nbsp;−5) is on it. Which other point must be on it?",
     "a": "(6,&nbsp;−5)",
-    "x": "The mirror line is <em class=\"llg-v\">x</em> = 4. 2 is 2 to the left, so go 2 to the right."
+    "x": "The mirror line is <em class=\"llg-v\">x</em>&nbsp;=&nbsp;4. 2 is 2 to the left, so go 2 to the right."
    },
    {
     "c": "Formula, discriminant",
@@ -6034,8 +6034,8 @@
    {
     "c": "Problems",
     "l": 1,
-    "q": "A square has an area of 100 cm². How long is one side?",
-    "a": "10 cm",
+    "q": "A square has an area of 100 cm². How long is one side?",
+    "a": "10 cm",
     "x": "10 × 10 = 100."
    },
    {
@@ -6043,12 +6043,12 @@
     "l": 2,
     "q": "Two whole numbers in a row multiply to 30. Both are positive. What is the bigger one?",
     "a": "6",
-    "x": "<em class=\"llg-v\">x</em>(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1) = 30: 5 × 6."
+    "x": "<em class=\"llg-v\">x</em>(<em class=\"llg-v\">x</em>&nbsp;+&nbsp;1)&nbsp;=&nbsp;30: 5 × 6."
    },
    {
     "c": "Problems",
     "l": 3,
-    "q": "A ball is at a height of 15 m after 1 second and again after 3 seconds. When is it highest?",
+    "q": "A ball is at a height of 15 m after 1 second and again after 3 seconds. When is it highest?",
     "a": "After 2 seconds",
     "x": "The path is symmetrical, so the top is half way between 1 and 3."
    }
