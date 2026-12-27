@@ -1,5 +1,8 @@
 {{- /* The honest "last changed" date of a page, or a zero date when we do not know it: front matter lastmod, else the git
-       date, else (a build without git history, see git-shallow.html) the publish date for a page that has one. */ -}}
+       date, else (a build without git history, see git-shallow.html) the publish date, which can be zero.
+       Hugo copies the git date into .Params.lastmod, so compare with the commit itself to see where .Lastmod came from. */ -}}
 {{- $d := .Lastmod -}}
-{{- if and (not .Params.lastmod) (partialCached "git-shallow.html" site "shallow") -}}{{- $d = .Date -}}{{- if not .Params.date }}{{ $d = time.AsTime "0001-01-01T00:00:00Z" }}{{ end -}}{{- end -}}
+{{- if partialCached "git-shallow.html" site "shallow" -}}
+  {{- with .GitInfo }}{{ if or (eq $d.Unix .AuthorDate.Unix) (eq $d.Unix .CommitDate.Unix) }}{{ $d = $.Date }}{{ end }}{{ end -}}
+{{- end -}}
 {{- return $d -}}
