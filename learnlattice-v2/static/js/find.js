@@ -55,7 +55,14 @@
     while (out.length < list.length) names.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
     return out;
   }
-  function results(S, items, s) { var r = order(S, pool(items, s), s.q); if (!s.q && !s.need && !s.type) r.hits = mix(r.hits); return r; }
+  /* the class games fit every topic of both subjects: with no words typed they come after the pages about the subject */
+  function general(it) { return it.type === 'Game' && it.subjects.indexOf('Mathematics') > -1 && it.subjects.indexOf('Science') > -1; }
+  function results(S, items, s) {
+    var r = order(S, pool(items, s), s.q);
+    if (!s.q) r.hits = r.hits.filter(function (it) { return !general(it); }).concat(r.hits.filter(general));
+    if (!s.q && !s.need && !s.type) r.hits = mix(r.hits);
+    return r;
+  }
   /* how many results a chip would give, with everything else as it is */
   function count(S, items, s, k, v, base) { return (base || order(S, pool(items, s, k), s.q).hits).filter(function (it) { return has(it, k, v); }).length; }
   var API = { NEED: NEED, KEYS: KEYS, blank: blank, on: on, parse: parse, url: url, pool: pool, order: order, mix: mix, results: results, count: count, has: has };

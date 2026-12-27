@@ -307,7 +307,7 @@
       [['Labs', '/labs/'], ['Worksheets', '/worksheets/'], ['Games', '/games/'], ['Tests', '/assessment/'], ['Maths topics', '/subjects/mathematics/'], ['Science topics', '/subjects/science/'], ['Topics for students', '/students/']].map(function (l) {
         return '<a class="search-chip" href="' + l[1] + '">' + l[0] + '</a>';
       }).join('') + '</div></div>' +
-      '<p id="searchRead" class="search-read" hidden></p><ul id="searchList" class="search-list" role="listbox" aria-label="Search results"></ul></div>' +
+      '<p id="searchRead" class="search-read" style="margin:0;padding:10px 18px 4px;font-size:15px" hidden></p><ul id="searchList" class="search-list" role="listbox" aria-label="Search results"></ul></div>' +
       '<p id="searchStatus" class="sr-only" role="status" aria-live="polite"></p>' +
       '<div class="search-footer"><span aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move</span><span aria-hidden="true"><kbd>↵</kbd> open</span>' +
       '<span aria-hidden="true"><kbd>Esc</kbd> close</span><a href="/resources/" id="searchAll" class="search-all">All results and filters <span aria-hidden="true">→</span></a></div></div>';

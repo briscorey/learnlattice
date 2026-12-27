@@ -146,7 +146,7 @@ labels:
   three-act.visual: "A visual: pack-visuals diagram or a visual shortcode"
   three-act.words: "Depth: 1,500+ words"
 pages:
-- {page: "blog/12-phenomena-to-open-science-units", type: blog, score: 63, missing: [faq, practice, words]}
+- {page: "blog/12-phenomena-to-open-science-units", type: blog, score: 77, missing: [faq, words]}
 - {page: "blog/anomalies-are-a-gift-criterion-c", type: blog, score: 64, missing: [faq, practice, words]}
 - {page: "blog/build-scoring-into-summative-tasks", type: blog, score: 64, missing: [faq, practice, words]}
 - {page: "blog/clean-water-challenge-filtration-task", type: blog, score: 65, missing: [faq, practice, words]}
@@ -156,7 +156,7 @@ pages:
 - {page: "blog/enhancing-myp-inquiry-questions", type: blog, score: 50, missing: [practice, visual, faq, author]}
 - {page: "blog/enhancing-myp-specified-concepts", type: blog, score: 45, missing: [practice, visual, faq, words, author]}
 - {page: "blog/enhancing-the-myp-what-changes", type: blog, score: 50, missing: [practice, visual, faq, author]}
-- {page: "blog/exit-tickets-that-actually-change-tomorrows-lesson", type: blog, score: 39, missing: [practice, visual, faq, seo, words]}
+- {page: "blog/exit-tickets-that-actually-change-tomorrows-lesson", type: blog, score: 42, missing: [visual, faq, practice, seo, words]}
 - {page: "blog/fair-test-or-not-a-10-minute-starter", type: blog, score: 61, missing: [faq, practice, words]}
 - {page: "blog/five-criterion-b-mistakes", type: blog, score: 47, missing: [visual, faq, seo, words, practice]}
 - {page: "blog/five-myp-science-investigations", type: blog, score: 58, missing: [visual, faq, seo, words]}
@@ -182,14 +182,14 @@ pages:
 - {page: "blog/separating-iron-sand-and-salt", type: blog, score: 64, missing: [faq, practice, words]}
 - {page: "blog/task-specific-clarifications-in-15-minutes", type: blog, score: 66, missing: [faq, practice, words]}
 - {page: "blog/teaching-the-nth-term-with-matchsticks", type: blog, score: 59, missing: [faq, practice, words, structure]}
-- {page: "blog/the-first-10-minutes", type: blog, score: 43, missing: [practice, visual, faq, seo]}
+- {page: "blog/the-first-10-minutes", type: blog, score: 50, missing: [visual, faq, practice, seo]}
 - {page: "blog/the-thinkers-who-shaped-my-practice", type: blog, score: 58, missing: [visual, faq, seo, author]}
 - {page: "blog/thinking-classrooms-meet-myp", type: blog, score: 59, missing: [visual, faq, practice]}
 - {page: "blog/what-changed-in-my-classroom-in-2026", type: blog, score: 60, missing: [practice, faq, words]}
 - {page: "blog/what-i-learned-building-browser-games-for-science", type: blog, score: 61, missing: [practice, faq, words]}
 - {page: "blog/what-level-7-actually-looks-like", type: blog, score: 53, missing: [visual, faq, seo, words]}
 - {page: "blog/what-pyp-teachers-taught-me-about-myp-investigations", type: blog, score: 52, missing: [visual, faq, practice, words]}
-- {page: "blog/your-schools-backyard-is-your-best-investigation-context", type: blog, score: 41, missing: [practice, visual, faq, seo, words]}
+- {page: "blog/your-schools-backyard-is-your-best-investigation-context", type: blog, score: 51, missing: [visual, faq, seo, practice, words]}
 - {page: "labs/antacid", type: lab, score: 94, missing: [seo]}
 - {page: "labs/bouncing-ball", type: lab, score: 94, missing: [seo]}
 - {page: "labs/chromatography", type: lab, score: 88, missing: [lessons, seo]}
