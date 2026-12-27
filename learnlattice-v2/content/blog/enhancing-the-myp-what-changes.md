@@ -31,7 +31,7 @@ If you teach the current MYP well, most of what you do will still work. The chan
 
 ## Change 1: Key and Related Concepts Become "Specified Concepts"
 
-**What is changing:** The current two-tier system of 16 prescribed key concepts (shared across all subjects) plus discipline-specific related concepts is being replaced by a single list of **specified concepts** for each subject group. Each subject's list contains roughly 25 or more concepts that schools can choose from and add to.
+**What is changing:** The current two-tier system of 16 prescribed key concepts (shared across all subjects) plus discipline-specific related concepts is being replaced by a single list of **specified concepts** for each subject group. Schools can choose from the list and add to it. How long will each list be? Reports differ: [Alison Yang's conference notes](https://alisonyang.com/myp-enhancement/) (October 2026) say 12 for each subject group, while [ThinkIB](https://thinkib.net/myp-englishalanglit/page/62099/myp-enhancements) says 28 for Language and Literature. The final lists arrive with the guides. (This post used to say about 25 for every subject.)
 
 **What this means in practice:** You no longer need to identify a separate "key concept" and "related concept" for every unit. Instead, you select from the specified concepts list for your subject group. The distinction between key and related is gone. Schools can also add their own concepts to the list if the specified ones do not capture something important in their context.
 

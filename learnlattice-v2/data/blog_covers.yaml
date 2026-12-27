@@ -19,6 +19,10 @@ command-terms-that-actually-matter:
   icons: [speech, pen, tick]
   subject: assessment
   tone: purple
+common-misconceptions-maths-science-comics:
+  icons: [speech, bulb, question]
+  subject: science
+  tone: green
 differentiating-myp-investigations:
   icons: [puzzle, graph, target]
   subject: maths

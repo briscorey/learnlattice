@@ -11,7 +11,7 @@ I am a classroom teacher and I built LearnLattice for my own students and for ot
 
 ## What the site does not do
 
-- **No tracking scripts.** There is no Google Analytics, no advertising pixel and no social media tracker on any page. The only count kept is the cookie-free page view count described below.
+- **No tracking scripts.** There is no Google Analytics, no advertising pixel and no social media tracker on any page. The Google Classroom, Pinterest and LinkedIn buttons are plain links, so nothing goes to those companies until you press one. The only count kept is the cookie-free page view count described below.
 - **No cookies.** LearnLattice does not set cookies.
 - **No accounts.** Students and teachers never sign in, so there are no passwords or profiles to look after.
 - **No adverts.**

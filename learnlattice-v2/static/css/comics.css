@@ -27,3 +27,6 @@ html.dark .cm-p svg{border-color:#EEF2EC}
 @media print{.cm-more,.cm-how{display:none!important}}
 @media (prefers-reduced-motion:reduce){.cm-card,.cm-card:hover{transition:none;transform:none}}
 .cm-card--ask{align-content:center;justify-items:center;text-align:center;border-style:dashed;padding:26px}
+/* the share row under a comic, and the link to the post under the hub's three ways */
+.cm-pin{max-width:1160px;margin:0 auto;padding:0 20px;box-sizing:border-box}.cm-post{margin:18px 0 0;font-weight:700}.cm-post a{color:var(--ink)}
+@media print{.cm-pin{display:none}}

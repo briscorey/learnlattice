@@ -51,6 +51,9 @@
   {{- with partial "visual/og-image.html" . -}}{{- $ogImage = .RelPermalink -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}
 {{- end -}}
 
+{{- /* A page that names its own share picture in front matter: share_image: "img/og/comics/_hub.jpg" (a JPEG under static/) */ -}}
+{{- with .Params.share_image -}}{{- if fileExists (printf "static/%s" .) -}}{{- $ogImage = printf "/%s" . -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}{{- end -}}
+
 {{- /* Comics: two of the comic's own panels (made by tools/comics/covers.py) */ -}}
 {{- if eq .Section "comics" -}}
   {{- $f := printf "img/og/comics/%s.jpg" (cond .IsPage .File.ContentBaseName "_hub") -}}

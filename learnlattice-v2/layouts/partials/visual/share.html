@@ -1,8 +1,10 @@
-{{- /* Share + Pinterest bar. Uses the generated 2:3 pin when available. */ -}}
-{{- $pin := partial "visual/pin-image.html" . -}}
+{{- /* Share + Pinterest bar. Uses the page's own drawn pin when it has one (a comic, or `pin:` in front matter;
+       tools/comics/pins.py), otherwise the generated 2:3 pin. */ -}}
+{{- $own := .Params.pin | default "" -}}{{- with .Params.comic -}}{{- $own = printf "/img/pins/comics/%s.jpg" . -}}{{- end -}}
+{{- $pin := "" -}}{{- if $own -}}{{- $pin = $own | absURL -}}{{- else -}}{{- with partial "visual/pin-image.html" . -}}{{- $pin = .Permalink -}}{{- end -}}{{- end -}}
 <div class="ll-share" aria-label="Share this page">
   <span class="ll-label">Share:</span>
-  {{ with $pin }}<a href="https://www.pinterest.com/pin/create/button/?url={{ $.Permalink | urlquery }}&media={{ .Permalink | urlquery }}&description={{ printf "%s | Free MYP resource from LearnLattice" $.Title | urlquery }}" target="_blank" rel="noopener">Save to Pinterest</a>{{ end }}
+  {{ with $pin }}<a href="https://www.pinterest.com/pin/create/button/?url={{ $.Permalink | urlquery }}&media={{ . | urlquery }}&description={{ printf (cond (ne $own "") "%s | Free from LearnLattice" "%s | Free MYP resource from LearnLattice") $.Title | urlquery }}" target="_blank" rel="noopener">Save to Pinterest</a>{{ end }}
   <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener">LinkedIn</a>
   <a href="mailto:?subject={{ .Title | urlquery }}&body={{ .Permalink | urlquery }}">Email a colleague</a>
 </div>
