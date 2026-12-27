@@ -7,7 +7,7 @@
 {{- $slug := (index site.Data.criterion_picks $key).print -}}
 {{- $main := false -}}{{- $more := slice -}}
 {{- range $s := site.Data.papers.sets }}{{ if eq $s.subject $subject }}{{ range $s.papers }}{{ if eq .criterion $cr -}}
-  {{- $label := $s.title }}{{ with .topic }}{{ $label = printf "%s (Grade 10)" . }}{{ end -}}
+  {{- $label := $s.title }}{{ $pg := site.GetPage (printf "/resources/%s" .slug) }}{{ with .topic }}{{ $label = printf "%s (%s)" . (partial "grades/label.html" (partial "grades/of.html" $pg) | strings.TrimSpace) }}{{ end -}}
   {{- $x := dict "slug" .slug "label" $label "set" $s -}}
   {{- if eq .slug $slug }}{{ $main = $x }}{{ else }}{{ $more = $more | append $x }}{{ end -}}
 {{- end }}{{ end }}{{ end }}{{ end -}}

@@ -440,7 +440,22 @@ def pole_cable():
     return svg(230, 286, b)
 
 
+def short_cut_park():
+    """A 30 m by 40 m park to scale: gate A bottom left, gate B top right, the short cut dashed."""
+    x, y, w, h = 62, 40, 240, 180
+    b = rect(x, y, w, h, "#E1F1DA", 3, 'stroke-width="5"')
+    b += "".join('<path d="M%d %dv12" stroke-width="3"/><circle cx="%d" cy="%d" r="%d" fill="#A9D49A" stroke-width="1.8"/>' % (tx, ty + 10, tx, ty, r)
+                 for tx, ty, r in ((94, 68, 15), (130, 82, 12), (92, 112, 12), (268, 180, 15), (230, 192, 12), (270, 142, 11)))
+    b += '<path d="M%d %dL%d %d" stroke="#B4570C" stroke-width="4" stroke-dasharray="10 8"/>' % (x, y + h, x + w, y)
+    b += "".join('<circle cx="%d" cy="%d" r="15" fill="#fff"/>' % p for p in ((x, y + h), (x + w, y))) + text(x, y + h + 7, "A", 19, weight=700) + text(x + w, y + 7, "B", 19, weight=700)
+    b += text(x + w / 2, y + h + 30, "40 m", 19) + text(x + w + 14, y + h / 2 + 24, "30 m", 19, "start")
+    b += text(x + w / 2 - 6, y - 14, "Size 1 park", 18, weight=700)
+    b += '<g transform="rotate(-36.87 %g %g)">%s</g>' % (x + w / 2, y + h / 2, text(x + w / 2, y + h / 2 - 9, "short cut", 18, fill="#7A3A06", weight=700))
+    return svg(372, 262, b)
+
+
 FIGS = {
+    "short-cut-park": short_cut_park,
     "lines-graph": line_graph, "lines-hypotenuse": hypotenuse, "lines-pole": pole_cable,
     "chem-filter": filter_set, "chem-particles": particle_boxes, "chem-ph": ph_scale,
     "quadratics-graph": parabola, "quadratics-garden": lambda: garden_bed(4),
