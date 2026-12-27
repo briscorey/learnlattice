@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Pictures of the comics, made from their panels:
+    static/img/comics/<slug>.webp     the card on /comics/ (one panel, 600 x 470)
+    static/img/og/comics/<slug>.jpg   the picture shown when the page is shared (two panels, 1200 x 630); _hub.jpg for /comics/
+
+    CHROME=/path/to/chrome python3 tools/comics/covers.py
+"""
+import io, os, re
+from PIL import Image, ImageDraw
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PANEL = {"where-did-the-sugar-go": 7, "why-does-a-huge-ship-float": 2, "why-does-metal-feel-colder": 1, "divide-by-a-half-and-get-more": 5, "below-zero": 3, "six-must-be-next": 2}
+FONT = "@font-face{font-family:'%s';font-weight:%s;src:url(file://" + ROOT + "/static/fonts/%s)}"
+SECOND = {"where-did-the-sugar-go": 1, "why-does-a-huge-ship-float": 8, "why-does-metal-feel-colder": 8, "divide-by-a-half-and-get-more": 6, "below-zero": 2, "six-must-be-next": 3}
+TINT = ["#FFC93C", "#FF8FB4", "#7CC98F", "#7CC8F5", "#C2A8EF", "#F6AC80"]
+for d in ("comics", "og/comics"):
+    os.makedirs(ROOT + "/static/img/" + d, exist_ok=True)
+
+
+def share(panels, tint, out):
+    """two panels side by side on cream, each with the site's ink frame and coloured shadow"""
+    im = Image.new("RGB", (1200, 630), "#FBF6EC"); dr = ImageDraw.Draw(im)
+    for k, pic in enumerate(panels):
+        x, y, w, h = 28 + k * 584, 86, 556, 436
+        dr.rounded_rectangle((x + 10, y + 10, x + w + 10, y + h + 10), 12, fill=tint)
+        im.paste(pic.resize((w, h), Image.LANCZOS), (x, y)); dr.rounded_rectangle((x - 2, y - 2, x + w + 1, y + h + 1), 8, outline="#1F2A2E", width=5)
+    im.save("%s/static/img/og/comics/%s.jpg" % (ROOT, out), quality=86, optimize=True)
+
+
+with sync_playwright() as p:
+    page = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome")).new_page(viewport={"width": 600, "height": 470}, device_scale_factor=2)
+    def shot(slug, n):
+        svg = re.findall(r"<svg.*?</svg></li>|<svg viewBox=\"0 0 600 470\".*?</svg>(?=<p class=\"cm-t\")", open("%s/layouts/partials/comics/%s.html" % (ROOT, slug), encoding="utf-8").read(), re.S)[n - 1]
+        html = "/tmp/comic-cover.html"
+        open(html, "w", encoding="utf-8").write("<meta charset=utf-8><style>" + FONT % ("Atkinson Hyperlegible", "700", "atkinson-hyperlegible-latin-700-normal.woff2") + FONT % ("Fraunces", "100 900", "fraunces-latin-wght-normal.woff2") + "body{margin:0}svg{display:block;width:600px}</style>" + svg)
+        page.goto("file://" + html); page.wait_for_timeout(300)
+        im = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
+        return im
+    hub = []
+    for i, slug in enumerate(PANEL):
+        im = shot(slug, PANEL[slug]); share([im, shot(slug, SECOND[slug])], TINT[i], slug); hub.append(im)
+        im = im.resize((600, 470), Image.LANCZOS)
+        im.save("%s/static/img/comics/%s.webp" % (ROOT, slug), quality=82, method=6)
+        print(slug, os.path.getsize("%s/static/img/comics/%s.webp" % (ROOT, slug)) // 1024, "KB")
+    share([hub[1], hub[3]], TINT[0], "_hub")

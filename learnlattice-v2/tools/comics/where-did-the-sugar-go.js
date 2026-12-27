@@ -20,7 +20,7 @@ const scale = (x, y, txt) => ink(`<path d="M${x - 100} ${y - 14}h200l14 58h-228z
 /* particles: water = small blue, sugar = bigger pink */
 const water = (x, y, r = 15) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#4FA9EC" stroke="${INK}" stroke-width="3"/><circle cx="${f(x - r * .33)}" cy="${f(y - r * .35)}" r="${f(r * .27)}" fill="#fff" opacity=".9"/>`;
 const sugar = (x, y, r = 24) => { let p = ''; for (let i = 0; i < 6; i++) p += (i ? 'L' : 'M') + f(x + Math.cos(i * Math.PI / 3) * r) + ' ' + f(y + Math.sin(i * Math.PI / 3) * r); return `<path d="${p}z" fill="#FF8FB4" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/><ellipse cx="${f(x - r * .3)}" cy="${f(y - r * .4)}" rx="${f(r * .26)}" ry="${f(r * .16)}" fill="#fff" opacity=".9"/>`; };
-const sea = `<rect width="600" height="470" fill="#CDEEFF"/><path d="M0 0h600v470H0z" fill="#8FD0F7" opacity=".45"/>${dots('#fff', .4, 26)}`;
+const sea = () => `<rect width="600" height="470" fill="#CDEEFF"/><path d="M0 0h600v470H0z" fill="#8FD0F7" opacity=".45"/>${dots('#fff', .4, 26)}`;
 /* keep new particles off the ones already there and off the no-go boxes */
 function scatter(n, r, seed, taken, boxes, draw) {
   const R = rng(seed); let s = '', tries = 0, k = 0;
@@ -67,13 +67,13 @@ P.push({ alt: 'Zib and Moss wear swimming goggles. They shrink and dive towards 
   free.forEach(p => taken.push([p[0], p[1], 27]));
   P.push({ alt: 'Inside the water. Small blue water particles move around a block of pink sugar particles. They bump into the edges, and some sugar particles float away.',
     say: [['Moss', 'Water particles bump into the sugar. They pull its particles away, one by one.']],
-    svg: sea + scatter(42, 15, 77, taken, boxes, water) + grid + free.map(p => sugar(p[0], p[1], 25)).join('') + swoosh(392, 214, 18, -2) + swoosh(400, 296, 22, 0) + swoosh(190, 214, 10, 4) + [[372, 196], [186, 262], [250, 356], [346, 358], [186, 332]].map(p => water(p[0], p[1])).join('') +
+    svg: sea() + scatter(42, 15, 77, taken, boxes, water) + grid + free.map(p => sugar(p[0], p[1], 25)).join('') + swoosh(392, 214, 18, -2) + swoosh(400, 296, 22, 0) + swoosh(190, 214, 10, 4) + [[372, 196], [186, 262], [250, 356], [346, 358], [186, 332]].map(p => water(p[0], p[1])).join('') +
       char('moss', { x: 92, y: 384, s: .62, mood: 'happy', goggles: true, noFeet: true, look: [.8, -.6], front: [96, -40], back: [-88, 40] }) + char('zib', { x: 512, y: 398, s: .74, mood: 'wow', goggles: true, noFeet: true, look: [-.8, -.5], front: [72, -36], back: [-70, -44] }) +
       bubble(300, 66, ['Water particles bump into the sugar.', 'They pull its particles away, one by one.'], [100, 312], { fs: 24, w: 510, bx: 112 }) }); }
 { const taken = [[424, 292, 96], [118, 372, 62]], boxes = [[30, -20, 420, 136]]; const S = scatter(13, 25, 41, taken, boxes, sugar), W = scatter(52, 15, 93, taken, boxes, water);
   P.push({ alt: 'All the pink sugar particles are now spread out between the blue water particles. Zib rides on one of them.',
     say: [['Zib', 'The sugar is everywhere! It is mixed in between the water particles.']],
-    svg: sea + W + S + sugar(424, 356, 48) + char('zib', { x: 424, y: 274, s: .96, mood: 'glad', goggles: true, front: [84, -70], back: [-84, -66] }) + char('moss', { x: 118, y: 372, s: .52, mood: 'glad', goggles: true, noFeet: true, look: [.8, -.4], front: [96, -60], back: [-92, -20] }) +
+    svg: sea() + W + S + sugar(424, 356, 48) + char('zib', { x: 424, y: 274, s: .96, mood: 'glad', goggles: true, front: [84, -70], back: [-84, -66] }) + char('moss', { x: 118, y: 372, s: .52, mood: 'glad', goggles: true, noFeet: true, look: [.8, -.4], front: [96, -60], back: [-92, -20] }) +
       `<g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M336 372h-34M342 396h-22M330 348h-22"/></g>` + bubble(232, 72, ['The sugar is everywhere!', 'It is mixed in between', 'the water particles.'], [382, 206], { fs: 25, w: 360 }) }); }
 P.push({ alt: 'Back in the kitchen. Moss smiles beside the glass. Zib holds a sheet of homework above the water.',
   say: [['Moss', 'It did not vanish. It dissolved.'], ['Zib', 'Can I dissolve my homework?'], ['Moss', 'No.']],
@@ -82,12 +82,4 @@ P.push({ alt: 'Back in the kitchen. Moss smiles beside the glass. Zib holds a sh
     g(ink('<path d="M-38-48h62l14 14v82h-76z" fill="#fff"/><path d="M24-48v14h14" fill="#D9E6EE"/>', 3.6) + '<g stroke="#4FA9EC" stroke-width="4" stroke-linecap="round"><path d="M-26-8h50M-26 8h50M-26 24h36"/></g><text x="-26" y="-20" font-family="\'Atkinson Hyperlegible\',sans-serif" font-weight="700" font-size="17" fill="#B3261E">Maths</text>', 'translate(326 196) rotate(-10)') +
     bubble(170, 60, ['It did not vanish.', 'It dissolved.'], [118, 206]) + bubble(462, 156, ['Can I dissolve', 'my homework?'], [494, 224]) + bubble(216, 428, ['No.'], [166, 356], { fs: 30 }) });
 
-module.exports = P;
-if (require.main === module) {
-  const fs = require('fs'), path = require('path');
-  const out = P.map((p, i) => `<li class="cm-p"><svg viewBox="0 0 600 470" role="img" aria-label="Panel ${i + 1}. ${p.alt.replace(/"/g, '&quot;')}">${p.svg}</svg><p class="cm-t">${p.say.map(([w, t]) => `<b>${w}:</b> ${t}`).join(' ')}</p></li>`).join('\n');
-  const dir = path.join(__dirname, '../../layouts/partials/comics'); fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'where-did-the-sugar-go.html'), '{{- /* made by tools/comics/where-did-the-sugar-go.js: edit that file, then run it with node */ -}}\n' + out + '\n');
-  fs.writeFileSync('/tmp/s1/comic.html', '<style>body{margin:0;background:#FBF6EC;width:1240px}ol{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;list-style:none;margin:0}svg{width:100%;display:block;border:4px solid #1F2A2E;border-radius:6px}.cm-t{display:none}</style><ol>' + out + '</ol>');
-  console.log(out.length);
-}
+require('./kit').build('where-did-the-sugar-go', P);

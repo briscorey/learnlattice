@@ -102,6 +102,9 @@
       {{- $type = "Rubric guide" -}}
       {{- with .Params.criterion }}{{ $kw = $kw | append (printf "Criterion %s" .) }}{{ end -}}
       {{- $kw = $kw | append "rubric assessment marking" -}}
+    {{- else if eq $sec "comics" -}}
+      {{- $type = cond .IsPage "Comic" "Hub" }}{{ $kw = $kw | append "comic cartoon story printable" -}}
+      {{- with .Params.search_subjects }}{{ $subj = . }}{{ end }}{{ with findRE `\d+` (string (.Params.grades | default "")) }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
     {{- else if eq $sec "sequences" -}}
       {{- $type = "Unit plan" -}}
       {{- with .Params.search_subjects }}{{ $subj = . }}{{ end }}{{ with findRE `\d+` (string (.Params.grades | default "")) }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}

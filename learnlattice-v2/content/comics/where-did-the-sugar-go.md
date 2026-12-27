@@ -5,12 +5,18 @@ date: 2026-12-27
 layout: "single"
 comic: "where-did-the-sugar-go"
 short_title: "Where did the sugar go?"
+wrong_idea: "The sugar has disappeared."
+weight: 1
+topic_set: "particles"
+search_subjects: ["Chemistry", "Science"]
+search_terms: ["dissolving", "dissolve", "solutions comic", "where does sugar go"]
 grades: "Grades 6–8"
 next:
   - {k: lab, t: "Dissolving Sugar", u: /labs/dissolving/}
   - {k: game, t: "State Shifter", u: /resources/particle-party-game/}
   - {k: words, t: "Particle words, with pictures", u: /eal/particles-and-states/}
   - {k: learn, t: "Particles and States of Matter", u: /understand/particles-and-states/}
+note: "Particles are drawn much bigger than they are. Water is blue and sugar is pink so you can tell them apart."
 stop: "Stop after panel 2. Ask: where do you think the sugar went? Let everyone draw an idea before you read on."
 words:
   - {t: "dissolve", d: "to mix into a liquid until you cannot see it any more"}

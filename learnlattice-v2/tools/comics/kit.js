@@ -46,7 +46,9 @@ function char(who, o) {
 
 /* a speech bubble: middle (x, y), lines of text, tail tip [tx, ty]. kind: say | shout | think */
 function bubble(x, y, lines, tail, o = {}) {
-  const fs = o.fs || 25, w = o.w || Math.max(...lines.map(l => l.length)) * fs * .53 + 46, h = lines.length * fs * 1.2 + 30, L = x - w / 2, T = y - h / 2, r = Math.min(30, h / 2);
+  const fs = o.fs || 25, w = o.w || Math.max(...lines.map(l => l.length)) * fs * .555 + 46, h = lines.length * fs * 1.2 + 30;
+  x = Math.max(w / 2 + 9, Math.min(591 - w / 2, x)); y = Math.max(h / 2 + 10, y);
+  const L = x - w / 2, T = y - h / 2, r = Math.min(30, h / 2);
   const [tx, ty] = tail, down = ty > y, bx = Math.max(L + r + 16, Math.min(L + w - r - 16, o.bx == null ? x + (tx - x) * .45 : o.bx)), e = down ? T + h : T;
   let shape;
   if (o.kind === 'shout') {
@@ -72,4 +74,20 @@ function sfx(x, y, t, c = '#FF5C8A', size = 70, rot = -8) {
 const dots = (c, o = .25, step = 22) => { const id = 'cmd' + (++uid); return `<pattern id="${id}" width="${step}" height="${step}" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="${step / 2}" cy="${step / 2}" r="${step * .23}" fill="${c}"/></pattern><rect width="600" height="470" fill="url(#${id})" opacity="${o}"/>`; };
 const rays = (cx, cy, a, b, n = 16) => { let s = `<rect width="600" height="470" fill="${a}"/>`; for (let i = 0; i < n; i++) { const p = i / n * Math.PI * 2, q = (i + .5) / n * Math.PI * 2; s += `<path d="M${cx} ${cy}L${f(cx + Math.cos(p) * 900)} ${f(cy + Math.sin(p) * 900)}L${f(cx + Math.cos(q) * 900)} ${f(cy + Math.sin(q) * 900)}z" fill="${b}"/>`; } return s; };
 const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-module.exports = { INK, f, g, ink, limb, hand, char, bubble, caption, sfx, dots, rays, rng, esc };
+/* ── places and props ── */
+const FONT = "font-family=\"'Atkinson Hyperlegible',sans-serif\" font-weight=\"700\"";
+const text = (x, y, t, size = 26, c = INK, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" ${FONT} font-size="${size}" fill="${c}">${esc(t)}</text>`;
+const table = (y = 372) => ink(`<path d="M-10 ${y}h620v${480 - y}H-10z" fill="#E9A66B"/><path d="M-10 ${y}h620" stroke-width="6"/>`) + `<path d="M0 ${y + 26}h600M60 ${y + 58}h220M360 ${y + 74}h190" stroke="#B9743C" stroke-width="4" opacity=".5" stroke-linecap="round"/>`;
+const wall = (a, b) => `<rect width="600" height="470" fill="${a}"/>${dots(b, .28)}`;
+const spark = (x, y, r = 15, c = '#FFE27A') => `<path d="M${x} ${y - r}l${r * .33} ${r * .7} ${r * .7} ${r * .3}-${r * .7} ${r * .3}-${r * .33} ${r * .7}-${r * .33}-${r * .7}-${r * .7}-${r * .3} ${r * .7}-${r * .3}z" fill="${c}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
+const arrow = (x1, y1, x2, y2, c, w = 10) => { const a = Math.atan2(y2 - y1, x2 - x1), h = w * 1.9, hx = x2 - Math.cos(a) * h * .8, hy = y2 - Math.sin(a) * h * .8, p = q => f(hx + Math.cos(a + q) * h) + ' ' + f(hy + Math.sin(a + q) * h), d = `M${x1} ${y1}L${f(hx)} ${f(hy)}`, hd = `M${f(x2)} ${f(y2)}L${p(Math.PI / 2 + .35)}L${p(-Math.PI / 2 - .35)}z`; return `<path d="${d}" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round"/><path d="${hd}" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="${hd}" fill="${c}"/>`; };
+const sign = (x, y, w, h, lines, o = {}) => ink(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r == null ? 10 : o.r}" fill="${o.c || '#fff'}"/>`, 4) + lines.map((l, i) => text(x + w / 2, y + h / 2 + (i - (lines.length - 1) / 2) * (o.fs || 28) * 1.2 + (o.fs || 28) * .35, l, o.fs || 28, o.t || INK)).join('');
+/* writes the page partial of a story */
+function build(slug, P) {
+  const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../../layouts/partials/comics');
+  const out = P.map((p, i) => `<li class="cm-p"><svg viewBox="0 0 600 470" role="img" aria-label="Panel ${i + 1}. ${esc(p.alt).replace(/"/g, '&quot;')}">${p.svg}</svg><p class="cm-t">${p.say.map(([w, t]) => `<b>${esc(w)}:</b> ${esc(t)}`).join(' ')}</p></li>`).join('\n');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, slug + '.html'), `{{- /* made by tools/comics/${slug}.js: edit that file, then run it with node */ -}}\n${out}\n`);
+  console.log(slug, P.length + ' panels', Math.round(out.length / 1024) + ' KB');
+}
+module.exports = { text, table, wall, spark, arrow, sign, build, INK, f, g, ink, limb, hand, char, bubble, caption, sfx, dots, rays, rng, esc };

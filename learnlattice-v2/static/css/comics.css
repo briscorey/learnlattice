@@ -12,3 +12,17 @@ html.dark .cm-p svg{border-color:#EEF2EC}
 .cm-after ol{margin:0;padding-left:22px}.cm-after li{margin:0 0 12px}.cm-after dt{font-weight:700}.cm-after dd{margin:0 0 8px}.cm-after summary{cursor:pointer;font-weight:700;padding:6px 0;color:#17588F}html.dark .cm-after summary{color:#A9CFF2}.cm-after p{margin:0 0 8px}
 @media (max-width:760px){.cm-strip,.cm-after{grid-template-columns:minmax(0,1fr)}.cm-strip{padding:0 14px 0 12px}}
 @media print{@page{size:A4 portrait;margin:9mm}html,body{background:#fff!important}body::before,body::after{display:none!important}body *{box-shadow:none!important}nav,footer,.cm-note,.cm-after,.tr,.breadcrumbs,.ph-lead{display:none!important}.ph-wrap{padding:0!important}.ph h1{font-size:20pt;margin:0 0 3mm}.cm-strip{grid-template-columns:repeat(2,78mm);justify-content:center;gap:3mm;padding:0;margin:0}.cm-p{break-inside:avoid}.cm-p svg{border-width:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Cards: the Comics page and "More comics" */
+.cm-cards{list-style:none;max-width:1160px;margin:22px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;box-sizing:border-box}
+.cm-cards li{margin:0}.cm-card{display:grid;align-content:start;gap:4px;height:100%;box-sizing:border-box;padding:10px 10px 16px;border:2px solid var(--ink-pen);border-radius:10px;background:var(--surface-card);color:var(--ink);text-decoration:none!important;box-shadow:6px 6px 0 var(--k,#FFC93C);transition:transform .15s,box-shadow .15s}
+.cm-cards li:nth-child(6n+2){--k:#FF8FB4}.cm-cards li:nth-child(6n+3){--k:#7CC98F}.cm-cards li:nth-child(6n+4){--k:#7CC8F5}.cm-cards li:nth-child(6n+5){--k:#C2A8EF}.cm-cards li:nth-child(6n){--k:#F6AC80}
+.cm-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--k,#FFC93C)}.cm-card:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}
+.cm-card img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:8px}.cm-card b{font:700 1.3rem/1.2 'Fraunces','Fraunces Fallback',serif;padding:0 6px}.cm-card span{padding:0 6px;font-size:16px;line-height:1.4;color:var(--ink-light)}.cm-card small{padding:4px 6px 0;font-size:14.5px;font-weight:700;color:var(--ink-light)}
+.cm-more{max-width:1160px;margin:34px auto 0}.cm-more h2,.cm-how h2{margin:0;padding:0 20px;font:700 1.45rem/1.2 'Fraunces','Fraunces Fallback',serif;color:var(--ink)}
+.cm-cards--s{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px}.cm-cards--s .cm-card b{font-size:1.02rem}.cm-cards--s .cm-card :is(span,small){display:none}
+.cm-how{max-width:1160px;margin:38px auto 30px}.cm-how ul{list-style:none;margin:14px 0 0;padding:0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cm-how li{margin:0;padding:16px 18px;border-radius:8px;border:1.5px solid var(--ink-pen);border-top:8px solid var(--k);background:var(--surface-card);color:var(--ink);font-size:16px;line-height:1.45}.cm-how b{display:block;font-size:18px;margin-bottom:4px}
+@media (max-width:860px){.cm-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-cards--s{grid-template-columns:repeat(3,minmax(0,1fr))}.cm-how ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cm-cards{grid-template-columns:minmax(0,1fr);padding:0 14px}.cm-cards--s{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.cm-more,.cm-how{display:none!important}}
+@media (prefers-reduced-motion:reduce){.cm-card,.cm-card:hover{transition:none;transform:none}}
