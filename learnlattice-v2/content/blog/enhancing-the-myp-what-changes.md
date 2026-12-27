@@ -118,6 +118,8 @@ If you teach the MYP well now, you will teach the Enhanced MYP well. The changes
 
 ## Further Reading on LearnLattice
 
+- [7 Things You Can Stop Doing](/blog/enhanced-myp-what-you-can-stop-doing/): the planning jobs that are reported to go
+- [The 20-minute staff meeting pack](/enhanced-myp/staff-meeting/): free slides, handout and task
 - [Specified Concepts for MYP Maths and Sciences: A Practical Guide](/blog/enhancing-myp-specified-concepts/): detailed look at the new concept lists and how to use them
 - [From Statements of Inquiry to Inquiry Questions: 20 Before-and-After Examples](/blog/enhancing-myp-inquiry-questions/): practical conversion examples
 - [Individual, Local and Global Lenses](/blog/enhancing-myp-contextual-lenses/): a beta idea that is still a great planning habit

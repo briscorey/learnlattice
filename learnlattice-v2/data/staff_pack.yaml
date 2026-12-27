@@ -1,0 +1,31 @@
+# The Enhanced MYP staff meeting pack and the "What you can stop doing" post. One source for:
+#   layouts/shortcodes/stop-list.html (the post), content/pages/enhanced-myp-staff-meeting.md (the page),
+#   tools/staff_pack/deck.js (slides) and tools/staff_pack/handout.py (handout).
+# Everything here is REPORTED, not final. AY = Alison Yang's conference notes (28 Oct 2026); MB = ManageBac+ (4 Nov 2026).
+checked: "2026-12-27"
+sources:
+  AY: {name: "Alison Yang, MYP Enhancement", url: "https://alisonyang.com/myp-enhancement/"}
+  MB: {name: "ManageBac+, The Enhanced MYP: what we know", url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"}
+
+stops:
+  - {icon: note, stop: "Labelling every inquiry question", short: "Labels on every inquiry question", detail: "Reports say inquiry questions no longer need to be marked factual, conceptual or debatable.", instead: "Write lines of inquiry that students want to follow. A mix of question types is still a good habit.", src: [AY]}
+  - {icon: puzzle, stop: "Sorting key concepts from related concepts", short: "Key concepts and related concepts", detail: "Two lists become one list of specified concepts for each subject group.", instead: "Choose the concepts that drive the unit. How long each list will be is not settled yet.", src: [AY]}
+  - {icon: pen, stop: "Building a statement of inquiry from parts", short: "The statement of inquiry formula", detail: "A central idea takes its place. It can be a statement or an open question.", instead: "Say what students will understand, in one plain sentence.", src: [AY]}
+  - {icon: calendar, stop: "Timetabling a full interdisciplinary unit every year", short: "A full interdisciplinary unit every year", detail: "Both sources say that this requirement goes.", instead: "Plan and assess at least one interdisciplinary experience a year. It could be a project week or a field trip.", src: [AY, MB]}
+  - {icon: checklist, stop: "Filling in huge ATL charts", short: "Huge ATL charts", detail: "The five skill categories stay. The ten clusters under them are reported to go, and so are stand-alone ATL documents.", instead: "Name the skills that each unit builds, then teach them on purpose.", src: [AY, MB]}
+  - {icon: hand-heart, stop: "Squeezing service into a unit where it does not fit", short: "Service in units where it does not fit", detail: "Service as action becomes community engagement. It does not need to be in every subject or unit.", instead: "Use it where it belongs, such as testing the water in a local pond.", src: [AY, MB]}
+  - {icon: rubric, stop: "Marking the Community Project with criteria", short: "Criteria for the Community Project", detail: "Reports say that students will show their learning with a journal or story and an exhibition instead.", instead: "Use today's criteria until September 2028. The Personal Project keeps its criteria.", src: [AY]}
+
+cards:   # the card sort: k = keep, c = change (start small), w = wait for the guides
+  - {t: "Teach each unit through big concepts", a: k, why: "Concepts stay at the centre."}
+  - {t: "Rewrite our rubrics for three criteria", a: w, why: "The final wording is not published."}
+  - {t: "Assess with today's criteria", a: k, why: "They stay in force until the new guides start."}
+  - {t: "Draft a central idea next to one statement of inquiry", a: c, why: "It takes ten minutes and makes the unit clearer."}
+  - {t: "Swap global contexts for MYP Themes on every planner", a: w, why: "The IB is reported to be making a guide that matches them."}
+  - {t: "Teach ATL skills on purpose", a: k, why: "This is still expected in every unit."}
+  - {t: "List the ATL skills that each unit really teaches", a: c, why: "A short, honest list is useful now and later."}
+  - {t: "Choose our final list of concepts", a: w, why: "Reports do not agree on the lists yet."}
+  - {t: "Run the Personal Project as we do now", a: k, why: "Its criteria are reported to stay the same."}
+  - {t: "Look for one project that joins two subjects", a: c, why: "One planned and assessed experience a year is reported to be enough."}
+  - {t: "Buy or build a new unit planner", a: w, why: "The IB is expected to share examples first."}
+  - {t: "Ask better inquiry questions", a: c, why: "Good questions work in any version of the MYP."}

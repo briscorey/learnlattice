@@ -27,6 +27,10 @@ differentiating-myp-investigations:
   icons: [puzzle, graph, target]
   subject: maths
   tone: blue
+enhanced-myp-what-you-can-stop-doing:
+  icons: [checklist, cross, calendar]
+  subject: planning
+  tone: blue
 enhancing-myp-contextual-lenses:
   icons: [globe, magnifier, map]
   subject: planning

@@ -153,6 +153,7 @@ pages:
 - {page: "blog/command-terms-that-actually-matter", type: blog, score: 63, missing: [faq, practice, words]}
 - {page: "blog/common-misconceptions-maths-science-comics", type: blog, score: 66, missing: [faq, words, practice]}
 - {page: "blog/differentiating-myp-investigations", type: blog, score: 50, missing: [visual, faq, seo, words, author]}
+- {page: "blog/enhanced-myp-what-you-can-stop-doing", type: blog, score: 41, missing: [practice, visual, faq, words]}
 - {page: "blog/enhancing-myp-contextual-lenses", type: blog, score: 56, missing: [visual, faq, practice, author, words]}
 - {page: "blog/enhancing-myp-inquiry-questions", type: blog, score: 50, missing: [practice, visual, faq, author]}
 - {page: "blog/enhancing-myp-specified-concepts", type: blog, score: 46, missing: [practice, visual, faq, words, author]}

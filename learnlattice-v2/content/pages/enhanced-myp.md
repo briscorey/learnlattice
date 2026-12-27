@@ -21,6 +21,8 @@ jump:
   - { label: "Crosswalk", url: "#crosswalk" }
   - { label: "Converter", url: "#converter" }
 guides:
+  - { title: "Staff meeting pack", url: "/enhanced-myp/staff-meeting/", icon: "group", desc: "Ten slides, a handout and one task. 20 minutes.", color: "ll-c-pink" }
+  - { title: "What you can stop doing", url: "/blog/enhanced-myp-what-you-can-stop-doing/", icon: "checklist", desc: "Seven jobs that are reported to go in 2028.", color: "ll-c-teal" }
   - { title: "What changes, and when", url: "/blog/enhancing-the-myp-what-changes/", icon: "compass", desc: "The plain-language overview, corrected for the 2028 timeline.", color: "ll-c-sun" }
   - { title: "Specified concepts", url: "/blog/enhancing-myp-specified-concepts/", icon: "puzzle", desc: "How key and related concepts combine into one list.", color: "ll-c-teal" }
   - { title: "From statements to inquiry", url: "/blog/enhancing-myp-inquiry-questions/", icon: "question", desc: "20 before-and-after rewrites you can adapt.", color: "ll-c-violet" }
@@ -29,6 +31,8 @@ guides:
 ---
 
 {{< myp-update >}}
+
+<p class="ll-callout"><strong>Explaining this to your team?</strong> Take the free <a href="/enhanced-myp/staff-meeting/">20-minute staff meeting pack</a>: slides, a handout and one short task.</p>
 
 ## The timeline {#timeline}
 
