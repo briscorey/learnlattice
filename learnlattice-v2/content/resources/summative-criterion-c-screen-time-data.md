@@ -104,16 +104,16 @@ The responses (in hours) were:
 This task assesses the Criterion C strands: using appropriate mathematical language, using appropriate forms of mathematical representation, moving between different forms of representation, communicating lines of reasoning, and organising information using a logical structure.
 
 ### Levels 1-2
-The student uses limited mathematical language (for example "average" without saying which one). A frequency table or one graph is attempted but may contain errors or lack a title, labels or an appropriate scale. Lines of reasoning are difficult to understand, and the work is not organised: calculations appear without working.
+The student uses a little mathematical vocabulary (for example "average" without saying which one). A frequency table or one graph is attempted but may contain errors or lack a title, labels or an appropriate scale. Lines of reasoning are difficult to understand, and the work is not organised: calculations appear without working.
 
 ### Levels 3-4
-The student uses some appropriate mathematical language (mean, median, mode, frequency), with some errors. The frequency table is correct and two graphs are drawn with titles and labelled axes, though the scale or plotting may contain errors. Lines of reasoning can be followed but have gaps: for example, the choice of graph is stated but not explained. The work has some organisation.
+The student uses some correct mathematical vocabulary (mean, median, mode, frequency), with some errors. The frequency table is correct and two graphs are drawn with titles and labelled axes, though the scale or plotting may contain errors. Lines of reasoning can be followed but have gaps: for example, the choice of graph is stated but not explained. The work has some organisation.
 
 ### Levels 5-6
-The student usually uses appropriate mathematical language and notation, naming each average correctly (including that the data have two modes). Both graphs are fully labelled with accurate scales and correct data, and the student moves between the raw data, the table and the graphs, explaining what each graph shows that the other does not. Answers to Questions 6 and 7 are complete lines of reasoning that link the headline to the calculated statistics. The work is usually organised logically.
+The student uses correct mathematical vocabulary most of the time and notation, naming each average correctly (including that the data have two modes). Both graphs are fully labelled with accurate scales and correct data, and the student moves between the raw data, the table and the graphs, explaining what each graph shows that the other does not. Answers to Questions 6 and 7 are complete lines of reasoning that link the headline to the calculated statistics. The work is usually organised logically.
 
 ### Levels 7-8
-The student consistently uses appropriate mathematical language (for example bimodal, skewed, range, sample, individual). Representations are consistently appropriate, and the student moves between them effectively, using a graph as evidence in the written answers. The paragraph for readers (Q6b) and the reply to the parent (Q7) are complete and coherent: every claim is supported by a value from the data or by how the data were collected, and the points follow in a logical order. The work is consistently organised with a logical structure throughout.
+The student uses correct mathematical vocabulary all the way through (for example bimodal, skewed, range, sample, individual). Representations are consistently appropriate, and the student moves between them effectively, using a graph as evidence in the written answers. The paragraph for readers (Q6b) and the reply to the parent (Q7) are complete and coherent: every claim is supported by a value from the data or by how the data were collected, and the points follow in a logical order. The work is consistently organised with a logical structure throughout.
 
 
 ## Marking Guide

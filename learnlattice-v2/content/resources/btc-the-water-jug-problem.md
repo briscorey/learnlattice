@@ -155,7 +155,7 @@ Everyone can start by pouring, but almost nobody finds 4 litres at the first att
 - You may not estimate or mark the jugs.
 - One fill, one empty or one pour counts as one step.
 
-**Key words:** factor, common factor, highest common factor (the largest number that divides exactly into both numbers: the highest common factor of 6 and 4 is 2), step.
+**Key words:** factor (a number that divides exactly into another), common factor, highest common factor (the largest number that divides exactly into both numbers: the highest common factor of 6 and 4 is 2), step.
 
 ### Part A: Measure 4 Litres
 
@@ -192,15 +192,15 @@ Everyone can start by pouring, but almost nobody finds 4 litres at the first att
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the jugs. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Measures 4 litres with help; records some steps; predicts that another amount is possible. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Measures 4 litres with a clear step table; tests several amounts from 1 to 8; suggests that some pairs of jugs only make even amounts. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Finds the 6-step route; records all amounts 1 to 8; tests at least two new pairs; states the rule (only multiples of the highest common factor); checks a prediction for a new pair. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus a reason: every step adds or removes a whole jugful, so every amount is a multiple of the highest common factor; and when the highest common factor is 1, a combination such as 2 × 3 − 5 = 1 shows every amount is possible. |
+| 0 | does not reach level 1 yet. | No relevant work on the jugs. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Measures 4 litres with help; records some steps; predicts that another amount is possible. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Measures 4 litres with a clear step table; tests several amounts from 1 to 8; suggests that some pairs of jugs only make even amounts. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Finds the 6-step route; records all amounts 1 to 8; tests at least two new pairs; states the rule (only multiples of the highest common factor); checks a prediction for a new pair. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a reason: every step adds or removes a whole jugful, so every amount is a multiple of the highest common factor; and when the highest common factor is 1, a combination such as 2 × 3 − 5 = 1 shows every amount is possible. |
 
 **Band clarifications.** Solving the 4-litre puzzle on its own is level 3–4 at most: the criterion is about patterns, not one answer. "Even jugs only make even amounts" is a useful rule but does not describe 9 L and 6 L (which make multiples of 3): a 5–6 rule must cover every pair tested. A 7–8 response explains both halves: why other amounts are impossible, and why the multiples of the highest common factor are all possible.
 

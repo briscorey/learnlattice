@@ -91,7 +91,7 @@ A student notices that sugar dissolves faster when stirred. They wonder whether 
 
 **(a)** Describe the problem or question your experiment will test. *[strand i]*
 
-**(b)** Write a testable hypothesis predicting how the size of the sugar pieces (surface area) affects the rate of dissolving, and explain it using scientific reasoning. *[strand ii]*
+**(b)** Write a hypothesis that can be tested predicting how the size of the sugar pieces (surface area) affects the rate of dissolving, and explain it using scientific reasoning. *[strand ii]*
 
 **(c)** Describe how you will change the independent variable, measure the dependent variable and control other variables, and how you will collect sufficient, relevant data. *[strand iii]*
 

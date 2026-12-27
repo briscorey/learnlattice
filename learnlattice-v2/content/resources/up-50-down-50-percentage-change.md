@@ -200,7 +200,7 @@ A price goes **up** by a percentage, then comes **down** by the same percentage.
 
 ## Answers and Marking Guide
 
-Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, (iii) verify and justify relationships and/or general rules.
+Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, (iii) test the rules and justify why they always work.
 
 ### Part A (strand i)
 

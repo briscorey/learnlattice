@@ -219,9 +219,9 @@ Why are some patches more biodiverse than others? In your evaluation, consider w
 
 | Task | Criterion | Strand (Year 3) |
 |---|---|---|
-| Question and prediction | B: Inquiring and designing | i (explain a problem or question to be tested), ii (formulate a testable hypothesis using scientific reasoning) |
-| Variables, sampling plan, safety | B: Inquiring and designing | iii (explain how to manipulate the variables and how data will be collected), iv (design scientific investigations) |
-| Tables, chart, Simpson's index | C: Processing and evaluating | i (present collected and transformed data), ii (interpret data and explain results) |
+| Question and prediction | B: Inquiring and designing | i (explain a problem or question to be tested), ii (formulate a hypothesis that can be tested, with scientific reasons) |
+| Variables, sampling plan, safety | B: Inquiring and designing | iii (explain how each variable will be changed, measured or kept the same and how the data will be collected), iv (plan a complete, safe method) |
+| Tables, chart, Simpson's index | C: Processing and evaluating | i (present collected and transformed data), ii (say what the data shows and explain results) |
 | Conclusion and evaluation | C: Processing and evaluating | iii (discuss the validity of the hypothesis), iv (discuss the validity of the method), v (describe improvements) |
 
 ## Teaching Notes

@@ -167,15 +167,15 @@ A polygon is a closed flat shape with straight sides. The interior angles are th
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the angle sums. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Finds the triangle and quadrilateral sums with help; predicts the next value by adding 180°. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Finds the four angle sums (by measuring or by triangles); describes the pattern "add 180°"; suggests a rule in words. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Splits each polygon into triangles; tabulates sides, triangles and sums; writes \\(S = (n - 2) \times 180°\\); predicts 1440° and 3240° and checks one by a second method. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus a general argument: from one vertex there are \\(n - 3\\) diagonals making \\(n - 2\\) triangles for any polygon, so the rule must hold for all \\(n\\). |
+| 0 | does not reach level 1 yet. | No relevant work on the angle sums. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Finds the triangle and quadrilateral sums with help; predicts the next value by adding 180°. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Finds the four angle sums (by measuring or by triangles); describes the pattern "add 180°"; suggests a rule in words. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Splits each polygon into triangles; tabulates sides, triangles and sums; writes \\(S = (n - 2) \times 180°\\); predicts 1440° and 3240° and checks one by a second method. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a general argument: from one vertex there are \\(n - 3\\) diagonals making \\(n - 2\\) triangles for any polygon, so the rule must hold for all \\(n\\). |
 
 ## Marking Guide
 

@@ -280,15 +280,15 @@ A computer then played the game many times, always switching:
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the game. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Plays and records some rounds; predicts that switching will keep winning more often. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Records 20 rounds and pools the class totals correctly; notices that switching wins about two thirds of the time; suggests "always switch" from the data alone. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Completes the nine-case table; describes the rule "switching wins exactly when the first pick is a goat" and gives P = 2/3; checks the rule against the class data and the 4-door game. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, including the 4-door games (3/8 and 3/4) and the rule \\((n - 1)/n\\); the reply explains why the host's knowledge breaks the 50/50 symmetry and why one pair's 10 rounds prove nothing. |
+| 0 | does not reach level 1 yet. | No relevant work on the game. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Plays and records some rounds; predicts that switching will keep winning more often. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Records 20 rounds and pools the class totals correctly; notices that switching wins about two thirds of the time; suggests "always switch" from the data alone. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Completes the nine-case table; describes the rule "switching wins exactly when the first pick is a goat" and gives P = 2/3; checks the rule against the class data and the 4-door game. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, including the 4-door games (3/8 and 3/4) and the rule \\((n - 1)/n\\); the reply explains why the host's knowledge breaks the 50/50 symmetry and why one pair's 10 rounds prove nothing. |
 
 ## Marking Guide
 

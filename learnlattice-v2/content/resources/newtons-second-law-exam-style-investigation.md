@@ -261,7 +261,7 @@ $$F = m \times a$$
 
 A physics textbook says: **"For a fixed mass, the acceleration is directly proportional to the resultant force."** You will design an investigation to test this statement with a trolley on a runway, then process and evaluate a set of results from a student called Amara.
 
-**Key words:** force, resultant force, friction, mass, acceleration, light gate, independent variable, dependent variable, controlled variable, anomaly, mean, gradient, intercept, directly proportional, validity.
+**Key words:** force (a push or a pull), resultant force (the one force you get when you put all the forces together), friction (a force that slows things that are touching), mass (how much matter there is, in g or kg), acceleration (how quickly speed changes), light gate (a sensor that times an object as it passes), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), anomaly (a result that does not fit the pattern), mean (add the values, then divide by how many), gradient (how steep a line is: rise ÷ run), intercept (where the line crosses the axis), directly proportional (both double together; the graph is a straight line through the origin), validity (how well the test answers the question).
 
 ### The Virtual Lab
 
@@ -289,7 +289,7 @@ On paper: open the lab at learnlattice.org/labs/newtons-second-law/ and set the 
 Open the lab with **Step 1** and press Start. Look at the pulling force, the friction and the acceleration. Then change to 6 hanging masses and run it again.
 
 1. Write a focused research question for an investigation into the textbook statement. Name the independent variable with its range, the dependent variable, and what is moving. [2 marks]
-2. Write a testable hypothesis that says how the acceleration should change when the force doubles, and what the graph should look like. Explain it using Newton's second law. [4 marks]
+2. Write a hypothesis that can be tested that says how the acceleration should change when the force doubles, and what the graph should look like. Explain it using Newton's second law. [4 marks]
 3. Copy and complete the variables table. Give at least three controlled variables, and for each one say how you will keep it the same and why it matters. [5 marks]
 
 | Variable | What it is in my investigation | How I will change, measure or control it |

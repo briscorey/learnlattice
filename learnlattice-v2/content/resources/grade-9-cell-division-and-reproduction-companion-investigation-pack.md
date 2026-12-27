@@ -177,5 +177,5 @@ Using prepared slides avoids chemical hazards. If students prepare their own roo
 | Task | Criterion | Strand (Year 4) |
 |---|---|---|
 | Counting, tally, class table | C: Processing and evaluating | i (present collected and transformed data) |
-| Time and mitotic index calculations | C: Processing and evaluating | ii (interpret data and explain results using scientific reasoning) |
+| Time and mitotic index calculations | C: Processing and evaluating | ii (say what the data shows and explain results using scientific reasoning) |
 | Questions 3 and 4 | C: Processing and evaluating | iv (evaluate the validity of the method), v (explain improvements) |

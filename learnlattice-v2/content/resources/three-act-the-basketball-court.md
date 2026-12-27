@@ -209,7 +209,7 @@ A full-size court is 28 m long and 15 m wide; the centre of each basket is 1.575
 
 ## Answers and Marking Guide
 
-Judge the level against the Criterion D strands: (i) identify the relevant elements, (ii) select appropriate strategies, (iii) apply them to reach a solution, (iv) explain the degree of accuracy, (v) explain whether the solution makes sense in context. The diagram, the labelled triangles and the written explanations also give evidence for Criterion C (communicating).
+Judge the level against the Criterion D strands: (i) identify the facts that matter, (ii) select appropriate strategies, (iii) apply them to reach a solution, (iv) explain the degree of accuracy, (v) explain whether the solution makes sense in context. The diagram, the labelled triangles and the written explanations also give evidence for Criterion C (communicating).
 
 ### Part A (strands i and ii)
 

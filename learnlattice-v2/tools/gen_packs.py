@@ -7,7 +7,10 @@ can never disagree with the page:
   cover      LearnLattice band, title, criteria, grades, duration, hook
   Part 1     Student sheet: the task sections of the page (data, questions, tables),
              answer boxes after each part (graph-paper boxes where students draw),
-             "Check your progress" (self_check) or the task-specific rubric, exit ticket
+             "Check your progress" (self_check) or, for a page with a rubric, the general level
+             descriptions of its criteria (data/criteria.yaml). The task-specific rubric holds answers,
+             so it is printed in Part 2 only. An assessment has writing space after every question and
+             leaves the page's hook to the teacher notes, because some hooks give the finding away.
   Part 2     Teacher notes: answers (every answer block is lifted out of the student
              text), mark scheme, task-specific clarification, running the lesson
              (hook, pacing guide, teacher moves, checkpoints, what to listen for),
@@ -76,8 +79,9 @@ def source_hash(path):
     h.update(b"\0")
     h.update(body.encode())
     h.update(b"\0")
-    with open(os.path.abspath(__file__), "rb") as f:
-        h.update(f.read())
+    for part in (os.path.abspath(__file__), os.path.join(ROOT, "data", "criteria.yaml")):
+        with open(part, "rb") as f:
+            h.update(f.read())
     return h.hexdigest()[:16]
 
 
@@ -390,6 +394,15 @@ work state sketch verify prove list suggest discuss reply""".split())
 GRAPH_WORDS = re.compile(r"^\W*(draw|plot|sketch)\b|\b(draw|plot|sketch)\b|\b(create|make|redraw)\b[^.]*\b(graphs?|charts?|representations?)\b", re.I)
 LONG_ANSWER = re.compile(r"\b(paragraph|reply|summary|explain|design|evaluate|justify)\b", re.I)
 
+# Tasks that are marked: every question gets its own writing space, and the hook moves to the teacher notes.
+ASSESSED_TYPES = ("Summative Task", "Criterion B Pack", "Exam Practice")
+MARKS_IN_TEXT = re.compile(r"\[\s*(\d+)\s*(?:marks?)?\s*\]|\((\d+) marks?\)")
+MARK_SCHEME_Q = re.compile(r"\*\*Q ?(\d+)[a-h]?\*\*\s*(?:\((\d+) marks?\)|\*\*\[(\d+)\]\*\*|\[(\d+)\])")
+BIG_ANSWER = re.compile(r"\b(discuss|evaluate|recommend)\b|\b(two|three) (improvements|strengths|weaknesses|reasons|changes|effects)\b", re.I)
+WORD_COUNT = re.compile(r"(\d{2,3})(?:\s*(?:to|–|-)\s*(\d{2,3}))?[\s-]+words?\b", re.I)
+ON_THE_GRAPH = re.compile(r"best fit|on (your|the same|the) (graph|axes|chart|scatter)|through (the|each|your)", re.I)
+TIMELINE = re.compile(r"^((?:(?:Lessons?|Day|Week)\s*\d+(?:\s*[–-]\s*\d+)?\s*[,:(]?\s*)?(?:\d+\s*[–-]\s*\d+|\d+)\s*(?:min(?:utes)?)?(?:\s*\([^)]*\))?\)?)\s*:\s*(.*)$", re.I)
+
 # Per-page hints, kept tiny. Every marker must still match the page (checked), so a
 # hint can never silently stop working when the page changes.
 PAGE_HINTS = {
@@ -617,6 +630,63 @@ class PackModel:
         rt = self.fm.get("resource_types") or [""]
         return str(rt[0])
 
+    def assessed(self):
+        """A marked task: summative tasks, Criterion B packs and exam practice."""
+        return self.resource_type() in ASSESSED_TYPES
+
+    def rubric_criteria(self):
+        """The criteria the page's rubric names, else the page's own criteria."""
+        found = set()
+        for sec in self.teacher["rubric"]:
+            found |= set(re.findall(r"Criterion ([A-D])\b", sec.title + " " + str(sec.blocks)))
+        return [c for c in self.criteria() if c in found] or self.criteria() or sorted(found)
+
+    def question_marks(self):
+        """{question number: marks} from the mark scheme ("**Q3** (2 marks)"); parts of one question add up."""
+        out = {}
+        for m in MARK_SCHEME_Q.finditer(self.body):
+            n = int(m.group(1))
+            out[n] = out.get(n, 0) + int(next(x for x in m.groups()[1:] if x))
+        return out
+
+    def space_for(self, it, marks):
+        """(kind, size) of the writing space after one question: ("grid", cm), ("lines", n) or ("box", cm).
+        Marks come from the question or the mark scheme; without marks, from what the question asks for."""
+        texts = []
+
+        def walk(x):
+            texts.append(plain(x["text"]))
+            for ch in x["children"]:
+                if ch[0] in ("ol", "ul"):
+                    for y in ch[1]:
+                        walk(y)
+                elif ch[0] == "p":
+                    texts.append(plain(ch[1]))
+        walk(it)
+        t = " ".join(texts)
+        if re.search(r"\b(draw|add) (a |the |your )?(smooth |straight )?(line|curve)s?\b[^.]*\b(best fit|through)", t, re.I) and not re.search(r"\bplot\b|\bgraph of\b|\?", t, re.I):
+            return ("none", 0)   # drawn on the graph of the question before
+        if GRAPH_WORDS.search(t) and re.search(r"\bgraphs?\b|\bcharts?\b|\bplot\b|\bdiagrams?\b|\bbox plots?\b|\bsketch\b|\bdraw\b", t, re.I) \
+                and not (ON_THE_GRAPH.search(t) and not re.search(r"\b(plot|draw|make|sketch) (a|an|two|your|one)\b", t, re.I)):
+            return ("grid", 9.0 if re.search(r"\bgraph|\bplot|\bchart", t, re.I) else 6.0)
+        words = WORD_COUNT.search(t)
+        if words and re.search(r"\b(write|report|letter|reply|paragraph|recommend|article|summary|answer)", t, re.I):
+            return ("lines", min(44, max(6, round(int(words.group(2) or words.group(1)) / 10.0))))
+        inline = [int(a or b) for a, b in MARKS_IN_TEXT.findall(t)]
+        mk = sum(inline) or marks.get(it.get("n"), 0)
+        parts = max(1, len(re.findall(r"(?:^|\s)\(?[a-h]\)\s", t)), len([x for x in it["children"] if x[0] in ("ol", "ul") for _ in x[1]]))
+        lines = round(1.6 * mk + 0.6) if mk else 8 if BIG_ANSWER.search(t) else 5 if LONG_ANSWER.search(t) else 3
+        lines = max(lines, 2 * parts)
+        if re.search(r"\bfor (every|each)\b|\bresults table\b|\btable\b.*\b(make|draw)\b|\b(make|draw)\b[^.]*\btable\b", t, re.I):
+            lines += 5
+        if re.search(r"\bmethod\b", t, re.I) and re.search(r"\b(write|design|describe|plan)\b", t, re.I):
+            lines = max(lines, 12)
+        lines = max(2, min(20, lines))
+        writing = LONG_ANSWER.search(t) or re.search(r"\b(describe|discuss|why|outline|state|suggest|compare|identify|hypothesis|improve)", t, re.I)
+        if self.is_science() and not re.search(r"\bcalculate|\bresults table|\btable\b", t, re.I) or (writing and not re.search(r"\b(calculate|work out|find|solve|show your)", t, re.I)):
+            return ("lines", lines)
+        return ("box", round(0.75 * lines + 0.5, 1))
+
 
 # --------------------------------------------------------------------------- docx rendering
 
@@ -627,6 +697,18 @@ PALETTE = {  # from static/css/maths-hub.css (light mode)
 CRIT = {"A": "1F6FB2", "B": "2E7A4C", "C": "B4570C", "D": "C0186A"}
 INK, MUTED, LINE, SOFT = "1F2A2E", "5C6366", "C9D3CE", "F6F8F7"
 FONT = "Calibri"
+
+
+_CRITERIA = {}
+
+
+def criteria_bands(subject, letter):
+    """One criterion from data/criteria.yaml (subject: "math" or "science")."""
+    if not _CRITERIA:
+        import yaml
+        with open(os.path.join(ROOT, "data", "criteria.yaml"), encoding="utf-8") as f:
+            _CRITERIA.update(yaml.safe_load(f))
+    return next(c for c in _CRITERIA[subject] if c["criterion"] == letter)
 
 
 def accent_for(fm):
@@ -837,6 +919,8 @@ class DocxWriter:
             k = b[0]
             if k == "h":
                 self.heading(b[2], min(3, max(2, b[1] + level_offset)), container)
+            elif k == "p" and student and b[1].startswith("**Key words:**"):
+                self.key_words(b[1])
             elif k == "p":
                 self.para(b[1], container=container)
             elif k == "math":
@@ -851,6 +935,25 @@ class DocxWriter:
                 txt = html_to_md(b[1])
                 if txt:
                     self.para(txt, container=container, html_mode=True)
+
+    def key_words(self, text):
+        """"**Key words:** osmosis (water moving ...), blot (...)" as a table of words and meanings, two pairs a row."""
+        items = re.split(r",\s+(?![^()]*\))", re.sub(r"^\*\*Key words:\*\*\s*", "", text).rstrip("."))
+        pairs, plain_words = [], []
+        for x in items:
+            m = re.match(r"^(.*?)\s*\((.{9,})\)$", x)
+            if m:
+                pairs.append((m.group(1), m.group(2)))
+            else:
+                plain_words.append(x)
+        if len(pairs) < 3:
+            self.para(text)
+            return
+        rows = [[c for w, d in pairs[i:i + 2] for c in ("**%s**" % w, d)] for i in range(0, len(pairs), 2)]
+        half = self.width_cm / 2
+        self.table(["Key word", "Meaning", "Key word", "Meaning"], rows, widths=[half * .36, half * .64] * 2)
+        if plain_words:
+            self.para("**You also need:** %s." % ", ".join(plain_words))
 
     def list_block(self, b, container, depth):
         Cm = self.Cm
@@ -1081,14 +1184,16 @@ class DocxWriter:
                 r.font.size = self.Pt(10)
                 r.font.color.rgb = self.RGB.from_string("FFFFFF")
                 cp.paragraph_format.space_after = self.Pt(0)
-        hook = fm.get("hook") or fm.get("description") or ""
+        hook = "" if m.assessed() else fm.get("hook") or fm.get("description") or ""
         if hook:
             p = self.para("", before=8, after=4)
             r = p.add_run("The big question: ")
             r.bold = True
             r.font.color.rgb = self.RGB.from_string(self.accent)
             self.add_inline(p, str(hook), italic=True, size=12)
-        # name line
+        self.name_line()
+
+    def name_line(self):
         t = self.doc.add_table(rows=1, cols=3)
         self._widths(t, [8.0, 4.6, self.width_cm - 12.6])
         self._borders(t, "FFFFFF", 0, inside=False, val="nil")
@@ -1104,12 +1209,73 @@ class DocxWriter:
             p.paragraph_format.space_after = self.Pt(0)
         self.para("", after=4)
 
+    def answer_lines(self, n):
+        """n ruled lines to write on."""
+        if self.doc.paragraphs:
+            self.doc.paragraphs[-1].paragraph_format.keep_with_next = True
+        t = self.doc.add_table(rows=n, cols=1)
+        self._widths(t, [self.width_cm])
+        self._borders(t, "FFFFFF", 0, inside=False, val="nil")
+        for row in t.rows:
+            self._row_height(row, 0.82, "exact")
+            row.cells[0]._tc.get_or_add_tcPr().append(self.parse_xml(
+                '<w:tcBorders %s><w:bottom w:val="single" w:sz="4" w:space="0" w:color="9AA6A1"/></w:tcBorders>' % self.nsdecls("w")))
+            pf = row.cells[0].paragraphs[0].paragraph_format
+            pf.space_after = self.Pt(0)
+        for row in t.rows[:min(3, n - 1)]:
+            row.cells[0].paragraphs[0].paragraph_format.keep_with_next = True
+        self.para("", after=4)
+
+    def trim_last_line(self):
+        """Make an empty last line tiny, so that it cannot spill over and make a blank page."""
+        p = self.doc.paragraphs[-1] if self.doc.paragraphs else None
+        if p is not None and not p.text and p._p is self.doc.element.body[-2]:
+            p.paragraph_format.space_after = p.paragraph_format.space_before = self.Pt(0)
+            p.paragraph_format.line_spacing = self.Pt(1)
+
+    def question_spaces(self, sec):
+        """An assessed section: its text, then each question with its own writing space."""
+        marks, extras = self.m.question_marks(), False
+        for i, b in enumerate(sec.blocks):
+            if b[0] != "ol":
+                self.blocks([b], student=True)
+                continue
+            after = sec.blocks[i + 1] if i + 1 < len(sec.blocks) else ("",)
+            fill_in = after[0] == "table" and any(not c.strip() for r in after[2] for c in r)
+            if not extras:
+                self.part_extras(sec)
+                extras = True
+            for it in b[1]:
+                self.list_block(("ol", [it]), None, 0)
+                kind, size = self.m.space_for(it, marks)
+                if kind == "none" or (kind != "grid" and fill_in and it is b[1][-1] and re.search(r"\btable\b", it["text"], re.I)):
+                    continue   # drawn on the last graph, or written in the table that follows
+                if kind == "grid":
+                    self.answer_box(size, "Draw on the grid", grid=True)
+                elif kind == "lines":
+                    self.answer_lines(size)
+                else:
+                    self.answer_box(size)
+
+    def level_table(self, letter):
+        """The general level descriptions of one criterion, in student words (data/criteria.yaml): no answers."""
+        crit = criteria_bands("science" if self.m.is_science() else "math", letter)
+        self.table(["Level", "Criterion %s: %s" % (letter, crit["name"])],
+                   [[b["level"], b["student_friendly"]] for b in crit["bands"]], widths=[2.0, self.width_cm - 2.0])
+
     # ---- parts
     def student_part(self):
         m = self.m
-        self.band("Part 1: Student sheet", "Work through each part. Show your working in the boxes.", self.accent)
+        self.band("Part 1: Student sheet", "Work through each part. Write your answers in the spaces." if m.assessed()
+                  else "Work through each part. Show your working in the boxes.", self.accent)
         last_parent = None
         for sec in m.student:
+            if m.assessed() and last_parent is not None and sec.parent != last_parent and re.search(r"version b", sec.parent, re.I):
+                self.trim_last_line()       # version B starts on a new page, so it can be handed out on its own
+                brk = self.para("", after=0)
+                brk.paragraph_format.page_break_before = True
+                brk.paragraph_format.line_spacing = self.Pt(1)
+                self.name_line()
             if sec.parent != last_parent:
                 # the page's H2 (e.g. "Investigation Tasks") is implied by Part 1 itself unless there are several
                 if len({s.parent for s in m.student}) > 1 or not re.search(r"task|investigation", sec.parent, re.I):
@@ -1122,6 +1288,10 @@ class DocxWriter:
                     png, w, cap = fn(m)
                     self.image(png, w, cap)
                     m.used_hints.add("diagram:" + anchor)
+            if m.assessed() and any(b[0] == "ol" for b in sec.blocks) and (
+                    sec.box != (0, False) or re.match(r"(Part|Section|Questions?)\b", sec.title or "", re.I)):
+                self.question_spaces(sec)
+                continue
             self.blocks(sec.blocks, student=True)
             self.part_extras(sec)
             q, graph = sec.box
@@ -1133,25 +1303,10 @@ class DocxWriter:
         # how you will be assessed
         if m.teacher["rubric"]:
             self.heading("How your work will be assessed", 2)
-            for sec in m.teacher["rubric"]:
-                intro = [b for b in sec.blocks if b[0] != "h"]
-                levels = []
-                cur = None
-                for b in sec.blocks:
-                    if b[0] == "h":
-                        cur = [b[2], []]
-                        levels.append(cur)
-                    elif cur is not None and b[0] == "p":
-                        cur[1].append(b[1])
-                pre = []
-                for b in sec.blocks:
-                    if b[0] == "h":
-                        break
-                    pre.append(b)
-                self.blocks(pre)
-                if levels:
-                    self.table(["Level", "What your work shows"], [[lv, " ".join(ps)] for lv, ps in levels], widths=[2.6, self.width_cm - 2.6])
-                del intro
+            self.para("Your teacher finds the level that fits your work best. Read the level above yours to see what to add.",
+                      size=10, colour=MUTED).paragraph_format.keep_with_next = True
+            for letter in m.rubric_criteria():
+                self.level_table(letter)
         elif m.fm.get("self_check"):
             self.heading("Check your progress", 2)
             self.para("Tick each statement when it is true for your work.", size=10, colour=MUTED)
@@ -1160,7 +1315,7 @@ class DocxWriter:
                 for item in lv.get("items") or []:
                     rows.append([str(lv.get("level", "")), str(item), "☐"])
             self.table(["Stage", "I can say...", "Done"], rows, widths=[3.8, self.width_cm - 5.4, 1.6])
-        if m.fm.get("exit_ticket"):
+        if m.fm.get("exit_ticket") and not m.assessed():
             self.heading("Exit ticket", 2)
             start = len(self.doc.paragraphs)
             self.list_block(("ol", [{"n": i + 1, "text": str(q), "children": []} for i, q in enumerate(m.fm["exit_ticket"])]), None, 0)
@@ -1183,6 +1338,8 @@ class DocxWriter:
         # at a glance
         self.heading("At a glance", 2)
         rows = []
+        if m.assessed() and fm.get("hook"):
+            rows.append(["The hook", "%s (Say this yourself. It is not on the student sheet, because it may give a result away.)" % fm["hook"]])
         if fm.get("duration"):
             rows.append(["Time", str(fm["duration"])])
         if m.criteria():
@@ -1220,7 +1377,7 @@ class DocxWriter:
             parts = [x.strip() for x in str(fm["timeline"]).split("|") if x.strip()]
             trs = []
             for x in parts:
-                mm = re.match(r"^([\d\s–-]+(?:min(?:utes)?)?)\s*:\s*(.*)$", x)
+                mm = TIMELINE.match(x)
                 trs.append([mm.group(1).strip(), mm.group(2).strip()] if mm else ["", x])
             self.table(["When", "What happens"], trs, widths=[2.8, self.width_cm - 2.8])
         if m.safety:
@@ -1242,8 +1399,26 @@ class DocxWriter:
                 self.heading(title, 2)
                 for sec in m.teacher[bucket]:
                     self.blocks(sec.blocks, level_offset=0)
-        if m.teacher["rubric"] and not m.teacher["marks"]:
-            pass
+        if m.teacher["rubric"]:
+            self.heading("Rubric for this task", 2)
+            self.para("This rubric contains answers. Students have the general level descriptions on their own sheet. The level wording is our own summary: check it against your school's MYP guide.", size=10, colour=MUTED)
+            for sec in m.teacher["rubric"]:
+                pre, levels = [], []
+                for b in sec.blocks:
+                    if b[0] == "h":
+                        levels.append([b[2], []])
+                    elif levels and b[0] == "p":
+                        levels[-1][1].append(b[1])
+                    elif not levels:
+                        pre.append(b)
+                self.blocks(pre)
+                if levels:
+                    self.table(["Level", "What the work shows"], [[lv, " ".join(ps)] for lv, ps in levels], widths=[2.6, self.width_cm - 2.6])
+        if m.assessed() and fm.get("exit_ticket"):
+            self.heading("Exit ticket", 2)
+            self.para("Use these after the task, for example next lesson. They are not on the student sheet, because some of them "
+                      "give an answer away.", size=10, colour=MUTED)
+            self.list_block(("ol", [{"n": i + 1, "text": str(q), "children": []} for i, q in enumerate(fm["exit_ticket"])]), None, 0)
         # running the lesson
         run_secs = m.teacher["run"]
         if run_secs or m.pacing or m.callouts or fm.get("teacher_moves") or fm.get("listen_for"):
@@ -1333,7 +1508,11 @@ class DocxWriter:
         self.header_footer(self.doc.sections[0], "Student sheet")
         self.before_student()
         self.student_part()
+        self.trim_last_line()
         sec = self.doc.add_section(self.WD_SECTION.NEW_PAGE)
+        brk = next(p for p in reversed(self.doc.paragraphs) if p._p.pPr is not None and p._p.pPr.sectPr is not None)
+        brk.paragraph_format.space_after = brk.paragraph_format.space_before = self.Pt(0)
+        brk.paragraph_format.line_spacing = self.Pt(1)
         self.header_footer(sec, "Teacher notes (not for students)")
         self.teacher_part()
         self.after_teacher()

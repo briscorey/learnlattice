@@ -254,15 +254,15 @@ You have some coins that look identical. Exactly one is a fake, and the fake is 
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the puzzles. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Solves Puzzle 1 and finds the fake among 3 coins with help; predicts that more weighings handle more coins. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Solves most balance puzzles; finds the fake among 3 and 9 coins; suggests "times 3 each time" and predicts 27. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Writes the balance equations; uses all three outcomes; completes the table; states "3ⁿ coins with n weighings"; verifies with a clear strategy for 27 or 81 coins. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus a justification: each weighing splits the suspects into three groups, so the method reaches 3ⁿ, and n weighings have only 3ⁿ possible results, so no method can do more (10 coins in 2 weighings is impossible). |
+| 0 | does not reach level 1 yet. | No relevant work on the puzzles. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Solves Puzzle 1 and finds the fake among 3 coins with help; predicts that more weighings handle more coins. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Solves most balance puzzles; finds the fake among 3 and 9 coins; suggests "times 3 each time" and predicts 27. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Writes the balance equations; uses all three outcomes; completes the table; states "3ⁿ coins with n weighings"; verifies with a clear strategy for 27 or 81 coins. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a justification: each weighing splits the suspects into three groups, so the method reaches 3ⁿ, and n weighings have only 3ⁿ possible results, so no method can do more (10 coins in 2 weighings is impossible). |
 
 ## Marking Guide
 

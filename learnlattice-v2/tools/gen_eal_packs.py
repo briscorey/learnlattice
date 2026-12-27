@@ -338,6 +338,8 @@ def part_support(sec, model, frames):
             lines.extend((c.get("tier1") or [])[: 2 if len(cts) > 1 else 3])
         starter = next(((c.get("tier2") or [None])[0] for c in cts if c.get("tier2")), None)
         heading = None
+        if model.is_science():      # a command term's examples cover both subjects
+            lines = [x for x in lines if "nth term" not in str(x)]
     if not lines:
         return None
     return {"genre": genre, "terms": cts[:3], "lines": lines, "starter": starter, "heading": heading,

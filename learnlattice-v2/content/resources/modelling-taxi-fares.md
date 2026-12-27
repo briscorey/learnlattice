@@ -227,7 +227,7 @@ Two trips visitors often make: hotel to the main station, **4 km**, and hotel to
 
 *The companies, receipts and speeds are illustrative, based on typical European city fares and traffic in 2026.*
 
-**Key words:** fare (the price of a trip), receipt, flag fall or starting charge (what you pay before the car moves), rate per km, per minute, average speed, rush hour, off-peak, break-even distance (the distance where both fares are equal).
+**Key words:** fare (the price of a trip), receipt, flag fall or starting charge (what you pay before the car moves), rate per km, per minute, average speed (total distance ÷ total time), rush hour, off-peak, break-even distance (the distance where both fares are equal).
 
 ### Part A: What Matters Here?
 
@@ -258,15 +258,15 @@ Two trips visitors often make: hotel to the main station, **4 km**, and hotel to
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion D, Applying mathematics in real-life contexts, using the MYP Year 3 descriptors. Criterion D has five strands: (i) identify the relevant elements of the real-life situation, (ii) select appropriate mathematical strategies to model it, (iii) apply the selected strategies to reach a solution, (iv) explain the degree of accuracy of the solution, and (v) explain whether the solution makes sense in the context. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion D, Applying mathematics in real-life contexts, using our own summary of the MYP Year 3 descriptors. Criterion D has five strands: (i) identify the facts that matter in the situation, (ii) choose well-suited mathematics to model it, (iii) use that mathematics to reach a solution, (iv) explain how accurate the answer is, and (v) explain whether the answer makes sense in real life. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the fares. |
-| 1–2 | identifies some of the elements of the authentic real-life situation; applies mathematical strategies to find a solution to the authentic real-life situation, with limited success. | Uses some receipts or prices; works out a few fares, with errors or without a model. |
-| 3–4 | identifies the relevant elements of the authentic real-life situation; selects, with some success, adequate mathematical strategies to model the authentic real-life situation; applies mathematical strategies to reach a solution to the authentic real-life situation; describes whether the solution makes sense in the context of the authentic real-life situation. | Finds a fare rule for CityCab, perhaps using the odd receipt; costs the two trips for each company; says which is cheaper with a simple reason. |
-| 5–6 | identifies the relevant elements of the authentic real-life situation; selects adequate mathematical strategies to model the authentic real-life situation; applies the selected mathematical strategies to reach a valid solution to the authentic real-life situation; describes the degree of accuracy of the solution; discusses whether the solution makes sense in the context of the authentic real-life situation. | Excludes the traffic receipt; finds and interprets CityCab's gradient and intercept; converts RideNow's per-minute charge; finds the off-peak break-even distance; describes how accurate it is; discusses the advice. |
-| 7–8 | identifies the relevant elements of the authentic real-life situation; selects appropriate mathematical strategies to model the authentic real-life situation; applies the selected mathematical strategies to reach a correct solution to the authentic real-life situation; explains the degree of accuracy of the solution; explains whether the solution makes sense in the context of the authentic real-life situation. | All models and break-even distances correct, including rush hour; explains that the break-even distance depends on an estimated speed and states it as a sensible range; advice that depends on distance and traffic, tested against real features such as the minimum fare and waiting charges. |
+| 0 | does not reach level 1 yet. | No relevant work on the fares. |
+| 1–2 | identifies some of the facts that matter in the situation; uses some mathematics on it, but reaches only part of a solution. | Uses some receipts or prices; works out a few fares, with errors or without a model. |
+| 3–4 | identifies the facts that matter in the situation; chooses some workable mathematics to model the situation; uses it to reach a solution; describes whether the answer makes sense in real life. | Finds a fare rule for CityCab, perhaps using the odd receipt; costs the two trips for each company; says which is cheaper with a simple reason. |
+| 5–6 | identifies the facts that matter in the situation; chooses workable mathematics to model the situation; uses it to reach a valid solution; describes how accurate the answer is; discusses whether the answer makes sense in real life. | Excludes the traffic receipt; finds and interprets CityCab's gradient and intercept; converts RideNow's per-minute charge; finds the off-peak break-even distance; describes how accurate it is; discusses the advice. |
+| 7–8 | identifies the facts that matter in the situation; chooses well-suited mathematics to model the situation; uses it to reach a correct solution; explains how accurate the answer is; explains whether the answer makes sense in real life. | All models and break-even distances correct, including rush hour; explains that the break-even distance depends on an estimated speed and states it as a sensible range; advice that depends on distance and traffic, tested against real features such as the minimum fare and waiting charges. |
 
 ## Marking Guide
 

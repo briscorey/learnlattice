@@ -169,7 +169,7 @@ Square grids are made from matchsticks. Size 1 is one square. Size 2 is 2 square
 ### Part D: Justify the Rule (strand iii)
 
 8. Explain why your rule works for a grid of any size. Use the rows and columns of matchsticks in the picture. **[3]**
-9. Mei counts in a different way. She says: "There are n² squares and each one has 4 matchsticks. Then I take away the matchsticks I counted twice." Her rule is M = 4n² − 2n(n − 1). Show that Mei's rule is the same as yours. **[2]**
+9. Mei counts in a different way. She says: "There are n² squares and each one has 4 matchsticks. Then I take away the matchsticks I counted twice." Write Mei's rule using n. Then show that it is the same as yours. **[2]**
 10. Can a grid use exactly 500 matchsticks? Explain how you know. **[2]**
 
 ### Part E: Stretch
@@ -219,7 +219,7 @@ Use the marks to locate the work, then decide the final level by best fit agains
 
 **Q8** (3 marks): a Size n grid has n + 1 rows of matchsticks that lie across, with n in each row, which gives n(n + 1) (1 mark). It also has n + 1 columns of matchsticks that stand up, with n in each column, which gives another n(n + 1) (1 mark). Together that is 2n(n + 1), and the argument uses n, not one example, so it works for every size (1 mark).
 
-**Q9** (2 marks): 4n² − 2n(n − 1) = 4n² − 2n² + 2n (1 mark) = 2n² + 2n = 2n(n + 1) (1 mark). Testing values only gets 1 mark in total. Mei takes away 2n(n − 1) because there are n − 1 inside lines each way, with n matchsticks in each.
+**Q9** (2 marks): Mei's rule is M = 4n² − 2n(n − 1) (1 mark). 4n² − 2n(n − 1) = 4n² − 2n² + 2n = 2n² + 2n = 2n(n + 1) (1 mark). Testing values only gets 1 mark in total. Mei takes away 2n(n − 1) because there are n − 1 inside lines each way, with n matchsticks in each.
 
 **Q10** (2 marks): no. 2n(n + 1) = 500 gives n(n + 1) = 250 (1 mark). 15 × 16 = 240 and 16 × 17 = 272, so 250 falls between two sizes and no whole number works (1 mark).
 

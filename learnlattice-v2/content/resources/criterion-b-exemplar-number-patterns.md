@@ -122,13 +122,13 @@ seo_description: "Three sample student responses to the same Criterion B investi
 
 ## Assessment Criteria
 
-This task assesses **Criterion B: Investigating Patterns**. The strands below use the MYP Year 3 wording, which suits Grades 7 and 8.
+This task assesses **Criterion B: Investigating Patterns**. The strands below follow MYP Year 3 in our own words, which suits Grades 7 and 8.
 
 | Strand | Descriptor |
 |--------|-----------|
-| B.i | Apply mathematical problem-solving techniques to discover complex patterns |
-| B.ii | Describe patterns as relationships and/or general rules consistent with findings |
-| B.iii | Verify and justify relationships and/or general rules |
+| B.i | Use problem-solving methods to uncover complex patterns |
+| B.ii | Write the patterns as general rules that fit the results |
+| B.iii | Test the rules and justify why they always work |
 
 ---
 

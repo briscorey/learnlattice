@@ -207,7 +207,7 @@ You can use a **flame test**: a clean wire loop is dipped in a sample and held i
 
 Two things can go wrong. A loop that has been used before carries traces of other salts. And some metals give colours that are hard to tell apart.
 
-**Key words:** metal ion, flame test, flame colour, wavelength, contamination, blank, known sample, unknown sample, spectroscope, electron, energy, hypothesis, controlled variable.
+**Key words:** metal ion, flame test, flame colour, wavelength (the distance from one wave to the next), contamination (when something unwanted gets into a sample), blank (a test with no sample in it, to compare with), known sample, unknown sample, spectroscope (a tool that splits light into its colours), electron (a tiny particle with a negative charge), energy, hypothesis (an idea you can test, with a reason), controlled variable (what you keep the same).
 
 ### The Virtual Lab
 
@@ -227,7 +227,7 @@ It shows the **flame colour** and the **main wavelength** of the light given out
 
 ### Part B: Your Hypothesis
 
-3. Write a testable hypothesis about how you will identify the metal ion in each unknown.
+3. Write a hypothesis that can be tested about how you will identify the metal ion in each unknown.
 4. Explain your hypothesis using scientific reasoning. Think about what happens to the electrons in the metal ions when they are heated.
 
 ### Part C: Your Variables
@@ -262,15 +262,15 @@ It shows the **flame colour** and the **main wavelength** of the light given out
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Sciences Criterion B, Inquiring and designing, using the **Year 3** descriptors. Criterion B has four strands. At the end of Year 3 students should be able to: (i) describe a problem or question to be tested by a scientific investigation; (ii) outline a testable hypothesis and explain it using scientific reasoning; (iii) describe how to manipulate the variables, and describe how data will be collected; (iv) design scientific investigations. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Sciences Criterion B, Inquiring and designing, using the **Year 3** descriptors, in our own words. Criterion B has four strands. At the end of Year 3 students should be able to: (i) describe a question or problem that they could test; (ii) outline a hypothesis that can be tested and explain it using scientific reasoning; (iii) describe how each variable will be changed, measured or kept the same, and describe how the data will be collected; (iv) plan a complete, safe method. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student is able to... | In this task, that looks like... |
 |---|---|---|
-| 0 | The student does not reach a standard described by any of the descriptors below. | No relevant plan. |
-| 1–2 | (i) state a problem or question to be tested by a scientific investigation, with limited success; (ii) state a testable hypothesis; (iii) state the variables; (iv) design a method, with limited success. | A question such as "What colour are fireworks?"; a guess such as "X is copper"; some variables named; a few steps that could not be followed exactly. |
-| 3–4 | (i) state a problem or question to be tested by a scientific investigation; (ii) outline a testable hypothesis using scientific reasoning; (iii) outline how to manipulate the variables, and state how relevant data will be collected; (iv) design a safe method in which he or she selects materials and equipment. | A research question naming the unknowns and the flame colour; "each metal gives a different colour because it is a different element"; the samples are tested and the colours written down; a safe method with a Bunsen burner and wire loop, but no cleaning check or comparison with known salts. |
-| 5–6 | (i) outline a problem or question to be tested by a scientific investigation; (ii) outline and explain a testable hypothesis using scientific reasoning; (iii) outline how to manipulate the variables, and outline how sufficient, relevant data will be collected; (iv) design a complete and safe method in which he or she selects appropriate materials and equipment. | A focused question; a hypothesis explained with energy and electrons in outline; known salts tested for comparison, the loop cleaned in acid between samples, the same blue flame; each sample tested three times; a complete method with a risk assessment that fits. |
-| 7–8 | (i) describe a problem or question to be tested by a scientific investigation; (ii) outline and explain a testable hypothesis using correct scientific reasoning; (iii) describe how to manipulate the variables, and describe how sufficient, relevant data will be collected; (iv) design a logical, complete and safe method in which he or she selects appropriate materials and equipment. | The question is set in the workshop's problem and says why certainty matters; the hypothesis uses correct reasoning (electrons gain energy, fall back and give out light of wavelengths particular to each metal); each control described exactly, including a blank test of the clean loop; known salts tested side by side with the unknowns, repeats, a second observer and a spectroscope (or cobalt glass) for the colours that look alike, with reasons; a logical method and a risk assessment that fits. |
+| 0 | The work does not reach level 1 yet. | No relevant plan. |
+| 1–2 | (i) state a question or problem that they could test, but only in part; (ii) state a hypothesis that can be tested; (iii) state the variables; (iv) plan a method that works only in part. | A question such as "What colour are fireworks?"; a guess such as "X is copper"; some variables named; a few steps that could not be followed exactly. |
+| 3–4 | (i) state a question or problem that they could test; (ii) outline a hypothesis that can be tested, with scientific reasons; (iii) outline how each variable will be changed, measured or kept the same, and state how useful data will be collected; (iv) plan a safe method and choose the equipment. | A research question naming the unknowns and the flame colour; "each metal gives a different colour because it is a different element"; the samples are tested and the colours written down; a safe method with a Bunsen burner and wire loop, but no cleaning check or comparison with known salts. |
+| 5–6 | (i) outline a question or problem that they could test; (ii) outline and explain a hypothesis that can be tested, with scientific reasons; (iii) outline how each variable will be changed, measured or kept the same, and outline how enough useful data will be collected; (iv) plan a complete, safe method with suitable equipment. | A focused question; a hypothesis explained with energy and electrons in outline; known salts tested for comparison, the loop cleaned in acid between samples, the same blue flame; each sample tested three times; a complete method with a risk assessment that fits. |
+| 7–8 | (i) describe a question or problem that they could test; (ii) outline and explain a hypothesis that can be tested, with correct scientific reasons; (iii) describe how each variable will be changed, measured or kept the same, and describe how enough useful data will be collected; (iv) plan a complete, safe method in a logical order, with suitable equipment. | The question is set in the workshop's problem and says why certainty matters; the hypothesis uses correct reasoning (electrons gain energy, fall back and give out light of wavelengths particular to each metal); each control described exactly, including a blank test of the clean loop; known salts tested side by side with the unknowns, repeats, a second observer and a spectroscope (or cobalt glass) for the colours that look alike, with reasons; a logical method and a risk assessment that fits. |
 
 ## Annotated Sample Responses
 

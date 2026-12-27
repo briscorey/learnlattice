@@ -192,9 +192,9 @@ Your paragraph needs a clear claim, at least two specific data points from the c
 
 | Section | Criterion | Strand |
 |---|---|---|
-| Triangulation task and analysis questions | Criterion C: Processing and evaluating | i (present data), ii (interpret data) |
-| Evidence ranking | Criterion A: Knowing and understanding | iii (analyse information to make scientifically supported judgements) |
-| Claim, evidence, reasoning paragraph | Criterion A: Knowing and understanding | i (describe scientific knowledge), iii |
+| Triangulation task and analysis questions | Criterion C: Processing and evaluating | i (present data), ii (say what the data shows) |
+| Evidence ranking | Criterion A: Knowing and understanding | iii (analyse information to reach a judgement backed by science) |
+| Claim, evidence, reasoning paragraph | Criterion A: Knowing and understanding | i (describe the science), iii |
 
 ---
 

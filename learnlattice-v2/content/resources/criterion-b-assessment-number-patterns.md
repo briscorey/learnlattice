@@ -260,15 +260,15 @@ Each new figure has one more tile on each arm of the L.
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the L-shapes. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Draws Figure 5 with help; says the next figure will have 2 more tiles. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Correct drawings and table; "add 2 each time"; Figure 50 found only by counting on, or a rule suggested but not tested. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Writes T = 2n − 1; finds 99 and 199 tiles; tests the rule on figures in the table and finds Figure 40 for 79 tiles. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | All of 5–6, correct throughout, plus a reason from the structure: one corner and two arms of n − 1, so 1 + 2(n − 1) = 2n − 1 for every n; explains why 100 tiles is impossible (every figure is odd). |
+| 0 | does not reach level 1 yet. | No relevant work on the L-shapes. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Draws Figure 5 with help; says the next figure will have 2 more tiles. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Correct drawings and table; "add 2 each time"; Figure 50 found only by counting on, or a rule suggested but not tested. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Writes T = 2n − 1; finds 99 and 199 tiles; tests the rule on figures in the table and finds Figure 40 for 79 tiles. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | All of 5–6, correct throughout, plus a reason from the structure: one corner and two arms of n − 1, so 1 + 2(n − 1) = 2n − 1 for every n; explains why 100 tiles is impossible (every figure is odd). |
 
 **Band clarifications.** A correct formula with no table or check is best-fit 4 or 5, not 6: strand iii needs a check. "It works for Figures 1 to 6" is verification (5–6). A 7–8 justification must link the formula to the shape, not to the table. Part E is not needed for 7–8; use it to separate a secure 8 from a 7 when the justification is brief.
 

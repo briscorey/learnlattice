@@ -346,7 +346,7 @@ MYP Criterion A levels rise with the kind of problem: simple problems in familia
 
 ## Task-Specific Rubric
 
-This test is assessed with MYP Criterion A, Knowing and understanding, using the MYP Year 1 descriptors (summarised here in our own words). Criterion A has three strands: (i) choosing suitable mathematics to solve problems in familiar and unfamiliar situations, (ii) using that mathematics successfully, and (iii) solving problems correctly in a range of contexts. The bands rise with how hard the problems are and how familiar the situation is, and each part of the test matches one band.
+This test is assessed with MYP Criterion A, Knowing and understanding, using our own summary of the MYP Year 1 descriptors (summarised here in our own words). Criterion A has three strands: (i) choosing suitable mathematics to solve problems in familiar and unfamiliar situations, (ii) using that mathematics successfully, and (iii) solving problems correctly in a range of contexts. The bands rise with how hard the problems are and how familiar the situation is, and each part of the test matches one band.
 
 | Level | In summary, the student... | In this test, that looks like... |
 |---|---|---|

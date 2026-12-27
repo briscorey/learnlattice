@@ -148,5 +148,5 @@ The three strands of MYP Criterion B (Investigating patterns):
 | Strand | Evidence |
 |--------|----------|
 | i. Select and apply problem-solving techniques to discover patterns | Design data collection procedure; systematic measurement, ratio calculation |
-| ii. Describe patterns as general rules consistent with findings | Identify the constant ratio across all circles |
+| ii. Describe patterns as general rules that fit the results | Identify the constant ratio across all circles |
 | iii. Verify (and, from Year 3, justify) general rules | Compare experimental mean to known value of π |

@@ -107,7 +107,7 @@ From the end of Round 2, return 10 otters and run five more rounds. Then design 
 
 **Criterion B (Inquiring and designing)**
 
-1. Write a testable hypothesis for Round 2 and explain it using the food web.
+1. Write a hypothesis that can be tested for Round 2 and explain it using the food web.
 2. Identify the independent and dependent variables in Round 3, and explain how you will make the comparison between "otters return" and your own intervention fair.
 
 **Criterion C (Processing and evaluating)**

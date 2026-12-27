@@ -143,7 +143,7 @@ Pool all group data. Which variable had the biggest effect on growth? Which cond
 
 **How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
 
-- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a hypothesis that can be tested; the variables and how the data will be collected; the method.
 - **Criterion C, Processing and evaluating:** presenting the data; interpreting the results with scientific reasoning; how far the results support the hypothesis; how reliable the method was; improvements or extensions.
 
 ### Part A: Getting started

@@ -129,7 +129,7 @@ The classification system exists because the *process of formation* determines t
 **How this task is assessed:** the whole task is assessed against the criteria below, each on the full 0 to 8 band. The parts are tiers of challenge, not separate assessments or level caps: every student is marked on the same strands of each criterion, and the later parts give students the chance to show the higher-level descriptors.
 
 - **Criterion A, Knowing and understanding:** scientific knowledge; applying it to solve problems; analysing information to make judgements.
-- **Criterion B, Inquiring and designing:** the problem or question to test; a testable hypothesis; the variables and how the data will be collected; the method.
+- **Criterion B, Inquiring and designing:** the problem or question to test; a hypothesis that can be tested; the variables and how the data will be collected; the method.
 
 ### Part A: Getting started
 1. Describe each of your rock samples using at least 3 observable properties (colour, texture, hardness, layering, crystal size, weight).

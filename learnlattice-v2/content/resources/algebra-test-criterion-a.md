@@ -30,7 +30,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Letters and equations let us describe a relationship once and use it to solve many different problems."
 difficulty: "meeting"
-duration: "50 minutes"
+duration: "55 minutes"
 seo_title: "The Algebra Test: MYP Criterion A PDF, Grades 7–8 (Free)"
 seo_description: "Free printable MYP Criterion A algebra test for Grades 7–8. Student paper and teacher copy as PDFs, answers, mark scheme, level guide and editable Word file."
 owner_review: true
@@ -92,7 +92,7 @@ differentiated:
   approaching: "Read the questions aloud to students who need it, and allow a word list with 'expression', 'solve', 'simplify' and 'perimeter' in the home language. The algebra stays the same."
   meeting: "Students sit the paper as written: 50 minutes, no calculator."
   exceeding: "If a student finishes early, ask for a second method for question 20 and a new number trick like the one in question 21, with a proof."
-timeline: "0–5 min: Warm-up and instructions. | 5–15 min: Part 1. | 15–26 min: Part 2. | 26–40 min: Part 3. | 40–55 min: Part 4, check and collect."
+timeline: "0–5 min: Hand out the paper and read the instructions. In a 50-minute lesson, do this the day before. | 5–15 min: Part 1. | 15–26 min: Part 2. | 26–40 min: Part 3. | 40–55 min: Part 4, check and collect."
 parent_summary: "Your child is taking an algebra test. It checks how well they can use letters, solve equations and write rules. It starts with short questions and ends with problems they have not seen before."
 journal_prompts:
   - "Which part felt right for you: too short, about right or too hard?"

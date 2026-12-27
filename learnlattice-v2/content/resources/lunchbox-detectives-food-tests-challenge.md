@@ -45,7 +45,7 @@ teacher_moves:
   - title: "Let the poster be partly right"
     description: "Bread really is mostly starch, but the lab shows a little sugar and protein too. Do not correct the poster in advance; let students design tests that could prove it wrong."
   - title: "Make the amounts matter"
-    description: "Ask: if one test tube has twice as much food, is the comparison fair? Students who control the mass of food, the volume of water and the drops of reagent are outlining how to manipulate the variables."
+    description: "Ask: if one test tube has twice as much food, is the comparison fair? Students who control the mass of food, the volume of water and the drops of reagent are outlining how each variable will be changed, measured or kept the same."
 misconceptions:
   - myth: "If a test turns a colour, the food is 'full of' that nutrient"
     why: "Students treat every colour change as a big result"
@@ -216,7 +216,7 @@ Your job is to design an investigation to check the poster's claims, using four 
 | Biuret solution | protein | blue | lilac or purple |
 | Ethanol emulsion test | fat | clear | cloudy white |
 
-**Key words:** nutrient, starch, sugar, protein, fat, reagent, colour change, water bath, control, independent variable, dependent variable, controlled variable, repeat, prediction.
+**Key words:** nutrient (a substance living things need to grow), starch (a carbohydrate in foods such as bread and rice), sugar, protein (a large molecule that living things build and use), fat, reagent (a chemical used in a test), colour change, water bath (a tank of water kept at one temperature), control (a test without the change, to compare with), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), repeat (do the same measurement again), prediction (what you think will happen).
 
 ### The Virtual Lab
 
@@ -271,15 +271,15 @@ It shows the **colour** you would see, and scores each result from 0 (no change)
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Sciences Criterion B, Inquiring and designing, using the **Year 1** descriptors. Criterion B has four strands. At the end of Year 1 students should be able to: (i) outline an appropriate problem or research question to be tested by a scientific investigation; (ii) outline a testable prediction using scientific reasoning; (iii) outline how to manipulate the variables, and outline how data will be collected; (iv) design scientific investigations. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Sciences Criterion B, Inquiring and designing, using the **Year 1** descriptors, in our own words. Criterion B has four strands. At the end of Year 1 students should be able to: (i) outline a question or problem that an investigation could test; (ii) outline a prediction that can be tested, with scientific reasons; (iii) outline how each variable will be changed, measured or kept the same, and outline how the data will be collected; (iv) plan a complete, safe method. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student is able to... | In this task, that looks like... |
 |---|---|---|
-| 0 | The student does not reach a standard described by any of the descriptors below. | No relevant plan. |
-| 1–2 | (i) select a problem or question to be tested by a scientific investigation; (ii) select a testable prediction; (iii) state a variable; (iv) design a method with limited success. | Chooses a question such as "What is in food?"; picks a food as "healthy"; names one variable; a few steps that could not be followed. |
-| 3–4 | (i) state a problem or question to be tested by a scientific investigation; (ii) state a testable prediction; (iii) state how to manipulate the variables, and state how data will be collected; (iv) design a safe method in which he or she selects materials and equipment. | A question naming the foods and nutrients; "bread contains starch"; says each food gets each test and the colour is written down; a safe method with reagents and test tubes, but amounts and heating unclear. |
-| 5–6 | (i) state a problem or question to be tested by a scientific investigation; (ii) outline a testable prediction; (iii) outline how to manipulate the variables, and state how relevant data will be collected; (iv) design a complete and safe method in which he or she selects appropriate materials and equipment. | A prediction for each food with a simple reason ("bread is made from flour"); the same amount of food and reagent in every tube; Benedict's heated in a water bath; colours recorded in a table; a complete method with safe handling of the reagents. |
-| 7–8 | (i) outline a problem or question to be tested by a scientific investigation; (ii) outline a testable prediction using scientific reasoning; (iii) outline how to manipulate the variables, and outline how sufficient, relevant data will be collected; (iv) design a logical, complete and safe method in which he or she selects appropriate materials and equipment. | The question is linked to the poster's claims; predictions use science (seeds and tubers store starch, fruits store sugar, egg white is protein for a growing chick, milk feeds a young mammal); the mass of food, volume of water, drops of reagent and heating controlled, with how; water as a negative control and known positives, repeats and a colour chart, with reasons; a logical, safe method with no flames near the ethanol. |
+| 0 | The work does not reach level 1 yet. | No relevant plan. |
+| 1–2 | (i) select a question or problem that they could test; (ii) select a prediction that can be tested; (iii) state a variable; (iv) plan a method that works only in part. | Chooses a question such as "What is in food?"; picks a food as "healthy"; names one variable; a few steps that could not be followed. |
+| 3–4 | (i) state a question or problem that they could test; (ii) state a prediction that can be tested; (iii) state how each variable will be changed, measured or kept the same, and state how the data will be collected; (iv) plan a safe method and choose the equipment. | A question naming the foods and nutrients; "bread contains starch"; says each food gets each test and the colour is written down; a safe method with reagents and test tubes, but amounts and heating unclear. |
+| 5–6 | (i) state a question or problem that they could test; (ii) outline a prediction that can be tested; (iii) outline how each variable will be changed, measured or kept the same, and state how useful data will be collected; (iv) plan a complete, safe method with suitable equipment. | A prediction for each food with a simple reason ("bread is made from flour"); the same amount of food and reagent in every tube; Benedict's heated in a water bath; colours recorded in a table; a complete method with safe handling of the reagents. |
+| 7–8 | (i) outline a question or problem that they could test; (ii) outline a prediction that can be tested, with scientific reasons; (iii) outline how each variable will be changed, measured or kept the same, and outline how enough useful data will be collected; (iv) plan a complete, safe method in a logical order, with suitable equipment. | The question is linked to the poster's claims; predictions use science (seeds and tubers store starch, fruits store sugar, egg white is protein for a growing chick, milk feeds a young mammal); the mass of food, volume of water, drops of reagent and heating controlled, with how; water as a negative control and known positives, repeats and a colour chart, with reasons; a logical, safe method with no flames near the ethanol. |
 
 ## Annotated Sample Responses
 
@@ -336,7 +336,7 @@ These are typical responses written for this task. Each is followed by the reaso
 Decide the level by best fit across the four strands, not by averaging. Use this list to check each part.
 
 - **Part A (strand i):** the problem is outlined (the poster's "just one nutrient" claims); the question names the foods and the nutrients. At 7–8 the question is linked back to making the poster accurate.
-- **Part B (strand ii):** a testable prediction for each food. Reasoning at 7–8: starch stored in seeds and tubers, sugar in fruit, protein in egg white for the chick, milk as complete food for a young mammal. "It tastes sweet" or "it is healthy" alone is a simple reason (5–6).
+- **Part B (strand ii):** a prediction that can be tested for each food. Reasoning at 7–8: starch stored in seeds and tubers, sugar in fruit, protein in egg white for the chick, milk as complete food for a young mammal. "It tastes sweet" or "it is healthy" alone is a simple reason (5–6).
 - **Part C (strand iii):** food changed; colour observed for each test; mass of food, volume of water, amount of reagent and Benedict's heating controlled. Sufficient data at 7–8: negative (water) and positive controls, repeats and a fair way of judging colour, with reasons.
 - **Part D (strand iv):** steps in order with equipment (balance, pestle and mortar, measuring cylinder, test tubes and rack, droppers, the four reagents, water bath, test tube holder, white tile) and a results table.
 - **Part E (strand iv):** hazards that fit: biuret (contains sodium hydroxide), hot water bath, ethanol (highly flammable), iodine (stains), food allergies. A design with a Bunsen burner and ethanol in the same room should lose credit for safety.

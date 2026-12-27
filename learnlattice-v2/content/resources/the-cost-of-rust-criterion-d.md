@@ -201,7 +201,7 @@ Rusting is a reaction students can see, and the virtual lab separates its causes
 
 A steel footbridge crosses the harbour. It is used by about 3,000 people a day to reach the shops and the station. Salty sea spray reaches it every day, and rust patches are spreading. The council must choose one of three options for the next 40 years (Source C). Write a report describing how science explains rusting and how each option uses that science, discussing the implications, and recommending an option.
 
-**Key words:** rust, corrosion, oxidation, hydrated iron(III) oxide, oxygen, water, electrolyte, barrier protection, galvanising, zinc, sacrificial protection, reactivity series, alloy, stainless steel, implication, source, reference.
+**Key words:** rust, corrosion (when a metal is slowly eaten away by a reaction), oxidation (gaining oxygen or losing electrons), hydrated iron(III) oxide (the chemical name for rust), oxygen, water, electrolyte (a liquid that conducts because it has ions), barrier protection (a layer that keeps air and water away from the metal), galvanising (covering iron or steel with zinc), zinc, sacrificial protection (using a more reactive metal that corrodes first), reactivity series (a list of metals from most to least reactive), alloy (a mixture of metals), stainless steel, implication (something that happens as a result), source (where information comes from), reference (details of a source, so others can find it).
 
 ### Start in the Virtual Lab
 
@@ -274,7 +274,7 @@ These views are **illustrative**: they were written for this task to show differ
 
 ### Part C: Your Report (strand iii)
 
-11. Write your report (about 500 to 700 words) with headings, using the key words correctly.
+11. Write your report (about 250 to 350 words) with headings. Choose the most important points from your answers and give your recommendation. Do not write everything again. Use the key words correctly.
 
 ### Part D: Your Sources (strand iv)
 
@@ -282,15 +282,15 @@ These views are **illustrative**: they were written for this task to show differ
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Sciences Criterion D, Reflecting on the impacts of science, using the **Year 3** descriptors. Criterion D has four strands. At the end of Year 3 students should be able to: (i) describe the ways in which science is applied and used to address a specific problem or issue; (ii) discuss and analyse the various implications of using science and its application in solving a specific problem or issue; (iii) apply scientific language effectively; (iv) document the work of others and sources of information used. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Sciences Criterion D, Reflecting on the impacts of science, using the **Year 3** descriptors, in our own words. Criterion D has four strands. At the end of Year 3 students should be able to: (i) describe how science is used to deal with a real problem; (ii) discuss and analyse the effects of using science on this problem; (iii) use scientific words well; (iv) give the sources they used. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student is able to... | In this task, that looks like... |
 |---|---|---|
-| 0 | The student does not reach a standard described by any of the descriptors below. | No relevant report. |
-| 1–2 | (i) state the ways in which science is used to address a specific problem or issue; (ii) state the implications of the use of science to solve a specific problem or issue, interacting with a factor; (iii) apply scientific language to communicate understanding but does so with limited success; (iv) document sources, with limited success. | "Paint stops rust"; "it costs money"; key words misused; sources missing. |
-| 3–4 | (i) outline the ways in which science is used to address a specific problem or issue; (ii) outline the implications of using science to solve a specific problem or issue, interacting with a factor; (iii) sometimes apply scientific language to communicate understanding; (iv) sometimes document sources correctly. | Outlines that rust needs air and water and that paint or zinc keeps them out; outlines one or two implications with factors; some key words; some sources referenced. |
-| 5–6 | (i) summarise the ways in which science is applied and used to address a specific problem or issue; (ii) describe the implications of using science and its application to solve a specific problem or issue, interacting with a factor; (iii) usually apply scientific language to communicate understanding clearly and precisely; (iv) usually document sources correctly. | Summarises the conditions for rusting with lab data and how barrier and sacrificial protection work; describes implications with the 40-year costs and closures and at least two factors; a recommendation; most sources referenced correctly. |
-| 7–8 | (i) describe the ways in which science is applied and used to address a specific problem or issue; (ii) discuss and analyse the implications of using science and its application to solve a specific problem or issue, interacting with a factor; (iii) consistently apply scientific language to communicate understanding clearly and precisely; (iv) document sources completely. | Describes each method's chemistry and links it to the lab (barrier, sacrificial zinc, chromium oxide layer, salt as an electrolyte); discusses and analyses cost, closures, safety and pollution, including the budget limit and how certain the figures are, and links the case to the NACE estimate; precise language; complete references, illustrative sources labelled. |
+| 0 | The work does not reach level 1 yet. | No relevant report. |
+| 1–2 | (i) state how science is used to deal with a real problem; (ii) state the effects of using science on this problem, looking at one factor; (iii) try to use scientific words, often wrongly; (iv) give sources, but with many gaps. | "Paint stops rust"; "it costs money"; key words misused; sources missing. |
+| 3–4 | (i) outline how science is used to deal with a real problem; (ii) outline the effects of using science on this problem, looking at one factor; (iii) use scientific words some of the time; (iv) give some sources correctly. | Outlines that rust needs air and water and that paint or zinc keeps them out; outlines one or two implications with factors; some key words; some sources referenced. |
+| 5–6 | (i) summarise how science is used to deal with a real problem; (ii) describe the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly most of the time; (iv) give most sources correctly. | Summarises the conditions for rusting with lab data and how barrier and sacrificial protection work; describes implications with the 40-year costs and closures and at least two factors; a recommendation; most sources referenced correctly. |
+| 7–8 | (i) describe how science is used to deal with a real problem; (ii) discuss and analyse the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly all the way through; (iv) give every source in full. | Describes each method's chemistry and links it to the lab (barrier, sacrificial zinc, chromium oxide layer, salt as an electrolyte); discusses and analyses cost, closures, safety and pollution, including the budget limit and how certain the figures are, and links the case to the NACE estimate; precise language; complete references, illustrative sources labelled. |
 
 ## Annotated Sample Responses
 

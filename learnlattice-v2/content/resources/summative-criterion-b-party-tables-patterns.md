@@ -248,7 +248,7 @@ Your class is planning an end-of-term party. The tables are pushed together into
 
 ### Part D: Explain and extend (strand iii)
 
-9. Use your drawings to explain why the rule for square tables must be 2n + 2, and why the rule for hexagon tables must be 4n + 2. Say where each part of each rule comes from. (3 marks)
+9. Use your drawings to explain why your rule for square tables must always work, and why your rule for hexagon tables must always work. Say where each part of each rule comes from. (3 marks)
 10. Without drawing, decide whether a row of hexagon tables can seat exactly 100 people, and whether it can seat exactly 98 people. Explain your answers. (3 marks)
 11. For a quiz, the square tables are arranged in **two rows pushed together**, side by side, with the same number of tables in each row. Nobody sits where tables touch.
 

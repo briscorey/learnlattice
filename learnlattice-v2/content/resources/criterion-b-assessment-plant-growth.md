@@ -88,7 +88,7 @@ Design an experiment to test this claim. Your plan will be assessed using **Crit
 
 **Part (i): The problem (strand i).** Outline the question your experiment will test.
 
-**Part (ii): Prediction (strand ii).** Outline a testable prediction and explain it using what you know about plants.
+**Part (ii): Prediction (strand ii).** Outline a prediction that can be tested and explain it using what you know about plants.
 
 **Part (iii): Variables and data (strand iii).** Outline how you will change the independent variable, what you will measure, what you will keep the same, and how you will collect enough data.
 

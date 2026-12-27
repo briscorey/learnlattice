@@ -190,7 +190,7 @@ For each game, use a sample space to find each player's chance of winning. Decid
 
 ## Answers and Marking Guide
 
-Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) apply problem-solving techniques to discover patterns, (ii) describe patterns as general rules consistent with findings, (iii) verify (and from Year 3, justify) those rules.
+Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) apply problem-solving techniques to uncover patterns, (ii) write patterns as general rules that fit the results, (iii) verify (and from Year 3, justify) those rules.
 
 ### Part A (strand i)
 
@@ -246,5 +246,5 @@ The three strands of MYP Criterion B (Investigating patterns):
 | Strand | Evidence |
 |--------|----------|
 | i. Select and apply problem-solving techniques to discover patterns | Collect data systematically (36 rounds, pooled results); use sample space diagrams |
-| ii. Describe patterns as general rules consistent with findings | Compare experimental and theoretical probabilities; describe the chequerboard of even and odd sums |
+| ii. Describe patterns as general rules that fit the results | Compare experimental and theoretical probabilities; describe the chequerboard of even and odd sums |
 | iii. Verify (and, from Year 3, justify) general rules | Test whether each game in Part D is fair, and prove a designed game's bias |

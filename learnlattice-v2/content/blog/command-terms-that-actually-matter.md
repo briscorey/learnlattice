@@ -67,7 +67,7 @@ In Maths the same words land a little differently:
 
 For students still building their English, command terms are often the *only* academic words in the question they can't guess from context. Three things help:
 
-1. **Colour code them.** On every task sheet the command term is bold and in the same colour as on the ladder.
+1. **Colour code them.** On your task sheets, make the command term bold, in the same colour as on the ladder.
 2. **Teach "because".** If a student only ever learns one word from this post, it should be *because*. It unlocks explain, justify and evaluate.
 3. **Accept simple language.** "Hot water fast particles, sugar breaks quicker" shows understanding of explain. I mark the science, then help with the sentence.
 

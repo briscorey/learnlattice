@@ -29,7 +29,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "The way light interacts with materials helps us explain what we see and judge claims about products."
 difficulty: "meeting"
-duration: "50 minutes"
+duration: "55 minutes"
 seo_title: "MYP Light Test PDF: Science Criterion A, Grades 7–8"
 seo_description: "Free printable MYP Science Criterion A test on light for Grades 7–8. Student paper and teacher copy as PDFs, answers, mark scheme, level guide and Word file."
 owner_review: true
@@ -92,7 +92,7 @@ differentiated:
   approaching: "Read the questions aloud to students who need it, and allow a bilingual dictionary. Do not give out the light word mat: its meanings would answer some of Part 1."
   meeting: "Students sit the paper as written: 50 minutes, with a calculator."
   exceeding: "Ask students who finish early to design a fair test of the sunglasses in question 13, with something to measure and something to keep the same."
-timeline: "0–5 min: Warm-up and instructions. | 5–14 min: Part 1. | 14–26 min: Part 2. | 26–40 min: Part 3. | 40–55 min: Part 4, check and collect."
+timeline: "0–5 min: Hand out the paper and read the instructions. In a 50-minute lesson, do this the day before. | 5–14 min: Part 1. | 14–26 min: Part 2. | 26–40 min: Part 3. | 40–55 min: Part 4, check and collect."
 parent_summary: "Your child is taking a test on light. It checks what they know, how they explain it and whether they can use it to judge a claim they have not seen before."
 journal_prompts:
   - "Which part felt right for you: too short, about right or too hard?"

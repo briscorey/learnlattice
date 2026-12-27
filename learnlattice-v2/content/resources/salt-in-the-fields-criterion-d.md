@@ -200,7 +200,7 @@ Osmosis is often taught as a potato experiment with no obvious purpose. This tas
 
 A cooperative of rice farmers on a low coast farms **20 ha** of paddy fields. Sea water has flooded the fields twice in three years, and the soil is now salty. The rice wilts even in wet fields, and harvests have fallen. The farmers have four options (Source C). Write a report that describes how science explains the problem and helps solve it, discusses the implications of the options, and recommends what to do.
 
-**Key words:** osmosis, partially permeable membrane, dilute, concentrated, concentration gradient, root hair cell, turgid, flaccid, wilting, salinity, salt tolerance, fertiliser, yield, implication, source, reference.
+**Key words:** osmosis (water moving through a membrane towards the more concentrated solution), partially permeable membrane (a thin layer that lets water through but not bigger particles), dilute (with only a little substance in the solution), concentrated (with a lot of substance in the solution), concentration gradient (the difference in concentration between two places), root hair cell (a root cell with a long thin part that takes in water), turgid (firm, because the cell is full of water), flaccid (soft, because the cell has lost water), wilting (when a plant goes soft and bends over), salinity (how much salt there is), salt tolerance, fertiliser (a substance that helps plants grow), yield (how much of a crop is harvested), implication (something that happens as a result), source (where information comes from), reference (details of a source, so others can find it).
 
 ### Start in the Virtual Lab
 
@@ -283,7 +283,7 @@ These views are **illustrative**: they were written for this task to show differ
 
 ### Part C: Your Report (strand iii)
 
-10. Write your report (about 500 to 700 words) with headings, using the key words correctly.
+10. Write your report (about 250 to 350 words) with headings. Choose the most important points from your answers and give your recommendation. Do not write everything again. Use the key words correctly.
 
 ### Part D: Your Sources (strand iv)
 
@@ -291,15 +291,15 @@ These views are **illustrative**: they were written for this task to show differ
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Sciences Criterion D, Reflecting on the impacts of science, using the **Year 3** descriptors (Grade 7 classes whose school uses the Year 1 descriptors: see the Teaching Notes). Criterion D has four strands. At the end of Year 3 students should be able to: (i) describe the ways in which science is applied and used to address a specific problem or issue; (ii) discuss and analyse the various implications of using science and its application in solving a specific problem or issue; (iii) apply scientific language effectively; (iv) document the work of others and sources of information used. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Sciences Criterion D, Reflecting on the impacts of science, using the **Year 3** descriptors (Grade 7 classes whose school uses the Year 1 descriptors: see the Teaching Notes), in our own words. Criterion D has four strands. At the end of Year 3 students should be able to: (i) describe how science is used to deal with a real problem; (ii) discuss and analyse the effects of using science on this problem; (iii) use scientific words well; (iv) give the sources they used. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student is able to... | In this task, that looks like... |
 |---|---|---|
-| 0 | The student does not reach a standard described by any of the descriptors below. | No relevant report. |
-| 1–2 | (i) state the ways in which science is used to address a specific problem or issue; (ii) state the implications of the use of science to solve a specific problem or issue, interacting with a factor; (iii) apply scientific language to communicate understanding but does so with limited success; (iv) document sources, with limited success. | "Salt kills plants"; "new seeds cost money"; key words misused; sources missing. |
-| 3–4 | (i) outline the ways in which science is used to address a specific problem or issue; (ii) outline the implications of using science to solve a specific problem or issue, interacting with a factor; (iii) sometimes apply scientific language to communicate understanding; (iv) sometimes document sources correctly. | Outlines that salt takes water from roots and that tolerant seeds help; outlines one or two implications with factors; some key words; some sources referenced. |
-| 5–6 | (i) summarise the ways in which science is applied and used to address a specific problem or issue; (ii) describe the implications of using science and its application to solve a specific problem or issue, interacting with a factor; (iii) usually apply scientific language to communicate understanding clearly and precisely; (iv) usually document sources correctly. | Summarises osmosis with lab data and how it is used in farming; describes implications of options with factors and correct numbers (58 t and 86 t); a recommendation; most sources referenced correctly. |
-| 7–8 | (i) describe the ways in which science is applied and used to address a specific problem or issue; (ii) discuss and analyse the implications of using science and its application to solve a specific problem or issue, interacting with a factor; (iii) consistently apply scientific language to communicate understanding clearly and precisely; (iv) document sources completely. | Describes osmosis in root cells with lab evidence and its limits as a model, and how salinity measurement, plant breeding and fertiliser advice apply it; discusses and analyses each option (where the salt goes, who pays, how sure the data are), including why more fertiliser backfires; precise language; complete references, illustrative sources labelled. |
+| 0 | The work does not reach level 1 yet. | No relevant report. |
+| 1–2 | (i) state how science is used to deal with a real problem; (ii) state the effects of using science on this problem, looking at one factor; (iii) try to use scientific words, often wrongly; (iv) give sources, but with many gaps. | "Salt kills plants"; "new seeds cost money"; key words misused; sources missing. |
+| 3–4 | (i) outline how science is used to deal with a real problem; (ii) outline the effects of using science on this problem, looking at one factor; (iii) use scientific words some of the time; (iv) give some sources correctly. | Outlines that salt takes water from roots and that tolerant seeds help; outlines one or two implications with factors; some key words; some sources referenced. |
+| 5–6 | (i) summarise how science is used to deal with a real problem; (ii) describe the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly most of the time; (iv) give most sources correctly. | Summarises osmosis with lab data and how it is used in farming; describes implications of options with factors and correct numbers (58 t and 86 t); a recommendation; most sources referenced correctly. |
+| 7–8 | (i) describe how science is used to deal with a real problem; (ii) discuss and analyse the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly all the way through; (iv) give every source in full. | Describes osmosis in root cells with lab evidence and its limits as a model, and how salinity measurement, plant breeding and fertiliser advice apply it; discusses and analyses each option (where the salt goes, who pays, how sure the data are), including why more fertiliser backfires; precise language; complete references, illustrative sources labelled. |
 
 ## Annotated Sample Responses
 

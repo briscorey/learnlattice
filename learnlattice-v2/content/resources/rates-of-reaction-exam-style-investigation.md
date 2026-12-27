@@ -266,7 +266,7 @@ $$\mathrm{Mg(s) + 2\,HCl(aq) \rightarrow MgCl_2(aq) + H_2(g)}$$
 
 A chemistry textbook says that, near room temperature, **the rate of many reactions roughly doubles for every 10 °C rise in temperature**. You will design an investigation to test this rule, then process and evaluate a set of results from a student called Kai.
 
-**Key words:** rate, temperature, collision, activation energy, gas syringe, water bath, independent variable, dependent variable, controlled variable, anomaly, mean, ratio, validity.
+**Key words:** rate (how fast something happens), temperature, collision (when particles hit each other), activation energy (the least energy particles need to react), gas syringe (a tube that measures the volume of a gas), water bath (a tank of water kept at one temperature), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), anomaly (a result that does not fit the pattern), mean (add the values, then divide by how many), ratio (a way to compare two amounts), validity (how well the test answers the question).
 
 ### The Virtual Lab
 
@@ -294,7 +294,7 @@ On paper: open the lab at learnlattice.org/labs/reaction-rates/ and set the thre
 Open the lab with **Step 1** and press Start. Watch how quickly the syringe fills.
 
 1. Write a focused research question for an investigation into the rule. Name the independent variable with its range, the dependent variable, and the reaction. [2 marks]
-2. Write a testable hypothesis that says how much the rate should change for each 10 °C rise. Explain it using particles, collisions and activation energy. [4 marks]
+2. Write a hypothesis that can be tested that says how much the rate should change for each 10 °C rise. Explain it using particles, collisions and activation energy. [4 marks]
 3. Copy and complete the variables table. Give at least three controlled variables, and for each one say how you will keep it the same and why it matters. [5 marks]
 
 | Variable | What it is in my investigation | How I will change, measure or control it |

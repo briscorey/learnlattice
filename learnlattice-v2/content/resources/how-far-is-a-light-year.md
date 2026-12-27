@@ -289,12 +289,12 @@ The Sun's diameter is about 1,392,000 km. Imagine shrinking the Sun to a 1 cm ma
 
 ## Task-Specific Rubric
 
-Part A is marked with Criterion A (Knowing and understanding) and Parts B, C and E with Criterion D (Applying mathematics in real-life contexts), using the MYP Year 3 descriptors. Your teacher finds the level that best fits your work for each criterion.
+Part A is marked with Criterion A (Knowing and understanding) and Parts B, C and E with Criterion D (Applying mathematics in real-life contexts), using our own summary of the MYP Year 3 descriptors. Your teacher finds the level that best fits your work for each criterion.
 
 | Level | Criterion A: the light-year calculation (Part A) | Criterion D: the model, travel times and accuracy (Parts B, C, E) |
 |---|---|---|
 | 0 | No relevant work. | No relevant work. |
-| 1–2 | Multiplies some of the steps; answers with errors or no units | Identifies some of the elements of the situation; applies a strategy with limited success |
+| 1–2 | Multiplies some of the steps; answers with errors or no units | Identifies some of the elements of the situation; applies a strategy, but only in part |
 | 3–4 | Correct per minute and per hour; a light-year found with minor errors | Identifies the relevant elements; selects, with some success, adequate strategies; reaches a solution; describes whether it makes sense |
 | 5–6 | All distances correct and in standard form with units; the Proxima distance correct | Selects adequate strategies (a scale factor, distance ÷ speed); reaches valid model distances and travel times; describes the degree of accuracy; discusses whether the results make sense |
 | 7–8 | All correct, efficiently, with clear standard form; checks the answer by estimating | Selects appropriate strategies and reaches correct solutions; explains the degree of accuracy (why 300,000 and 365 are good enough); explains whether the solution makes sense, including the limits of the steady-speed model |

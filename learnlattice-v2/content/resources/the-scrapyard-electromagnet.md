@@ -66,7 +66,7 @@ self_check:
   - level: "Question and hypothesis"
     items:
       - "My research question names the turns, its range, and how strength is measured"
-      - "My hypothesis explains why more turns should make a stronger magnet"
+      - "My hypothesis says what will happen and explains why"
   - level: "Variables and data"
     items:
       - "I said how I will keep the current and the core the same"
@@ -208,7 +208,7 @@ A recycling centre's crane magnet can no longer lift a full load of steel cans. 
 
 Your job is to design an investigation into how the **number of turns** affects the strength of an electromagnet. You will use a model: wire coiled round a nail, lifting paperclips.
 
-**Key words:** electromagnet, coil, turns, current, ampere (A), ammeter, core, magnetic field, independent variable, dependent variable, controlled variable, repeat, mean.
+**Key words:** electromagnet (a magnet made by a current in a coil), coil (wire wrapped round and round), turns (the number of times the wire goes round), current (the flow of charge round a circuit), ampere (the unit of current; A), ammeter (a meter that measures current), core (the metal inside the coil), magnetic field (the space where a magnet can push or pull), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), repeat (do the same measurement again), mean (add the values, then divide by how many).
 
 ### The Virtual Lab
 
@@ -229,7 +229,7 @@ It counts the **number of paperclips lifted** each time you switch on and dip th
 
 ### Part B: Your Hypothesis
 
-3. Write a testable hypothesis about how the number of turns will affect the number of paperclips lifted.
+3. Write a hypothesis that can be tested about how the number of turns will affect the number of paperclips lifted.
 4. Explain your hypothesis using scientific reasoning about currents and magnetic fields.
 
 ### Part C: Your Variables
@@ -265,15 +265,15 @@ It counts the **number of paperclips lifted** each time you switch on and dip th
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Sciences Criterion B, Inquiring and designing, using the **Year 3** descriptors. Criterion B has four strands. At the end of Year 3 students should be able to: (i) describe a problem or question to be tested by a scientific investigation; (ii) outline a testable hypothesis and explain it using scientific reasoning; (iii) describe how to manipulate the variables, and describe how data will be collected; (iv) design scientific investigations. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Sciences Criterion B, Inquiring and designing, using the **Year 3** descriptors, in our own words. Criterion B has four strands. At the end of Year 3 students should be able to: (i) describe a question or problem that they could test; (ii) outline a hypothesis that can be tested and explain it using scientific reasoning; (iii) describe how each variable will be changed, measured or kept the same, and describe how the data will be collected; (iv) plan a complete, safe method. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student is able to... | In this task, that looks like... |
 |---|---|---|
-| 0 | The student does not reach a standard described by any of the descriptors below. | No relevant plan. |
-| 1–2 | (i) state a problem or question to be tested by a scientific investigation, with limited success; (ii) state a testable hypothesis; (iii) state the variables; (iv) design a method, with limited success. | A question such as "How do magnets work?"; "more wire is stronger"; some variables named; a few steps that could not be followed. |
-| 3–4 | (i) state a problem or question to be tested by a scientific investigation; (ii) outline a testable hypothesis using scientific reasoning; (iii) outline how to manipulate the variables, and state how relevant data will be collected; (iv) design a safe method in which he or she selects materials and equipment. | A question naming turns and paperclips; "more turns, more clips, because the magnet is stronger"; turns changed and clips counted; a safe method with a power supply, but current or core not fixed, or one test per value. |
-| 5–6 | (i) outline a problem or question to be tested by a scientific investigation; (ii) outline and explain a testable hypothesis using scientific reasoning; (iii) outline how to manipulate the variables, and outline how sufficient, relevant data will be collected; (iv) design a complete and safe method in which he or she selects appropriate materials and equipment. | A focused question with a range; the hypothesis explained with the current making a magnetic field; current fixed (checked with an ammeter) and the same core; six values of turns with three repeats; a complete, safe method with switching off between tests. |
-| 7–8 | (i) describe a problem or question to be tested by a scientific investigation; (ii) outline and explain a testable hypothesis using correct scientific reasoning; (iii) describe how to manipulate the variables, and describe how sufficient, relevant data will be collected; (iv) design a logical, complete and safe method in which he or she selects appropriate materials and equipment. | The question is set in the crane problem; correct reasoning (each turn's field adds up; the iron core is magnetised and strengthens it) and a predicted shape; the current chosen and justified (big enough counts, not too hot); every control described exactly, including how clips are picked up; repeats justified by the one-clip variation; a logical method and a fitting risk assessment. |
+| 0 | The work does not reach level 1 yet. | No relevant plan. |
+| 1–2 | (i) state a question or problem that they could test, but only in part; (ii) state a hypothesis that can be tested; (iii) state the variables; (iv) plan a method that works only in part. | A question such as "How do magnets work?"; "more wire is stronger"; some variables named; a few steps that could not be followed. |
+| 3–4 | (i) state a question or problem that they could test; (ii) outline a hypothesis that can be tested, with scientific reasons; (iii) outline how each variable will be changed, measured or kept the same, and state how useful data will be collected; (iv) plan a safe method and choose the equipment. | A question naming turns and paperclips; "more turns, more clips, because the magnet is stronger"; turns changed and clips counted; a safe method with a power supply, but current or core not fixed, or one test per value. |
+| 5–6 | (i) outline a question or problem that they could test; (ii) outline and explain a hypothesis that can be tested, with scientific reasons; (iii) outline how each variable will be changed, measured or kept the same, and outline how enough useful data will be collected; (iv) plan a complete, safe method with suitable equipment. | A focused question with a range; the hypothesis explained with the current making a magnetic field; current fixed (checked with an ammeter) and the same core; six values of turns with three repeats; a complete, safe method with switching off between tests. |
+| 7–8 | (i) describe a question or problem that they could test; (ii) outline and explain a hypothesis that can be tested, with correct scientific reasons; (iii) describe how each variable will be changed, measured or kept the same, and describe how enough useful data will be collected; (iv) plan a complete, safe method in a logical order, with suitable equipment. | The question is set in the crane problem; correct reasoning (each turn's field adds up; the iron core is magnetised and strengthens it) and a predicted shape; the current chosen and justified (big enough counts, not too hot); every control described exactly, including how clips are picked up; repeats justified by the one-clip variation; a logical method and a fitting risk assessment. |
 
 ## Annotated Sample Responses
 

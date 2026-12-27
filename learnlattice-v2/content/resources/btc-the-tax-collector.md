@@ -188,7 +188,7 @@ Someone will want to claim 20 first. Let them. The Tax Collector takes 1, 2, 4, 
 
 ## Answers and Marking Guide
 
-Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) apply problem-solving techniques to discover patterns, (ii) describe patterns as general rules consistent with findings, (iii) verify (and from Year 3, justify) those rules.
+Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) apply problem-solving techniques to uncover patterns, (ii) write patterns as general rules that fit the results, (iii) verify (and from Year 3, justify) those rules.
 
 ### Part A (strand i)
 

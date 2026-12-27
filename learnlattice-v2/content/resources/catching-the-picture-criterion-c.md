@@ -192,7 +192,7 @@ This is her hypothesis:
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Sciences Criterion C, Processing and evaluating. The criterion has five strands: (i) present data; (ii) interpret data with scientific reasoning; (iii) judge the hypothesis; (iv) judge the method; (v) suggest improvements or extensions. The descriptions below are written for this task, so use them next to your school's published criteria.
+This task is assessed with MYP Sciences Criterion C, Processing and evaluating. The criterion has five strands: (i) present data; (ii) say what the data shows with scientific reasoning; (iii) judge the hypothesis; (iv) judge the method; (v) suggest improvements or extensions. The descriptions below are written for this task, so use them next to your school's published criteria.
 
 | Level | What the work shows on this task |
 |---|---|

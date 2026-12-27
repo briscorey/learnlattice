@@ -174,7 +174,7 @@ This is why measuring distance is so important in astronomy. For nearby stars as
 
 | Task | Criterion | Strand (Year 4) |
 |---|---|---|
-| Prediction for doubling the distance | B: Inquiring and designing | ii (formulate a testable hypothesis using scientific reasoning) |
+| Prediction for doubling the distance | B: Inquiring and designing | ii (formulate a hypothesis that can be tested, with scientific reasons) |
 | Method, controlling stray light, repeats | B: Inquiring and designing | iii (manipulate variables, collect sufficient data), iv (design the investigation) |
-| Table, brightness × d², graph | C: Processing and evaluating | i (present data), ii (interpret data and explain results) |
+| Table, brightness × d², graph | C: Processing and evaluating | i (present data), ii (say what the data shows and explain results) |
 | Evaluation question | C: Processing and evaluating | iv (validity of the method), v (improvements) |

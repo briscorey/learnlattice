@@ -247,7 +247,7 @@ Parts D and E. The material data card, the "sphere is most sustainable" claim, t
 
 **MYP Interdisciplinary Unit: Mathematics and Sciences.** Part A is marked with Mathematics Criterion B (Investigating patterns), Part B with Mathematics Criterion D (Applying mathematics in real-life contexts), Part C with Sciences Criterion C (Processing and evaluating), and Parts D and E with the interdisciplinary criteria A (Evaluating), B (Synthesizing) and C (Reflecting).
 
-**Key words:** surface area, volume, net, square base, cylinder, prism, sphere, optimise, efficient, buckle, load, recycle, renewable, trade-off.
+**Key words:** surface area (the total area of the outside), volume (how much space something takes up), net, square base, cylinder (a round shape with flat ends, like a tin), prism (a block of glass or plastic with flat sides), sphere, optimise (find the best value), efficient, buckle, load (the weight that is hung on or carried), recycle (use the material again to make something new), renewable (will not run out), trade-off (giving up one good thing to get another).
 
 ### The Data
 
@@ -327,23 +327,23 @@ A classmate writes: **"Maths proves the sphere is the most sustainable package, 
 
 Each criterion is marked separately. Mathematics and Sciences use the MYP **Year 3** descriptors (Grade 8); for Grade 7 (Year 2), expect the 5–6 descriptions to be a strong outcome. Your teacher finds the level that best fits your work for each criterion.
 
-**Mathematics.** Criterion B strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns; (ii) describe patterns as relationships and/or general rules consistent with findings; (iii) verify and justify relationships and/or general rules. Criterion D strands: (i) identify relevant elements of authentic real-life situations; (ii) select appropriate mathematical strategies; (iii) apply them successfully to reach a solution; (iv) explain the degree of accuracy of a solution; (v) explain whether a solution makes sense in the context.
+**Mathematics.** Criterion B strands: (i) choose and use problem-solving methods to uncover complex patterns; (ii) write the patterns as general rules that fit the results; (iii) test the rules and justify why they always work. Criterion D strands: (i) identify relevant elements of authentic real-life situations; (ii) choose well-suited mathematics; (iii) apply them successfully to reach a solution; (iv) explain how accurate the answer is; (v) explain whether the answer makes sense in real life.
 
 | Level | Mathematics Criterion B: the 600 cm² box (Part A) | Mathematics Criterion D: the cereal box (Part B) |
 |---|---|---|
-| 0 | Does not reach a standard described below. | Does not reach a standard described below. |
-| 1–2 | Applies, with teacher support, techniques to find simple patterns; states predictions consistent with them: a few rows, "it goes up". | Identifies some of the elements; applies strategies with limited success: a surface area attempted, with errors. |
+| 0 | Does not reach level 1 yet. | Does not reach level 1 yet. |
+| 1–2 | Applies, with teacher support, techniques to find simple patterns; states predictions consistent with them: a few rows, "it goes up". | Identifies some of the elements; applies strategies, but only in part: a surface area attempted, with errors. |
 | 3–4 | Applies techniques to recognise patterns; suggests relationships or rules consistent with findings: the table mostly correct, the 10 cm cube identified. | Identifies the relevant elements; selects and applies adequate strategies with some success; describes whether the solution makes sense: most surface areas correct, "the cube uses less card". |
 | 5–6 | Selects and applies techniques to discover patterns; describes them as relationships or general rules; verifies the rules: the full table, the peak described, h = (600 − 2x²) ÷ 4x and V = x²h stated and checked for x = 9 and 11. | Selects and applies appropriate strategies to reach a valid solution; describes the degree of accuracy; discusses whether it makes sense: all four surface areas, the 14.3% saving, glue flaps mentioned, two shop reasons. |
 | 7–8 | Selects and applies techniques to discover complex patterns; describes them as general rules; verifies and justifies them: V = 150x − x³/2 derived, verified on untested values either side of 10 cm, and the peak justified (beyond 10 cm the height shrinks faster than the base grows); the cylinder and sphere compared. | Selects appropriate strategies; reaches a correct solution; explains the degree of accuracy with numbers (flaps add more card than the rounding error); explains whether the solution makes sense, including the 78.5% shelf fill of cylinders and the reasons a thin box sells. |
 
-**Sciences Criterion C** (Part C): (i) present collected and transformed data; (ii) interpret data and describe results using scientific reasoning; (iii) discuss the validity of a hypothesis; (iv) discuss the validity of the method; (v) describe improvements or extensions.
+**Sciences Criterion C** (Part C): (i) present collected and transformed data; (ii) say what the data shows and describe results using scientific reasoning; (iii) discuss the validity of a hypothesis; (iv) discuss the validity of the method; (v) describe improvements or extensions.
 
 **Interdisciplinary criteria** (Parts D and E): **A Evaluating:** analyse disciplinary knowledge and evaluate interdisciplinary perspectives. **B Synthesizing:** create a product that communicates a purposeful interdisciplinary understanding, and justify how it does so. **C Reflecting:** discuss the development of your own interdisciplinary learning and how new interdisciplinary understanding enables action.
 
 | Level | Sciences C: crush test (Part C) | IDU A: Evaluating (Part D) | IDU B: Synthesizing (Q17) | IDU C: Reflecting (Q18) |
 |---|---|---|---|---|
-| 0 | Does not reach a standard described below. | Does not reach a standard described below. | Does not reach a standard described below. | Does not reach a standard described below. |
+| 0 | Does not reach level 1 yet. | Does not reach level 1 yet. | Does not reach level 1 yet. | Does not reach level 1 yet. |
 | 1–2 | Some means or a chart; "the cylinder won"; the hypothesis stated right or wrong. | Agrees or disagrees with the claim; one reason. | A package drawn with some numbers; states how it uses a subject. | States one change in their thinking. |
 | 3–4 | Correct means and a correct chart; trend described with values; states the hypothesis is not supported; states an improvement. | Outlines one strength of the claim and one thing it leaves out, from one subject. | Uses maths and science to partly justify a design; outlines how. | Outlines how their understanding developed and one possible action. |
 | 5–6 | The 1.4 kg anomaly handled; flat panels buckling explained; the hypothesis outlined against the data; a weakness (only three trials, seams) matched with an improvement. | Describes what the claim gets right (least surface) and leaves out (stacking, material, protection) using both subjects. | A design with correct surface area and volume, a material chosen with evidence, and a described compromise. | Describes how each subject changed their thinking and an action it enables. |
