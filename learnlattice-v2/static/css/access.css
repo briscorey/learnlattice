@@ -1,0 +1,62 @@
+/* Readable for everybody: the last file of the site bundle (partials/critical-css.html).
+   Dark mode ink on light notes, Present mode contrast, and lines that used to be cut off. */
+
+/* A yellow note stays light in dark mode, so everything on it keeps dark ink (tables and lists too, not only bold text) */
+html.dark .blog-single-body > blockquote:first-of-type :is(table, thead, tbody, tr, th, td, p, li, ul, ol, code, span, h2, h3, h4),
+html.dark .resource-content > blockquote:first-of-type :is(table, thead, tbody, tr, th, td, p, li, ul, ol, code, span, h2, h3, h4) { color: #1F2A2E !important; border-color: #8A7F45 !important; }
+html.dark .blog-single-body > blockquote:first-of-type :is(th, td, tr),
+html.dark .resource-content > blockquote:first-of-type :is(th, td, tr) { background: transparent !important; }
+html.dark .resource-content > blockquote:first-of-type th { background: rgba(31, 42, 46, .1) !important; }
+
+/* Headings sit on the page, not on a navy slab */
+html.dark .resource-content h2 { background: none !important; }
+html.dark .resource-content blockquote:not(:first-of-type) { background: rgba(255, 255, 255, .05) !important; }
+
+/* Present mode */
+.cm-view-btn.active { color: #A9CFF2; }
+.cm-close, .cm-nav-btn, .cm-timer-btn, .cms-badge { color: rgba(255, 255, 255, .85); }
+.cm-close { width: 44px; height: 44px; }
+.cm-timer-btn { width: 36px; height: 36px; }
+.cms-timer-cta { font-family: inherit; color: #8CBDEB; }
+.cm-overlay :focus-visible { outline: 3px solid #FFD84F; outline-offset: 3px; }
+
+/* Key words as a list: word on the left, meaning on the right (partials/key-words.html) */
+.kw { margin: 1.4rem 0; padding: 14px 18px 8px; border: 1.5px solid color-mix(in srgb, var(--ink-pen) 30%, transparent); border-left: 6px solid var(--acc, var(--copper)); border-radius: 6px; background: var(--surface-card); }
+.resource-content .kw .kw-h { margin: 0 0 4px; font: 600 24px/1.1 var(--hand); color: var(--ink-pen); }
+.kw dl { margin: 0; columns: 2 300px; column-gap: 28px; }
+.kw dl > div { break-inside: avoid; padding: 7px 0; border-top: 1px dashed color-mix(in srgb, var(--ink-pen) 25%, transparent); }
+.kw dt { font-weight: 700; color: var(--ink-pen); line-height: 1.35; }
+.kw dt::first-letter { text-transform: uppercase; }
+.kw dd { margin: 0; font-size: .95em; line-height: 1.45; color: var(--ink-light); }
+.kw dd::first-letter { text-transform: uppercase; }
+.resource-content .kw .kw-more { margin: 6px 0 4px; font-size: .95em; }
+
+/* Small coloured labels: lighter ink in dark mode, darker fill under white text */
+html.dark :is(.tn-atl-tag, .tn-btc-tag, .rs-toolkit-listen-level) { background: rgba(255, 255, 255, .07); }
+html.dark :is(.tn-atl-self, .rs-toolkit-listen--approaching, .rs-selfcheck-level h4) { color: #8FD1A8; }
+html.dark :is(.tn-atl-comm, .tn-atl-thinking, .ll-fig-kind) { color: #A9CFF2; }
+html.dark :is(.tn-atl-social, .rs-toolkit-listen--meeting) { color: #F0BE84; }
+html.dark :is(.tn-atl-research, .tn-btc-tag) { color: #F6B3D2; }
+html.dark .rs-toolkit-listen--exceeding { color: #FCA5A5; }
+html.dark .sci-tg figcaption { color: var(--ink-light); }
+html.dark :is(.wso-btn, .wss-dl) { color: #1F2A2E !important; }
+html.dark :is(.ll-vl-role button[aria-pressed="true"], .ll-proc-tabs .ll-btn[aria-pressed="true"], .ll-ex-levels .ll-btn[aria-pressed="true"], .ll-filter .ll-btn[aria-pressed="true"], .q-f, .q-c, .q-d) { color: #1F2A2E !important; }
+.ll-rung-level { opacity: 1; background: color-mix(in srgb, var(--c) calc(70% + var(--i) * 10%), #000); color: #fff; }
+.ll-rung-level small { opacity: 1; }
+html.dark .ll-rung-level { background: color-mix(in srgb, var(--c) calc(28% + var(--i) * 7%), #1f2a2e); }
+html.dark .sci-tg > figcaption { color: #C9D2D4 !important; }
+html.dark .resource-content code, html.dark .search-chip { color: #A9CFF2; }
+.rev-label { color: #A79BBE; }
+html.dark .skip-link { background: #1F6FB2; color: #fff; }
+
+/* Teacher Moves box in the packs: a proper button, and one row per phase of the lesson */
+.teacher-moves { margin: 1.4rem 0; border: 1.5px solid color-mix(in srgb, var(--ink-pen) 30%, transparent); border-radius: 6px; background: var(--surface-card); overflow: hidden; }
+.teacher-moves-toggle { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 12px 18px; border: 0; background: transparent; color: var(--ink-pen); font: 700 1.05rem/1.3 var(--font-body, 'Atkinson Hyperlegible', sans-serif); text-align: left; cursor: pointer; }
+.teacher-moves-toggle:hover { background: color-mix(in srgb, var(--acc, var(--copper)) 9%, transparent); }
+.teacher-moves-toggle small { display: block; font-size: .85rem; font-weight: 400; color: var(--ink-light); }
+.teacher-moves-toggle .tm-label { flex: 1; }
+.teacher-moves-toggle .tm-icon { font-size: 1.5rem; }
+.tm-phase { display: grid; grid-template-columns: 150px 1fr; gap: 2px 18px; padding: 10px 0; border-top: 1px dashed color-mix(in srgb, var(--ink-pen) 25%, transparent); }
+.tm-phase-time { font-weight: 700; color: var(--ink-light); }
+.tm-phase-body > :first-child { margin-top: 0; }
+@media (max-width: 640px) { .tm-phase { grid-template-columns: 1fr; } }

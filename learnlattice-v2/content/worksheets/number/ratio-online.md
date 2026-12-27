@@ -1,7 +1,7 @@
 ---
 title: "Ratio: Practise Online"
 seo_title: "Ratio: Practise Online | LearnLattice"
-description: "Practise ratio online: simplifying, sharing and ratio tables. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise ratio online: simplifying, sharing and ratio tables. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-08
 url: "/worksheets/number/ratio/online/"
 layout: "online"

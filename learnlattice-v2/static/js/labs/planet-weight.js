@@ -19,13 +19,13 @@
     actions: [{ id: 'add', label: 'Add a 100 g mass' }, { id: 'remove', label: 'Remove a 100 g mass' }],
     canAct: function (s, id, p) { return id === 'add' ? s.n < 10 && weight((s.n + 1) / 10, p.w) <= 30 : s.n > 0; },
     init: function (p, r) { return { n: 0, r: r, err: 0 }; },
-    act: function (s, id) { return { n: s.n + (id === 'add' ? 1 : -1), r: s.r, err: Math.round(s.r() * 2 - 1) / 10 }; },
+    act: function (s, id) { return { n: s.n + (id === 'add' ? 1 : -1), r: s.r, err: Math.round(s.r() * 2 - 1) / 100 }; },
     readings: function (s, p) {
-      var m = s.n / 10, W = s.n ? Math.max(0, Math.round((weight(m, p.w) + s.err) * 10) / 10) : 0;
+      var m = s.n / 10, W = s.n ? Math.max(0, Math.round((weight(m, p.w) + s.err) * 100) / 100) : 0;
       return { world: WORLD[p.w].name, m: s.n * 100, mkg: m, W: W, g: s.n ? Math.round(W / m * 10) / 10 : null };
     },
-    readoutText: function (r) { return r.world + '  ·  mass ' + r.m + ' g  ·  weight ' + r.W.toFixed(1) + ' N' + (r.m ? '  ·  W ÷ m = ' + r.g.toFixed(1) + ' N/kg' : ''); },
-    columns: [{ key: 'world', label: 'World' }, { key: 'mkg', label: 'Mass (kg)', dp: 1 }, { key: 'W', label: 'Weight (N)', dp: 1 }, { key: 'g', label: 'Weight ÷ mass (N/kg)', dp: 1 }],
+    readoutText: function (r) { return r.world + '  ·  mass ' + r.m + ' g  ·  weight ' + r.W.toFixed(2) + ' N' + (r.m ? '  ·  W ÷ m = ' + r.g.toFixed(1) + ' N/kg' : ''); },
+    columns: [{ key: 'world', label: 'World' }, { key: 'mkg', label: 'Mass (kg)', dp: 1 }, { key: 'W', label: 'Weight (N)', dp: 2 }, { key: 'g', label: 'Weight ÷ mass (N/kg)', dp: 1 }],
     tiles: ['mkg', 'W', 'g'],
     recordHint: 'Hang a mass on the newtonmeter first: with no mass, weight ÷ mass has no value.',
     graph: { x: 'mkg', y: 'W', xLabel: 'Mass (kg)', yLabel: 'Weight (N)', groupBySeries: true, xMax: function () { return 1; }, yMax: function () { return 30; },
@@ -106,11 +106,11 @@
         var ay = hy + s.n * 9 + 6, al = 12 + W / 30 * 110;
         S('line', { x1: nx, y1: ay, x2: nx, y2: ay + al - 10, stroke: '#C0186A', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
         S('path', { d: 'M' + (nx - 9) + ' ' + (ay + al - 12) + 'h18l-9 14z', fill: '#C0186A' }, g);
-        var wt = 'weight ' + (Math.round(W * 10) / 10).toFixed(1) + ' N', ww = wt.length * 6.4 + 16;
+        var wt = 'weight ' + W.toFixed(2) + ' N', ww = wt.length * 6.4 + 16;
         S('rect', { x: nx + 14, y: ay + al / 2 - 10, width: ww, height: 20, rx: 10, fill: '#C0186A' }, g);
         S('text', { x: nx + 14 + ww / 2, y: ay + al / 2 + 4, 'text-anchor': 'middle', style: 'fill:#fff;font-size:11px;font-weight:800' }, g).textContent = wt;
       }
-      A.meter(g, { x: 430, y: 150, w: 170, text: (s.n ? (Math.round(W * 10) / 10).toFixed(1) : '0.0') + ' N', label: 'weight', col: '#3b1d4a' });
+      A.meter(g, { x: 430, y: 150, w: 170, text: (s.n ? W.toFixed(2) : '0.00') + ' N', label: 'weight', col: '#3b1d4a' });
       A.meter(g, { x: 430, y: 250, w: 170, h: 70, text: (s.n * 100) + ' g', label: 'mass (same everywhere)', size: 18 });
       A.pill(g, 515, 125, Wd.name + ': g = ' + Wd.g + ' N/kg', '#1F6FB2');
     },
@@ -148,7 +148,7 @@
           g.fillStyle = ink; g.textAlign = 'center';
           g.font = (sel ? '800 ' : '600 ') + '12px system-ui, sans-serif';
           g.fillText(WORLD[k].name.split(' ')[0] === 'The' ? 'Moon' : WORLD[k].name.split(' ')[0], x, 14);
-          g.font = '800 12.5px system-ui, sans-serif'; g.fillText(W.toFixed(1) + ' N', x, h - 20);
+          g.font = '800 12.5px system-ui, sans-serif'; g.fillText(W.toFixed(2) + ' N', x, h - 20);
           g.font = '600 10px system-ui, sans-serif'; g.fillText('g = ' + WORLD[k].g, x, h - 6);
         });
         g.textAlign = 'left';

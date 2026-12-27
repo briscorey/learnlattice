@@ -110,12 +110,12 @@
 /* ═══ Lesson ribbon ═══ */
 .ll-ribbon { margin: 0 0 1.75rem; }
 .ll-ribbon-title { font: 700 .78rem/1 var(--font-body, 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-light, #475569); margin: 0 0 .5rem; display: flex; justify-content: space-between; }
-.ll-ribbon-bar { display: flex; gap: 3px; border-radius: 14px; overflow: hidden; min-height: 54px; }
-.ll-ribbon-seg { --c: var(--ll-teal); flex: var(--w) 1 0; min-width: 44px; padding: .45rem .55rem; color: #fff; background: var(--c); display: flex; flex-direction: column; justify-content: center; position: relative; }
+.ll-ribbon-bar { display: flex; flex-wrap: wrap; gap: 3px; border-radius: 14px; overflow: hidden; min-height: 54px; }
+.ll-ribbon-seg { --c: var(--ll-teal); flex: var(--w) 1 0; min-width: 92px; padding: .45rem .55rem; color: #fff; background: var(--c); display: flex; flex-direction: column; justify-content: center; position: relative; }
 .ll-ribbon-seg:nth-child(5n+2) { --c: var(--ll-sky); } .ll-ribbon-seg:nth-child(5n+3) { --c: var(--ll-violet); } .ll-ribbon-seg:nth-child(5n+4) { --c: var(--ll-pink); } .ll-ribbon-seg:nth-child(5n+5) { --c: var(--ll-sun); }
 .ll-ribbon-seg b { font-size: .74rem; letter-spacing: .02em; opacity: .9; }
-.ll-ribbon-seg span { font-size: .8rem; line-height: 1.2; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-width: 640px) { .ll-ribbon-bar { flex-direction: column; } .ll-ribbon-seg { min-height: 44px; } }
+.ll-ribbon-seg span { font-size: .8rem; line-height: 1.2; font-weight: 600; overflow-wrap: break-word; }
+@media (max-width: 640px) { .ll-ribbon-bar { flex-direction: column; flex-wrap: nowrap; } .ll-ribbon-seg { min-height: 44px; } }
 
 /* ═══ What you get ═══ */
 .ll-wyg { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.5rem; padding: .8rem; border-radius: 14px; background: color-mix(in srgb, var(--ll-teal) 6%, var(--surface-card, #fff)); border: 1.5px dashed color-mix(in srgb, var(--ll-teal) 35%, transparent); }

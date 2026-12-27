@@ -1,7 +1,7 @@
 ---
 title: "Expanding Double Brackets: Practise Online"
 seo_title: "Expanding Double Brackets: Practise Online | LearnLattice"
-description: "Practise expanding double brackets online. Type each answer, get it marked straight away with a hint that names the product to fix, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise expanding double brackets online. Type each answer, get it marked straight away with a hint that names the product to fix, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-08
 url: "/worksheets/algebra/expanding-double-brackets/online/"
 layout: "online"

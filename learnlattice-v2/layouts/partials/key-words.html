@@ -1,0 +1,18 @@
+{{- /* Turns a "Key words: word (meaning), word (meaning)" paragraph into a short list of cards. Takes the page HTML, returns it.
+      Words without a meaning become a plain line under the list. The Word packs read the markdown, so nothing changes there. */ -}}
+{{- $html := . -}}
+{{- $item := `\s*([^(),]+?)\s*(?:\(((?:[^()]|\([^()]*\))*)\))?\s*(?:,|\.?\s*$)` -}}
+{{- range findRESubmatch `(?s)<p><strong>Key words:?</strong>:?\s*(.*?)</p>` $html -}}
+  {{- $all := index . 0 -}}{{- $list := index . 1 -}}
+  {{- $cards := "" -}}{{- $plain := slice -}}
+  {{- $list = replaceRE `\(([IVX]+)\)` "&#40;$1&#41;" $list -}}{{- $list = replaceRE `^(standard) \((buffer)\)` "$1 &#40;$2&#41;" $list -}}{{- $list = replace $list "standard (buffer) solution" "standard &#40;buffer&#41; solution" -}}
+  {{- range findRESubmatch $item $list -}}
+    {{- with index . 2 -}}{{- else -}}{{- with strings.TrimRight ". " (index . 1) -}}{{- $plain = $plain | append . -}}{{- end -}}{{- end -}}
+    {{- if index . 2 -}}{{- $cards = printf "%s<div><dt>%s</dt><dd>%s</dd></div>" $cards (index . 1) (index . 2) -}}{{- end -}}
+  {{- end -}}
+  {{- if $cards -}}
+    {{- $more := "" -}}{{- with $plain -}}{{- $more = printf `<p class="kw-more"><b>Also used:</b> %s</p>` (delimit . ", ") -}}{{- end -}}
+    {{- $html = replace $html $all (printf `<section class="kw" aria-label="Key words"><p class="kw-h">Key words</p><dl>%s</dl>%s</section>` $cards $more) -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

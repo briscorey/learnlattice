@@ -192,7 +192,7 @@
     var startBtn, speedBtn, autoBox, clock;
     if (timed) {
       startBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-go', 'data-icon': '▶' }, bar, 'Start');
-      speedBtn = el('button', { type: 'button', class: 'lab-btn', 'aria-pressed': 'false', 'data-icon': '⏩' }, bar, 'Speed ×1');
+      speedBtn = el('button', { type: 'button', class: 'lab-btn', 'data-icon': '⏩', title: 'Time in the lab runs faster than real time. Press to change the speed.' }, bar, 'Speed ×1');
       clock = el('span', { class: 'lab-clock', 'aria-live': 'off' }, bar, '0 s');
     }
     (spec.actions || []).forEach(function (a) {
@@ -231,8 +231,10 @@
     if (spec.notes) el('p', { class: 'lab-note' }, root, spec.notes);
 
     /* ---------- state ---------- */
-    var state, t = 0, running = false, finished = false, speed = 1, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
+    var state, t = 0, running = false, finished = false, speed = !timed || spec.maxTime < 100 ? 1 : spec.maxTime < 240 ? 5 : 20, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
     var pState = null, pRunning = !REDUCED, seed = 1, live = [], lastGraph = 0;
+    var showSpeed = function () { if (speedBtn) speedBtn.textContent = 'Speed ×' + speed; };
+    showSpeed();   // a long experiment opens fast: at real time a class would think that nothing happens
     // Idle policy: animate at full rate while the experiment runs or someone is using the lab,
     // at about 15 fps for a while after that, then stop the loop until the next input.
     var lastInput = performance.now(), looping = false, lastPart = 0, partDt = 0, csCache = null;
@@ -247,6 +249,15 @@
     }
     function restyle() { csCache = null; draw(); drawParticles(0); wake(); }
 
+    // The readings stay with this browser tab: a refresh keeps them, and the next student on the same computer starts empty.
+    var cleared = null, KEEP = 'll-labrows-' + slug;
+    function keep() { try { if (rows.length) sessionStorage.setItem(KEEP, JSON.stringify({ trial: trial, rows: rows })); else sessionStorage.removeItem(KEEP); } catch (e) { /* storage full or blocked */ } }
+    function restore() {
+      try {
+        var k = JSON.parse(sessionStorage.getItem(KEEP) || 'null');
+        if (k && k.rows && k.rows.length && k.rows.every(function (r) { return r && r.vals && r.trial; })) { rows = k.rows; trial = k.trial || 0; rows.forEach(addRow); say('Your readings are still here.'); }
+      } catch (e) { rows = []; }
+    }
     function currentTrial() {
       var key = JSON.stringify(params);
       if (key !== trialKey) { trialKey = key; trial += 1; }
@@ -292,7 +303,7 @@
       }
       if (!auto) say('');
       var row = { trial: n, series: spec.graph.series(params, r), vals: r };
-      rows.push(row); addRow(row);
+      rows.push(row); addRow(row); keep(); cleared = null; clearBtn.textContent = 'Clear';
       if (!auto) { readout.setAttribute('data-flash', String(Date.now())); tilesBox.classList.remove('lab-flash'); void tilesBox.offsetWidth; tilesBox.classList.add('lab-flash'); }
       drawGraph(true); mission();
     }
@@ -511,16 +522,18 @@
     });
     if (speedBtn) speedBtn.addEventListener('click', function () {
       speed = speed === 1 ? 5 : speed === 5 ? 20 : 1;
-      speedBtn.textContent = 'Speed ×' + speed;
-      speedBtn.setAttribute('aria-pressed', String(speed > 1));
+      showSpeed();
     });
     recBtn.addEventListener('click', function () { record(false); });
     resetBtn.addEventListener('click', reset);
-    clearBtn.addEventListener('click', function () { rows = []; trial = 0; trialKey = null; tbody.textContent = ''; empty.hidden = false; drawGraph(); mission(); });
+    clearBtn.addEventListener('click', function () {
+      if (cleared) { rows = cleared.rows; trial = cleared.trial; cleared = null; clearBtn.textContent = 'Clear'; tbody.textContent = ''; rows.forEach(addRow); say('Your readings are back.'); }
+      else if (rows.length) { cleared = { rows: rows, trial: trial }; rows = []; trial = 0; clearBtn.textContent = 'Undo clear'; tbody.textContent = ''; empty.hidden = false; say('Table cleared. Press Undo clear to bring it back.'); }
+      trialKey = null; keep(); drawGraph(); mission();
+    });
     linkBtn.addEventListener('click', function () {
       var u = new URL(location.href); u.searchParams.set('lab', JSON.stringify(params)); u.hash = '';
-      var done = function () { linkBtn.textContent = 'Link copied'; setTimeout(function () { linkBtn.textContent = 'Copy link'; }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(u.toString()).then(done, done); else done();
+      copyText(u.toString(), linkBtn, 'Copy link', 'Link copied', 'Copy this link:');
     });
     fsBtn.addEventListener('click', function () {
       var host = root.closest('.labs-main') || root;
@@ -558,11 +571,16 @@
       M.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { picked = true; stage = b.getAttribute('data-step'); mission(); }); });
       mission();
     }
+    // Say "Copied" only when it is true; if the browser refuses, show the text so that it can be copied by hand
+    function copyText(text, btn, label, yes, ask) {
+      var ok = function () { btn.textContent = yes; say(yes + '.'); setTimeout(function () { btn.textContent = label; }, 1600); };
+      var no = function () { window.prompt(ask, text); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, no); else no();
+    }
     copyBtn.addEventListener('click', function () {
       var lines = [['Trial'].concat(spec.columns.map(function (c) { return c.label; })).join('\t')];
       rows.forEach(function (r) { lines.push([r.trial].concat(spec.columns.map(function (c) { var v = r.vals[c.key]; return typeof v === 'number' ? fmt(v, c.dp) : (v || ''); })).join('\t')); });
-      var done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy table'; }, 1500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(lines.join('\n')).then(done, done); else done();
+      copyText(lines.join('\n'), copyBtn, 'Copy table', 'Copied', 'Copy your table:');
     });
     pBtn.addEventListener('click', function () {
       if (REDUCED) { drawParticles(0.6); return; }
@@ -579,7 +597,7 @@
     try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle); } catch (e) { /* old Safari */ }
 
     if (spec.onParams) spec.onParams(params, inputs);
-    syncChips(); reset(); drawGraph();
+    restore(); syncChips(); reset(); drawGraph(); mission();
     wake();
     root._lab = { record: record, act: doAction, get state() { return state; }, get rows() { return rows; }, reset: reset, params: params, inputs: inputs };
   }

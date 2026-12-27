@@ -1,7 +1,7 @@
 ---
 title: "Solving Equations: Practise Online"
 seo_title: "Solving Equations: Practise Online | LearnLattice"
-description: "Practise solving equations online. Type each answer, get it marked straight away with a hint that puts your answer back into the equation, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise solving equations online. Type each answer, get it marked straight away with a hint that puts your answer back into the equation, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-06
 url: "/worksheets/algebra/solving-equations/online/"
 layout: "online"

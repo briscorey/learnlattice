@@ -418,6 +418,7 @@ const qn = n => `<span class="ws-qn">${n}</span>`;
 const VER = 'ABCD';
 // q.tag: a mixed sheet's coloured skill tag; q.equation: that question's own skill decides whether ' =' follows it
 const tagged = (q, h) => (q.tag || '') + h;
+const zone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/'; } catch (e) { return 'America/'; } };
 function mount(el) {
   const skill = skills[el.dataset.skill], online = el.dataset.mode === 'online';
   const q = new URLSearchParams(location.search), code = parseCode(q.get('code')) || {};
@@ -428,7 +429,7 @@ function mount(el) {
     n: clampN(q.get('n') || code.n || (online ? 10 : 12)), v: clampV(q.get('v')),
     ver: /^[A-D]$/.test(q.get('ver')) ? q.get('ver') : code.ver || 'A', view: 'sheet',
     mix: skill.mix ? skill.mix(q.get('mix') || code.mix) : '',
-    paper: /^(a4|letter)$/.test(q.get('paper')) ? q.get('paper') : /^(en|es)-(US|CA|MX)|^fr-CA/.test(navigator.language) ? 'letter' : 'a4'
+    paper: /^(a4|letter)$/.test(q.get('paper')) ? q.get('paper') : /^(en|es)-(US|CA|MX)|^fr-CA/.test(navigator.language) && /^America\//.test(zone()) ? 'letter' : 'a4'
   };
   let sets, marks, printRoot;
   const vi = () => VER.indexOf(st.ver), cur = () => sets[vi()] || sets[0], eqn = q => q.equation != null ? q.equation : skill.equation;
@@ -454,7 +455,28 @@ function mount(el) {
     const tabs = $('[data-vtabs]');
     if (tabs) tabs.innerHTML = st.v > 1 ? sets.map(x => `<button type="button" data-ver="${x.ver}" aria-pressed="${x.ver === st.ver}">Version ${x.ver}</button>`).join('') : '';
     const s = cur();
+    set('[data-news]', 'textContent', `${skill.title}, ${skill.levels[s.level].label}: ${s.n} questions, code ${s.code}.`);
     preview.innerHTML = online ? onlineHtml(s) : st.view === 'key' ? keyHtml([s]) : st.view === 'solutions' ? solHtml(s) : sheetHtml(s);
+    if (online) bringBack();
+  }
+  // the online page keeps typed answers for a refresh: js/ws-keep.js
+  const keeper = root.LLWSkeep, keepKey = () => skill.id + '-' + cur().code;
+  function keepAnswers() { if (keeper) keeper.write(keepKey(), marks); }
+  function bringBack() {
+    const old = keeper && keeper.read(keepKey());
+    if (!Array.isArray(old) || old.length !== marks.length || !old.some(m => m && (m.v || m.tries))) return;
+    old.forEach((m, i) => {
+      if (!m) return;
+      const li = preview.querySelector(`[data-q="${i}"]`), inp = li.querySelector('input');
+      inp.value = m.v || ''; marks[i] = { tries: m.tries | 0, done: false, v: inp.value };
+      if (m.done && cur().questions[i].check(inp.value).correct) { marks[i].tries--; checkOne(i, true); }
+    });
+    progress();
+  }
+  function progress() {
+    const done = marks.filter(m => m.done).length;
+    preview.querySelector('[data-progress]').textContent = done + ' of ' + marks.length + ' done';
+    return done;
   }
   // "Light: mirrors" when the sheet is on one topic
   const name = s => skill.title + (skill.topics && s.mix && !s.mix[1] ? ': ' + skill.topics[s.mix - 1].name.toLowerCase() : '');
@@ -475,7 +497,7 @@ function mount(el) {
 
   /* online mode: type answers, instant marking, a hint showing the first wrong step, a score at the end */
   function onlineHtml(s) {
-    marks = s.questions.map(() => ({ tries: 0, done: false }));
+    marks = s.questions.map(() => ({ tries: 0, done: false, v: '' }));
     return `<div class="ws-online-head"><b>${esc(name(s))}</b> <span class="ws-lv ws-lv-${s.level}">${skill.levels[s.level].label}</span> <span class="ws-code">Code ${s.code}</span></div>` +
       `${instr(s)} Type each answer, then press Enter or Check. ${skill.tip || 'Type <kbd>x^2</kbd> for x².'}</p><ol class="ws-oq">` + s.questions.map((q, i) =>
       `<li data-q="${i}"><div class="ws-oq-row">${qn(q.num)}<label for="ws-a${i}" class="ws-qp">${tagged(q, q.html)}${eqn(q) ? '' : ' ='}</label></div><div class="ws-oq-in">` +
@@ -483,23 +505,24 @@ function mount(el) {
       `<div class="ws-echo" aria-hidden="true"></div><div class="ws-fb" id="ws-f${i}" role="status" aria-live="polite"></div></li>`).join('') +
       `</ol><div class="ws-score"><span data-progress>0 of ${s.n} done</span><button type="button" class="ws-btn ws-btn-go" data-finish>Finish and see my score</button></div><div class="ws-result" data-result hidden></div>`;
   }
-  function checkOne(i) {
+  function checkOne(i, quiet) {
     const q = cur().questions[i], li = preview.querySelector(`[data-q="${i}"]`), inp = li.querySelector('input'), fb = li.querySelector('.ws-fb'), m = marks[i];
     if (m.done) return;
     const r = q.check(inp.value);
     if (r.kind !== 'parse') m.tries++;
+    m.v = inp.value;
     li.classList.remove('is-wrong', 'is-hint');
     if (r.correct) {
       m.done = true; li.classList.add('is-right'); inp.readOnly = true;
       fb.innerHTML = `<b>${m.tries === 1 ? 'Correct, first time!' : 'Correct!'}</b> ${q.answerHtml}`;
-      const next = preview.querySelector(`[data-q="${i + 1}"] input`); if (next && !next.value) next.focus();
+      const next = preview.querySelector(`[data-q="${i + 1}"] input`); if (!quiet && next && !next.value) next.focus();
     } else {
       li.classList.add(r.kind === 'parse' ? 'is-hint' : 'is-wrong');
       fb.innerHTML = (r.kind === 'parse' ? '' : '<b>Not yet.</b> ') + r.feedback;
     }
-    const done = marks.filter(m => m.done).length;
-    preview.querySelector('[data-progress]').textContent = done + ' of ' + marks.length + ' done';
-    if (done === marks.length) finish();
+    if (quiet) return;
+    keepAnswers();
+    if (progress() === marks.length) finish();
   }
   function finish() {
     const n = marks.length, first = marks.filter(m => m.done && m.tries === 1).length, later = marks.filter(m => m.done && m.tries > 1).length;
@@ -507,7 +530,8 @@ function mount(el) {
     box.hidden = false;
     box.innerHTML = `<p class="ws-big">${first} / ${n}</p><p>right first time${later ? ', plus ' + later + ' right after a hint' : ''}.</p><p>` +
       (first === n ? 'Perfect! Every answer right first time.' : first + later === n ? 'All done, and you fixed every mistake. That is how you learn.' : 'Good effort. Go back to the ones you left, or try new questions.') +
-      '</p><button type="button" class="ws-btn ws-btn-go" data-act="new">New questions</button>';
+      `</p><p class="ws-code">${esc(name(cur()))} · ${skill.levels[st.level].label} · code ${cur().code} · ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>` +
+      '<button type="button" class="ws-btn ws-btn-go" data-act="new">New questions</button>';
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   function preparePrint() {
@@ -558,6 +582,7 @@ function mount(el) {
     // echo what was typed (x^2 as x², - as −) without simplifying it, so nothing is given away
     li.querySelector('.ws-echo').innerHTML = t.value ? 'You typed: ' + esc(t.value).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/-/g, MINUS).replace(/\*/g, '×') : '';
     li.classList.remove('is-wrong', 'is-hint');
+    if (marks) { marks[+li.dataset.q].v = t.value; keepAnswers(); }
   });
   el.addEventListener('keydown', e => {
     const li = e.target.closest('[data-q]');

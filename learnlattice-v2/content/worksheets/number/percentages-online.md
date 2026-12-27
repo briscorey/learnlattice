@@ -1,7 +1,7 @@
 ---
 title: "Percentages: Practise Online"
 seo_title: "Percentages: Practise Online | LearnLattice"
-description: "Practise percentages online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise percentages online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-08
 url: "/worksheets/number/percentages/online/"
 layout: "online"

@@ -1,7 +1,7 @@
 ---
 title: "Moles and Molar Mass: Practise Online"
 seo_title: "Moles and Molar Mass: Practise Online | LearnLattice"
-description: "Practise moles online: relative formula mass, n = m ÷ M, particles, concentration, gas volumes, reacting masses, limiting reactants, yield and empirical formulae. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise moles online: relative formula mass, n = m ÷ M, particles, concentration, gas volumes, reacting masses, limiting reactants, yield and empirical formulae. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-22
 url: "/worksheets/science/chemistry/moles/online/"
 layout: "online"

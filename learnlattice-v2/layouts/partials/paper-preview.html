@@ -4,13 +4,13 @@
 {{- $slug := .File.ContentBaseName -}}{{- $b := index site.Data.papers_built $slug -}}
 <style>
 .pv-pp{padding:14px 14px 16px;text-align:center}
-.pp-stage{position:relative;max-width:372px;margin:0 auto}
+.pv-pp>*{min-width:0}.pp-stage{position:relative;max-width:372px;margin:0 auto}
 .pp-stage::before,.pp-stage::after{content:"";position:absolute;inset:0;border:1.5px solid var(--pv-line);background:#fff;border-radius:4px}
 .pp-stage::before{transform:rotate(2.4deg) translate(6px,3px)}.pp-stage::after{transform:rotate(-1.6deg) translate(-4px,2px)}
 .pp-stage img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:620/877;border:1.5px solid #9AA8AE;border-radius:4px;background:#fff}
 .pp-stage img.is-turn{animation:ppTurn .34s ease-out}
 @keyframes ppTurn{0%{transform:translateX(26px) rotate(1.4deg);opacity:.2}100%{transform:none;opacity:1}}
-.pp-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
+.pp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:16px}
 .pp-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;border-radius:999px;border:1.5px solid var(--pv-line);background:var(--pv-paper);color:var(--pv-ink);font:700 14.5px/1 'Atkinson Hyperlegible',system-ui,sans-serif;cursor:pointer;padding:0 12px}
 .pp-bar button:hover{border-color:var(--pk-c)}.pp-bar button:focus-visible{outline:3px solid var(--pk-c);outline-offset:2px}
 .pp-bar button[data-pp-flip]{white-space:nowrap}.pp-bar output{min-width:98px;font-weight:700;font-size:15px;color:var(--pv-ink)}

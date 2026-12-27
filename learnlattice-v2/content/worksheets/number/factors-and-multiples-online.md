@@ -1,7 +1,7 @@
 ---
 title: "Factors, Multiples and Primes: Practise Online"
 seo_title: "Factors, Multiples and Primes: Practise Online | LearnLattice"
-description: "Practise factors, multiples, primes, prime factorisation, HCF and LCM online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise factors, multiples, primes, prime factorisation, HCF and LCM online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-09
 url: "/worksheets/number/factors-and-multiples/online/"
 layout: "online"

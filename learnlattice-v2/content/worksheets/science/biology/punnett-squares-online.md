@@ -1,7 +1,7 @@
 ---
 title: "Genetics and Punnett Squares: Practise Online"
 seo_title: "Genetics and Punnett Squares: Practise Online | LearnLattice"
-description: "Practise genetics and Punnett squares online: genotypes and phenotypes, completing Punnett squares, probabilities, ratios, sex-linked genes, codominance and pedigrees. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise genetics and Punnett squares online: genotypes and phenotypes, completing Punnett squares, probabilities, ratios, sex-linked genes, codominance and pedigrees. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-15
 url: "/worksheets/science/biology/punnett-squares/online/"
 layout: "online"

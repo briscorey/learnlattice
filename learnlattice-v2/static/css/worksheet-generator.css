@@ -147,13 +147,14 @@ html.dark .ws-preview--online{box-shadow:none}
 .ws-code{font:700 12px/1 'Atkinson Hyperlegible',monospace;letter-spacing:.06em;padding:6px 9px;border-radius:8px;background:var(--mh-soft);border:1px solid var(--mh-line);color:var(--mh-muted)}
 .ws-preview--online .ws-instr{font-size:15px;font-weight:400;color:var(--mh-muted);margin:8px 0 14px}
 .ws kbd{font:700 13px/1 'Atkinson Hyperlegible',monospace;padding:2px 6px;border-radius:6px;background:var(--mh-soft);border:1px solid var(--mh-line);color:var(--mh-ink)}
-.ws-oq{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ws-oq{grid-template-columns:minmax(0,1fr);list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ws-oq>li{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,1.25fr);gap:6px 16px;align-items:center;padding:14px 16px;border-radius:18px;
   background:var(--mh-card);border:2px solid var(--mh-line);transition:border-color .2s,background .2s}
 .ws-oq-row{display:flex;align-items:center;gap:12px}
 .ws-oq .ws-qn{font-size:13px;background:var(--alg-w);color:var(--alg)}
 .ws-oq .ws-qp{font-size:21px}
 .ws-oq-in{display:flex;gap:8px}
+.ws-oq :is(input,button){scroll-margin:100px 0 96px}
 .ws-oq input{flex:1;min-width:0;font:600 18px/1.2 'Atkinson Hyperlegible',sans-serif;color:var(--mh-ink);background:var(--mh-soft);border:2px solid var(--mh-line);border-radius:12px;padding:10px 12px;min-height:48px}
 .ws-check{font:700 15px/1 'Atkinson Hyperlegible',sans-serif;padding:0 18px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:var(--alg);min-height:48px}
 html.dark .ws-check{color:#141c26}

@@ -145,7 +145,7 @@
                       html:
                         '<div class="cms cms-warmup"><div class="cms-badge">🔥 Warm-Up</div><p>' +
                         k(e.warmup) +
-                        '</p><div class="cms-timer-cta" data-timer="300">⏱ Start 5 min timer</div></div>',
+                        '</p><button type="button" class="cms-timer-cta" data-timer="300">⏱ Start 5 min timer</button></div>',
                       type: "warmup",
                       view: "teacher", /* warm-ups are written to the teacher ("Show students... Ask...") */
                       timer: 300,
@@ -202,11 +202,11 @@
                           k(c) +
                           "</p>" +
                           (l > 0
-                            ? '<div class="cms-timer-cta" data-timer="' +
+                            ? '<button type="button" class="cms-timer-cta" data-timer="' +
                               l +
                               '">⏱ Start ' +
                               Math.round(l / 60) +
-                              " min timer</div>"
+                              " min timer</button>"
                             : "") +
                           "</div>",
                         type: "phase",
@@ -394,7 +394,7 @@
                   }),
                   {
                     html: (t +=
-                      '</div><div class="cms-timer-cta" data-timer="180">⏱ Start 3 min timer</div></div>'),
+                      '</div><button type="button" class="cms-timer-cta" data-timer="180">⏱ Start 3 min timer</button></div>'),
                     type: "exit",
                     view: "both",
                     timer: 180,
@@ -409,22 +409,34 @@
         ) {
           d.querySelectorAll(".cm-view-btn").forEach(function (e) {
             e.classList.remove("active");
+            e.setAttribute("aria-pressed", "false");
           });
           var e = d.querySelector('[data-view="teacher"]');
-          e && e.classList.add("active");
+          e && (e.classList.add("active"), e.setAttribute("aria-pressed", "true"));
         }
         (t.classList.add("open"),
           t.setAttribute("aria-hidden", "false"),
           (document.body.style.overflow = "hidden"),
-          x());
+          behind(true),
+          x(),
+          l.focus());
       }),
       a.addEventListener("click", S),
       l.addEventListener("click", q),
       c.addEventListener("click", B),
+      /* keep Tab inside Present mode: the page behind it is hidden */
+      t.addEventListener("keydown", function (e) {
+        if (e.key !== "Tab") return;
+        var F = [].filter.call(t.querySelectorAll("button, a[href], summary, input, [tabindex='0']"), function (x) { return !x.disabled && x.getClientRects().length; });
+        if (!F.length) return;
+        var A = F[0], Z = F[F.length - 1];
+        if (e.shiftKey && document.activeElement === A) { e.preventDefault(); Z.focus(); }
+        else if (!e.shiftKey && document.activeElement === Z) { e.preventDefault(); A.focus(); }
+      }),
       document.addEventListener("keydown", function (e) {
         t.classList.contains("open") &&
           ("Escape" === e.key && S(),
-          ("ArrowRight" !== e.key && " " !== e.key) ||
+          ("ArrowRight" !== e.key && (" " !== e.key || e.target.closest("button, a, summary, input"))) ||
             (e.preventDefault(), q()),
           "ArrowLeft" === e.key && (e.preventDefault(), B()),
           ("t" !== e.key && "T" !== e.key) || (e.preventDefault(), M()),
@@ -647,26 +659,36 @@
       if (((p = e), d)) {
         d.querySelectorAll(".cm-view-btn").forEach(function (e) {
           e.classList.remove("active");
+          e.setAttribute("aria-pressed", "false");
         });
         var t = d.querySelector('[data-view="' + e + '"]');
-        t && t.classList.add("active");
+        t && (t.classList.add("active"), t.setAttribute("aria-pressed", "true"));
       }
       var s = E();
       (h >= s.length && (h = s.length - 1), x());
     }
   }
   function S() {
+    behind(false);
     (t.classList.remove("open"),
       t.setAttribute("aria-hidden", "true"),
       (document.body.style.overflow = ""),
       T(),
       r && (r.style.display = "none"));
+    e.focus();
+  }
+  /* everything outside the overlay: inert while presenting, so Tab and screen readers stay on the slides */
+  function behind(off) {
+    for (var x = t; x && x !== document.body; x = x.parentElement)
+      [].forEach.call(x.parentElement.children, function (y) {
+        if (y !== x && y.tagName !== "SCRIPT" && y.tagName !== "STYLE") { if (off) y.setAttribute("inert", ""); else y.removeAttribute("inert"); }
+      });
   }
   function q() {
     var e = E();
-    h < e.length - 1 && (h++, x());
+    h < e.length - 1 && (h++, x(), l.disabled && document.activeElement === document.body && c.focus());
   }
   function B() {
-    h > 0 && (h--, x());
+    h > 0 && (h--, x(), c.disabled && document.activeElement === document.body && l.focus());
   }
 })();

@@ -56,7 +56,7 @@
           {{ if not $pack }}{{ partial "eal/support-panel.html" . }}{{ end }}
           {{ partial "visual/lesson-ribbon.html" . }}
           {{ partial "visual/what-you-get.html" . }}
-          <div class="resource-content">{{ .Content }}</div>
+          <div class="resource-content">{{ partial "key-words.html" .Content }}</div>
           {{/* ── Automatic visuals matched to the topic ── */}}
           {{ $topic := lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") (.Params.math_topic | default "")) }}
           {{ $isGame := partial "rtype.html" (dict "page" . "type" "Game") }}
@@ -382,36 +382,36 @@
 }}
 <script id="lessonDataScript">window.__lessonData={{ $lessonData | jsonify | safeJS }};</script>
 
-<div id="classroomOverlay" class="cm-overlay" aria-hidden="true">
+<div id="classroomOverlay" class="cm-overlay" role="dialog" aria-modal="true" aria-label="Present: {{ .Title }}" aria-hidden="true">
   <div class="cm-chrome">
     <div class="cm-brand">
       <svg width="20" height="20" viewBox="0 0 120 120"><circle cx="60" cy="15" r="9" fill="#3D86C6"/><circle cx="35" cy="30" r="8" fill="#3D86C6"/><circle cx="85" cy="30" r="8" fill="#3D86C6"/><circle cx="35" cy="62" r="8" fill="#3D86C6"/><circle cx="85" cy="62" r="8" fill="#3D86C6"/><circle cx="60" cy="78" r="9" fill="#3D86C6"/></svg>
       <span>LearnLattice</span>
     </div>
-    <div class="cm-view-toggle" id="cmViewToggle">
-      <button class="cm-view-btn active" data-view="teacher" title="Teacher view. Includes pedagogical notes">Teacher</button>
-      <button class="cm-view-btn" data-view="student" title="Student view. Project this for the class">Student</button>
+    <div class="cm-view-toggle" id="cmViewToggle" role="group" aria-label="View">
+      <button type="button" class="cm-view-btn active" aria-pressed="true" data-view="teacher" title="Teacher view. Includes pedagogical notes">Teacher</button>
+      <button type="button" class="cm-view-btn" aria-pressed="false" data-view="student" title="Student view. Project this for the class">Student</button>
     </div>
     <div class="cm-controls">
       <div class="cm-timer-display" id="cmTimerDisplay" style="display:none">
         <span class="cm-timer-value" id="cmTimerValue">00:00</span>
-        <button class="cm-timer-btn" id="cmTimerToggle" title="Start/pause timer">▶</button>
-        <button class="cm-timer-btn" id="cmTimerReset" title="Reset timer">↺</button>
+        <button class="cm-timer-btn" id="cmTimerToggle" type="button" aria-label="Start or pause the timer" title="Start or pause the timer">▶</button>
+        <button class="cm-timer-btn" id="cmTimerReset" type="button" aria-label="Reset the timer" title="Reset the timer">↺</button>
       </div>
       <span class="cm-counter" id="cmCounter"></span>
-      <button class="cm-close" id="cmClose" title="Exit (Esc)"></button>
+      <button type="button" class="cm-close" id="cmClose" aria-label="Close Present mode" title="Close (Esc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
   </div>
-  <div class="cm-stage" id="cmStage"></div>
+  <div class="cm-stage" id="cmStage" aria-live="polite"></div>
   <div class="cm-nav">
     <button class="cm-nav-btn" id="cmPrev" aria-label="Previous slide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
-    <div class="cm-progress" id="cmProgress"></div>
+    <div class="cm-progress" id="cmProgress" aria-hidden="true"></div>
     <button class="cm-nav-btn" id="cmNext" aria-label="Next slide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></button>
   </div>
   <div class="cm-hint">← → arrow keys · Space to advance · T for timer · V to toggle view · Esc to exit</div>
 </div>
 <script src="{{ partialCached "asset.html" "/js/classroom-mode.js" "/js/classroom-mode.js" }}" defer></script>
-<script>(function(){function s(t,p){var T=document.getElementById(t),P=document.getElementById(p);if(!T||!P)return;T.addEventListener('click',function(e){var b=e.target.closest('button[data-tk],button[data-st]');if(!b)return;var k=b.dataset.tk||b.dataset.st;T.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});P.querySelectorAll('[data-tk],[data-st]').forEach(function(x){x.classList.remove('active')});b.classList.add('active');var panel=P.querySelector('[data-tk="'+k+'"],[data-st="'+k+'"]');if(panel)panel.classList.add('active')})}s('toolkitTabs','toolkitPanels');s('studentTabs','studentPanels')})()</script>
+<script>(function(){function s(t,p){var T=document.getElementById(t),P=document.getElementById(p);if(!T||!P)return;T.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x.classList.contains('active')))});T.addEventListener('click',function(e){var b=e.target.closest('button[data-tk],button[data-st]');if(!b)return;var k=b.dataset.tk||b.dataset.st;T.querySelectorAll('button').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');P.querySelectorAll('[data-tk],[data-st]').forEach(function(x){x.classList.remove('active')});b.classList.add('active');var panel=P.querySelector('[data-tk="'+k+'"],[data-st="'+k+'"]');if(panel)panel.classList.add('active')})}s('toolkitTabs','toolkitPanels');s('studentTabs','studentPanels')})()</script>
 <script>
 (function(){
   // Reading progress bar

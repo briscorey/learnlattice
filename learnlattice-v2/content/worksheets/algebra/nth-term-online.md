@@ -1,7 +1,7 @@
 ---
 title: "The nth Term: Practise Online"
 seo_title: "The nth Term: Practise Online | LearnLattice"
-description: "Practise finding the nth term of linear sequences online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise finding the nth term of linear sequences online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-08
 url: "/worksheets/algebra/nth-term/online/"
 layout: "online"

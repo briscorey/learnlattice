@@ -78,7 +78,7 @@ The trial mixed topics such as graphs, inequalities and circles rather than thes
 - **Revision before a test.** After the unit, print a silver sheet of 12 to 18 questions with all six skills. In the answer key each question number wears its skill's colour (the same colours as the tags), so you can see at a glance which skill caused the trouble, then send students to that skill's own generator.
 - **Starters.** Set 6 questions for the first ten minutes of a lesson. Pick two or three skills from earlier units, not just last lesson's, so the starter is real retrieval.
 - **Spaced retrieval.** Once a week, make a short mixed sheet from everything taught so far. Untick the skills you have not taught yet. The sheet code (for example K7QM4-S12-A-135) rebuilds the same sheet, so a retake a fortnight later can use the same code with version B.
-- **Homework and cover lessons.** Share the student link: students type answers, get a hint on the first wrong step, and see a score. Nothing is saved and there is no login.
+- **Homework and cover lessons.** Share the student link: students type answers, get a hint on the first wrong step, and see a score. There is no login, and your answers stay on your device.
 
 Teach each skill on its own first (the single-skill generators are better for that). Mixing works best on skills students have already met.
 
