@@ -371,6 +371,7 @@ pages:
 - {page: "resources/light-and-shadows-investigation", type: task, score: 47, missing: [rubric, samples, summary, visual, marking]}
 - {page: "resources/light-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/lights-out-streetlights-criterion-d", type: task, score: 86, missing: [samples, hook, words]}
+- {page: "resources/lines-and-triangles-test-criterion-a", type: task, score: 85, missing: [samples, hook, words, kit]}
 - {page: "resources/lunchbox-detectives-food-tests-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/magnetism-and-fields-investigation", type: task, score: 100, missing: []}
 - {page: "resources/magnets-at-the-recycling-centre-criterion-d", type: task, score: 98, missing: [seo]}

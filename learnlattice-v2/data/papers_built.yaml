@@ -1,12 +1,12 @@
 # Written by tools/gen_papers.py. Do not edit.
 algebra-test-criterion-a:
-  source: 95249e1e01b8bdc2
+  source: 4eaaed5619f18777
   student_kb: 202
   student_pages: 6
   teacher_kb: 162
   teacher_pages: 3
 algebra-test-criterion-a-b:
-  source: 7cdff22092f94179
+  source: e854a2c212c08849
   student_kb: 206
   student_pages: 6
   teacher_kb: 163
@@ -24,37 +24,37 @@ catching-the-picture-criterion-c:
   teacher_kb: 175
   teacher_pages: 4
 cells-test-criterion-a:
-  source: 5287d070c94738dd
+  source: 804dba58cc37b5dd
   student_kb: 219
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 cells-test-criterion-a-b:
-  source: 7d057d68842ffef0
+  source: 3dda2c6e96a55b98
   student_kb: 222
   student_pages: 7
   teacher_kb: 157
   teacher_pages: 3
 chemical-reactions-test-criterion-a:
-  source: 95a727d0881d078f
+  source: 94e2176701a866e5
   student_kb: 216
   student_pages: 5
   teacher_kb: 168
   teacher_pages: 3
 electricity-test-criterion-a:
-  source: 57cca36486c469ee
+  source: 2692ceab88037c18
   student_kb: 209
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 forces-test-criterion-a:
-  source: cc22e16362dc7cab
+  source: 053f06284b8d8e5a
   student_kb: 209
   student_pages: 6
   teacher_kb: 158
   teacher_pages: 3
 light-test-criterion-a:
-  source: 63e9fb01a36f7d59
+  source: 4d8226256d697b7c
   student_kb: 206
   student_pages: 5
   teacher_kb: 161
@@ -64,6 +64,12 @@ lights-out-streetlights-criterion-d:
   student_kb: 171
   student_pages: 6
   teacher_kb: 143
+  teacher_pages: 3
+lines-and-triangles-test-criterion-a:
+  source: 7a3054689ceac839
+  student_kb: 195
+  student_pages: 5
+  teacher_kb: 163
   teacher_pages: 3
 magnets-at-the-recycling-centre-criterion-d:
   source: a2540baf498c88d0
@@ -90,7 +96,7 @@ meat-without-the-animal-criterion-d:
   teacher_kb: 149
   teacher_pages: 3
 particles-and-mixtures-test-criterion-a:
-  source: 48da5f78e6b51989
+  source: eb2d458ce72498f0
   student_kb: 259
   student_pages: 5
   teacher_kb: 170
@@ -138,7 +144,7 @@ the-cooling-cup-criterion-c:
   teacher_kb: 167
   teacher_pages: 4
 the-fish-tank-criterion-c:
-  source: b9363fc3b5152448
+  source: 726c6da1631fe09c
   student_kb: 196
   student_pages: 5
   teacher_kb: 161

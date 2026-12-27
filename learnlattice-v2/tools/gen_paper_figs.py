@@ -406,7 +406,42 @@ def ph_scale():
     return svg(508, 128, b)
 
 
+def line_graph():
+    """y = 2x - 3 on a grid: x from -1 to 5, y from -5 to 5, with the points (0, -3), (2, 1) and (4, 5) marked."""
+    u, ox, oy = 28, 56, 172
+    X, Y = (lambda x: ox + x * u), (lambda y: oy - y * u)
+    b = '<g stroke="#C3CFD4" stroke-width="1">' + "".join('<path d="M%d %dV%d"/>' % (X(i), Y(-5), Y(5)) for i in range(-1, 6))
+    b += "".join('<path d="M%d %dH%d"/>' % (X(-1), Y(j), X(5)) for j in range(-5, 6)) + "</g>"
+    b += '<path d="M%d %dH%dM%d %dV%d"/>' % (X(-1) - 8, Y(0), X(5) + 14, X(0), Y(-5) + 8, Y(5) - 14)
+    b += '<path d="M%d %dl10 6l-10 6M%d %dl6 -10l6 10"/>' % (X(5) + 6, Y(0) - 6, X(0) - 6, Y(5) - 4)
+    b += '<path d="M%g %gL%g %g" stroke="#1F6FB2" stroke-width="3.8"/>' % (X(-1), Y(-5), X(4.3), Y(5.6))
+    b += "".join('<circle cx="%d" cy="%d" r="4.6" fill="#1F6FB2" stroke="none"/>' % (X(x), Y(2 * x - 3)) for x in (0, 2, 4))
+    b += "".join(text(X(i) + (-9 if i < 0 else -6 if i == 1 else 0), Y(0) + 19, str(i).replace("-", "−"), 15) for i in (-1, 1, 2, 3, 4, 5))
+    b += "".join(text(X(0) + (8 if j < -2 else -8), Y(j) + 5, str(j).replace("-", "−"), 15, "start" if j < -2 else "end") for j in (-5, -4, -3, -2, -1, 1, 2, 3, 4, 5))
+    b += text(X(5) + 24, Y(0) + 6, "x", 18, "start", italic=True) + text(X(0) + 12, Y(5) - 6, "y", 18, "start", italic=True)
+    return svg(236, 326, b)
+
+
+def hypotenuse():
+    b = '<path d="M60 40L60 168H262Z" fill="#E3EEF8"/><path d="M60 152h16v16" stroke-width="1.8"/>'
+    b += text(44, 110, "k", 22, "end", italic=True) + text(160, 194, "n", 22, italic=True) + text(178, 94, "m", 22, italic=True)
+    return svg(300, 208, b)
+
+
+def pole_cable():
+    """12 m pole, 13 m cable, drawn to scale (5, 12, 13)."""
+    s = 17
+    x, y, h, d = 70, 246, 12 * s, 5 * s
+    b = '<path d="M%d %dv-%dL%d %d" stroke-width="2.4"/>' % (x, y, h, x + d, y)
+    b += rect(x - 7, y - h - 6, 14, h + 6, "#E9DCC6") + '<path d="M22 %dH%d" stroke-width="3"/>' % (y, x + d + 60)
+    b += '<path d="M%d %dh15v15" stroke-width="1.8"/>' % (x + 7, y - 15)
+    b += '<circle cx="%d" cy="%d" r="4" fill="%s" stroke="none"/>' % (x + d, y, INK)
+    b += text(x - 16, y - h / 2, "12 m", 19, "end") + text(x + d / 2 + 16, y - h / 2, "13 m", 19, "start") + text(x + d / 2 + 4, y + 26, "d", 21, italic=True)
+    return svg(230, 286, b)
+
+
 FIGS = {
+    "lines-graph": line_graph, "lines-hypotenuse": hypotenuse, "lines-pole": pole_cable,
     "chem-filter": filter_set, "chem-particles": particle_boxes, "chem-ph": ph_scale,
     "quadratics-graph": parabola, "quadratics-garden": lambda: garden_bed(4),
     "trig-sides": lambda: right_triangle(34, "p", "q", "r"), "trig-find-side": lambda: right_triangle(35, "12 cm", "x", None, "35°"),

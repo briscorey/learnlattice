@@ -29,7 +29,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Balanced and unbalanced forces help us explain how things move and judge claims about products."
 difficulty: "meeting"
-duration: "55 minutes"
+duration: "50 minutes"
 seo_title: "MYP Forces Test PDF: Science Criterion A, Grades 7–8"
 seo_description: "Free printable MYP Science Criterion A test on forces and motion for Grades 7–8. Student paper and teacher copy as PDFs, answers, level guide and Word file."
 owner_review: true

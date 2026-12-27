@@ -30,7 +30,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Showing the same change in different forms helps other people follow and trust our reasoning."
 difficulty: "meeting"
-duration: "55 minutes"
+duration: "50 minutes"
 seo_title: "The Fish Tank: MYP Maths Criterion C Task PDF (Free)"
 seo_description: "Free printable MYP Maths Criterion C task on linear relationships, Grades 7–8. Student paper and teacher copy as PDFs, mark scheme, level guide and Word file."
 owner_review: true

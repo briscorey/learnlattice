@@ -9,6 +9,7 @@ math-a:
     - {grade: 6, slug: summative-criterion-a-class-garden-fractions}
     - {grade: 7, slug: summative-criterion-a-fractions-decimals-percentages}
     - {grade: 8, slug: algebra-test-criterion-a}
+    - {grade: 9, slug: lines-and-triangles-test-criterion-a}
     - {grade: 10, slug: quadratics-test-criterion-a}
   more: {url: /worksheets/, text: "Practise any skill with a worksheet generator"}
 math-b:
@@ -40,8 +41,10 @@ math-d:
 science-a:
   print: light-test-criterion-a
   picks:
+    - {grade: 6, slug: particles-and-mixtures-test-criterion-a}
     - {grade: 7, slug: cells-test-criterion-a}
     - {grade: 8, slug: forces-and-falling-investigation}
+    - {grade: 9, slug: chemical-reactions-test-criterion-a}
   more: {url: /worksheets/science/, text: "Practise any topic with a science worksheet generator"}
 science-b:
   print: the-aquarium-window-refraction-challenge

@@ -28,7 +28,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "The structure of a cell helps us explain what it does and judge claims about living things."
 difficulty: "meeting"
-duration: "55 minutes"
+duration: "50 minutes"
 seo_title: "MYP Cells Test PDF: Science Criterion A, Grades 7–8"
 seo_description: "Free printable MYP Science Criterion A test on cells for Grades 7–8. Student paper and teacher copy as PDFs, answers, mark scheme, level guide and Word file."
 owner_review: true

@@ -31,7 +31,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Chemical change makes new substances from the same atoms, and this helps us judge claims about products."
 difficulty: "meeting"
-duration: "55 minutes"
+duration: "50 minutes"
 seo_title: "MYP Chemical Reactions Test PDF: Criterion A, Grades 7–9"
 seo_description: "Free printable MYP Science Criterion A test on chemical reactions, acids and conservation of mass, Grades 7–9. PDFs, answers, level guide and Word file."
 owner_review: true
