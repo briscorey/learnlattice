@@ -14,7 +14,7 @@
 </div>
 {{ if .Params.next }}{{ partial "topic-row.html" (dict "page" . "items" .Params.next "heading" "Try it next") }}{{ else }}{{ partial "topic-row.html" (dict "page" . "id" .Params.topic_set) }}{{ end }}
 {{- with .Site.GetPage "/comics" }}
-<section class="cm-more" aria-labelledby="cm-more-h"><h2 id="cm-more-h">More comics</h2><ul class="cm-cards cm-cards--s">{{ range where (.Pages.ByWeight) "RelPermalink" "!=" $.RelPermalink }}{{ partial "comics/card.html" . }}{{ end }}</ul></section>
+<section class="cm-more" aria-labelledby="cm-more-h"><h2 id="cm-more-h">More comics</h2><ul class="cm-cards cm-cards--s">{{ $after := where .Pages.ByWeight "Weight" "gt" $.Weight }}{{ $before := where .Pages.ByWeight "Weight" "lt" $.Weight }}{{ range first 5 ($after | append $before) }}{{ partial "comics/card.html" . }}{{ end }}</ul></section>
 {{- end }}
 </div>
 <script>(function(){var r=document.querySelector('.cmx'),b=r.querySelector('[data-cm-empty]');b.addEventListener('click',function(){var on=r.classList.toggle('is-empty');b.setAttribute('aria-pressed',on);b.textContent=on?'Fill the speech bubbles':'Empty the speech bubbles'});r.querySelector('[data-cm-print]').addEventListener('click',function(){print()})})()</script>

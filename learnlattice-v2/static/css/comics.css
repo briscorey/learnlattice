@@ -26,3 +26,4 @@ html.dark .cm-p svg{border-color:#EEF2EC}
 @media (max-width:560px){.cm-cards{grid-template-columns:minmax(0,1fr);padding:0 14px}.cm-cards--s{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.cm-more,.cm-how{display:none!important}}
 @media (prefers-reduced-motion:reduce){.cm-card,.cm-card:hover{transition:none;transform:none}}
+.cm-card--ask{align-content:center;justify-items:center;text-align:center;border-style:dashed;padding:26px}

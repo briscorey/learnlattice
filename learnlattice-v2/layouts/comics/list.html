@@ -3,7 +3,8 @@
 {{ define "main" }}
 <div class="cmx">
 {{ partial "page-hero.html" (dict "page" . "tone" "amber" "kicker" "Free · 2 minutes each · prints on one page" "title" "Maths and science comics" "lead" "Zib jumps to the wrong idea. Moss asks the good question. Each comic fixes one mistake that students often make." "art" "students") }}
-<ul class="cm-cards">{{ range .Pages.ByWeight }}{{ partial "comics/card.html" . }}{{ end }}</ul>
+<ul class="cm-cards">{{ range .Pages.ByWeight }}{{ partial "comics/card.html" . }}{{ end }}
+  <li><a class="cm-card cm-card--ask" href="/about/#contact"><b>Which wrong idea next?</b><span>Tell me a mistake that your students often make. It may become a comic.</span></a></li></ul>
 <section class="cm-how" aria-labelledby="cm-how-h"><h2 id="cm-how-h">Three ways to use one</h2>
 <ul>
   <li style="--k:#FFC93C"><b>Start a lesson</b><span>Show it on the board. Stop where the teacher note says and ask what comes next.</span></li>
