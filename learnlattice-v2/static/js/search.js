@@ -127,7 +127,7 @@
     it.also = (r[7] || '').split('|').filter(Boolean);
     it.tw = words(it.title);
     it.yw = words(it.type + ' ' + it.subjects.join(' '));
-    it.kws = words(it.kw);
+    it.kws = words(it.kw + ' ' + it.also.join(' ')); /* an exact search also counts word by word */
     it.dw = words(it.desc);
     it.ft = fold(it.title).replace(/[^a-z0-9]+/g, ' ').trim();
     it.tcrit = crits(it.title);

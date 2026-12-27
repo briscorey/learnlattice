@@ -50,10 +50,13 @@ function bubble(x, y, lines, tail, o = {}) {
   x = Math.max(w / 2 + 9, Math.min(591 - w / 2, x)); y = Math.max(h / 2 + 10, y);
   const L = x - w / 2, T = y - h / 2, r = Math.min(30, h / 2);
   const [tx, ty] = tail, down = ty > y, bx = Math.max(L + r + 16, Math.min(L + w - r - 16, o.bx == null ? x + (tx - x) * .45 : o.bx)), e = down ? T + h : T;
-  let shape;
+  let shape; const side = !o.kind && ty > T + 8 && ty < T + h - 8 && (tx < L || tx > L + w); /* the speaker is beside the bubble */
   if (o.kind === 'shout') {
     const n = 22, p = []; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, q = i % 2 ? 1 : 1.17 + (i % 6 ? 0 : .06); p.push(f(x + Math.cos(a) * w * .5 * q) + ' ' + f(y + Math.sin(a) * h * .64 * q)); }
     shape = `<path d="M${bx - 13} ${y}L${tx} ${ty}L${bx + 15} ${y}z" fill="#fff"/><path d="M${p.join('L')}z" fill="#fff"/>`;
+  } else if (side) {
+    const e2 = tx < L ? L : L + w, q = tx < L ? 1 : -1;
+    shape = `<path d="M${f(e2 + q * 8)} ${f(y - 13)}L${tx} ${ty}L${f(e2 + q * 8)} ${f(y + 13)}z" fill="#fff"/><rect x="${f(L)}" y="${f(T)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="#fff"/><path d="M${f(e2)} ${f(y - 8)}v16" stroke="#fff" stroke-width="7"/>`;
   } else {
     const t1 = `L${f(bx + (down ? 15 : -15))} ${e}Q${f((bx + tx) / 2 + 4)} ${f((e + ty) / 2)} ${tx} ${ty}Q${f((bx + tx) / 2 - 8)} ${f((e + ty) / 2)} ${f(bx - (down ? 15 : -15))} ${e}`;
     shape = `<path d="M${f(L + r)} ${T}${down ? '' : t1.replace(/^L/, 'L')}H${f(L + w - r)}Q${f(L + w)} ${T} ${f(L + w)} ${f(T + r)}V${f(T + h - r)}Q${f(L + w)} ${f(T + h)} ${f(L + w - r)} ${f(T + h)}${down ? t1 : ''}H${f(L + r)}Q${f(L)} ${f(T + h)} ${f(L)} ${f(T + h - r)}V${f(T + r)}Q${f(L)} ${T} ${f(L + r)} ${T}z" fill="#fff"/>`;
