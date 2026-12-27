@@ -1,7 +1,7 @@
 ---
 title: "Order of Operations (BIDMAS): Practise Online"
 seo_title: "Order of Operations (BIDMAS): Practise Online | LearnLattice"
-description: "Practise the order of operations (BIDMAS, BODMAS or PEMDAS) online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise the order of operations (BIDMAS, BODMAS or PEMDAS) online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-09
 url: "/worksheets/number/order-of-operations/online/"
 layout: "online"

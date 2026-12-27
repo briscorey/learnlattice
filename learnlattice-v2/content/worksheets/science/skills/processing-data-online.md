@@ -1,7 +1,7 @@
 ---
 title: "Processing Data: Practise Online"
 seo_title: "Processing Data (Means, Anomalies, % Change): Practise Online | LearnLattice"
-description: "Practise processing science data online: means, ranges, anomalies, percentage change, uncertainty and graphs from results tables. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise processing science data online: means, ranges, anomalies, percentage change, uncertainty and graphs from results tables. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-13
 url: "/worksheets/science/skills/processing-data/online/"
 layout: "online"

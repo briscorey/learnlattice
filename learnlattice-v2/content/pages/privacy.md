@@ -47,6 +47,8 @@ Some tools remember your progress so you can pick up where you left off. They sa
 | Where you got to in a revision game | the revision games (`es_g6_review_v3`, `fm_g7_review_v1`) |
 | Which tab you last chose, and how many days in a row you have visited | some hub pages and resource pages (`ll-path`, `ll-visit-streak`) |
 
+Two things are kept only while the tab is open, so a refresh by mistake loses nothing: the readings you record in a virtual lab (`ll-labrows-…`) and the answers you type on an online worksheet (`ll-ws-…`). Close the tab and they are gone. They never leave your device.
+
 To delete all of it, clear the site data for learnlattice.org in your browser's settings. The tools still work if storage is switched off; they just will not remember anything.
 
 ## Hosting and other services the pages use

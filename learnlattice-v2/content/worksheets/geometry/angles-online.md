@@ -1,7 +1,7 @@
 ---
 title: "Angles: Practise Online"
 seo_title: "Angles: Practise Online | LearnLattice"
-description: "Practise angles online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise angles online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-11
 url: "/worksheets/geometry/angles/online/"
 layout: "online"

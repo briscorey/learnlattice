@@ -177,20 +177,20 @@
         eg.addColorStop(0, mix(body, '#ffffff', 0.45)); eg.addColorStop(0.6, body); eg.addColorStop(1, mix(body, '#000000', 0.3));
         g.save(); g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 10; g.shadowOffsetY = 4;
         g.fillStyle = eg; g.beginPath(); pts.forEach(function (q, i) { g[i ? 'lineTo' : 'moveTo'](q[0], q[1]); });
-        if (den < 0.5) g.lineTo(cx + 18, cy); g.closePath(); g.fill(); g.restore();
+        if (den < 0.9) g.lineTo(cx + 18 + den * 14, cy); g.closePath(); g.fill(); g.restore();
         // folds of the protein chain
         g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 3; g.lineCap = 'round';
         for (var k = 0; k < 3; k++) { g.beginPath(); g.arc(cx - 10, cy + (k - 1) * 18, 22 + k * 4, 2.2 + den * Math.sin(s.t * 2 + k), 4.6 + den); g.stroke(); }
-        if (den < 0.5) {
-          g.strokeStyle = '#fde047'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); g.lineTo(cx + 18, cy); g.lineTo(pts[0][0], pts[0][1]); g.stroke();
-          cPill(g, cx - 8, cy + 3, 'active site →', 'rgba(0,0,0,.35)');
+        if (den < 0.9) {
+          g.strokeStyle = '#fde047'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); g.lineTo(cx + 18 + den * 14, cy); g.lineTo(pts[0][0], pts[0][1]); g.stroke();
+          cPill(g, cx - 8, cy + 3, den > 0.1 ? 'losing its shape' : 'active site →', 'rgba(0,0,0,.35)');
         } else cPill(g, cx, cy + 3, 'denatured', 'rgba(0,0,0,.4)');
         P.ps.forEach(function (o) {
           o.a += (r() - 0.5) * 0.6; o.x += Math.cos(o.a) * sp * dt; o.y += Math.sin(o.a) * sp * dt;
           if (o.x < 8 || o.x > w - 8) o.a = Math.PI - o.a; if (o.y < 8 || o.y > h - 8) o.a = -o.a;
           o.x = Math.max(8, Math.min(w - 8, o.x)); o.y = Math.max(8, Math.min(h - 8, o.y));
           var dx = o.x - (cx + 56), dy = o.y - cy;
-          if (den < 0.5 && dx * dx + dy * dy < 400 && r() < 0.5 * ph) { P.out.push({ x: o.x, y: o.y, life: 1, a: o.a }); o.x = r() < 0.5 ? 8 : w - 8; o.y = r() * h; }
+          if (den < 0.9 && dx * dx + dy * dy < 400 && r() < 0.5 * ph * (1 - den)) { P.out.push({ x: o.x, y: o.y, life: 1, a: o.a }); o.x = r() < 0.5 ? 8 : w - 8; o.y = r() * h; }
           dumbbell(g, o.x, o.y, o.a, 4.6, '#e0803a', true);
         });
         P.out = P.out.filter(function (b) {
@@ -201,7 +201,8 @@
         });
         cPill(g, 8, 14, T + ' °C', T >= 50 ? '#C2410C' : T <= 20 ? '#0E7490' : '#15803D', '#fff', 'left');
         cPill(g, w - 8, 14, 'pH ' + p.pH, +p.pH === 7 ? '#15803D' : '#A16207', '#fff', 'right');
-        return den > 0.5 ? 'Too hot: the enzyme has changed shape (denatured), so the substrate no longer fits the active site.'
+        return den > 0.1 && den < 0.9 ? 'Getting too hot: some of the enzyme is changing shape (denaturing). The rest still works for now.'
+          : den >= 0.9 ? 'Too hot: the enzyme has changed shape (denatured), so the substrate no longer fits the active site.'
           : 'Substrate molecules that bump into the active site are broken down into water and oxygen. Warmer means more collisions each second.';
       }
     }

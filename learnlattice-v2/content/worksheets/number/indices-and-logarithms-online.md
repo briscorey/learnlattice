@@ -1,7 +1,7 @@
 ---
 title: "Indices and Logarithms: Practise Online"
 seo_title: "Indices and Logarithms: Practise Online | LearnLattice"
-description: "Practise indices and logarithms online: the laws of indices, fractional indices, logs and exponential equations. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise indices and logarithms online: the laws of indices, fractional indices, logs and exponential equations. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-13
 url: "/worksheets/number/indices-and-logarithms/online/"
 layout: "online"

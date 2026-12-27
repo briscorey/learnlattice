@@ -1,7 +1,7 @@
 ---
 title: "Quadratic Equations: Practise Online"
 seo_title: "Quadratic Equations: Practise Online | LearnLattice"
-description: "Practise solving quadratic equations online. Type both solutions, get them marked straight away with a hint that names the slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise solving quadratic equations online. Type both solutions, get them marked straight away with a hint that names the slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-13
 url: "/worksheets/algebra/quadratics/online/"
 layout: "online"

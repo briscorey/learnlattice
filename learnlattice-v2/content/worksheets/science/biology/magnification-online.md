@@ -1,7 +1,7 @@
 ---
 title: "Magnification: Practise Online"
 seo_title: "Magnification: Practise Online | LearnLattice"
-description: "Practise magnification online: image size, actual size, total magnification, mm, µm and nm, scale bars and electron micrographs. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise magnification online: image size, actual size, total magnification, mm, µm and nm, scale bars and electron micrographs. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-13
 url: "/worksheets/science/biology/magnification/online/"
 layout: "online"

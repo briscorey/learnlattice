@@ -1,7 +1,7 @@
 ---
 title: "Mixed Algebra Practice: Practise Online"
 seo_title: "Mixed Algebra Practice: Practise Online | LearnLattice"
-description: "Practise mixed algebra online: expanding, factorising, equations, simplifying and substitution, shuffled together. Type each answer, get it marked straight away with a hint, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise mixed algebra online: expanding, factorising, equations, simplifying and substitution, shuffled together. Type each answer, get it marked straight away with a hint, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-08
 url: "/worksheets/algebra/mixed-algebra-practice/online/"
 layout: "online"

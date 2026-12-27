@@ -1,7 +1,7 @@
 ---
 title: "Speed, Distance and Time: Practise Online"
 seo_title: "Speed, Distance and Time: Practise Online | LearnLattice"
-description: "Practise speed, distance and time online: the formula, rearranging, unit conversions and distance–time graphs. Type each answer with its unit, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise speed, distance and time online: the formula, rearranging, unit conversions and distance–time graphs. Type each answer with its unit, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-13
 url: "/worksheets/science/physics/speed-distance-time/online/"
 layout: "online"

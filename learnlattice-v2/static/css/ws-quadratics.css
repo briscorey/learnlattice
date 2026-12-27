@@ -5,7 +5,7 @@
    turning point purple, a rejected root crossed out in grey (static/js/worksheets/quadratics.js). Hero: the animated
    x² + 2x − 3 = 0 (layouts/partials/worksheets/visual-quadratics.html). Colours live on :root so printed sheets keep them. */
 :root{--qd-a:#1F6FB2;--qd-b:#2E7A4C;--qd-c:#C2570C;--qd-r:#D6336C;--qd-t:#7B3FBF;--qd-cv:#1F6FB2;--qd-ink:#1F2A2E;--qd-mute:#7A8796;--qd-paper:#fff;
-  --qd-tf:#2E7A4C;--qd-ts:#0C8599;--qd-tq:#1F6FB2;--qd-tr:#B4570C;--qd-tc:#7B3FBF;--qd-td:#C2255C;--qd-tw:#5F3DC4}
+  --qd-tf:#2E7A4C;--qd-ts:#0B7285;--qd-tq:#1F6FB2;--qd-tr:#B4570C;--qd-tc:#7B3FBF;--qd-td:#C2255C;--qd-tw:#5F3DC4}
 html.dark .ws-preview--online,html.dark .wqv{--qd-a:#8CBDEB;--qd-b:#8FD1A8;--qd-c:#FFB27A;--qd-r:#F39AC4;--qd-t:#C4A3F0;--qd-cv:#8CBDEB;--qd-ink:#E8EEF4;--qd-mute:#9AA8B8;--qd-paper:#1e293b;
   --qd-tf:#8FD1A8;--qd-ts:#66D9E8;--qd-tq:#8CBDEB;--qd-tr:#FFB27A;--qd-tc:#C4A3F0;--qd-td:#F39AC4;--qd-tw:#B197FC}
 
@@ -30,7 +30,7 @@ html.dark .ws-preview--online,html.dark .wqv{--qd-a:#8CBDEB;--qd-b:#8FD1A8;--qd-
 /* ── worked solutions: a chip per step ── */
 .ws-sols ul:has(.wqd-row){padding-left:1.1em;gap:.36em}
 .wqd-kf,.wqd-kz{--k:var(--qd-tf)}.wqd-ks{--k:var(--qd-ts)}.wqd-kd,.wqd-ka{--k:var(--qd-a)}.wqd-kq,.wqd-kt{--k:var(--qd-tq)}.wqd-kr,.wqd-ke{--k:var(--qd-tr)}
-.wqd-kh,.wqd-kk{--k:var(--qd-tc)}.wqd-kc{--k:#0C8599}.wqd-kj{--k:var(--qd-r)}.wqd-kv{--k:var(--qd-tw)}
+.wqd-kh,.wqd-kk{--k:var(--qd-tc)}.wqd-kc{--k:#0B7285}.wqd-kj{--k:var(--qd-r)}.wqd-kv{--k:var(--qd-tw)}
 .wqd-row{display:grid;grid-template-columns:7.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
 .wqd-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
   background:color-mix(in srgb,var(--k,#5C6366) 15%,var(--qd-paper));color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}

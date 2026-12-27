@@ -1,7 +1,7 @@
 ---
 title: "Mean, Median, Mode and Range: Practise Online"
 seo_title: "Mean, Median, Mode and Range: Practise Online | LearnLattice"
-description: "Practise the mean, median, mode and range online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise the mean, median, mode and range online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-10
 url: "/worksheets/statistics/averages/online/"
 layout: "online"

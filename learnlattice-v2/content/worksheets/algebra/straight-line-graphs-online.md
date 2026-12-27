@@ -1,7 +1,7 @@
 ---
 title: "Straight-Line Graphs: Practise Online"
 seo_title: "Straight-Line Graphs: Practise Online | LearnLattice"
-description: "Practise straight-line graphs online: coordinates, tables of values, gradients and y = mx + c. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise straight-line graphs online: coordinates, tables of values, gradients and y = mx + c. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-11
 url: "/worksheets/algebra/straight-line-graphs/online/"
 layout: "online"

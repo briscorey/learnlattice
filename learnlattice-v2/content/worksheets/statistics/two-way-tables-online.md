@@ -1,7 +1,7 @@
 ---
 title: "Two-Way Tables and Venn Diagrams: Practise Online"
 seo_title: "Two-Way Tables and Venn Diagrams: Practise Online | LearnLattice"
-description: "Practise two-way tables and Venn diagrams online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. Nothing is saved and there is no login."
+description: "Practise two-way tables and Venn diagrams online. Type each answer, get it marked straight away with a hint about the likely slip, and see your score at the end. There is no login, and your answers stay on your device."
 date: 2026-12-13
 url: "/worksheets/statistics/two-way-tables/online/"
 layout: "online"

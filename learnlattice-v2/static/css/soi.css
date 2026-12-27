@@ -72,7 +72,7 @@
 .rung { display: grid; grid-template-columns: 170px 1fr; grid-template-rows: auto auto; column-gap: 18px; align-items: center; padding: 16px 20px; border-radius: 16px;
   background: var(--surface-card); border: 1px solid var(--border); border-left: 6px solid var(--c); }
 .rung b { font-size: 17px; color: var(--ink); } .rung small { grid-column: 2; color: var(--ink-muted); font-size: 14px; }
-.rung-tag { grid-row: span 2; font: 700 12px 'Atkinson Hyperlegible', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--c); padding: 8px 10px; border-radius: 10px; text-align: center; }
+.rung-tag { grid-row: span 2; font: 700 12px 'Atkinson Hyperlegible', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: color-mix(in srgb, var(--c) 62%, #14201c); padding: 8px 10px; border-radius: 10px; text-align: center; }
 .rung-1 { --c: #94a3b8; margin-right: 18%; } .rung-2 { --c: var(--ll-sky); margin-left: 6%; margin-right: 12%; }
 .rung-3 { --c: var(--ll-violet); margin-left: 12%; margin-right: 6%; } .rung-4 { --c: var(--ll-pink); margin-left: 18%; box-shadow: 0 16px 36px -24px var(--ll-pink); }
 .rung-4 b { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400; }

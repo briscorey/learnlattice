@@ -15,7 +15,7 @@ faq:
   - q: "Are the answers right?"
     a: "Every answer is computed by code, never typed, and each generator is tested on thousands of questions per level against a second, independent calculation."
   - q: "Can students do the sheet online?"
-    a: "Yes. Each generator has a Do it online button: students type their answers and get a tick, or a hint that points to the first wrong step. Nothing is saved and there is no login."
+    a: "Yes. Each generator has a Do it online button: students type their answers and get a tick, or a hint that points to the first wrong step. There is no login, and your answers stay on your device."
   - q: "Which curricula do these fit?"
     a: "Each page lists its MYP year, the GCSE and KS3 statements and the Common Core standards it covers, so you can match it to your scheme of work."
 ---

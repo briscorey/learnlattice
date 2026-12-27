@@ -169,6 +169,15 @@ function mount(box) {
   box.innerHTML = '<div class="llg-bar"><b class="llg-name"></b><p class="llg-say" aria-live="polite"></p><div class="llg-hud"></div><div class="llg-tools"></div></div><div class="llg-stage"><div class="llg-fit"></div><div class="llg-fb" hidden></div></div><div class="llg-ov" hidden></div>';
   var bar = box.querySelector('.llg-bar'), say = box.querySelector('.llg-say'), hud = box.querySelector('.llg-hud'), tools = box.querySelector('.llg-tools'), stage = box.querySelector('.llg-stage'), fit = box.querySelector('.llg-fit'), fb = box.querySelector('.llg-fb'), ov = box.querySelector('.llg-ov');
   box.querySelector('.llg-name').textContent = def.name;
+  /* When a move removes the button that had the keyboard focus, the browser drops the focus to nowhere and Tab jumps past
+     the game. Put it back on the stage: the next Tab is the first control of the game. */
+  stage.tabIndex = -1; stage.setAttribute('role', 'group'); stage.setAttribute('aria-label', def.name + ', game area');
+  ['click', 'keyup'].forEach(function (ev) {
+    root.document.addEventListener(ev, function (e) {
+      if (ev === 'click' && !box.contains(e.target) && e.target.isConnected) return;
+      [90, 450].forEach(function (ms) { setTimeout(function () { var a = root.document.activeElement; if (g && ov.hidden && (!a || a === root.document.body)) stage.focus({preventScroll: true}); }, ms); });
+    }, true);
+  });
   function tool(icon, label, fn) { var b = h('button', 'llg-tool', icon); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.addEventListener('click', function () { fn(b); }); tools.appendChild(b); return b; }
   var P = {pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>', on: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/>', off: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', help: '<path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 2.2M12 17.6v.1"/>', home: '<path d="M4 12l8-8 8 8M6 10v10h12V10"/>'};
   function sv(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + '</svg>'; }
