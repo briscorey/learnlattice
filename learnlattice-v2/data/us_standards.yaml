@@ -1,0 +1,154 @@
+# US standards and what the site has for each: /us-standards/ (layouts/pages/us-standards.html) and the "US standard" line on lab pages.
+#   code   as US teachers write it      say     the skill in our own words (never the official wording)
+#   also   US words that find it in the search box (not shown)
+#   sheets worksheet ids (data/worksheets.yaml)   labs, games, comics   file names in content/
+# Rules: list a page only when a student who uses it practises that standard, not when the topic is only close. A lab with no honest match goes
+# in `no_code`, with the topic. Every live worksheet and every lab is in one place or the other (tests/us_standards.test.py, and the build stops on a wrong name).
+# Checked 27 December 2026 against the Common Core grade 6, 7 and 8 lists (ospi.k12.wa.us), the NGSS middle school list (isbe.net)
+# and the NGSS high school list (educate.iowa.gov). HS maths codes come from each worksheet page's own tags.
+checked: "2026-12-27"
+groups:
+  - id: g6
+    label: "Grade 6 math"
+    set: "Common Core"
+    rows:
+      - {code: "6.RP.A.1", say: "Describe a ratio", sheets: [ratio], games: [colour-lab]}
+      - {code: "6.RP.A.3a", say: "Use tables of equal ratios", sheets: [ratio]}
+      - {code: "6.RP.A.3b", say: "Solve unit rate problems, such as speed and best price", also: "unit rates", sheets: [proportion, speed-distance-time]}
+      - {code: "6.RP.A.3c", say: "Find a percent of a number", also: "percents percentages", sheets: [percentages, pie-charts], games: [market-day]}
+      - {code: "6.NS.A.1", say: "Divide fractions by fractions", also: "dividing fractions", sheets: [fractions], comics: [divide-by-a-half-and-get-more]}
+      - {code: "6.NS.B.3", say: "Add, subtract, multiply and divide decimals", sheets: [decimals]}
+      - {code: "6.NS.B.4", say: "Find the GCF and the LCM", also: "greatest common factor least common multiple prime factorization", sheets: [factors-and-multiples], games: [prime-reactor]}
+      - {code: "6.NS.C.5", say: "Use negative numbers in real life", also: "integers", sheets: [negative-numbers], games: [deep-dive]}
+      - {code: "6.NS.C.7", say: "Put numbers in order on a number line, negatives too", also: "integers comparing decimals ordering absolute value", sheets: [negative-numbers], comics: [below-zero, longer-is-not-bigger]}
+      - {code: "6.NS.C.8", say: "Plot points in all four quadrants", also: "coordinate plane", games: [treasure-dig]}
+      - {code: "6.EE.A.1", say: "Work with whole-number exponents", also: "order of operations pemdas powers", sheets: [order-of-operations], games: [number-forge]}
+      - {code: "6.EE.A.2c", say: "Put numbers into an expression and evaluate it", also: "substitution evaluating expressions", sheets: [substitution]}
+      - {code: "6.EE.A.3", say: "Write equal expressions", also: "combining like terms distributive property factoring", sheets: [simplifying-expressions, factorising], games: [tile-garden]}
+      - {code: "6.EE.B.7", say: "Solve one-step equations", sheets: [solving-equations], games: [tip-the-scale]}
+      - {code: "6.G.A.1", say: "Find the area of triangles, quadrilaterals and joined shapes", also: "trapezoid parallelogram perimeter", sheets: [area-and-perimeter], games: [tiny-town]}
+      - {code: "6.SP.B.5c", say: "Find the mean and the median", also: "mode range measures of center", sheets: [averages], games: [level-up-towers]}
+  - id: g7
+    label: "Grade 7 math"
+    set: "Common Core"
+    rows:
+      - {code: "7.RP.A.2", say: "Recognise and use proportional relationships", also: "constant of proportionality", sheets: [proportion]}
+      - {code: "7.RP.A.3", say: "Solve percent problems: tax, discount and percent change", also: "percent increase decrease markup tip interest", sheets: [percentage-change, percentages], games: [market-day]}
+      - {code: "7.NS.A.1", say: "Add and subtract positive and negative numbers", also: "integers", sheets: [negative-numbers], games: [deep-dive]}
+      - {code: "7.NS.A.2", say: "Multiply and divide positive and negative numbers", also: "integers", sheets: [negative-numbers]}
+      - {code: "7.NS.A.2d", say: "Turn fractions into decimals that end or repeat", also: "repeating decimals terminating", sheets: [recurring-decimals]}
+      - {code: "7.EE.A.1", say: "Expand, factor and simplify linear expressions", also: "distributive property factoring combining like terms", sheets: [expanding-brackets, factorising, simplifying-expressions], games: [tile-garden]}
+      - {code: "7.EE.B.4a", say: "Solve two-step equations and equations with parentheses", also: "linear equations", sheets: [solving-equations, equations-with-brackets], games: [tip-the-scale]}
+      - {code: "7.EE.B.4b", say: "Solve and graph inequalities", sheets: [inequalities]}
+      - {code: "7.G.B.4", say: "Find the area and circumference of a circle", also: "pi radius diameter", sheets: [circles]}
+      - {code: "7.G.B.5", say: "Use angle facts to find a missing angle", also: "vertical supplementary complementary", sheets: [angles], games: [angle-bounce]}
+      - {code: "7.G.B.6", say: "Find the area of shapes made from simpler shapes", sheets: [area-and-perimeter]}
+      - {code: "7.SP.C.5", say: "Use the probability scale from 0 to 1", sheets: [probability], games: [snail-derby]}
+      - {code: "7.SP.C.6", say: "Compare what you expect with what happens over many tries", also: "experimental probability", sheets: [probability], comics: [six-must-be-next]}
+      - {code: "7.SP.C.7", say: "Find the probability of an event", also: "theoretical probability", sheets: [probability], games: [snail-derby]}
+      - {code: "7.SP.C.8", say: "List all the outcomes of two events", also: "compound events sample space tree diagram", sheets: [probability]}
+  - id: g8
+    label: "Grade 8 math"
+    set: "Common Core"
+    rows:
+      - {code: "8.NS.A.1", say: "Turn repeating decimals into fractions", sheets: [recurring-decimals]}
+      - {code: "8.EE.A.1", say: "Use the laws of exponents", also: "exponent rules properties of exponents", sheets: [indices-and-logarithms]}
+      - {code: "8.EE.A.3", say: "Write very large and very small numbers with powers of 10", also: "scientific notation", sheets: [standard-form]}
+      - {code: "8.EE.A.4", say: "Calculate in scientific notation", sheets: [standard-form]}
+      - {code: "8.EE.B.6", say: "Understand slope and y = mx + b", also: "linear functions slope-intercept", sheets: [straight-line-graphs], games: [line-launch]}
+      - {code: "8.EE.C.7b", say: "Solve equations with parentheses and fractions", also: "linear equations multi-step", sheets: [equations-with-brackets]}
+      - {code: "8.EE.C.8b", say: "Solve two equations together", also: "systems of equations", sheets: [simultaneous-equations]}
+      - {code: "8.F.B.4", say: "Build a linear function from a table, points or a story", also: "slope rate of change linear", sheets: [straight-line-graphs, nth-term], games: [rule-machine, line-launch]}
+      - {code: "8.G.A.3", say: "Move and resize shapes on a grid", also: "transformations translation rotation reflection dilation", games: [shape-shift]}
+      - {code: "8.G.A.5", say: "Use angles in triangles and on parallel lines", also: "transversal triangle sum", sheets: [angles]}
+      - {code: "8.G.B.6", say: "Test if a triangle has a right angle", also: "pythagorean theorem converse", sheets: [pythagoras]}
+      - {code: "8.G.B.7", say: "Find a missing side in a right triangle", also: "pythagorean theorem hypotenuse", sheets: [pythagoras]}
+      - {code: "8.G.B.8", say: "Find the distance between two points", also: "pythagorean theorem distance formula coordinate", sheets: [pythagoras]}
+      - {code: "8.SP.A.1", say: "Draw and describe scatter plots", also: "scatterplot correlation association", sheets: [scatter-graphs]}
+      - {code: "8.SP.A.2", say: "Draw a line of best fit", also: "trend line", sheets: [scatter-graphs]}
+      - {code: "8.SP.A.4", say: "Read and build two-way tables", sheets: [two-way-tables]}
+  - id: hs-math
+    label: "Algebra 1 and up"
+    set: "Common Core"
+    rows:
+      - {code: "HSN-RN.A.1", say: "Use fractional exponents", also: "rational exponents", sheets: [indices-and-logarithms]}
+      - {code: "HSA-SSE.B.3", say: "Factor or complete the square to find out more about a quadratic", also: "completing the square", sheets: [quadratics]}
+      - {code: "HSA-APR.A.1", say: "Multiply two binomials", also: "foil polynomials", sheets: [expanding-double-brackets], games: [tile-garden]}
+      - {code: "HSA-CED.A.4", say: "Rearrange a formula", also: "literal equations", sheets: [rearranging-formulas]}
+      - {code: "HSA-REI.B.3", say: "Solve linear inequalities in one variable", sheets: [inequalities]}
+      - {code: "HSA-REI.B.4", say: "Solve quadratic equations", also: "quadratic formula factoring", sheets: [quadratics]}
+      - {code: "HSA-REI.C.6", say: "Solve systems of linear equations", sheets: [simultaneous-equations]}
+      - {code: "HSF-BF.A.2", say: "Write a rule for an arithmetic sequence", also: "arithmetic sequences explicit formula", sheets: [nth-term], games: [rule-machine]}
+      - {code: "HSF-LE.A.1c", say: "Recognise growth or decay by the same percent each time", also: "exponential percents", sheets: [percentage-change]}
+      - {code: "HSF-LE.A.4", say: "Use logarithms to solve exponential equations", sheets: [indices-and-logarithms]}
+      - {code: "HSG-SRT.C.8", say: "Use sine, cosine, tangent and Pythagoras in right triangles", also: "trigonometry pythagorean theorem sohcahtoa", sheets: [trigonometry, pythagoras]}
+      - {code: "HSG-SRT.D.11", say: "Use the law of sines and the law of cosines", also: "trigonometry", sheets: [trigonometry]}
+  - id: ms-sci
+    label: "Middle school science"
+    set: "NGSS"
+    rows:
+      - {code: "MS-PS1-2", say: "Use properties to decide if a chemical reaction happened", also: "chemical change physical change", labs: [rusting, reactivity]}
+      - {code: "MS-PS1-4", say: "Model what particles do when a substance is heated or cooled", also: "states of matter phases kinetic", labs: [heating-curve, diffusion], games: [state-shifter]}
+      - {code: "MS-PS1-5", say: "Show that atoms, and so mass, are not lost in a reaction", also: "conservation of mass", labs: [conservation-of-mass], games: [reaction-bench]}
+      - {code: "MS-PS1-6", say: "Design something that heats or cools with a chemical reaction", also: "exothermic endothermic", labs: [exo-endo]}
+      - {code: "MS-PS2-2", say: "Investigate how forces and mass change motion", also: "newton second law friction", labs: [newtons-second-law, ramp, friction], games: [force-lander], comics: [do-moving-things-need-a-push]}
+      - {code: "MS-PS2-3", say: "Find what makes an electric or magnetic force stronger", also: "magnets electromagnets", labs: [electromagnet]}
+      - {code: "MS-PS2-4", say: "Show that gravity depends on mass", also: "gravitational mass weight", labs: [planet-weight]}
+      - {code: "MS-PS3-3", say: "Design something that slows down or speeds up heat transfer", also: "thermal energy insulators conductors", labs: [insulation], comics: [why-does-metal-feel-colder]}
+      - {code: "MS-PS3-5", say: "Explain where the energy goes when something slows down or stops", also: "kinetic energy transfer", labs: [bouncing-ball], games: [energy-relay]}
+      - {code: "MS-PS4-1", say: "Describe waves, amplitude and energy", also: "sound", labs: [sound-waves], games: [wave-match]}
+      - {code: "MS-PS4-2", say: "Model how light is reflected, absorbed or let through", also: "refraction transmitted lens color", sheets: [light], labs: [reflection, refraction, colour, lenses], games: [mirror-maze]}
+      - {code: "MS-LS1-1", say: "Find evidence that living things are made of cells", sheets: [magnification], labs: [microscope]}
+      - {code: "MS-LS1-2", say: "Model a cell and the job of each part", also: "organelles", labs: [microscope, osmosis], games: [cell-city]}
+      - {code: "MS-LS1-3", say: "Show how body systems work together", also: "circulatory heart", labs: [heart-rate], games: [blood-run]}
+      - {code: "MS-LS1-5", say: "Explain what affects how living things grow", labs: [germination]}
+      - {code: "MS-LS1-6", say: "Explain how plants make food with light", also: "photosynthesis", labs: [photosynthesis], comics: [what-do-plants-eat]}
+      - {code: "MS-LS1-7", say: "Model how food releases energy in cells", also: "cellular respiration", labs: [yeast]}
+      - {code: "MS-LS2-3", say: "Model how energy and matter move through an ecosystem", also: "food webs", games: [web-keeper]}
+      - {code: "MS-LS2-4", say: "Explain how one change affects other populations", also: "food webs", games: [web-keeper]}
+      - {code: "MS-LS3-2", say: "Model why children differ from their parents", also: "genetics heredity punnett", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes]}
+      - {code: "MS-LS4-4", say: "Explain why some traits help survival", also: "natural selection evolution", labs: [natural-selection]}
+      - {code: "MS-LS4-6", say: "Use numbers to show natural selection over time", also: "evolution", labs: [natural-selection]}
+      - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases], games: [moon-post], comics: [why-is-summer-hot]}
+      - {code: "MS-ESS1-3", say: "Compare sizes and distances in the solar system", sheets: [space-scale]}
+      - {code: "MS-ESS2-1", say: "Model how rocks change", also: "rock cycle", labs: [crystals], games: [rock-road]}
+      - {code: "MS-ETS1-3", say: "Test designs and combine the best parts", also: "engineering design", labs: [water-filter]}
+  - id: hs-sci
+    label: "High school science"
+    set: "NGSS"
+    rows:
+      - {code: "HS-PS1-1", say: "Use the periodic table to predict properties", also: "atoms electrons", sheets: [atomic-structure], games: [atom-builder]}
+      - {code: "HS-PS1-5", say: "Explain how temperature and concentration change reaction rate", also: "rates collision", labs: [reaction-rates]}
+      - {code: "HS-PS1-7", say: "Use math to show that mass is conserved in a reaction", also: "balancing equations stoichiometry moles", sheets: [balancing-equations, moles], games: [reaction-bench]}
+      - {code: "HS-PS2-1", say: "Use data to link force, mass and acceleration", also: "newton second law", sheets: [forces], labs: [newtons-second-law]}
+      - {code: "HS-PS3-1", say: "Calculate how energy changes in a system", sheets: [energy]}
+      - {code: "HS-PS4-1", say: "Use wave speed, frequency and wavelength", sheets: [waves], labs: [refraction], games: [wave-match]}
+      - {code: "HS-LS1-3", say: "Investigate how the body keeps itself in balance", also: "homeostasis feedback", labs: [heart-rate]}
+      - {code: "HS-LS3-3", say: "Use probability to explain how traits are shared out", also: "genetics heredity", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes]}
+      - {code: "HS-LS4-3", say: "Use statistics to show a helpful trait spreading", also: "evolution natural selection", labs: [natural-selection]}
+no_code:
+  - {t: "Mixtures and density", sheets: [separating-mixtures, density], labs: [separating-mixtures, chromatography, density, dissolving], games: [separation-station, float-fleet], comics: [where-did-the-sugar-go, why-does-a-huge-ship-float]}
+  - {t: "Acids and testing", labs: [neutralisation, antacid, flame-tests, food-tests], games: [lake-rescue]}
+  - {t: "Electricity", sheets: [electricity], labs: [circuits, resistance, electrolysis], games: [circuit-rescue]}
+  - {t: "More physics", labs: [pendulum, spring, gas-pressure, infrared, fuels]}
+  - {t: "Biology and data skills", sheets: [processing-data], labs: [enzymes, quadrats]}
+  - {t: "Fractions and mixed algebra", sheets: [mixed], games: [potion-pour]}
+grades:   # US grade, usual age, England, Australia, MYP
+  - ["Grade 6", "11 to 12", "Year 7", "Year 6", "Year 1"]
+  - ["Grade 7", "12 to 13", "Year 8", "Year 7", "Year 2"]
+  - ["Grade 8", "13 to 14", "Year 9", "Year 8", "Year 3"]
+  - ["Grade 9", "14 to 15", "Year 10", "Year 9", "Year 4"]
+  - ["Grade 10", "15 to 16", "Year 11", "Year 10", "Year 5"]
+words:   # British word, US word
+  - ["brackets", "parentheses"]
+  - ["factorising", "factoring"]
+  - ["highest common factor (HCF)", "greatest common factor (GCF)"]
+  - ["gradient", "slope"]
+  - ["standard form", "scientific notation"]
+  - ["index, indices", "exponent, exponents"]
+  - ["recurring decimal", "repeating decimal"]
+  - ["simultaneous equations", "system of equations"]
+  - ["trapezium", "trapezoid"]
+  - ["BIDMAS", "PEMDAS"]
+  - ["anomaly", "outlier"]
+  - ["alkali", "a base that dissolves in water"]
