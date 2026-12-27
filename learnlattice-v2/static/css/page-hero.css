@@ -1,0 +1,43 @@
+/* partials/page-hero.html: the soft colour panel of /assessment/ for the pages that used to open with a plain beige band */
+.ph-wrap{max-width:1200px;margin:0 auto;padding:24px 20px 8px;box-sizing:border-box}
+.ph{position:relative;display:flex;align-items:center;gap:28px;padding:28px 34px 32px;border-radius:26px;overflow:hidden;border:1px solid rgba(123,63,191,.14);color:var(--ink);
+  background:radial-gradient(circle at 6% 20%,rgba(31,111,178,.16),transparent 40%),radial-gradient(circle at 96% 0%,rgba(123,63,191,.18),transparent 45%),
+  radial-gradient(circle at 60% 130%,rgba(46,122,76,.14),transparent 45%),radial-gradient(circle at 98% 110%,rgba(192,24,106,.14),transparent 40%),linear-gradient(135deg,#FFF8EE,#F3F1FD)}
+.ph--green{background:radial-gradient(circle at 6% 20%,rgba(46,122,76,.2),transparent 42%),radial-gradient(circle at 96% 0%,rgba(31,111,178,.16),transparent 45%),linear-gradient(135deg,#F2FAF4,#FFF8EE)}
+.ph--pink{background:radial-gradient(circle at 6% 20%,rgba(192,24,106,.15),transparent 42%),radial-gradient(circle at 96% 0%,rgba(123,63,191,.16),transparent 45%),linear-gradient(135deg,#FFF3F8,#FFF8EE)}
+.ph--amber{background:radial-gradient(circle at 6% 20%,rgba(194,122,30,.2),transparent 42%),radial-gradient(circle at 96% 0%,rgba(192,24,106,.13),transparent 45%),linear-gradient(135deg,#FFF6E6,#FFF8EE)}
+.ph--blue{background:radial-gradient(circle at 6% 20%,rgba(31,111,178,.22),transparent 42%),radial-gradient(circle at 96% 0%,rgba(46,122,76,.14),transparent 45%),linear-gradient(135deg,#EFF6FD,#FFF8EE)}
+html.dark .ph{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.13),transparent 40%),radial-gradient(circle at 96% 0%,rgba(196,163,240,.15),transparent 45%),linear-gradient(135deg,#141c26,#1c2236);border-color:#334155}
+.ph-copy{flex:1;min-width:0}
+.ph h1{margin:0 0 8px;font:700 clamp(30px,4vw,46px)/1.08 'Fraunces','Fraunces Fallback',serif;letter-spacing:-.025em;color:var(--ink)}
+.ph-k{display:inline-block;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:var(--surface-card,#fff);border:1px solid var(--border);font:700 12.5px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.04em;color:#7B3FBF}
+html.dark .ph-k{color:#C4A3F0}
+.ph-back{margin:0 0 10px;font-size:15px}.ph-back a{color:inherit;font-weight:700;text-underline-offset:4px}
+.ph-lead{margin:0;max-width:640px;font-size:17px;line-height:1.5;color:var(--ink-light)}
+.ph-more{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ph-more :is(button,a.ph-btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--ink-pen,#1F2A2E);background:var(--surface-card,#fff);color:var(--ink-pen,#1F2A2E);font:700 15px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;text-decoration:none;cursor:pointer}
+.ph-more button{background:var(--ink-pen,#1F2A2E);color:var(--paper,#FBF6EC)}
+.ph-more input{flex:1 1 260px;max-width:420px;min-width:0;min-height:48px;padding:8px 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--ink-pen,#1F2A2E);background:var(--surface-card,#fff);color:var(--ink);font:400 17px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
+.ph-more :focus-visible,.ph a:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}
+.ph-art{flex:none;width:160px;color:var(--ink)}.ph-art svg{width:100%;height:auto;display:block}
+.ph-icon svg{width:96px;height:96px}
+.ph-badge{flex:none;display:grid;place-items:center;width:112px;height:112px;border-radius:24px;transform:rotate(4deg);background:var(--rc,#1F6FB2);color:#fff;font:800 66px/1 'Fraunces','Fraunces Fallback',serif;box-shadow:6px 6px 0 rgba(31,42,46,.16)}
+@media (max-width:640px){.ph-wrap{padding:14px 14px 4px}.ph{padding:20px 18px 24px;border-radius:20px;gap:14px}.ph-art,.ph-icon{display:none}.ph-badge{width:64px;height:64px;border-radius:16px;font-size:38px;align-self:flex-start}}
+@media print{.ph{padding:0;border:0;background:none!important}.ph-more,.ph-art,.ph-k{display:none}}
+
+/* The criterion cards (/assessment/criterion-a/ to -d/): words big enough to read from the back of the room */
+.rubric-level-header{background:color-mix(in srgb,var(--rc) 9%,var(--surface-card,#fff))!important;padding:14px 20px}
+.rubric-level-num{font-size:1.7rem}.rubric-level-label{font-size:1.05rem;font-weight:700;color:var(--ink)}
+.rubric-descriptor{padding:16px 20px!important}.rubric-descriptor h3{letter-spacing:0!important;text-transform:none!important;font:700 1rem/1.3 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif!important;color:var(--ink)}
+.rubric-descriptor :is(p,li),.rubric-student-voice,.rubric-key-distinction{font-size:1.05rem!important;line-height:1.55!important;color:var(--ink)!important}
+
+/* The comment bank: pills like the rest of the site, comments you can read */
+.cb-filter-group label{font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.cb-pill{border-radius:999px;font-size:.98rem;padding:9px 18px;min-height:44px;border:1.5px solid color-mix(in srgb,var(--ink-pen,#1F2A2E) 45%,transparent);color:var(--ink)}
+.cb-pill.active{background:var(--ink-pen,#1F2A2E)!important;border-color:var(--ink-pen,#1F2A2E)!important;color:var(--paper,#FBF6EC)!important}
+.cb-comment-text{font-size:1.05rem}.cb-copy{font-size:.95rem;border-radius:999px;min-height:44px;padding:8px 20px;color:var(--ink)}.cb-tip{font-size:.95rem}
+
+/* What's new, key concepts and global contexts: no text under 14px */
+.new-card :is(p,span,time,small),.new-card-date{font-size:max(14px,.88rem)!important}
+.concept-content-section{padding-top:16px}.seo-content-section{padding-top:20px!important;padding-bottom:8px!important}.seo-content-inner p{font-size:1.05rem}
+.vocab-filter{border-radius:999px!important;font-size:.95rem!important}

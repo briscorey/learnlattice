@@ -1,12 +1,6 @@
 {{ define "main" }}
 
-<section class="grade-hero">
-  <div class="grade-hero-inner">
-    <div class="grade-hero-kicker">MYP Year Level Collections</div>
-    <h1>{{ partial "grades/range-text.html" . }}</h1>
-    <p class="grade-hero-count">Browse the complete library by grade level. Each collection combines unit plans, investigations, worksheets, labs, and games.</p>
-  </div>
-</section>
+{{ partial "page-hero.html" (dict "page" . "tone" "blue" "kicker" "Choose your grade" "title" (partial "grades/range-text.html" .) "lead" "Everything for one grade in one place: lessons, labs, worksheets, tests and games." "art" "grade-8") }}
 
 <section style="max-width:1200px;margin:32px auto;padding:0 24px;">
   <div class="taxonomy-grid">

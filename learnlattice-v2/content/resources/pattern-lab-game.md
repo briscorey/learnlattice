@@ -1,4 +1,5 @@
 ---
+search_terms: ["pattern lab", "pattern lab game"]
 layout: llgame
 play: rule-machine
 title: "Sequences and nth Term Game: Rule Machine (Grades 6–9)"

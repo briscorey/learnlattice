@@ -1,4 +1,5 @@
 ---
+search_terms: ["circuit challenge", "circuit challenge game"]
 layout: llgame
 play: circuit-rescue
 title: "Electric Circuits Game: Circuit Rescue (Grades 6–9)"

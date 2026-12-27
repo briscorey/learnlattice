@@ -4,17 +4,7 @@
 {{ $name := .Params.criterion_name }}
 {{ $color := .Params.color }}
 
-<section class="rubric-hero" style="--rc: {{ $color }}">
-  <div class="rubric-hero-inner">
-    <div class="rubric-hero-badge">{{ $criterion }}</div>
-    <h1>Criterion {{ $criterion }}: {{ $name }}</h1>
-    <p>Project this page during lessons. Print it for your desk. Use it during moderation. Each level shows what the IB descriptor means in plain language.</p>
-    <div class="rubric-hero-actions">
-      <button onclick="window.print()" class="rubric-print-btn">{{ partial "icon.html" "printer" }} Print this card</button>
-      <a href="/assessment/" class="rubric-back-btn">← All assessment tools</a>
-    </div>
-  </div>
-</section>
+<div style="--rc: {{ $color }}">{{ $btns := `<button type="button" onclick="window.print()">Print this card</button><a class="ph-btn" href="/assessment/">All assessment help</a>` }}{{ partial "page-hero.html" (dict "page" . "tone" (index (dict "A" "blue" "B" "green" "C" "amber" "D" "pink") $criterion) "kicker" "MYP Mathematics · in plain words" "title" (printf "Criterion %s: %s" $criterion $name) "lead" "What each level means, in plain words. Show it in a lesson, print it for your desk or use it when you moderate." "badge" $criterion "more" $btns) }}</div>
 
 <section class="rubric-grid-section" style="--rc: {{ $color }}">
   <div class="rubric-grid">

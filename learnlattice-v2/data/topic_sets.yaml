@@ -1,0 +1,53 @@
+# What belongs together: one entry per topic. Read by layouts/partials/topic-row.html ("More on light": lab, worksheet,
+# game, words, explainer, test, unit) on labs, worksheet makers, games, word units, explainers and tests, and by
+# partials/shelf/collect.html (which subject shelf a game sits on). The build stops if an id is wrong.
+#   id     the topic id of the review games (data/game_topics.json): gives the name and the class games. Topics with no
+#          review games need `name`
+#   shelf  topic/chip on the subject page (data/subject_topics.yaml)
+#   labs   content/labs file names, best one first        sheets  worksheet ids (data/worksheets.yaml), best one first
+#   words  an EAL unit id                                 learn   an explainer page
+#   test   a page under /assessment/                      unit    a page under /sequences/
+#   tags   resource tags that mean this topic: the topic of a task is its lab's topic, else the one most of its tags name
+# The topic's own game is found by its `topic_id` (content/games).
+science:
+  - {id: light, shelf: physics/waves, labs: [reflection, refraction, lenses, colour, infrared], sheets: [light], words: light, test: light, unit: light-unit, tags: ["Light", "Refraction", "Reflection", "Optics", "Lenses", "Shadows", "Light and Spectra"]}
+  - {id: forces, shelf: physics/forces, labs: [friction, spring, newtons-second-law, ramp, pendulum], sheets: [forces, speed-distance-time], words: forces-and-motion, test: forces, tags: ["Forces", "Forces and Motion", "Motion", "Newton's Laws", "Friction", "Gravity", "Hooke's Law", "Air Resistance", "Momentum", "Impulse", "Pendulum", "Speed", "Simple Machines", "Levers"]}
+  - {id: electricity, shelf: physics/electricity, labs: [circuits, resistance, electromagnet], sheets: [electricity], words: electricity-and-magnetism, test: electricity, tags: ["Electricity", "Circuits", "Electromagnetism", "Magnetism", "Electromagnets"]}
+  - {id: energy, shelf: physics/energy, labs: [bouncing-ball, insulation], sheets: [energy], tags: ["Energy Transfer", "Energy", "Heat", "Insulation", "Conservation of Energy", "Convection"]}
+  - {id: waves, shelf: physics/waves, labs: [sound-waves], sheets: [waves], tags: ["Waves", "Sound", "Vibration", "Frequency"]}
+  - {id: density, shelf: physics/density, labs: [density], sheets: [density], tags: ["Density", "Floating and Sinking"]}
+  - {id: cells, shelf: biology/cells, labs: [microscope, osmosis], sheets: [magnification], words: cells, learn: /understand/cells/, test: cells, tags: ["Cells", "Osmosis", "Microscopy", "Microscopes", "Magnification"]}
+  - {id: life, shelf: biology/body, labs: [heart-rate, photosynthesis, enzymes, yeast, food-tests, germination], words: life-processes, tags: ["Plants", "Body Systems", "Respiration", "Enzymes", "Food Tests", "Nutrition", "Circulatory System", "Germination", "Homeostasis", "Photosynthesis"]}
+  - {id: ecosystems, shelf: biology/ecosystems, labs: [quadrats], words: ecosystems, tags: ["Ecosystems", "Food Webs", "Biodiversity", "Ecology", "Food Chains", "Habitats", "Keystone Species", "Sampling"]}
+  - {id: genetics, shelf: biology/genetics, labs: [inheritance, natural-selection], sheets: [punnett-squares], words: genetics-and-evolution, tags: ["Genetics", "Inheritance", "Natural Selection", "Evolution", "Adaptation", "Punnett Squares"]}
+  - {id: particles, shelf: chemistry/particles, labs: [diffusion, heating-curve, gas-pressure, dissolving], words: particles-and-states, learn: /understand/particles-and-states/, tags: ["Particles", "Particle Theory", "Particle Model", "Diffusion", "States of Matter", "Solids Liquids Gases", "Dissolving", "Gas Pressure"]}
+  - {id: mixtures, shelf: chemistry/mixtures, labs: [separating-mixtures, chromatography, water-filter], sheets: [separating-mixtures], words: separating-mixtures, learn: /understand/separating-mixtures/, tags: ["Separating Mixtures", "Mixtures", "Separation Techniques", "Filtration", "Chromatography"]}
+  - {id: acids, shelf: chemistry/acids, labs: [neutralisation, antacid], words: acids-and-alkalis, tags: ["Acids and Bases", "Indicators"]}
+  - {id: reactions, shelf: chemistry/reactions, labs: [reaction-rates, conservation-of-mass, rusting, reactivity, exo-endo, fuels, electrolysis], sheets: [balancing-equations, moles], words: chemical-reactions, tags: ["Chemical Reactions", "Chemical Change", "Reaction Rates", "Conservation of Mass", "Combustion", "Electrolysis", "Rusting", "Oxidation", "Corrosion", "Fuels", "Collision Theory"]}
+  - {id: atoms, shelf: chemistry/atoms, labs: [flame-tests], sheets: [atomic-structure], tags: ["Atomic Theory", "Periodic Table", "Elements and Compounds", "Flame Tests"]}
+  - {id: earth, shelf: earth-space/tectonics, labs: [crystals], tags: ["Plate Tectonics", "Rocks", "Seafloor Spreading", "Continental Drift", "Earthquakes", "Crystals"]}
+  - {id: space, shelf: earth-space/solar, labs: [moon-phases, planet-weight], sheets: [space-scale], tags: ["Solar System", "Space Science", "Stars", "Exoplanets", "Moon Phases", "Orbits", "Astronomy", "Planetary Science", "Light-Year", "Seasons", "Axial Tilt"]}
+maths:
+  - {id: negatives, shelf: number/negatives, sheets: [negative-numbers]}
+  - {id: order, shelf: number/negatives, sheets: [order-of-operations]}
+  - {id: factors, shelf: number/factors, sheets: [factors-and-multiples], tags: ["Factors", "Prime Factorisation", "Highest Common Factor"]}
+  - {id: indices, name: Index laws and standard form, sheets: [indices-and-logarithms, standard-form], learn: /resources/understand-index-laws/, tags: ["Powers", "Index Laws", "Indices", "Standard Form", "Scientific Notation", "Powers of Ten"]}
+  - {id: fractions, shelf: fractions-ratio/fractions, sheets: [fractions, decimals, recurring-decimals], words: fractions-decimals-percentages, learn: /resources/understand-fractions-decimals-and-percentages/, tags: ["Fractions", "Decimals", "Recurring Decimals", "Equivalent Fractions"]}
+  - {id: percentages, shelf: fractions-ratio/percentages, sheets: [percentages, percentage-change], words: fractions-decimals-percentages, learn: /resources/understand-compound-interest/, tags: ["Percentages", "Percentage Change", "Compound Interest", "VAT", "Multipliers", "Compound Growth"]}
+  - {id: ratio, shelf: fractions-ratio/ratio, sheets: [ratio, proportion], tags: ["Ratio", "Ratios", "Proportion", "Proportional Reasoning", "Scale", "Scale Factor", "Scale Drawing", "Direct Proportion", "Inverse Proportion"]}
+  - {id: expressions, shelf: algebra/expressions, sheets: [simplifying-expressions, substitution, rearranging-formulas, mixed], words: expanding-brackets, test: algebra, unit: algebra-unit, tags: ["Expressions"]}
+  - {id: brackets, shelf: algebra/expressions, sheets: [expanding-brackets, factorising, expanding-double-brackets], words: expanding-brackets, learn: /resources/understand-expanding-brackets/, test: algebra, unit: algebra-unit, tags: ["Expanding Brackets", "Factorising", "Area Model", "Factorising Expressions"]}
+  - {id: equations, shelf: algebra/equations, sheets: [solving-equations, equations-with-brackets, inequalities, simultaneous-equations], words: equations-and-inequalities, test: algebra, unit: algebra-unit, tags: ["Equations", "Simultaneous Equations"]}
+  - {id: quadratics, shelf: algebra/equations, sheets: [quadratics], learn: /resources/understand-factorising-expressions/, tags: ["Quadratic", "Quadratics", "Second Differences"]}
+  - {id: sequences, shelf: algebra/sequences, sheets: [nth-term], words: sequences-and-patterns, learn: /understand/growing-patterns/, tags: ["Sequences", "Linear Patterns", "Patterns", "Number Patterns"]}
+  - {id: graphs, shelf: algebra/graphs, sheets: [straight-line-graphs], tags: ["Linear Functions", "Linear Graphs", "Linear Relationships", "Gradient", "Y-Intercept"]}
+  - {id: area, shelf: geometry/area, sheets: [area-and-perimeter, circles], tags: ["Area", "Perimeter", "Circles", "Circumference", "Composite Shapes"]}
+  - {id: angles, shelf: geometry/angles, sheets: [angles], tags: ["Angles", "Angle Properties"]}
+  - {id: pythagoras, shelf: geometry/triangles, sheets: [pythagoras, trigonometry], learn: /resources/understand-trigonometric-ratios/, tags: ["Trigonometry", "Similarity", "Similar Triangles"]}
+  - {id: transformations, shelf: geometry/transformations, tags: ["Transformations", "Translations", "Reflections", "Rotations", "Tessellations"]}
+  - {id: averages, shelf: statistics/averages, sheets: [averages, pie-charts], tags: ["Averages", "Bar Charts"]}
+  - {id: probability, shelf: statistics/probability, sheets: [probability, two-way-tables], tags: ["Probability", "Chance", "Conditional Probability", "Tree Diagrams", "Experimental Probability", "Theoretical Probability"]}
+  - {id: scatter, name: Scatter graphs, sheets: [scatter-graphs], learn: /resources/understand-scatter-graphs/, tags: ["Scatter Graphs", "Correlation", "Line of Best Fit"]}
+  - {id: data, name: Handling data, sheets: [processing-data], learn: /understand/graphs-and-anomalies/}
+# a page that several topics share: the topic its own row shows
+pages: {/assessment/algebra/: equations, /sequences/algebra-unit/: equations, /eal/expanding-brackets/: brackets, /resources/understand-factorising-expressions/: brackets}

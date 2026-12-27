@@ -10,6 +10,7 @@ weight: 17
 game: state-shifter
 mode: topic
 name: "State Shifter"
+was: "Particle Party"
 line: "Heat and cool Mo, 40 particles with a face."
 subject: science
 topic_id: particles

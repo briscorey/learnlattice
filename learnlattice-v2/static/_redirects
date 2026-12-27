@@ -18,6 +18,7 @@
 /resources/acids-bases-neutralisation-investigation/ /resources/acids-bases-and-neutralisation-investigation/ 301
 /resources/grade-6-body-systems-inquiry-unit/ /resources/grade-6-body-systems-inquiry-companion-investigation-pack/ 301
 /resource-types/worksheet/ /resources/ 301
+/global-contexts/globalisation-and-sustainability/ /global-contexts/globalization-and-sustainability/ 301
 
 # WordPress probe paths (/wp-admin/*, /wp-login.php, /wp-content/*, /xmlrpc.php) already get the 404 page.
 # Cloudflare Pages ignores rewrite rules with a non-200 status, so they are not listed here (block probes with a WAF rule).

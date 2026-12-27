@@ -1,12 +1,6 @@
 {{ define "main" }}
 
-<section class="concept-hub-hero">
-  <div class="concept-hub-inner">
-    <div class="concept-hub-kicker">IB MYP Framework</div>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p>{{ . }}</p>{{ end }}
-  </div>
-</section>
+{{ partial "page-hero.html" (dict "page" . "kicker" "IB MYP framework" "title" .Title "lead" .Description "art" "about") }}
 
 {{ with .Content }}
 <section class="seo-content-section">

@@ -215,6 +215,18 @@ html.dark .hf-eal { background: color-mix(in srgb, var(--wash-teal) 16%, var(--p
 }
 
 /* three tools side by side: head on top, the live piece under it */
+.hf-games { --t: var(--wash-yellow); --tk: #8A5A00; padding: clamp(32px, 4vw, 56px) 0; border-top: 2px solid var(--i-); background: color-mix(in srgb, var(--wash-yellow) 26%, var(--p-)); }
+html.dark .hf-games { --tk: #F0D48A; background: color-mix(in srgb, var(--wash-yellow) 9%, var(--p-)); }
+.hf-games .hf-in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); }
+.hf-games .hf-head h2 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.12; }
+.hf-gg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.hf-gg a { display: grid; gap: 2px; padding: 10px 10px 14px; border: 2px solid var(--i-); border-radius: 8px; background: var(--p-); box-shadow: 5px 5px 0 var(--t); text-decoration: none; transition: transform .15s, box-shadow .15s; height: 100%; box-sizing: border-box; }
+.hf-gg a:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--t); }
+.hf-gg img { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+.hf-gg b { font: 600 17px/1.2 var(--se); } .hf-gg small { font-size: 14px; color: var(--mu); }
+@media (max-width: 960px) { .hf-games .hf-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .hf-gg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .hf-gg a, .hf-gg a:hover { transition: none; transform: none; } }
 .hf-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 2px solid var(--i-); }
 .hf-trio .hf-band { padding: clamp(36px, 4vw, 56px) 0; border-block: 0; display: grid; } .hf-trio .hf-band + .hf-band { border-left: 2px solid var(--i-); }
 .hf-trio .hf-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 26px; padding-inline: clamp(18px, 2.2vw, 34px); max-width: none; width: 100%; box-sizing: border-box; align-items: center; }

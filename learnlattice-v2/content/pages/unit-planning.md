@@ -47,4 +47,4 @@ Combine them into one transferable sentence: *"Understanding how the parts of a 
 
 ## Ready-made unit plans {#units}
 
-{{< resource-cards type="Unit Plan" limit="9" >}}
+{{< unit-cards >}}

@@ -16,6 +16,14 @@ tags:
 cover:
   subject: science
   icons: [bulb, flame, magnet]
+# "Use this tomorrow": the pages this post talks about (layouts/partials/topic-row.html)
+use:
+  - {k: lab, t: "Measuring Density", u: /labs/density/}
+  - {k: lab, t: "Diffusion in Hot and Cold Water", u: /labs/diffusion/}
+  - {k: lab, t: "Chromatography: Who Wrote the Note?", u: /labs/chromatography/}
+  - {k: lab, t: "Gas Pressure and Volume", u: /labs/gas-pressure/}
+  - {k: lab, t: "Refraction Through a Block", u: /labs/refraction/}
+  - {k: lab, t: "Series and Parallel Circuits", u: /labs/circuits/}
 ---
 
 > **Quick answer:** start a unit with something students can *see* but can't yet explain. A good phenomenon is cheap, quick, a little surprising, and only fully explainable once they've learned the unit's big idea.

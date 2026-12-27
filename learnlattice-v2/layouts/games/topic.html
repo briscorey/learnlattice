@@ -29,12 +29,8 @@
 {{- with $t.words }}
 <section class="gp-sec" aria-labelledby="ws"><h2 id="ws">Words to know</h2><dl class="gp-words">{{ range . }}<div><dt>{{ .t }}</dt><dd>{{ .d }}</dd></div>{{ end }}</dl></section>
 {{- end }}
-{{- with $st }}
-<section class="gp-sec" aria-labelledby="nx"><h2 id="nx">Before or after the games</h2><p class="gp-next">
-  {{- range first 2 (.labs | default slice) }}{{ with site.GetPage (printf "/labs/%s" .) }}<a href="{{ .RelPermalink }}">Virtual lab: {{ .Title }}</a>{{ end }}{{ end }}
-  {{- with .practise }}{{ $w := . }}{{ range site.Data.worksheets }}{{ end }}{{ range where site.RegularPages "Section" "worksheets" }}{{ if eq .File.ContentBaseName $w }}<a href="{{ .RelPermalink }}">Printable worksheets</a>{{ end }}{{ end }}{{ end }}
-  {{- with .words }}<a href="/eal/{{ . }}/">Words with pictures</a>{{ end }}<a href="/students/#{{ .id }}">The student path</a></p></section>
-{{- end }}
+{{ partial "topic-row.html" (dict "page" .) }}
+{{- with $st }}<p class="gp-path"><a href="/students/#{{ .id }}">Students can follow this topic step by step</a></p>{{ end }}
 </div>
 <script>(function(){var b=document.querySelector('[data-gp-print]');b.hidden=false;b.addEventListener('click',function(){var d=document.documentElement;d.classList.add('gp-printing');document.querySelectorAll('.gp-q details').forEach(function(x){x.open=true});window.print();setTimeout(function(){d.classList.remove('gp-printing')},500)})})()</script>
 {{ partial "newsletter.html" . }}

@@ -1,0 +1,17 @@
+{{- /* Feature 02: the games. One compact band: how many, four games to try (two science, two maths) and the topics. */ -}}
+{{- $n := 0 }}{{ range where site.RegularPages "Section" "games" }}{{ if .Params.game }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+<section class="hf-band hf-games" id="games" aria-labelledby="hf-games-h">
+  <div class="hf-in">
+    <header class="hf-head hf-rv">
+      <p class="hf-k"><span>02</span> Games</p>
+      <h2 id="hf-games-h"><span class="hf-big">{{ $n }}</span> games where the maths or science is the move.</h2>
+      <p class="hf-dek">Pick a topic and play in under a minute, on the board or on laptops. No login.</p>
+      <p class="hf-more"><a href="/games/">Find a game</a></p>
+    </header>
+    <ul class="hf-gg">
+      {{- range slice "mirror-maze" "tile-garden" "reaction-bench" "tug-team" }}{{ with site.GetPage (printf "/games/%s" .) }}{{ $f := printf "/img/games/covers/%s.svg" .Params.game }}
+      <li><a href="{{ .Params.home | default .RelPermalink }}"><img src="{{ partialCached "asset.html" $f $f }}" alt="" width="500" height="460" loading="lazy" decoding="async"><b>{{ .Params.name }}</b><small>{{ with index site.Data.game_topics (.Params.topic_id | default "") }}{{ .name }}{{ else }}Any topic, two teams{{ end }}</small></a></li>
+      {{- end }}{{ end }}
+    </ul>
+  </div>
+</section>

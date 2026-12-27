@@ -7,6 +7,7 @@
   <p class="gp-crumb"><a href="/games/">All games</a>{{ with index site.Data.game_topics ($c.topic_id | default "") }}<span aria-hidden="true">›</span><a href="/games/topics/{{ $c.topic_id }}/">{{ .name }}</a>{{ end }}</p>
   <h1>{{ $p.Title }}</h1>
   <p class="gp-lead">{{ $p.Description }}</p>
+  {{ with $c.was }}<p class="gp-was">{{ $c.name }} is the new version of <b>{{ . }}</b>.</p>{{ end }}
   <ul class="gp-facts"><li>{{ partial "icon.html" "student" }}{{ partial "games/grades.html" $g }}</li><li>{{ partial "icon.html" "stopwatch" }}{{ $c.minutes }} minutes</li><li>{{ partial "icon.html" "group" }}{{ $c.players }}</li><li>{{ partial "icon.html" "lock" }}No login, nothing saved about students</li></ul>
   <div class="gp-acts">{{ partial "keep-share.html" (dict "page" $p "type" "Game" "class" false "bare" true) }}<button type="button" class="gp-btn" data-gp-dl="{{ partialCached "asset.html" "/js/games/download.js" "/js/games/download.js" }}" title="One file to use offline or add to your learning platform">{{ partial "icon.html" "download" }}Download the game</button></div>
 </header>
@@ -45,8 +46,9 @@
 {{- end }}
 </div>
 <script src="{{ partialCached "asset.html" "/js/one-at-a-time.js" "/js/one-at-a-time.js" }}" defer></script>
-<section class="gp-sec" aria-labelledby="gp-n"><h2 id="gp-n">What next?</h2>
-  {{ with $c.next }}<p class="gp-next">{{ range . }}<a href="{{ .url }}">{{ .t }}</a>{{ end }}</p>{{ end }}
+{{ if $c.topic_id }}{{ partial "topic-row.html" (dict "page" $p) }}{{ end }}
+<section class="gp-sec" aria-labelledby="gp-n"><h2 id="gp-n">{{ if $c.topic_id }}More games{{ else }}What next?{{ end }}</h2>
+  {{ if not $c.topic_id }}{{ with $c.next }}<p class="gp-next">{{ range . }}<a href="{{ .url }}">{{ .t }}</a>{{ end }}</p>{{ end }}{{ end }}
   {{- $more := slice }}{{ range where site.RegularPages "Section" "games" }}{{ if and .Params.game (ne .Params.game $c.game) }}{{ if and $c.topic_id (eq .Params.topic_id $c.topic_id) }}{{ $more = $more | append . }}{{ end }}{{ end }}{{ end }}
   {{- range where site.RegularPages "Section" "games" }}{{ if and .Params.game (ne .Params.game $c.game) (eq .Params.mode $c.mode) (or (eq $c.mode "class") (eq .Params.subject $c.subject)) (not (in $more .)) }}{{ $more = $more | append . }}{{ end }}{{ end }}
   <ul class="gc-grid gc-grid--4">{{ range first 4 $more }}{{ partial "games/card.html" (dict "g" .) }}{{ end }}</ul>

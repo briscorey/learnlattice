@@ -29,6 +29,7 @@
 
 <div class="ws-wrap">
   {{ partial "worksheets/more-in.html" $s }}
+  {{ partial "topic-row.html" (dict "page" .) }}
   {{ partial "worksheets/ad-slot.html" "below-generator" }}
 
   {{ partial "eal/support-panel.html" . }}

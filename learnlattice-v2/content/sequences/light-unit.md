@@ -7,6 +7,7 @@ seo_description: "Free eight-week MYP Science unit on light, Grades 7–9: five 
 date: 2026-12-25
 url: "/sequences/light-unit/"
 layout: "unit"
+search_subjects: ["Physics", "Science"]
 math: false
 owner_review: true
 review_notes:

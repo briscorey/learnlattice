@@ -5,7 +5,7 @@
   var KEYS = ['subject', 'grade', 'need', 'crit', 'type'];
   /* what each type in the index is for; a type not listed shows only for a typed search (guides, hubs, blog posts) */
   var NEED = { 'Investigation': 'teach', 'Thinking Task': 'teach', 'Three-Act Task': 'teach', 'IDU': 'teach', 'Lab Activity': 'teach', 'Case Study': 'teach',
-    'Simulation Activity': 'teach', 'Comparison Task': 'teach', 'Fieldwork Study': 'teach', 'Explainer': 'teach', 'Worked example': 'teach', 'Interactive': 'teach',
+    'Simulation Activity': 'teach', 'Comparison Task': 'teach', 'Fieldwork Study': 'teach', 'Explainer': 'teach', 'Worked example': 'teach', 'Interactive': 'teach', 'Unit plan': 'teach',
     'Virtual lab': 'lab', 'Worksheet generator': 'practise', 'Game': 'practise', 'Summative Task': 'assess', 'Criterion B Pack': 'assess',
     'Investigation Pack': 'assess', 'Exemplar': 'assess', 'Exam Practice': 'assess', 'Rubric guide': 'assess', 'EAL unit': 'eal', 'EAL support': 'eal' };
   var SPACE = ['Earth Science', 'Space Science'], BIO = ['Biology', 'Ecology'];
@@ -45,7 +45,7 @@
   }
   function order(S, list, q) {
     if (!q) return { hits: list, partial: false };
-    var r = S.rank(list, q); return { hits: r ? r.map(function (h) { return h.it; }) : [], partial: !!(r && r.partial) };
+    var r = S.rank(list, q); return { hits: r ? r.map(function (h) { return h.it; }) : [], partial: !!(r && r.partial), read: (r && r.read) || '' };
   }
   /* with no words typed, mix the types so the first screen is not twelve of the same thing */
   function mix(list) {
@@ -110,7 +110,7 @@
     if (!items) { status.textContent = 'Loading…'; return; }
     var r = results(S, items, state), n = r.hits.length, toks = state.q ? S.parse(state.q).toks : [];
     clearTimeout(wait);
-    wait = setTimeout(function () { status.textContent = n ? (r.partial ? 'No page matches every word. Closest: ' : '') + n + (n === 1 ? ' result' : ' results') : ''; }, 250);
+    wait = setTimeout(function () { status.textContent = n ? (r.read ? 'Showing results for “' + r.read + '”. ' : '') + (r.partial ? 'No page matches every word. Closest: ' : '') + n + (n === 1 ? ' result' : ' results') : ''; }, 250);
     $('see').hidden = !n; $('see').textContent = 'See ' + n + (n === 1 ? ' result' : ' results') + ' ↓';
     grid.innerHTML = n ? r.hits.slice(0, shown).map(function (it) { return card(it, toks); }).join('')
       : '<div class="fd-none"><p><b>Nothing matches yet.</b> Remove a filter, or try a shorter word such as density or fractions.</p><p>Can’t find it? <a href="/about/#contact">Tell me</a> and I’ll see what I can make.</p></div>';

@@ -1,4 +1,5 @@
 ---
+search_terms: ["density dash", "density dash game"]
 layout: llgame
 play: float-fleet
 title: "Density Game: Float Fleet (Grades 7–9)"

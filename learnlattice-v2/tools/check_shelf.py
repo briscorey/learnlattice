@@ -155,6 +155,15 @@ def expected(root):
         if isinstance(s, dict) and s.get("status") == "live":
             subj = "science" if s.get("subject") == "science" else "mathematics"
             want[(subj, s["url"])] = "generator"
+    # topic games under /games/ with no older /resources/ page (`home`), by the subject of their topic (data/topic_sets.yaml)
+    sets_path = os.path.join(root, "data", "topic_sets.yaml")
+    if os.path.exists(sets_path):
+        sets = load_yaml(sets_path)
+        topic_subj = {s["id"]: subj for key, subj in (("maths", "mathematics"), ("science", "science")) for s in sets.get(key) or []}
+        for f in glob.glob(os.path.join(root, "content", "games", "*.md")):
+            fm = front_matter(f)
+            if fm.get("game") and fm.get("topic_id") in topic_subj and not fm.get("home") and not hidden(fm):
+                want[(topic_subj[fm["topic_id"]], "/games/%s/" % os.path.basename(f)[:-3])] = "game"
     for t in (load_yaml(os.path.join(root, "data", "teach_tools.yaml")).get("tools") or []):
         want[(t["subject"], t["url"])] = "tool"
     return want, types

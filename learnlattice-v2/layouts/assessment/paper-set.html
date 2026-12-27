@@ -65,6 +65,7 @@
   {{- end }}
   {{ range $vb }}{{ $p := site.GetPage (printf "/resources/%s" .) }}{{ partial "version-b.html" (dict "slug" . "name" (index (split $p.Title ": MYP") 0)) }}{{ end }}
   <div class="pst-body">{{ .Content }}</div>
+  {{ partial "topic-row.html" (dict "page" .) }}
   {{ partial "paper-sets.html" (dict "page" . "skip" .Params.set) }}
 </article>
 {{ end }}
