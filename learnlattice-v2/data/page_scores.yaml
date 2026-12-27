@@ -151,10 +151,11 @@ pages:
 - {page: "blog/build-scoring-into-summative-tasks", type: blog, score: 64, missing: [faq, practice, words]}
 - {page: "blog/clean-water-challenge-filtration-task", type: blog, score: 65, missing: [faq, practice, words]}
 - {page: "blog/command-terms-that-actually-matter", type: blog, score: 63, missing: [faq, practice, words]}
+- {page: "blog/common-misconceptions-maths-science-comics", type: blog, score: 66, missing: [faq, words, practice]}
 - {page: "blog/differentiating-myp-investigations", type: blog, score: 50, missing: [visual, faq, seo, words, author]}
 - {page: "blog/enhancing-myp-contextual-lenses", type: blog, score: 56, missing: [visual, faq, practice, author, words]}
 - {page: "blog/enhancing-myp-inquiry-questions", type: blog, score: 50, missing: [practice, visual, faq, author]}
-- {page: "blog/enhancing-myp-specified-concepts", type: blog, score: 45, missing: [practice, visual, faq, words, author]}
+- {page: "blog/enhancing-myp-specified-concepts", type: blog, score: 46, missing: [practice, visual, faq, words, author]}
 - {page: "blog/enhancing-the-myp-what-changes", type: blog, score: 50, missing: [practice, visual, faq, author]}
 - {page: "blog/exit-tickets-that-actually-change-tomorrows-lesson", type: blog, score: 42, missing: [visual, faq, practice, seo, words]}
 - {page: "blog/fair-test-or-not-a-10-minute-starter", type: blog, score: 61, missing: [faq, practice, words]}

@@ -19,20 +19,31 @@ cover:
   icons: [brain, link, note]
 ---
 
-{{< myp-update note="Specified concepts are confirmed in the beta; the final lists arrive with the guides." >}}
+{{< myp-update note="Specified concepts have been part of the plan since the beta. Reports now differ on how many each subject will list, and the final lists arrive with the guides." >}}
 
 
 ## What Changes and Why
 
 The current MYP framework uses a two-tier concept system. Sixteen key concepts are shared across all subject groups, and each subject also has a list of related concepts specific to the discipline. When planning a unit, teachers select one key concept and one or more related concepts, then weave them into a Statement of Inquiry.
 
-The Enhanced MYP collapses this into a single tier: **specified concepts**. Each subject group receives a curated list of approximately 25 or more concepts. Schools choose from this list and can add their own. There is no prescribed minimum number of concepts to cover across the programme, though eAssessment schools will be assessed on subject-specific specified concepts.
+The Enhanced MYP collapses this into a single tier: **specified concepts**. Each subject group receives its own list. Schools choose from it and can add their own concepts. There is no prescribed minimum number of concepts to cover across the programme, though eAssessment schools will be assessed on subject-specific specified concepts.
 
 The rationale is straightforward. The key/related distinction created confusion: teachers debated whether "patterns" was being used as a key concept (interdisciplinary) or a related concept (discipline-specific), and the answer rarely affected classroom practice. The new system acknowledges that concepts operate at multiple levels simultaneously, and forces a single, more meaningful choice.
 
+### How many concepts will each subject have?
+
+Nobody outside the IB can say for certain yet, because the reports do not agree:
+
+| Source | What it says |
+|---|---|
+| [Alison Yang's conference notes](https://alisonyang.com/myp-enhancement/), October 2026 | 12 for each subject group |
+| [ThinkIB](https://thinkib.net/myp-englishalanglit/page/62099/myp-enhancements) | 28 for MYP Language and Literature |
+
+This post used to say about 25 for every subject. Treat any number as reported until the guides publish.
+
 ## What the Mathematics Specified Concepts List Likely Includes
 
-The IB has not publicly released the final lists (those come with the guides due in February 2028), but the beta trial guidance and IB documentation indicate the mathematics list will include concepts such as:
+The IB has not publicly released the final lists (those come with the guides due in February 2028). The concepts below are my best guess from the beta trial guidance. If the final list has only 12, many of them will not be on it:
 
 **From the current key concepts:** Change, Relationships, Logic, Form, Patterns, Systems
 

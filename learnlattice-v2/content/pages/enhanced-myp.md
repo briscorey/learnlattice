@@ -11,7 +11,7 @@ hub_card: "enhanced"
 eyebrow: "Enhanced MYP · living guide"
 hero_title: "The Enhanced MYP, without the panic"
 lead: "The reported dates and changes, each with its source, plus free tools to get your units ready for September 2028."
-lastmod: 2026-12-13
+lastmod: 2026-12-27
 art_icon: "compass"
 color: "ll-c-sun"
 jump:

@@ -12,4 +12,5 @@ assert.strictEqual(K.write([a], { setItem() { throw new Error('blocked'); } }), 
 const ctx = {}; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(__dirname, '../static/js/vendor/qrcode.js'), 'utf8'), ctx);
 const q = vm.runInContext("(function(){var q=qrcode(0,'M');q.addData('https://learnlattice.org/labs/osmosis/');q.make();return q})()", ctx);
 const s = K.svg(q); assert.ok(q.getModuleCount() >= 25 && s.includes('viewBox="0 0 ' + (q.getModuleCount() + 8)) && s.length > 2000);
+assert.strictEqual(K.classroom('https://learnlattice.org/w/?s=A-B&n=12'), 'https://classroom.google.com/share?url=https%3A%2F%2Flearnlattice.org%2Fw%2F%3Fs%3DA-B%26n%3D12');
 console.log('keep: shelf and QR code OK');

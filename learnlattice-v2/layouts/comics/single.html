@@ -4,6 +4,7 @@
 {{ define "main" }}
 <div class="cmx">
 {{ $more := `<button type="button" data-cm-empty aria-pressed="false">Empty the speech bubbles</button><button type="button" data-cm-print>Print</button>` }}
+{{ $more = printf "%s%s" $more (partial "keep-share.html" (dict "page" . "type" "Comic" "class" true "bare" true)) }}
 {{ partial "page-hero.html" (dict "page" . "back" (dict "u" "/comics/" "t" "All comics") "tone" "amber" "kicker" (printf "Comic · %s · 2 minutes" .Params.grades) "title" .Params.short_title "lead" .Description "art" (cond (in .Params.search_subjects "Mathematics") "mathematics" "science") "more" $more) }}
 <ol class="cm-strip">{{ partial (printf "comics/%s.html" .Params.comic) . }}</ol>
 {{ with .Params.note }}<p class="cm-note">{{ . }}</p>{{ end }}
@@ -14,6 +15,7 @@
 </div>
 {{ if .Params.next }}{{ partial "topic-row.html" (dict "page" . "items" .Params.next "heading" "Try it next") }}{{ else }}{{ partial "topic-row.html" (dict "page" . "id" .Params.topic_set) }}{{ end }}
 {{- with .Site.GetPage "/comics" }}
+<div class="cm-pin">{{ partial "visual/share.html" $ }}</div>
 <section class="cm-more" aria-labelledby="cm-more-h"><h2 id="cm-more-h">More comics</h2><ul class="cm-cards cm-cards--s">{{ $after := where .Pages.ByWeight "Weight" "gt" $.Weight }}{{ $before := where .Pages.ByWeight "Weight" "lt" $.Weight }}{{ range first 5 ($after | append $before) }}{{ partial "comics/card.html" . }}{{ end }}</ul></section>
 {{- end }}
 </div>

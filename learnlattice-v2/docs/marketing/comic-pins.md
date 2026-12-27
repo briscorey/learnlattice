@@ -1,0 +1,114 @@
+# Pinterest pins for the comics
+
+Made by `python3 tools/comics/pins.py` from the comics. Upload the picture, then paste the title, description, link and alt text.
+One or two a day is plenty. Start with the pin that shows them all.
+
+## 10 Wrong Ideas in Maths and Science (Free Comics)
+
+![10 small comic pictures, each with a wrong idea such as: The sugar has disappeared; Dividing always makes a number smaller; Heavy things sink](../../static/img/pins/comics/_ten.jpg)
+
+- **Title** (49/100): 10 Wrong Ideas in Maths and Science (Free Comics)
+- **Description** (215/500): 10 common misconceptions in middle school maths and science, with a free printable comic for each one. Each comic has a place to stop and ask, empty speech bubbles and three quick questions. Grades 6 to 9. No login.
+- **Link:** https://learnlattice.org/blog/common-misconceptions-maths-science-comics/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=ten
+- **Alt text:** 10 small comic pictures, each with a wrong idea such as: The sugar has disappeared; Dividing always makes a number smaller; Heavy things sink
+- **Boards:** Free science and maths comics for middle school; Middle school science; Middle school math
+
+## Where Did the Sugar Go? A Comic About Dissolving (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The sugar has disappeared.](../../static/img/pins/comics/where-did-the-sugar-go.jpg)
+
+- **Title** (65/100): Where Did the Sugar Go? A Comic About Dissolving (Free Printable)
+- **Description** (267/500): Zib says the sugar has gone. Moss is not so sure. A short science comic about dissolving, particles and mass for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “The sugar has disappeared.”
+- **Link:** https://learnlattice.org/comics/where-did-the-sugar-go/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=where-did-the-sugar-go
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The sugar has disappeared.
+- **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Divide by a Half and Get More? A Comic About Fractions (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Dividing always makes a number smaller.](../../static/img/pins/comics/divide-by-a-half-and-get-more.jpg)
+
+- **Title** (71/100): Divide by a Half and Get More? A Comic About Fractions (Free Printable)
+- **Description** (307/500): Zib is sure that dividing makes a number smaller. Then three pizzas become six halves. A short maths comic about dividing by a fraction for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Dividing always makes a number smaller.”
+- **Link:** https://learnlattice.org/comics/divide-by-a-half-and-get-more/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=divide-by-a-half-and-get-more
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Dividing always makes a number smaller.
+- **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Why Does a Huge Ship Float? A Comic About Density (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Heavy things sink.](../../static/img/pins/comics/why-does-a-huge-ship-float.jpg)
+
+- **Title** (66/100): Why Does a Huge Ship Float? A Comic About Density (Free Printable)
+- **Description** (261/500): Zib thinks that heavy things sink. Then a ship of 100 000 tonnes sails in. A short science comic about density for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Heavy things sink.”
+- **Link:** https://learnlattice.org/comics/why-does-a-huge-ship-float/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=why-does-a-huge-ship-float
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Heavy things sink.
+- **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Why Does Metal Feel Colder? A Comic About Heat and Conductors (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Metal is always colder.](../../static/img/pins/comics/why-does-metal-feel-colder.jpg)
+
+- **Title** (78/100): Why Does Metal Feel Colder? A Comic About Heat and Conductors (Free Printable)
+- **Description** (293/500): The metal spoon feels freezing and the wooden one does not. Both are 20 °C. A short science comic about energy, conductors and insulators for Grades 6 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Metal is always colder.”
+- **Link:** https://learnlattice.org/comics/why-does-metal-feel-colder/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=why-does-metal-feel-colder
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Metal is always colder.
+- **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Below Zero: A Comic About Negative Numbers (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: −8 is bigger than −3.](../../static/img/pins/comics/below-zero.jpg)
+
+- **Title** (59/100): Below Zero: A Comic About Negative Numbers (Free Printable)
+- **Description** (265/500): Zib picks the warmer town, −8 °C, and packs for the beach. A short maths comic about ordering negative numbers for Grades 6 and 7. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “−8 is bigger than −3.”
+- **Link:** https://learnlattice.org/comics/below-zero/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=below-zero
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: −8 is bigger than −3.
+- **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Six Must Be Next! A Comic About Probability (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: It has not come up, so it is due.](../../static/img/pins/comics/six-must-be-next.jpg)
+
+- **Title** (60/100): Six Must Be Next! A Comic About Probability (Free Printable)
+- **Description** (249/500): Ten rolls and no six, so a six must be due. Is it? A short maths comic about chance for Grades 6 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “It has not come up, so it is due.”
+- **Link:** https://learnlattice.org/comics/six-must-be-next/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=six-must-be-next
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: It has not come up, so it is due.
+- **Boards:** Free science and maths comics for middle school; Middle school math
+
+## What Do Plants Eat? A Comic About Photosynthesis (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Plants get their food from the soil.](../../static/img/pins/comics/what-do-plants-eat.jpg)
+
+- **Title** (65/100): What Do Plants Eat? A Comic About Photosynthesis (Free Printable)
+- **Description** (302/500): Zib feeds soil to a plant with a spoon. Then a 400-year-old experiment changes everything. A short science comic about photosynthesis for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Plants get their food from the soil.”
+- **Link:** https://learnlattice.org/comics/what-do-plants-eat/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=what-do-plants-eat
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Plants get their food from the soil.
+- **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Why Is Summer Hot? A Comic About the Seasons (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Summer is hot because we are closer to the Sun.](../../static/img/pins/comics/why-is-summer-hot.jpg)
+
+- **Title** (61/100): Why Is Summer Hot? A Comic About the Seasons (Free Printable)
+- **Description** (315/500): Zib says that summer is hot because we are closer to the Sun. Moss calls a cousin in Australia. A short science comic about the seasons for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Summer is hot because we are closer to the Sun.”
+- **Link:** https://learnlattice.org/comics/why-is-summer-hot/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=why-is-summer-hot
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Summer is hot because we are closer to the Sun.
+- **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Do Moving Things Need a Push? A Comic About Forces and Friction (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Moving things need a push to keep moving.](../../static/img/pins/comics/do-moving-things-need-a-push.jpg)
+
+- **Title** (80/100): Do Moving Things Need a Push? A Comic About Forces and Friction (Free Printable)
+- **Description** (294/500): The box stops when Zib stops pushing. So why does the puck keep sliding? A short science comic about forces and friction for Grades 6 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Moving things need a push to keep moving.”
+- **Link:** https://learnlattice.org/comics/do-moving-things-need-a-push/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-moving-things-need-a-push
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Moving things need a push to keep moving.
+- **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Longer Is Not Bigger: A Comic About Decimals (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: 0.35 is bigger than 0.4.](../../static/img/pins/comics/longer-is-not-bigger.jpg)
+
+- **Title** (61/100): Longer Is Not Bigger: A Comic About Decimals (Free Printable)
+- **Description** (263/500): 0.35 or 0.4 of a chocolate bar? Zib picks the longer number. A short maths comic about comparing decimals for Grades 6 and 7. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “0.35 is bigger than 0.4.”
+- **Link:** https://learnlattice.org/comics/longer-is-not-bigger/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=longer-is-not-bigger
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: 0.35 is bigger than 0.4.
+- **Boards:** Free science and maths comics for middle school; Middle school math

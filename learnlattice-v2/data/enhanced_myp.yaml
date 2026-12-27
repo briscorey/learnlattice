@@ -5,9 +5,9 @@
 # (ManageBac+ cites the IB Transition Guide and IB conference material), and `reported` lists the reported changes.
 # Move a date to "confirmed" wording only when an open IB page states it. Research notes:
 # research_notes/Grade 10 MYP Year 5 expansion/criteria_change_timeline.md
-last_checked: "2026-12-13"
+last_checked: "2026-12-27"
 # the date this page's facts were last changed (shown as "Last updated" on the hub, the timeline and the update box)
-last_updated: "2026-12-13"
+last_updated: "2026-12-27"
 
 dates:
   - date: "2028-02"
@@ -36,7 +36,7 @@ reported:
     source: "Alison Yang, MYP Enhancement"
     url: "https://alisonyang.com/myp-enhancement/"
   - today: "Key and related concepts"
-    enhanced: "Specified concepts"
+    enhanced: "Specified concepts (reports differ on how many: 12 for each subject group here, 28 for Language and Literature on ThinkIB)"
     source: "Alison Yang, MYP Enhancement"
     url: "https://alisonyang.com/myp-enhancement/"
   - today: "Sciences and Mathematics criteria A to D"

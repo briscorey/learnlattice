@@ -120,6 +120,10 @@ jobs:
         if: always()
         run: node tests/grade-calculator.test.js
 
+      - name: Pinterest pins for the comics (tools/comics/pins.py)
+        if: always()
+        run: python3 tools/comics/pins.py --check
+
       - name: My shelf and Share with class (static/js/keep.js)
         if: always()
         run: node tests/keep.test.js

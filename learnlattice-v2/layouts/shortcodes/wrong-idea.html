@@ -1,0 +1,12 @@
+{{- /* One wrong idea and the comic that fixes it: picture on the left, three short lines on the right.
+       {{< wrong-idea comic="below-zero" why="..." true="..." ask="..." >}}   why, true and ask take markdown. Used in the misconceptions post. */ -}}
+{{- $c := site.GetPage (printf "/comics/%s" (.Get "comic")) -}}
+{{- if not $c }}{{ errorf "wrong-idea: no comic %q (%s)" (.Get "comic") .Position }}{{ end -}}
+{{- $f := printf "/img/comics/%s.webp" (.Get "comic") -}}
+{{- if not (.Page.Store.Get "wi") }}{{ .Page.Store.Set "wi" true }}
+<style>.wi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 22px;margin:14px 0 34px;padding:16px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:10px;background:var(--surface-card,#fff);box-shadow:6px 6px 0 var(--k)}.blog-single-body .wi a.wi-p{display:block;align-self:start;color:var(--ink);text-decoration:none}.wi img{display:block;width:100%;height:auto;margin:0;border:2px solid var(--ink-pen,#1F2A2E);border-radius:8px}.wi-p b{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:4px 18px;box-sizing:border-box;border:2px solid #1F2A2E;border-radius:999px;background:var(--k);color:#1F2A2E;font-size:1rem}.wi-p:hover b{text-decoration:underline}.wi-p:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}.wi dl{margin:0}.wi dt{display:inline-block;margin:0 0 3px;padding:1px 10px;border-radius:4px;background:var(--t);color:#1F2A2E;font-weight:700;font-size:.92rem}.wi dd{margin:0 0 12px;color:var(--ink)}.wi dd:last-child{margin-bottom:0}@media (max-width:640px){.wi{grid-template-columns:minmax(0,1fr);gap:14px}}@media print{.wi{break-inside:avoid;box-shadow:none}}</style>
+{{- end }}
+<div class="wi" style="--k:{{ index (slice "#FFC93C" "#FF8FB4" "#7CC98F" "#7CC8F5" "#C2A8EF" "#F6AC80") (mod .Ordinal 6) | safeCSS }}">
+  <a class="wi-p" href="{{ $c.RelPermalink }}"><img src="{{ partialCached "asset.html" $f $f }}" alt="" width="600" height="470" loading="lazy" decoding="async"><b>Read “{{ $c.Params.short_title }}”</b></a>
+  <dl><dt style="--t:#FFD9C7">Why it sounds right</dt><dd>{{ .Get "why" | .Page.RenderString }}</dd><dt style="--t:#BFE8D3">What is true</dt><dd>{{ .Get "true" | .Page.RenderString }}</dd><dt style="--t:#FBE896">Ask this</dt><dd>{{ .Get "ask" | .Page.RenderString }}</dd></dl>
+</div>
