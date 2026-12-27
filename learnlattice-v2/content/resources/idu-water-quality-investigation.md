@@ -142,6 +142,8 @@ Students design their data collection plan: How many samples from each source? H
 
 ### Lesson 2: Data Collection (Science Focus)
 
+**Safety.** Check your school's rules for trips and water before you plan. The teacher collects pond or river water in advance, or supervises students at a safe, shallow edge: nobody works alone or enters the water. Cover cuts with waterproof plasters and wear gloves. Never taste a sample, even tap or bottled water used in the test. Wash hands with soap afterwards, and wipe spills from the floor.
+
 **Practical session:** Students collect water samples from 3-5 sources (school tap water, filtered water, bottled water, nearby pond/river if accessible, rainwater collection). Each group tests each sample using pH strips/meters, TDS meters, and turbidity tubes.
 
 **Key teaching move:** Insist on at least 5 independent measurements per source per indicator. Students will later need this data for statistical analysis. If they only take one measurement, the maths becomes trivial.

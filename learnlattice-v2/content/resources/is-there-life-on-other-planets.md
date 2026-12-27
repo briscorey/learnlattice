@@ -219,7 +219,7 @@ Draw a scale diagram of our solar system's habitable zone (use 0.99 to 1.70 AU).
 
 **Part C: Exoplanet evaluation**
 
-Using the provided dataset, evaluate 20 confirmed exoplanets against your habitability criteria. Rank the top 5 candidates and justify your ranking with specific data. Identify which criteria are most important and which have the most uncertainty.
+Choose 10 confirmed exoplanets from the [NASA Exoplanet Catalog](https://science.nasa.gov/exoplanets/exoplanet-catalog/). Record the size, the mass, the length of the year and the type of star for each one. Evaluate them against your habitability criteria. Rank the top 5 candidates and justify your ranking with specific data. Identify which criteria are most important and which have the most uncertainty.
 
 **Part D: The implications**
 

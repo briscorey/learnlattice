@@ -55,7 +55,7 @@ I've always liked starting with a question. This year I made it a rule. No unit 
 
 ## 5. An early start on the Enhanced MYP
 
-The IB has confirmed the new guides arrive in February 2028, with first teaching in September 2028. That sounds like a long way off. It isn't, if you want to rewrite units properly instead of in a panic. I've started drafting central ideas alongside my statements of inquiry so the switch is a small step, not a rewrite. More on that in January.
+The new guides are reported to arrive in February 2028, with first teaching in September 2028 ([what is known so far](/enhanced-myp/)). That sounds like a long way off. It isn't, if you want to rewrite units properly instead of in a panic. I've started drafting central ideas alongside my statements of inquiry so the switch is a small step, not a rewrite. More on that in January.
 
 ## What I'm dropping
 

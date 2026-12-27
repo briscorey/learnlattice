@@ -35,7 +35,7 @@ teacher_moves:
   - title: "Predictions before data"
     description: "Before the first transit, ask students to predict whether a bigger ball will cause a bigger or a smaller dip, and by how much. Doubling the diameter quadruples the dip, which surprises most of them."
   - title: "Use two ball sizes"
-    description: "Give each group a table-tennis ball and a tennis ball. Comparing the two dips is what lets students discover that dimming depends on area, not diameter."
+    description: "Give each group a table-tennis ball (about 4 cm) and a tennis ball (about 6.7 cm). The tennis ball is about 1.7 times as wide, so its disc has nearly three times the area. Comparing the two dips is what lets students discover that dimming depends on area, not diameter."
   - title: "Link the model to the real method"
     description: "After the simulation, show a real transit light curve (NASA publishes TRAPPIST-1 curves). Ask students to point out the baseline, the dip and the time between dips."
 timeline: '0-5 min: Wrapped present warmup. | 5-15 min: Hook and the transit idea. | 15-35 min: Lamp and ball simulation, two ball sizes. | 35-45 min: Calculate percentage dimming. | 45-50 min: Exit ticket. | Lesson 2: extension data and the wobble method.'
@@ -81,7 +81,7 @@ listen_for:
 - level: "3-4"
   phrase: "The light went down when the ball went in front"
 - level: "5-6"
-  phrase: "The tennis ball gave about four times the dip of the table-tennis ball because it covers more area"
+  phrase: "The tennis ball gave nearly three times the dip of the table-tennis ball because it covers more area"
 - level: "7-8"
   phrase: "Our lamp is much closer than a real star and our sensor is not a telescope, so the percentages are far bigger than a real 0.01% dip, but the area relationship is the same"
 quick_check:

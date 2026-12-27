@@ -249,7 +249,7 @@
       <a class="wso-big-dl" href="/shop/#pack-{{ .id }}">See the pack on the shop page</a>
       {{- else }}
       <h3>Join the waitlist</h3>
-      <p>One email when the pack is ready, and nothing else unless you ask for it.</p>
+      <p>You will get an email when the pack is ready. You also join the free teacher newsletter, and can leave at any time.</p>
       {{ partial "worksheets/signup-form.html" (dict "id" (printf "unit-%s" .id) "tag" .tag "button" "Join the waitlist") }}
       <a class="au-pack-more" href="/shop/#pack-{{ .id }}">More about the pack on the shop page →</a>
       {{- end }}

@@ -5,6 +5,13 @@
 #   reason: why this is not a problem, or which plan phase fixes it (name the phase)
 # The lint lists entries that no longer match anything as "stale": delete them.
 
+- page: pages/review
+  rule: retired-link
+  reason: "the owner's working page itself: built for the checks and local use, redirected to the home page on the public site"
+- page: pages/shelf-review
+  rule: retired-link
+  reason: "the owner's working page itself: built for the checks and local use, redirected to the home page on the public site"
+
 # Thin maths pages that are real (not template shells) and are scheduled for rewrite or
 # merge in the maths plan, so they stay public until then.
 - page: resources/investigating-circle-measurements

@@ -17,7 +17,7 @@ LearnLattice revision quizzes are free, interactive review tools for IB Middle Y
 
 **MYP Forces & Motion (Grade 7):** 39 questions across 5 stages covering types of forces, net force, Newton's three laws, mass vs weight, gravity, simple machines, levers and gears.
 
-Revising maths? Use the [timed practice sessions](/revision/), the [formula sheets](/students/formulas/) and the [maths warm-up games](/games/#maths).
+Revising maths? Use the [timed practice sessions](/revision/), the [formula sheets](/students/formulas/) and the [games](/games/).
 
 ### How the Quizzes Work
 

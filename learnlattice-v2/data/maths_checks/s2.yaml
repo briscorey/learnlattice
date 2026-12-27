@@ -240,8 +240,9 @@
   contains: ["hungry year", "1,000 units of lichen"]
   forbid: ["lichen regrows by 10% of what was consumed", "| 0 | 10 |. |"]
 - page: resources/the-population-crash
-  what: Paper folded 50 times (0.1 mm) is further than the Sun (1.5e11 m)
-  contains: ["further than the distance to the Sun"]
+  what: Paper folded 50 times (0.1 mm) reaches about 113 million km, three quarters of the way to the Sun (150 million km)
+  contains: ["it would reach most of the way to the Sun"]
+  forbid: ["further than the distance to the Sun"]
 
 # ---- magnetism-and-fields-investigation ----
 - page: resources/magnetism-and-fields-investigation

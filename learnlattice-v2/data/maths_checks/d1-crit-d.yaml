@@ -239,7 +239,17 @@
   compute: "42 * 12 + (5 - 42 // 10) * 18"
   fmt: "€{:.0f}"
   expect: "€522"
-  contains: ["entry falls to €504 + €18 = €522"]
+  contains: ["Entry falls to €504 + €18 = €522"]
+- page: resources/planning-a-school-trip-budget
+  what: Challenge, 42 students before booking (one large coach), price each
+  compute: "(640 + 522 + 360) * 1.05 * 0.75 / 42"
+  fmt: "€{:.2f}"
+  expect: "€28.54"
+- page: resources/planning-a-school-trip-budget
+  what: Challenge, 42 students after booking the coach and minibus, price each
+  compute: "(870 + 522 + 360) * 1.05 * 0.75 / 42"
+  fmt: "€{:.2f}"
+  expect: "€32.85"
 - page: resources/planning-a-school-trip-budget
   what: Quick check (€1,200, school 25%, 40 students)
   compute: "1200 * 0.75 / 40"

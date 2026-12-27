@@ -37,15 +37,12 @@ teacher_moves:
     description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
 timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
 misconceptions:
-- myth: "A bigger sample always gives a better answer"
-  why: "More data seems better"
-  truth: "A biased sample of 10,000 is worse than an unbiased sample of 100. How you sample matters more than how much."
-- myth: "Correlation means causation"
-  why: "When two things move together, it feels like one causes the other"
-  truth: "Ice cream sales and drowning rates both increase in summer. Ice cream does not cause drowning. A third variable (temperature) causes both."
-- myth: "The average always represents the typical value"
-  why: "Mean is the most commonly taught average"
-  truth: "Outliers can pull the mean far from the typical value. The median is often more representative."
+- myth: "The Sun is always highest at 12:00"
+  why: "Noon and 12:00 sound like the same thing"
+  truth: "Solar noon is when shadows are shortest. It can be more than an hour from 12:00, because of your place in the time zone and summer time. Use the shortest shadow, not the clock."
+- myth: "A taller stick would give a different height for the tree"
+  why: "A longer shadow looks like a different answer"
+  truth: "The stick and its shadow grow in the same ratio, so the answer stays the same. That is what similar triangles tell us."
 self_check:
 - level: Getting started
   items:
@@ -148,13 +145,13 @@ $$\frac{\text{stick height}}{\text{stick shadow}} = \frac{\text{tree height}}{\t
 
 ## Part 2: Eratosthenes' Method
 
-If you can connect with a partner school in a different city (even 200km away), you can repeat the experiment:
+If you can connect with a partner school in a city to the north or south of you (even 200 km away), you can repeat the experiment:
 
 1. At solar noon on the same day, both schools measure the shadow angle of a vertical stick
 2. Calculate the difference in angles
-3. Measure the distance between the two schools
+3. Find the north–south distance between the two schools on a map
 
-$$C = \frac{360°}{\text{angle difference}} \times \text{distance between schools}$$
+$$C = \frac{360°}{\text{angle difference}} \times \text{north–south distance between schools}$$
 
 ---
 
@@ -162,4 +159,4 @@ $$C = \frac{360°}{\text{angle difference}} \times \text{distance between school
 
 This investigation connects mathematics to history in a way that makes geometry feel profound rather than procedural. Eratosthenes had no satellites, no GPS, no calculators. He had a stick, a shadow, and similar triangles.
 
-The partner school connection is ideal but not required. You can simulate it by comparing your shadow measurement with one from a known location at the same latitude: many websites publish this data.
+The partner school connection is ideal but not required. You can simulate it by comparing your shadow measurement with one from a known place at a different latitude but nearly the same longitude, so that it is north or south of you. Many websites publish the height of the Sun at noon. Two places at the same latitude have the same shadow angle, so they cannot be used.

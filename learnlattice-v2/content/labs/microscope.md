@@ -18,7 +18,7 @@ steps:
   - "At each magnification, count the cells across the view and record the estimated size."
   - "Compare the three slides. Which features show that a cell is from a plant?"
   - "Try each slide with no stain. Why do biologists use stains?"
-safety: "Iodine and methylene blue stain skin and clothes. Handle slides and cover slips carefully: they break easily."
+safety: "Iodine and methylene blue stain skin and clothes. Handle slides and cover slips carefully: they break easily. Cheek cells: follow your school's rules. Each student uses only their own cotton bud, and used buds and slides go straight into disinfectant."
 lessons: ["/resources/cell-systems-and-microscopy-inquiry", "/resources/cell-explorer-game"]
 worksheet:
   table: ["Slide", "Magnification", "Field of view (mm)", "Cells across", "Cell size (µm)", "Structures seen"]

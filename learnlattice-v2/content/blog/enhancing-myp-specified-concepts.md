@@ -91,7 +91,7 @@ Yes. A Criterion B investigation about pattern generalisation works identically 
 Schools can add their own concepts to the list. If your unit genuinely needs a concept that is not specified, add it and document why.
 
 **How does this affect eAssessment?**
-eAssessment tasks will be aligned to the specified concepts for each subject. The first new-format eAssessment is May 2030, giving schools three full years to transition.
+eAssessment tasks will be aligned to the specified concepts for each subject. The first new-format eAssessment is reported for May 2030, about twenty months after first teaching in September 2028. See [what is known so far](/enhanced-myp/).
 
 ## Resources for the Transition
 

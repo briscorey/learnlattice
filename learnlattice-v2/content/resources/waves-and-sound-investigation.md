@@ -30,7 +30,7 @@ formula: "v = fλ (wave speed = frequency × wavelength)"
 download_url: ""
 download_label: "Investigation Pack PDF"
 hints:
-  - "Look at the salt pattern. Count the number of clear patches (nodes) where salt collects."
+  - "Look at the salt pattern. Count the lines or patches where the salt collects. These are the nodes."
   - "Change the frequency. Count the nodes again. Is there a pattern between frequency and number of nodes?"
   - "Higher frequency = more nodes = shorter wavelength. The speed of the waves across the film stays roughly the same."
   - "The relationship is v = f times lambda. If v is constant and f increases, lambda must decrease."

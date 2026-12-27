@@ -161,5 +161,5 @@ Best done in autumn or spring when invertebrate activity is highest. The [quadra
 ## Safety
 
 - Agree boundaries and stay in sight of the teacher. Avoid roads, car parks and water.
-- Wear gloves to turn over stones or logs, lift them away from you, and put them back carefully. Do not touch fungi, unknown berries or stinging plants.
+- Wear gloves to turn over stones or logs. Lift the far edge first, tilting the stone towards you, so it shields you and anything underneath escapes away from you. Put it back carefully. Do not touch fungi, unknown berries or stinging plants.
 - Check medical notes for allergies to insect stings or plants. Wash hands after fieldwork.

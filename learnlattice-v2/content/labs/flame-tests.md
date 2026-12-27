@@ -17,7 +17,7 @@ steps:
   - "Test unknowns X and Y. Use your table to identify the metal ion in each."
   - "Test potassium with a dirty loop. Why does the result mislead you?"
   - "Why might two metals be hard to tell apart by flame colour alone?"
-safety: "Wear eye protection and tie back hair. Use a heat-proof mat; the wire loop gets very hot. Wash hands after handling metal salts."
+safety: "Wear eye protection and tie back hair. Use a heat-proof mat; the wire loop gets very hot. The acid used to clean the loop can harm eyes and skin. Copper and lithium chlorides are harmful if swallowed. Wash hands after handling metal salts."
 assessments: ["/resources/mystery-fireworks-flame-test-challenge"]
 worksheet:
   table: ["Sample", "Flame colour", "Metal ion", "Main wavelength (nm)"]

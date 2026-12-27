@@ -29,9 +29,9 @@
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/lab-slides.css" "/css/lab-slides.css" }}">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s lesson slides" .Title | jsonify }},"url":{{ $slURL | jsonify }},
- "learningResourceType":["Presentation","Lesson starter"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify }},
- "isBasedOn":{{ .Permalink | jsonify }},"audience":{"@type":"EducationalAudience","educationalRole":"teacher"},
+{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s lesson slides" .Title | jsonify | safeJS }},"url":{{ $slURL | jsonify | safeJS }},
+ "learningResourceType":["Presentation","Lesson starter"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify | safeJS }},
+ "isBasedOn":{{ .Permalink | jsonify | safeJS }},"audience":{"@type":"EducationalAudience","educationalRole":"teacher"},
  "license":"https://creativecommons.org/licenses/by-sa/4.0/","author":{"@type":"Person","name":"Corey Zocchi"}}
 </script>
 </head>

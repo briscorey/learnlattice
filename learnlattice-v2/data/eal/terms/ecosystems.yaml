@@ -113,7 +113,7 @@
   pos: noun
   tier: 3
   def: "A square frame used to count the organisms in a small, fixed area."
-  example: "We threw 20 quadrats at random on the school field."
+  example: "We put 20 quadrats at random places on the school field."
   confusion: "Spelt quadrat, not quadrant: a quadrant is a quarter of a circle or graph."
   picture: quadrat
   zh_hans: "样方"

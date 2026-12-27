@@ -47,19 +47,19 @@ teacher_moves:
   - title: "The string length experiment is the anchor"
     description: "Using rulers, rubber bands, or online string simulators, students measure how string length relates to pitch. The relationship (frequency ∝ 1/length) is inversely proportional, a key mathematical concept."
   - title: "Connect to cultural music systems"
-    description: "Western music uses 12 semitones. Indian classical music uses 22 shruti. Chinese traditional music uses 5 pentatonic notes. All are built on the same mathematical ratios, expressed differently. This is a genuine Global Context connection."
+    description: "Western music uses 12 semitones. Indian classical music uses 22 shruti. Chinese traditional music uses 5 pentatonic notes. Comparing which ratios each system uses, and which it does not, makes a real Global Context question."
 btc_practices:
   - "Hands-on sound experiments"
   - "Vertical whiteboards for ratio tables"
   - "Collaborative listening activities"
 timeline: '0-5 min: Present the hook. | 5-10 min: Warmup in pairs. | 10-30 min: Main investigation in groups. | 30-40 min: Gallery walk or class discussion. | 40-48 min: Exit ticket.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "There is only one correct method"
-  why: "Textbooks typically show one approach"
-  truth: "Multiple methods can reach the same answer. Comparing methods deepens understanding."
+- myth: "A louder note is a higher note"
+  why: "In everyday English, \"high\" can mean loud"
+  truth: "Loudness depends on amplitude. Pitch depends on frequency. You can play the same note quietly or loudly."
+- myth: "Half the string gives half the frequency"
+  why: "Students expect both numbers to shrink together"
+  truth: "Half the length gives double the frequency, when the tension stays the same. The note is one octave higher."
 self_check:
 - level: Getting started
   items:
@@ -166,7 +166,7 @@ Students investigate how the Western 12-note chromatic scale is constructed:
 **MYP Criterion D (both subjects):** Students investigate music systems from different cultures:
 - Why does the pentatonic scale (5 notes) sound "universal" across cultures?
 - How does the Indian shruti system divide the octave differently?
-- Is there a mathematical reason why all human cultures developed music based on the same fundamental ratios?
+- Do all cultures prefer the same ratios? Look for evidence on both sides. A 2016 study in *Nature* found that the Tsimane' people of Bolivia rated consonant and dissonant chords as equally pleasant.
 
 ---
 

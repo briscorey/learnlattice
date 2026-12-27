@@ -12,9 +12,9 @@
     <div class="mh-symbols" aria-hidden="true"><i>𝑥</i><i>( )</i><i>×</i><i>−</i><i>²</i><i>=</i></div>
     <p class="mh-kicker">Ready-made unit packs · {{ if $live }}now available{{ else }}coming soon{{ end }}</p>
     <h1>Unit packs for MYP maths</h1>
-    <p class="ws-promise">Everything for a whole unit in one download: worksheets with answer keys, lesson slides and an MYP-style assessment, written by a working MYP maths teacher, each one tried in a real classroom before it goes on sale.</p>
+    <p class="ws-promise">Everything for a whole unit in one download: worksheets with answer keys, lesson slides and an MYP-style assessment, written by a working MYP maths teacher.</p>
     {{- if not $live }}
-    <p class="wso-honest"><span aria-hidden="true">{{ partial "icon.html" "seedling" }}</span><span><b>Nothing is on sale yet.</b> The first pack is being written now. Join the waitlist and you will get one email when it is ready. The worksheet generators and the starter pack stay free, with no login.</span></p>
+    <p class="wso-honest"><span aria-hidden="true">{{ partial "icon.html" "seedling" }}</span><span><b>Nothing is on sale yet.</b> The first pack is being written now. Join the waitlist and you will get an email when it is ready. The worksheet generators and the starter pack stay free, with no login.</span></p>
     {{- end }}
   </header>
 
@@ -40,7 +40,7 @@
       {{- else }}
       <div class="wso-when"><b>{{ .available | humanize }}</b><small>planned release.<br>Price not set yet.</small></div>
       <h3>Join the waitlist</h3>
-      <p>One email when the pack is ready, and nothing else unless you ask for it.</p>
+      <p>You will get an email when the pack is ready. You also join the free teacher newsletter, and can leave at any time.</p>
       {{ partial "worksheets/signup-form.html" (dict "id" .id "tag" .tag "button" "Join the waitlist") }}
       {{- end }}
     </div>

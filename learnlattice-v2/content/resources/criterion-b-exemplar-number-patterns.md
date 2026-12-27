@@ -1,7 +1,7 @@
 ---
 title: "Number Patterns Exemplar: MYP Criterion B (Grades 7–8)"
 date: 2025-10-23
-description: Three real student responses to the same Criterion B investigation, annotated at levels 3-4, 5-6, and 7-8. See exactly what separates a surface-level answer from genuine mathematical justification.
+description: Three sample student responses to the same Criterion B investigation, annotated at levels 3-4, 5-6, and 7-8. See exactly what separates a surface-level answer from genuine mathematical justification.
 subjects:
 - Mathematics
 math_topic: Algebra
@@ -72,7 +72,7 @@ misconceptions:
   truth: Mathematics values different approaches. The reasoning matters more than the method.
 listen_for:
 - level: 3-4
-  phrase: 'Says the rule works because it was checked on the given terms'
+  phrase: 'Says the rule is right but never tests it on a term'
 - level: 5-6
   phrase: Explains patterns using evidence from the investigation
 - level: 7-8
@@ -101,7 +101,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Number Patterns Exemplar: MYP Criterion B (Grades 7–8) | LearnLattice"
-seo_description: "Three real student responses to the same Criterion B investigation, annotated at levels 3-4, 5-6, and 7-8."
+seo_description: "Three sample student responses to the same Criterion B investigation, annotated at levels 3-4, 5-6, and 7-8."
 ---
 
 
@@ -138,26 +138,26 @@ This task assesses **Criterion B: Investigating Patterns**. The strands below us
 
 > **(i)** The pattern goes up by 3 each time. 4, 7, 10, 13, 16.
 >
-> **(ii)** The rule is times 3 plus 1. So the 5th number is 3 × 5 + 1 = 16. That works.
+> **(ii)** The rule is times 3 plus 1.
 >
 > **(iii)** The 100th term is 3 × 100 + 1 = 301.
 >
-> **(iv)** I checked it and it works so the rule is right.
+> **(iv)** The rule is right because the numbers always go up by 3.
 
 ### Annotation: Why This Is Level 3-4
 
 **What this student does well:**
 - Correctly identifies the common difference (+3): this is accurate observation
-- Finds the correct formula (\\(3n + 1\\)): this shows some problem-solving
+- Suggests a correct rule in words (\\(3n + 1\\)): this shows some problem-solving
 - Correctly calculates the 100th term: applies the rule
 
 **What's missing for higher levels:**
 
 The description in (i) is correct but minimal. "Goes up by 3" describes one feature of the pattern. A stronger response would connect the +3 to the structure of the formula.
 
-The justification in (iv) is the critical weakness: "I checked it and it works" is **verification, not justification**. The student tested the rule against known values (which is good) but does not explain *why* the rule works. They cannot distinguish between "it works for the cases I tested" and "it must work for all cases."
+The student never **checks** the rule. There is no line such as \\(3 \times 5 + 1 = 16\\), so we cannot see that the rule fits the terms in the question. The answer in (iv) repeats the description from (i). It does not test the rule or explain it.
 
-**Key phrase to listen for:** "I checked" tells you the student is at the verification level. They are not yet at the justification level.
+**Key phrase to listen for:** "The rule is right because it goes up by 3." The student suggests a rule but does not verify it. Checking the rule on known terms, and writing the rule with algebra, would move this response to 5-6.
 
 ---
 
@@ -235,10 +235,10 @@ The justification in (iv) is **stronger but still incomplete**. The student expl
 ## Teaching Notes: Using This Exemplar
 
 ### Before the assessment:
-Show students Response A and ask: "What would you add to make this better?" Let them critique before they see B. Then show B and ask the same question. Then show C. The progression from verification → reasoning → proof becomes visible.
+Show students Response A and ask: "What would you add to make this better?" Let them critique before they see B. Then show B and ask the same question. Then show C. The progression from suggesting a rule → checking it and giving a reason → proving it becomes visible.
 
 ### After the assessment:
-Use the annotations to explain achievement levels. Students who received 3-4 can see exactly what "justification" looks like at 5-6 and 7-8. The path forward is concrete, not abstract.
+Use the annotations to explain achievement levels. Students who received 3-4 can see exactly what checking looks like at 5-6 and what justification looks like at 7-8. The path forward is concrete, not abstract.
 
 ### For moderation:
 These exemplars provide a shared reference point for teachers marking the same task. "Is this student's justification closer to Response B or Response C?" is a clearer question than "What level is this?"
