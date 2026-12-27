@@ -1,0 +1,31 @@
+# The two chemistry Criterion A tests (/assessment/chemistry/).
+- page: resources/particles-and-mixtures-test-criterion-a
+  what: "Q5 105 g; Q11 12 + 20 + 15 = 47, so 3 g is missing; Q13 900 to 870 bacteria"
+  compute: "'%d g is missing' % (50 - (12 + 20 + 15)) if 100 + 5 == 105 and 12 + 20 + 15 == 47 else 'x'"
+  expect: "3 g is missing"
+  contains: ["100 + 5 = 105 g", "12 + 20 + 15 = 47 g", "870 out of 900"]
+- page: resources/particles-and-mixtures-test-criterion-a
+  what: "Q12 states at 20 °C from the melting and boiling points in the table"
+  compute: "'L %s, M %s, N %s' % tuple('solid' if 20 < m else 'liquid' if 20 < b else 'gas' for m, b in ((-39, 357), (-219, -183), (801, 1465)))"
+  expect: "L liquid, M gas, N solid"
+  contains: ["| L | −39 | 357 |", "| M | −219 | −183 |", "| N | 801 | 1465 |"]
+- page: resources/chemical-reactions-test-criterion-a
+  what: "Q7 10 g of CaCO3 gives 5.6 g of CaO and 4.4 g of CO2 (relative masses 100.09, 56.08, 44.01)"
+  compute: "'%.1f g' % (10 * 44.01 / 100.09) if round(10 * 56.08 / 100.09, 1) == 5.6 and round(10 - 5.6, 1) == 4.4 else 'x'"
+  expect: "4.4 g"
+  contains: ["10.0 − 5.6 (1 mark) = 4.4 g"]
+- page: resources/chemical-reactions-test-criterion-a
+  what: "Q10 0.4 g; Q14 4.0 g and 2.0 g, twice as much"
+  compute: "'%.1f g' % (152.0 - 151.6) if (5 - 1) == 2 * (5 - 3) else 'x'"
+  expect: "0.4 g"
+  contains: ["5.0 − 1.0 = 4.0 g", "5.0 − 3.0 = 2.0 g"]
+- page: resources/chemical-reactions-test-criterion-a
+  what: "Q11 the pH values fit 25 cm³ of 0.1 mol/dm³ strong acid with 0.1 mol/dm³ strong alkali"
+  compute: "' | '.join(str(round(-math.log10((25 - v) * .1 / (25 + v)) if v < 25 else 7 if v == 25 else 14 + math.log10((v - 25) * .1 / (25 + v)))) for v in (0, 10, 20, 25, 30))"
+  expect: "1 | 1 | 2 | 7 | 12"
+  contains: ["| pH | 1 | 1 | 2 | 7 | 12 |"]
+- page: resources/chemical-reactions-test-criterion-a
+  what: "Q15 wax as C25H52: 3.0 g makes 13.3 g of CO2 and H2O with 10.3 g of oxygen"
+  compute: "'%.1f g' % (3 * (25 * 44.01 + 26 * 18.015) / (25 * 12.011 + 52 * 1.008)) if round(3 * 38 * 31.998 / (25 * 12.011 + 52 * 1.008), 1) == round(13.3 - 3, 1) else 'x'"
+  expect: "13.3 g"
+  contains: ["13.3 − 3.0 = 10.3 g"]

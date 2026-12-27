@@ -357,7 +357,57 @@ def circuit():
     return svg(500, 234, b)
 
 
+def filter_set():
+    """Sand and water through filter paper: P paper, Q funnel, R residue, S filtrate."""
+    cx, top, tip = 230, 40, 150
+    b = '<path d="M%d %dL%d %dV206h14V%dL%d %d" fill="#EAF3FB"/>' % (cx - 78, top, cx - 7, tip, tip, cx + 78, top)
+    b += '<path d="M%d %dL%d %dL%d %d" fill="#fff" stroke-dasharray="7 5"/>' % (cx - 66, top - 6, cx, tip - 12, cx + 66, top - 6)
+    b += '<path d="M%d %dL%d %dL%d %dZ" fill="#CFE4F6" stroke-width="1.6"/>' % (cx - 48, top + 18, cx, tip - 18, cx + 48, top + 18)
+    b += '<path d="M%d %dQ%d %d %d %dL%d %dZ" fill="#F1D9A8" stroke-width="1.6"/>' % (cx - 22, tip - 52, cx, tip - 64, cx + 22, tip - 52, cx, tip - 18)
+    for x, y in ((-10, -48), (0, -54), (9, -47), (-3, -40), (5, -36), (0, -29)):
+        b += '<circle cx="%d" cy="%d" r="1.8" fill="%s" stroke="none"/>' % (cx + x, tip + y, INK)
+    b += '<path d="M%d 178V214L%d 290Q%d 302 %d 302H%dQ%d 302 %d 290L%d 214V178" />' % (cx - 20, cx - 70, cx - 76, cx - 60, cx + 60, cx + 76, cx + 70, cx + 20)
+    b += '<path d="M%d 262L%d 290Q%d 302 %d 302H%dQ%d 302 %d 290L%d 262Z" fill="#CFE4F6" stroke-width="1.6"/>' % (cx - 51, cx - 70, cx - 76, cx - 60, cx + 60, cx + 76, cx + 70, cx + 51)
+    b += '<path d="M%d 222v8M%d 240v8" stroke-width="3"/>' % (cx, cx)
+    b += label(cx - 58, top + 9, 70, 40, "P") + label(cx + 45, top + 52, 390, 60, "Q") + label(cx - 8, tip - 44, 70, 118, "R") + label(cx + 40, 282, 390, 262, "S")
+    return svg(460, 316, b)
+
+
+def particle_boxes():
+    """The same substance as a liquid (X), a gas (Y) and a solid (Z)."""
+    r, w, h, b = 10, 150, 130, ""
+    liquid = [(11 + i * 21.2 + (0, 7, 2, 9, 4)[j], 119 - j * 19.4 - (0, 3, 1, 4, 2, 0, 3)[(i + 2 * j) % 7]) for j in range(4) for i in range((7, 6, 7, 6)[j])]
+    for _ in range(400):          # push overlapping circles apart, inside the box
+        for a in range(len(liquid)):
+            for c in range(a):
+                (x1, y1), (x2, y2) = liquid[a], liquid[c]
+                d = math.hypot(x1 - x2, y1 - y2) or 1
+                if d < 2 * r + 0.8:
+                    k = (2 * r + 0.8 - d) / 2 / d
+                    liquid[a], liquid[c] = (x1 + (x1 - x2) * k, y1 + (y1 - y2) * k), (x2 - (x1 - x2) * k, y2 - (y1 - y2) * k)
+        liquid = [(min(max(x, r + 1.5), w - r - 1.5), min(y, h - r - 1.5)) for x, y in liquid]
+    gas = [(24, 28), (112, 20), (68, 62), (132, 84), (22, 104), (92, 112)]
+    solid = [(15 + i * 20, 119 - j * 20) for j in range(4) for i in range(7)]
+    for k, (name, pts) in enumerate((("X", liquid), ("Y", gas), ("Z", solid))):
+        x0 = 20 + k * 178
+        b += rect(x0, 14, w, h) + "".join('<circle cx="%.1f" cy="%.1f" r="%d" fill="#CFE4F6" stroke-width="1.8"/>' % (x0 + x, 14 + y, r) for x, y in pts)
+        b += text(x0 + w / 2, 172, "Box " + name, 20, weight=700)
+    return svg(546, 184, b)
+
+
+def ph_scale():
+    tint = ["#F4B6B0", "#F6BFAE", "#F8CBAE", "#FAD8AE", "#FBE3AE", "#FBECB4", "#F3F0B8", "#CFE8BF", "#C4E4CC", "#BFE0DA", "#BCD9E6", "#BCCFEA", "#C2C6EA", "#CBC0E8", "#D3BAE4"]
+    b, s = "", 32
+    for n in range(15):
+        b += rect(14 + n * s, 74, s, 40, tint[n], 0, 'stroke-width="1.8"') + text(14 + n * s + s / 2, 101, str(n), 18, weight=700)
+    for n, c in ((1, "P"), (5, "Q"), (7, "R"), (13, "S")):
+        x = 14 + n * s + s / 2
+        b += label(x, 80, x, 26, c)
+    return svg(508, 128, b)
+
+
 FIGS = {
+    "chem-filter": filter_set, "chem-particles": particle_boxes, "chem-ph": ph_scale,
     "quadratics-graph": parabola, "quadratics-garden": lambda: garden_bed(4),
     "trig-sides": lambda: right_triangle(34, "p", "q", "r"), "trig-find-side": lambda: right_triangle(35, "12 cm", "x", None, "35°"),
     "trig-find-tan": lambda: right_triangle(52, None, "y", "9 cm", "52°", 210), "trig-find-angle": lambda: right_triangle(math.degrees(math.asin(5 / 13)), "13 cm", "5 cm"),

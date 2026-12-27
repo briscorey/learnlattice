@@ -26,6 +26,7 @@ pages:
   cell-systems-and-microscopy-inquiry: biology--plant-cell-microscope-cell
   cells-test-criterion-a: biology--plant-cell-microscope-checklist
   change-classifier-game: science--testtube-pipette-flame
+  chemical-reactions-test-criterion-a: chemistry--flask-balance-checklist
   circuit-challenge-game: physics--circuit-battery-bulb
   clean-water-for-riverside-criterion-d: chemistry--funnel-filter-drop
   copper-plating-electrolysis-criterion-c: chemistry--flame-flask-circuit
@@ -150,6 +151,7 @@ pages:
   pandemic-math-modeling-disease-transmission: statistics--histogram-sigma-chart
   parallax-in-the-playground: space--telescope-star-protractor
   particle-party-game: science--particles-molecule-beaker
+  particles-and-mixtures-test-criterion-a: chemistry--filter-particles-checklist
   pattern-lab-game: algebra--sequence-dots-brackets
   pea-plant-ratios-criterion-c: biology--dna-footprint-seedling
   photosynthesis-and-cellular-respiration-comparison: biology--thermometer-flame-plant-cell
