@@ -1,0 +1,14 @@
+/* Comics (layouts/comics/single.html): two panels a row, one on a phone, all eight on one A4 page in print */
+.cm-strip{list-style:none;max-width:1160px;margin:18px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;box-sizing:border-box}
+.cm-p{margin:0}.cm-p svg{display:block;width:100%;height:auto;box-sizing:border-box;border:4px solid #1F2A2E;border-radius:8px;background:#fff}
+html.dark .cm-p svg{border-color:#EEF2EC}
+.cm-p:nth-child(4n+1) svg{box-shadow:7px 7px 0 #FFC93C}.cm-p:nth-child(4n+2) svg{box-shadow:7px 7px 0 #FF8FB4}.cm-p:nth-child(4n+3) svg{box-shadow:7px 7px 0 #7CC98F}.cm-p:nth-child(4n) svg{box-shadow:7px 7px 0 #7CC8F5}
+.cm-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.is-empty .cm-w{visibility:hidden}
+.cm-note{max-width:1120px;margin:16px auto 0;padding:0 20px;font-size:15px;color:var(--ink-light)}
+.cm-after{max-width:1120px;margin:22px auto 0;padding:0 20px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.cm-after section{padding:18px 22px;border:1.5px solid var(--ink-pen);border-radius:8px;background:var(--surface-card);color:var(--ink);font-size:17px;line-height:1.5}
+.cm-after h2{margin:0 0 8px;font:700 1.45rem/1.2 'Fraunces','Fraunces Fallback',serif}.cm-after dl+h2{margin-top:18px}
+.cm-after ol{margin:0;padding-left:22px}.cm-after li{margin:0 0 12px}.cm-after dt{font-weight:700}.cm-after dd{margin:0 0 8px}.cm-after summary{cursor:pointer;font-weight:700;padding:6px 0;color:#17588F}html.dark .cm-after summary{color:#A9CFF2}.cm-after p{margin:0 0 8px}
+@media (max-width:760px){.cm-strip,.cm-after{grid-template-columns:minmax(0,1fr)}.cm-strip{padding:0 14px 0 12px}}
+@media print{@page{size:A4 portrait;margin:9mm}html,body{background:#fff!important}body::before,body::after{display:none!important}body *{box-shadow:none!important}nav,footer,.cm-note,.cm-after,.tr,.breadcrumbs,.ph-lead{display:none!important}.ph-wrap{padding:0!important}.ph h1{font-size:20pt;margin:0 0 3mm}.cm-strip{grid-template-columns:repeat(2,78mm);justify-content:center;gap:3mm;padding:0;margin:0}.cm-p{break-inside:avoid}.cm-p svg{border-width:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
