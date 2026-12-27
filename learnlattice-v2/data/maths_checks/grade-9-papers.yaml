@@ -1,0 +1,36 @@
+# The Grade 9 maths Criterion A test (/assessment/grade-9-maths/).
+- page: resources/lines-and-triangles-test-criterion-a
+  what: "Q3 the table for y = 2x − 1; Q4 (2, 5) is on y = 2x + 1; Q5 25"
+  compute: "', '.join(str(2 * x - 1).replace('-', '−') for x in (-1, 0, 2, 4)) if 2 * 2 + 1 == 5 and 9 + 16 == 25 else 'x'"
+  expect: "−3, −1, 3, 7"
+  contains: ["| x | −1 | 0 | 2 | 4 |", "9 + 16 = 25"]
+- page: resources/lines-and-triangles-test-criterion-a
+  what: "Q8 and Q9 the drawn line goes through (0, −3), (2, 1) and (4, 5); Q12; Q13"
+  compute: "'y = 2x − 3' if all(2 * x - 3 == y for x, y in ((0, -3), (2, 1), (4, 5))) and (11 - 2) / (4 - 1) == 3 else 'x'"
+  expect: "y = 2x − 3"
+  contains: ["y = 4x + 5", "(11 − 2) ÷ (4 − 1) = 3"]
+- page: resources/lines-and-triangles-test-criterion-a
+  what: "Q10 6, 8, 10; Q16 13, 12, 5"
+  compute: "'d = %d m' % math.sqrt(13 ** 2 - 12 ** 2) if math.hypot(6, 8) == 10 else 'x'"
+  expect: "d = 5 m"
+  contains: ["the hypotenuse is 10 cm", "169 − 144 = 25"]
+- page: resources/lines-and-triangles-test-criterion-a
+  what: "Q11 (7, 3); Q14 (2, 4), also with the easier second equation 5x − 3y = −2"
+  compute: "'17x = 34, so x = %d' % (34 / 17) if 7 + 3 == 10 and 7 - 3 == 4 and 2 * 2 + 3 * 4 == 16 and 5 * 2 - 4 == 6 and 5 * 2 - 3 * 4 == -2 else 'x'"
+  expect: "17x = 34, so x = 2"
+  contains: ["x = 7 (1 mark) and y = 3 (1 mark)", "Then y = 4", "5x − 3y = −2"]
+- page: resources/lines-and-triangles-test-criterion-a
+  what: "Q15 y = 2x − 1 goes through both points; Q17 (4, 0)"
+  compute: "'(%d, 0)' % (12 / 3) if 2 * 2 - 1 == 3 and 2 * 6 - 1 == 11 else 'x'"
+  expect: "(4, 0)"
+  contains: ["c = −1 and y = 2x − 1"]
+- page: resources/lines-and-triangles-test-criterion-a
+  what: "Q18 squares of the sides 25, 25, 50, and gradients that multiply to −1"
+  compute: "'%d + %d = %d' % (4 ** 2 + 3 ** 2, 3 ** 2 + 4 ** 2, 1 + 7 ** 2) if abs(3 / 4 * (7 - 3) / (1 - 4) + 1) < 1e-9 else 'x'"
+  expect: "25 + 25 = 50"
+  contains: ["AC² = 1 + 49 = 50", "3/4 and −4/3"]
+- page: resources/lines-and-triangles-test-criterion-a
+  what: "Q19 t = 10 and 120 litres; Q20 4x − 2(2x + 3) = −6, never 10"
+  compute: "'t = %d minutes' % (180 / 18) if 200 - 80 == 20 + 100 == 120 and all(4 * x - 2 * (2 * x + 3) == -6 for x in range(5)) else 'x'"
+  expect: "t = 10 minutes"
+  contains: ["each tank holds 120 litres", "−6 = 10", "y = 2x − 5"]

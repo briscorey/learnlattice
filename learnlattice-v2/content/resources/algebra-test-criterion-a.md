@@ -30,7 +30,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Letters and equations let us describe a relationship once and use it to solve many different problems."
 difficulty: "meeting"
-duration: "55 minutes"
+duration: "50 minutes"
 seo_title: "The Algebra Test: MYP Criterion A PDF, Grades 7–8 (Free)"
 seo_description: "Free printable MYP Criterion A algebra test for Grades 7–8. Student paper and teacher copy as PDFs, answers, mark scheme, level guide and editable Word file."
 owner_review: true

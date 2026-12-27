@@ -29,7 +29,7 @@ global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Knowing what a mixture is made of helps us separate it and decide if it is safe to use."
 difficulty: "meeting"
-duration: "55 minutes"
+duration: "50 minutes"
 seo_title: "MYP Mixtures Test PDF: Science Criterion A, Grades 6–7"
 seo_description: "Free printable MYP Science Criterion A test on particles, states of matter and separating mixtures, Grades 6–7. PDFs, answers, level guide and Word file."
 owner_review: true

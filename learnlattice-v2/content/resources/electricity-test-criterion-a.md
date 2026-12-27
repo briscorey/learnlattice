@@ -28,7 +28,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Understanding how a circuit works as a system helps us use electricity safely and judge claims about it."
 difficulty: "meeting"
-duration: "55 minutes"
+duration: "50 minutes"
 seo_title: "MYP Electricity Test PDF: Science Criterion A, Grades 7–8"
 seo_description: "Free printable MYP Science Criterion A test on circuits and magnets for Grades 7–8. Student paper and teacher copy as PDFs, answers, level guide and Word file."
 owner_review: true
