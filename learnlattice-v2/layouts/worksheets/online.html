@@ -32,6 +32,7 @@
   <p class="ws-on-foot">Teacher? <a href="{{ .Params.teacher_url }}">Make a printable worksheet with an answer key</a>.</p>
 </section>
 </div>
+<script src="{{ partialCached "asset.html" "/js/ws-keep.js" "/js/ws-keep.js" }}" defer></script>
 <script src="{{ partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js" }}" defer></script>
 <script src="{{ partialCached "asset.html" "/js/worksheets/units.js" "/js/worksheets/units.js" }}" defer></script>
 {{ $js := printf "/js/worksheets/%s.js" .Params.skill }}<script src="{{ partialCached "asset.html" $js $js }}" defer{{ with .Params.mix }} data-mix-files="{{ partial "worksheets/mix-files.html" $ }}"{{ end }}></script>

@@ -459,12 +459,11 @@ function mount(el) {
     preview.innerHTML = online ? onlineHtml(s) : st.view === 'key' ? keyHtml([s]) : st.view === 'solutions' ? solHtml(s) : sheetHtml(s);
     if (online) bringBack();
   }
-  /* Online answers stay with this browser tab, one set for each sheet code: a refresh or another level loses nothing,
-     and the next student on the same computer starts with an empty sheet. */
-  const keepKey = () => 'll-ws-' + skill.id + '-' + cur().code;
-  function keepAnswers() { try { root.sessionStorage.setItem(keepKey(), JSON.stringify(marks)); } catch (e) { /* storage full or blocked */ } }
+  // the online page keeps typed answers for a refresh: js/ws-keep.js
+  const keeper = root.LLWSkeep, keepKey = () => skill.id + '-' + cur().code;
+  function keepAnswers() { if (keeper) keeper.write(keepKey(), marks); }
   function bringBack() {
-    let old; try { old = JSON.parse(root.sessionStorage.getItem(keepKey())); } catch (e) { /* storage blocked */ }
+    const old = keeper && keeper.read(keepKey());
     if (!Array.isArray(old) || old.length !== marks.length || !old.some(m => m && (m.v || m.tries))) return;
     old.forEach((m, i) => {
       if (!m) return;

@@ -319,6 +319,12 @@ for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.j
 }
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.some(s => s.includes(bad)), `privacy: the generator code uses ${bad}`);
+// the online page may keep typed answers in this tab (sessionStorage, gone when the tab closes), in its own file, and the maker never loads it
+const keepSrc = fs.readFileSync(path.join(DIR, '..', 'ws-keep.js'), 'utf8'), LAY = path.join(DIR, '..', '..', '..', 'layouts');
+for (const bad of ['localStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
+  ok(!keepSrc.includes(bad), `privacy: ws-keep.js uses ${bad}`);
+ok(!fs.readFileSync(path.join(LAY, 'worksheets', 'single.html'), 'utf8').includes('ws-keep'), 'privacy: the worksheet maker loads ws-keep.js');
+ok(!fs.readFileSync(path.join(LAY, 'partials', 'worksheets', 'generator.html'), 'utf8').includes('ws-keep'), 'privacy: the shared generator partial loads ws-keep.js');
 
 // Online marking and units (FUN-07): a bare number is accepted, a matching unit is accepted, a wrong or extra unit is not.
 {
