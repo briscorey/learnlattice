@@ -32,7 +32,7 @@ download_url: ''
 download_label: Investigation Pack PDF
 teacher_moves:
 - title: Prepare the bottle before class
-  description: Use a nail to make clean holes at different heights. Have a tray underneath. Test the flow. The bottom hole should shoot water noticeably further.
+  description: Use a nail to make clean holes at different heights. Stand the bottle on a stool or box at least as tall as the bottle, with a wide tray on the floor. Test the flow. The bottom hole should shoot water noticeably further.
 - title: Three images, one word
   description: Show the swimmer, the chip bag, and the submersible. What do these have in common? Do not accept pressure immediately. Make them explain the connection.
 - title: The Mariana Trench calculation
@@ -81,7 +81,7 @@ misconceptions:
   truth: Air pressure at sea level is about 101 kPa. We do not feel it because the fluids in our bodies push back equally; we notice it only when it changes, as when our ears pop.
 listen_for:
 - level: 3-4
-  phrase: The water from the bottom hole goes furthest
+  phrase: The water comes out of the bottom hole fastest
 - level: 5-6
   phrase: There is more water above the bottom hole, so the pressure there is greater and it pushes the water out faster
 - level: 7-8
@@ -97,7 +97,7 @@ quick_check:
   a: A plane climbs thousands of metres, so the air pressure outside the eardrum falls noticeably; a few storeys make only a tiny pressure change.
   type: extend
 exit_ticket:
-- Explain, using the word pressure, why the bottom hole squirts water furthest.
+- Explain, using the word pressure, why the bottom hole squirts water fastest.
 - Calculate the pressure from the water at 5 m depth in fresh water (density 1000 kg/m³, g = 9.8 N/kg).
 - Rate your confidence from 1-5 on the key concept.
 journal_prompts:
@@ -136,7 +136,9 @@ The relationship is linear: \\(P = \rho g h\\), where \\(\rho\\) is the density 
 
 ### Building the Concept
 
-**Demonstration:** Take a plastic bottle with three holes at different heights. Fill with water. The bottom hole shoots water furthest. **"Why?"** More water above = more pressure = more force pushing the water out.
+**Demonstration:** Take a plastic bottle with three holes at different heights. Stand it on a stool or box that is at least as tall as the bottle, with a wide tray on the floor to catch the water. Fill the bottle. The bottom hole shoots water fastest, and here it also goes furthest. **"Why?"** More water above = more pressure = more force pushing the water out.
+
+**Why the stool matters:** if the bottle stands on the table, water from the bottom hole hits the table almost at once. The hole halfway down the water then sends its stream furthest, even though the bottom stream is still the fastest.
 
 **Key insight:** Pressure acts in ALL directions at any given depth, not just downward. This is why your ears hurt equally whether you tilt your head sideways or stay upright underwater.
 
@@ -153,18 +155,18 @@ The relationship is linear: \\(P = \rho g h\\), where \\(\rho\\) is the density 
 
 ### Part A: Getting started
 
-1. Explain why the bottom hole in the bottle demonstration shoots water the furthest.
+1. Explain why water leaves the bottom hole in the bottle demonstration the fastest.
 2. A diver is at 10 metres depth in seawater (density = 1025 kg/m³). Calculate the water pressure using \\(P = \rho g h\\). *(Answer: 1025 × 9.8 × 10 = 100,450 Pa, about 100 kPa.)*
 3. Why do deep-sea submarines need thicker walls than submarines designed for shallow water?
 
 ### Part B: Building up
 
-Using the bottle with holes at 5 different heights:
+Using the bottle with holes at 5 different heights, standing on a stool or box at least as tall as the bottle:
 1. Write a prediction, with a reason, for which hole will squirt furthest
 2. Keep the bottle topped up so the water level stays the same, and measure how far the water stream travels horizontally from each hole
 3. Record the depth of water above each hole
 4. Describe and explain the pattern between depth and stream distance
-5. Evaluate: the holes are at different heights above the table. How does this affect whether stream distance is a fair measure of pressure?
+5. Evaluate: the holes are at different heights above the floor, so some streams fall for longer. How does this affect whether stream distance is a fair measure of pressure?
 
 Work on a tray or outside, and mop up spills straight away: wet floors are slippery.
 
@@ -189,4 +191,4 @@ The Mariana Trench is approximately 11,000 metres deep. Seawater density is 1025
 
 ## Teaching Notes
 
-The three-hole bottle is the essential demonstration. Prepare it before class: use a nail to make clean holes. Have a tray underneath. The visual is immediate and requires no English to interpret. For EAL students, draw the bottle on the board and label the heights. The pattern is visible before any calculation.
+The three-hole bottle is the essential demonstration. Prepare it before class: use a nail to make clean holes, and stand the bottle on a tall stool with a tray on the floor. The visual is immediate and requires no English to interpret. For EAL students, draw the bottle on the board and label the heights. The pattern is visible before any calculation.

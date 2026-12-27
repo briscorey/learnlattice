@@ -1,7 +1,7 @@
 ---
 title: "What Level 7 Actually Looks Like in Criterion B"
 date: 2025-12-01
-description: "Every MYP teacher knows the difference between a level 3 and a level 7 in theory. But can you see it in student work? This post walks through real annotated responses showing exactly what separates describing from generalising from justifying."
+description: "Every MYP teacher knows the difference between a level 3 and a level 7 in theory. But can you see it in student work? This post walks through annotated sample responses showing exactly what separates describing from generalising from justifying."
 author: "Corey Zocchi"
 pillar: "MYP Assessment"
 tags:
@@ -61,7 +61,7 @@ I don't just give these to students. I use them as a calibration activity:
 3. We discuss: what makes one response stronger than another?
 4. I reveal the levels and map the discussion to the Criterion B strands
 
-The conversation that follows is more valuable than any rubric explanation. Students see (concretely, in real writing) what separates a level 4 from a level 7. And they start to understand that the gap isn't about being smarter. It's about doing one more thing: explaining why.
+The conversation that follows is more valuable than any rubric explanation. Students see (concretely, in full answers) what separates a level 4 from a level 7. And they start to understand that the gap isn't about being smarter. It's about doing one more thing: explaining why.
 
 ---
 

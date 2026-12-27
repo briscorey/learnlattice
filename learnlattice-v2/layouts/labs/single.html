@@ -80,8 +80,8 @@
   {{ end }}{{ end }}{{ end }}
   {{ .Content }}
   <aside class="lab-support" aria-label="Support the labs">
-    <p><b>For teachers:</b> these labs are free, ad-free and built by one classroom teacher. If they helped your lesson, you can help keep them going.</p>
-    <a class="sup-btn sup-btn-small" href="/support/">{{ partial "icon.html" "heart" }} Support the labs</a>
+    <p><b>For teachers:</b> these labs are free, ad-free and built by one classroom teacher. {{ if site.Params.support_url }}If they helped your lesson, you can help keep them going.{{ else }}If they helped your lesson, please tell another teacher.{{ end }}</p>
+    <a class="sup-btn sup-btn-small" href="/support/">{{ partial "icon.html" "heart" }} {{ if site.Params.support_url }}Support the labs{{ else }}Ways to help{{ end }}</a>
   </aside>
 </div>
 {{ partial "eal/glossary.html" (dict "page" . "scope" ".labs-hero > p,.labs-main") }}

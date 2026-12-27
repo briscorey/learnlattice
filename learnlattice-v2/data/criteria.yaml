@@ -89,7 +89,7 @@ math:
           - "Applies a problem-solving approach to find patterns"
           - "Describes the pattern correctly in words or partially in algebra"
           - "Suggests a relationship or general rule that fits the cases found"
-        example: "A student notices the pattern increases by 3 each time, writes 'the rule is 3n + 1', and checks it works for n=5."
+        example: "A student notices the pattern increases by 3 each time, writes 'the rule is 3n + 1', but does not test it on a new case."
       - level: "5–6"
         label: "Complex, verified"
         student_friendly: "I can choose my own method to find more complex patterns, write the rule algebraically, and verify it works for cases I haven't tested. I start to explain why it works."
@@ -105,9 +105,8 @@ math:
         look_fors:
           - "Uses sophisticated techniques (e.g., algebraic proof, geometric reasoning)"
           - "Provides a complete justification, not just verification"
-          - "Explores extensions or generalisations beyond the original problem"
           - "The rule is consistent with correct findings for every case tested"
-        example: "A student proves the rule algebraically by showing that the difference between consecutive terms is always 3, connects this to the geometric structure, and extends the investigation to 3D."
+        example: "A student proves the rule algebraically by showing that the difference between consecutive terms is always 3 and connects this to the shape of the pattern."
   
   - criterion: "C"
     name: "Communicating"

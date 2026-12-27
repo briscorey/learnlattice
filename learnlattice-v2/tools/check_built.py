@@ -288,6 +288,7 @@ def main(argv):
     # 23. SEO head: no date in the future (a scheduled post must not leak its date into a list page's head),
     # canonicals never name a .html address (Cloudflare Pages redirects /x.html to /x), one robots tag per page
     fails.extend(check_seo_head(pub))
+    fails.extend(check_broken_text(pub))
     # 24. no /year-levels/myp-year-N/ pages, sitemap entries or links
     fails.extend(check_myp_year_terms(pub, locs))
     # 24b. grade hubs follow data/grades.yaml: live grades built, not-yet-live grades held back
@@ -315,6 +316,31 @@ def main(argv):
     print("check_built: %d HTML pages, %d hidden shells, %d widget-off pages, %d failure(s), %d warning(s)" % (
         n_html, len(hidden), len(auto_off), len(fails), len(warns)))
     return 1 if fails else 0
+
+
+# ── Broken text and broken structured data ───────────────────────────────────
+def check_broken_text(pub):
+    """No "map[...]" in the visible text (an unquoted colon in a front matter list), and no JSON-LD value wrapped in a
+    second pair of quotes (jsonify without safeJS inside a script)."""
+    import json
+    out = []
+    for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True):
+        rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
+        with open(f, encoding="utf-8", errors="replace") as fh:
+            html = fh.read()
+        if "map[" in html and re.search(r">[^<]*\bmap\[", re.sub(r"(?s)<(script|style)\b.*?</\1>", "", html)):
+            out.append("TEXT: %s shows map[...]: quote the front matter line that holds a colon" % rel)
+        for block in re.findall(r'(?s)<script type="?application/ld\+json"?>(.*?)</script>', html):
+            try:
+                data = json.dumps(json.loads(block))
+            except ValueError as e:
+                out.append("JSON-LD: %s does not parse (%s)" % (rel, e))
+                continue
+            if re.search(r'": "(\\"|\[\\")', data):
+                out.append("JSON-LD: %s has a value in double quotes: add safeJS after jsonify" % rel)
+            if "0001-01-01" in data:
+                out.append("JSON-LD: %s gives the date 0001-01-01: leave an unknown date out" % rel)
+    return out
 
 
 # ── 23. SEO head ──────────────────────────────────────────────────────────────
@@ -467,6 +493,8 @@ def check_redirects(pub, params):
         if "*" in src or ":" in src:
             continue
         if not status.startswith("30"):
+            continue
+        if src == "/review":  # the owner's working page: built for these checks, kept off the public site on purpose
             continue
         if built(pub, src) and src != "/":
             fails.append("_redirects line %d: source %s is still built (delete the page or drop the rule)" % (n, src))

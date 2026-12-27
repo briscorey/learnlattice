@@ -5,7 +5,7 @@ description: "What LearnLattice collects: cookie-free page view counts only. No 
 url: "/privacy/"
 ---
 
-*Last updated: 16 December 2026*
+*Last updated: 27 December 2026*
 
 I am a classroom teacher and I built LearnLattice for my own students and for other teachers. This page says plainly what the site collects, where it goes and how to ask me to delete it. The short version: almost nothing is collected, and nothing about students leaves their device.
 
@@ -42,6 +42,8 @@ Some tools remember your progress so you can pick up where you left off. They sa
 | Your self-assessment ratings and ATL reflections | the criterion self-assessment and ATL reflection tools (`ll_csa_…`, `ll_atl_…`) |
 | The assessments you add to your study plan | the study planner (`ll_planner_…`) |
 | Your player name, colour, stars and best scores | Factor Frenzy (`ff_…`) |
+| Your sound choice, best scores and game codes | the games (`llg-…`) |
+| Your chosen topic, and small choices on the games page | the student area and the games page (`ll-st-topic`, `ll-gh`) |
 | Where you got to in a revision game | the revision games (`es_g6_review_v3`, `fm_g7_review_v1`) |
 | Which tab you last chose, and how many days in a row you have visited | some hub pages and resource pages (`ll-path`, `ll-visit-streak`) |
 
@@ -51,7 +53,7 @@ To delete all of it, clear the site data for learnlattice.org in your browser's 
 
 - **Cloudflare** hosts the site. When your browser asks for a page, Cloudflare sees your IP address, the page you asked for, the time and your browser type, as every web host does. It uses this to deliver the pages and protect the site from attacks. I do not use these logs to identify anyone.
 - **Page view counts** come from Cloudflare Web Analytics, so I can see which pages are used. It sets no cookies, stores nothing on your device, does not fingerprint visitors and does not track individual people. I only see totals, such as the most visited pages, the sites that linked here, countries and device types.
-- **cdnjs** (also run by Cloudflare) supplies the code that draws maths notation on pages with formulas and the code behind the concept map. **jsDelivr** supplies the 3D code for the Prime Maze game. When those pages load, these services see your IP address in the same way.
+- **cdnjs** (also run by Cloudflare) supplies the code that draws maths notation on pages with formulas and the code behind the concept map. When those pages load, it sees your IP address in the same way.
 - **Fonts** are served from LearnLattice itself. No page asks Google Fonts or any other font service for anything.
 - **Links** to other websites (GeoGebra, Desmos, the IB, share buttons and so on) are plain links. Nothing is sent to those sites unless you click.
 

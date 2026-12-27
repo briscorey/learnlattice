@@ -1,0 +1,6 @@
+{{- /* true when the build has only the newest commit (Cloudflare Pages clones without history): Hugo then dates every
+       page without a front matter lastmod to that commit, which would tell Google that the whole site changed. Used by
+       partial page-date.html. Call with partialCached "git-shallow.html" site "shallow". */ -}}
+{{- $hashes := slice -}}
+{{- range site.RegularPages }}{{ with .GitInfo }}{{ $hashes = $hashes | append .AbbreviatedHash }}{{ end }}{{ end -}}
+{{- return (lt (len (uniq $hashes)) 4) -}}

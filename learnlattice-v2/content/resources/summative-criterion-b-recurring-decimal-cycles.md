@@ -38,7 +38,7 @@ seo_description: "Recurring Decimal Cycles: MYP Criterion B summative for Grade 
 owner_review: true
 review_notes:
   - "New Grade 9 Criterion B summative (33 marks, Parts A to D plus an unmarked stretch); every decimal and period checked by code and pinned in data/maths_checks."
-  - "Rubric uses the MYP Year 4 descriptors in our own words; check them against your school's copy of the guide. The marks-to-level table is a drafted guide."
+  - "Rubric uses the MYP Year 5 descriptors in our own words; check them against your school's copy of the guide. The marks-to-level table is a drafted guide."
   - "Builds on Which Fractions Terminate? (Grades 6–7). Students who have not met it need its Part B rule before this task."
 warmup: "Write 1/3 = 0.333..., 1/11 = 0.090909... and 1/7 = 0.142857142857... on the board. Ask: how many digits repeat in each? Then ask: is there a fraction with a repeating block of 3 digits? Of 5? Collect guesses but do not test them: that is the task."
 teacher_moves:
@@ -255,7 +255,7 @@ Some fractions give decimals that stop (terminating decimals). The others give d
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 4 descriptors, summarised here in our own words. Criterion B has three strands: (i) choosing and using problem-solving techniques to discover complex patterns, (ii) describing patterns as general rules that fit the findings, and (iii) proving, or verifying and justifying, those general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 5 descriptors, summarised here in our own words. Criterion B has three strands: (i) choosing and using problem-solving techniques to discover complex patterns, (ii) describing patterns as general rules that fit the findings, and (iii) proving, or verifying and justifying, those general rules. Your teacher finds the level that best fits your work as a whole.
 
 | Level | In summary, the student... | In this task, that looks like... |
 |---|---|---|

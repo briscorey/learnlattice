@@ -61,7 +61,7 @@ This matters in every classroom, but it matters especially if you teach multilin
 
 In [The Million Dollar Question](/resources/the-million-dollar-question-number-sense/), the hook is six words on the board: *\$1,000,000. One dollar per second. How long?* Every student in the room can access this, regardless of their English proficiency. The investigation begins with estimation and mental arithmetic, not reading.
 
-This is not just an EAL accommodation. It is better pedagogy for everyone. Dan Meyer calls it Act 1: *"Impose as few demands as possible — of language or of math."* The first moment of a Criterion B investigation should recruit curiosity, not test literacy.
+This is not just an EAL accommodation. It is better pedagogy for everyone. Dan Meyer calls it Act 1, and he asks for as few demands as possible at that point, in language and in maths. The first moment of a Criterion B investigation should recruit curiosity, not test literacy.
 
 ### 3. Build the investigation around a misconception worth breaking
 

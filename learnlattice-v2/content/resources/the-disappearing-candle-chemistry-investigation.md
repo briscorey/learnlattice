@@ -119,7 +119,7 @@ exit_ticket:
 journal_prompts:
 - Explain the disappearing candle to a younger student in five sentences. Where does the wax go?
 - A log fire leaves a small pile of ash. Where is the rest of the log now?
-- Which result surprised you more: the sealed jar or the rusting steel wool? Why?
+- "Which result surprised you more: the sealed jar or the rusting steel wool? Why?"
 - If every atom is conserved, what does it really mean to throw something away?
 differentiated:
   approaching: "Use the closed-jar data table and the particle diagrams. Say whether the total mass changed and finish the frame: the candle seems to disappear because its particles ___ and join with ___ from the air."
@@ -470,7 +470,7 @@ A strong plan weighs flask, water and tablet together before and after, with a b
 ## Formative Assessment Checkpoints
 
 **Checkpoint 1, after the hook:**
-"The candle lost 0.8 g in 5 minutes. What mass of gases did it give off?" Most students will say 0.8 g. The correct answer is more: about 3.6 g, because about 2.8 g of oxygen from the air joined the 0.8 g of wax. Nothing was lost from the room; it only left the balance.
+"A thick candle lost 0.8 g in 5 minutes. What mass of gases did it give off?" Most students will say 0.8 g. The correct answer is more: about 3.6 g, because about 2.8 g of oxygen from the air joined the 0.8 g of wax. Nothing was lost from the room; it only left the balance.
 
 **Checkpoint 2, during Part C:**
 "You said burning magnesium gains mass. But combustion is when something burns: doesn't burning mean losing mass?" This directly confronts the candle-vs-rusting-nail confusion. The difference is whether the products are gases (which escape) or solids (which stay).

@@ -139,7 +139,7 @@ summaryLength = 30
       icon = "answer-key"
       color = "#A16207"
       url = "/subjects/science/#exemplars"
-      description = "Marked student work and model lab reports."
+      description = "Sample answers with notes, and model lab reports."
     [[params.nav_dropdowns.items]]
       title = "Virtual labs"
       icon = "bunsen"

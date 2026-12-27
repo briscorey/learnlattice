@@ -178,6 +178,10 @@ Here are 8 locations around the school:
 
 **Rank these from hottest (1) to coolest (8).** Write your prediction and your reasoning.
 
+### Stay safe outside
+
+Stay in your group where your teacher can see you. Keep away from moving cars, and ask before you enter a car park. In hot weather, wear a hat, bring water and stand in the shade between readings.
+
 ### Design Your Method
 
 Before collecting data, your group must agree on:

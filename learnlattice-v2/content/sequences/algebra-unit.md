@@ -147,7 +147,7 @@ weeks:
           - { kind: investigation, page: "/resources/does-the-starting-number-matter/", why: "Same difference, new start: what changes in the rule, the table and the graph?" }
       - focus: "What a strong answer looks like"
         steps:
-          - { kind: exemplar, page: "/resources/criterion-b-exemplar-number-patterns/", why: "Students mark three real responses against the Criterion B strands before writing their own." }
+          - { kind: exemplar, page: "/resources/criterion-b-exemplar-number-patterns/", why: "Students mark three sample responses against the Criterion B strands before writing their own." }
       - focus: "Criterion D task"
         span: 2
         steps:

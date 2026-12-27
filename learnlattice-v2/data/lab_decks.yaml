@@ -58,8 +58,8 @@ diffusion:
     - {term: "Diffusion", def: "The spreading of particles from high concentration to low concentration."}
     - {term: "Concentration", def: "How many particles are packed into a space."}
     - {term: "Kinetic energy", def: "The energy of movement. Hotter particles have more."}
-  myth: "The food colouring spreads because the water pushes it."
-  truth: "No stirring is needed. The particles spread by their own random movement."
+  myth: "The colour spreads only when you stir it."
+  truth: "It spreads without stirring, because particles move at random. In a real dish, slow currents in the water also help: diffusion alone is much slower."
   expect: "The higher the temperature, the shorter the time for the colour to spread across the dish."
   world: "Oxygen diffuses from your lungs into your blood in exactly this way."
 

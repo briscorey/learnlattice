@@ -25,9 +25,9 @@
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/fonts.css" "/css/fonts.css" }}">
 <link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet.css" "/css/worksheet.css" }}">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s worksheet" .Title | jsonify }},"url":{{ $wsURL | jsonify }},
- "learningResourceType":["Worksheet","Lab report template"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify }},
- "isBasedOn":{{ $labURL | jsonify }},"license":"https://creativecommons.org/licenses/by-sa/4.0/","author":{"@type":"Person","name":"Corey Zocchi"},
+{"@context":"https://schema.org","@type":"LearningResource","name":{{ printf "%s worksheet" .Title | jsonify | safeJS }},"url":{{ $wsURL | jsonify | safeJS }},
+ "learningResourceType":["Worksheet","Lab report template"],"isAccessibleForFree":true,"educationalLevel":{{ .Params.grades | default slice | jsonify | safeJS }},
+ "isBasedOn":{{ $labURL | jsonify | safeJS }},"license":"https://creativecommons.org/licenses/by-sa/4.0/","author":{"@type":"Person","name":"Corey Zocchi"},
  "provider":{"@type":"Organization","name":"LearnLattice","url":"{{ .Site.BaseURL }}"}}
 </script>
 </head>

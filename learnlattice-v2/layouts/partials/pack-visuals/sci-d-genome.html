@@ -44,7 +44,7 @@ html.dark .pk--sci-d-genome{--pk-c:#B98CF0;--pk-c2:#63D2C2;--pk-w:rgba(185,140,2
     <line class="gn-rung pv-a" style="--d:{{ printf "%.2f" (mul (float $k) 0.12) }}s;stroke:{{ index $cols (mod $k 4) }}" x1="{{ printf "%.1f" (add 300.0 (mul $s 26.0)) }}" y1="{{ $y }}" x2="{{ printf "%.1f" (sub 300.0 (mul $s 26.0)) }}" y2="{{ $y }}"/>
     {{- end }}
     <path class="gn-strand" d="{{ $l }}"/><path class="gn-strand" d="{{ $r }}"/>
-    {{- $facts := slice (slice 16 "1 in 25" "people carry it" "#1F6FB2") (slice 142 "1 in 2,500" "chance per baby" "#C0186A") (slice 268 "200+" "conditions, not nine" "#7B3FBF") -}}
+    {{- $facts := slice (slice 16 "1 in 25" "people carry it" "#1F6FB2") (slice 142 "1 in 2,500" "chance per baby" "#C0186A") (slice 268 "200+" "conditions, not ten" "#7B3FBF") -}}
     {{- range $i, $f := $facts }}{{ $x := index $f 0 }}
     <g class="pv-a pv-pop" style="--d:{{ add 3.2 (mul $i 0.45) }}s">
       <rect x="{{ $x }}" y="222" width="116" height="66" rx="14" style="fill:color-mix(in srgb,{{ index $f 3 }} 14%,var(--pv-paper));stroke:{{ index $f 3 }}"/>

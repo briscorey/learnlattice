@@ -305,7 +305,7 @@ Check the mathematics with the worked answers, then decide the level by best fit
     - **The school pays more.** To keep the workshop, families can pay at most 45 × €30 = €1,350, so the school pays €1,877.40 − €1,350 = €527.40, which is 28.09% of the total. Rounded down to 28% this fails (families pay €1,351.73, €30.04 each, so €31). The school must pay at least **29%**: families pay 71%, €1,332.95, which is €29.62 each, so €30.
     - **Remove the contingency.** €1,788 × 0.75 = €1,341, and €1,341 ÷ 45 = €29.80, so €30. It fits, but breaks the school rule and leaves no money for surprises.
     - **Take only 4 teachers** to fit on one coach: breaks the 1 adult for every 10 students rule, so it is not valid.
-12. Any recommendation explained with the numbers and the rules. A strong answer weighs the value of the workshop against the cost to families, says who has to agree (the school must agree to pay 29%), and names a risk: a student dropping out raises everyone's price, the coach price may rise, or a family cannot pay even €25.
+12. Any recommendation explained with the numbers and the rules. A strong answer weighs the value of the workshop against the cost to families, says who has to agree (the school must agree to pay 29%), and names a risk: a student dropping out after the coaches are booked raises everyone's price, the coach price may rise, or a family cannot pay even €25.
 
 ### Finding the level
 
@@ -332,7 +332,7 @@ Check the mathematics with the worked answers, then decide the level by best fit
 >
 > The price must be rounded up to €32. At €31 we would collect €1,395 and be €13.05 short. At €32 we collect €1,440 and have €31.95 spare. But €32 is over the €30 limit.
 >
-> Option 1: drop the workshop. The price becomes €24.99, so €25. Option 2: keep the workshop and ask the school to pay more. Families can pay at most €1,350, so the school pays €527.40, 28.09%. I would ask for 29%, because 28% still gives €31. Taking 4 teachers is not allowed, because 45 students need 5 adults. I recommend Option 2, because the workshop is the most educational part, but if the school says no, Option 1. One risk: if 2 students drop out, the other families pay more, so the spare money should be kept until after the trip.
+> Option 1: drop the workshop. The price becomes €24.99, so €25. Option 2: keep the workshop and ask the school to pay more. Families can pay at most €1,350, so the school pays €527.40, 28.09%. I would ask for 29%, because 28% still gives €31. Taking 4 teachers is not allowed, because 45 students need 5 adults. I recommend Option 2, because the workshop is the most educational part, but if the school says no, Option 1. One risk: if 2 students drop out after we book the coaches, the other families pay more, so the spare money should be kept until after the trip.
 
 **Why this level:** all relevant elements, appropriate strategies and a correct solution. The degree of accuracy is explained with the shortfall and with the 28% and 29% check. Whether the solution makes sense is explained against the limit, the rules and a real risk. Best fit: 8.
 
@@ -340,7 +340,7 @@ Check the mathematics with the worked answers, then decide the level by best fit
 
 **Support:** give a seat-counting table and a costs table with the rows named. Let students use counters or dots in drawn coaches for the transport puzzle. A calculator is expected: the mathematics being assessed is the choice of operations and the decisions, not long multiplication.
 
-**Challenge:** find the smallest whole-number percentage the school must pay to keep the workshop (29%). Then plan for 3 students dropping out: 42 students still need 5 adults, the transport is unchanged, entry falls to €504 + €18 = €522 (still 4 free adults), the workshop still needs 4 groups, and the price per student rises. Ask whether it is fair to raise the price after families have paid.
+**Challenge:** find the smallest whole-number percentage the school must pay to keep the workshop (29%). Then plan for 3 students dropping out. **Before booking:** 42 students still need 5 adults, but 47 people now fit in one large coach (€640). Entry falls to €504 + €18 = €522 (still 4 free adults) and the workshop still needs 4 groups. The total is €1,522, or €1,598.10 with the contingency, so families pay €1,198.58, which is €28.54 each, so €29. The trip now fits the €30 limit. **After booking** the coach and minibus (€870), the price rises instead: families pay €1,379.70, which is €32.85 each, so €33. Ask whether it is fair to raise the price after families have paid.
 
 **EAL key words:** seat, passenger, ticket, free, group, total, contingency, share, percentage, limit, round up, cheapest. Most EAL students can do the calculations: support the reading of the rules with icons (a coach, a ticket, a percentage sign) next to each bullet.
 

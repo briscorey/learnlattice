@@ -162,7 +162,7 @@ Excellent separation of weekday/weekend data reveals a pattern the task didn't e
 
 > [Includes everything from Response B, plus:]
 >
-> **Extended analysis:** The IQR for weekday screen time is 3.0-6.5 hours, meaning the newspaper's claim of 7 hours falls just outside our middle 50%. However, 22% of our sample reported 7+ hours on weekdays, so the claim is not impossible: it depends heavily on the population sampled.
+> **Extended analysis:** The middle half of our weekday screen times runs from 3.0 to 6.5 hours (IQR = 3.5 hours), so the newspaper's claim of 7 hours falls just outside our middle 50%. However, 22% of our sample reported 7+ hours on weekdays, so the claim is not impossible: it depends heavily on the population sampled.
 >
 > I also found that Grade 9 students averaged 5.8 hours on weekdays vs. 4.1 hours for Grade 7, suggesting screen time increases with age. If the newspaper surveyed 16-18 year olds rather than 12-15 year olds, 7 hours becomes very plausible.
 >

@@ -132,7 +132,7 @@
   "numberOfItems": {{ len $labs }},
   "itemListElement": [
     {{ range $i, $p := $labs }}{{ if $i }},{{ end }}
-    {"@type": "ListItem", "position": {{ add $i 1 }}, "url": {{ $p.Permalink | jsonify }}, "name": {{ $p.Title | jsonify }}}
+    {"@type": "ListItem", "position": {{ add $i 1 }}, "url": {{ $p.Permalink | jsonify | safeJS }}, "name": {{ $p.Title | jsonify | safeJS }}}
     {{ end }}
   ]
 }

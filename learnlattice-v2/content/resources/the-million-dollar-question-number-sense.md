@@ -132,7 +132,7 @@ differentiated:
   meeting: "Complete Parts A to E: a million and a billion seconds, counting to a million, the height and mass of a million coins and notes, a sensible accuracy for each answer, and a verdict with evidence on all four headlines."
   exceeding: "Part F: a trillion seconds, sharing a $400 billion fortune among everyone on Earth, and a short look at the doubling cent. Then write and fact-check a headline of your own."
 journal_prompts:
-- What surprised you most: a million seconds, or a million coins?
+- "What surprised you most: a million seconds, or a million coins?"
 - Where in your calculation did you feel most uncertain, and why?
 - Which headline would have fooled you before this lesson?
 - Where do you meet big numbers in the news?

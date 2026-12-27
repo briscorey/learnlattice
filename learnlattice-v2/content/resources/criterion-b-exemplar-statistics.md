@@ -42,9 +42,9 @@ teacher_moves:
 timeline: '0-5 min: Present the hook: let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation: students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion: compare approaches. | 40-48 min: Exit ticket and reflection.'
 warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
 misconceptions:
-- myth: "To double a recipe, add the same amount again"
-  why: "Additive thinking feels natural"
-  truth: "Doubling means multiplying every ingredient by 2. Adding the same amount only works if the original was exactly half."
+- myth: "The mean always describes a typical value"
+  why: "The mean is the average students meet most often"
+  truth: "One very large or very small value can pull the mean away from most of the data. The median is often closer to a typical value."
 - myth: "If one quantity doubles, the other always doubles"
   why: "Students overgeneralise proportional reasoning"
   truth: "This is only true for directly proportional relationships. Many real-world relationships are not proportional."

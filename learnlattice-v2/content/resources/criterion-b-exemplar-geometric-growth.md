@@ -145,7 +145,9 @@ Correct pattern identification and calculation. However, the formula in (ii) is 
 
 ### What the student wrote:
 
-> **(i)** | Folds | Layers | Thickness (mm) |
+> **(i)** Here are my results.
+>
+> | Folds | Layers | Thickness (mm) |
 > |---|---|---|
 > | 0 | 1 | 0.1 |
 > | 1 | 2 | 0.2 |

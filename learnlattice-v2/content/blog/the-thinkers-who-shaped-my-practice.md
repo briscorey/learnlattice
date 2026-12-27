@@ -21,7 +21,7 @@ I didn't go looking for any of these people. Each one found me at a moment when 
 
 This is what I've learned from six thinkers who changed how I teach. Not their full theories, just the specific ideas that survived contact with actual thirteen-year-olds in actual classrooms.
 
-## Peter Liljedahl: "Get them standing up."
+## Peter Liljedahl: get them standing up
 
 I used to start class like every other teacher: students sitting in their assigned seats, me at the front explaining. Some students were engaged. Most were waiting. A few had checked out before I finished my first sentence.
 
@@ -37,7 +37,7 @@ Liljedahl's research explains why this works. He studied hundreds of classrooms 
 
 **Where you'll see this on LearnLattice:** The [warm-up connectors](/resources/the-staircase-problem-algebra-investigation/) on every flagship investigation are designed to be projected and solved at whiteboards. They're intentionally short (5 minutes) and slightly too easy, because the goal isn't to challenge students, it's to get everyone standing and thinking before the real investigation begins.
 
-## Jo Boaler: "The speed trap is a lie."
+## Jo Boaler: speed is not the same as understanding
 
 I had a student (I'll call her Mei) who could not do mental arithmetic quickly. In timed tests she'd freeze. She was convinced she was bad at maths. Her parents were convinced. By Grade 7, she'd stopped trying.
 
@@ -51,7 +51,7 @@ Jo Boaler's research at Stanford made me understand what I was seeing. She studi
 
 **Where you'll see this on LearnLattice:** Every investigation has [differentiated tasks](/resources/the-million-dollar-question-number-sense/) at three levels, but they're not labelled "easy/medium/hard." They're labelled Approaching, Meeting, and Exceeding, because the goal is growth, not ranking. The [Revision Mode](/revision/) uses self-assessment ("I knew it" vs "Didn't know") rather than timed scores.
 
-## Dylan Wiliam: "The question you ask determines the thinking you get."
+## Dylan Wiliam: ask better questions
 
 For years, I asked: "Does everyone understand?" And students nodded. And then half of them got the test wrong.
 
@@ -65,7 +65,7 @@ The technique that changed my teaching most was the "hinge question": a question
 
 **Where you'll see this on LearnLattice:** The [Quick Check Snapshots](/resources/is-this-die-cheating-probability-investigation/) on every resource page are exactly this: three projectable questions at Recall, Apply, and Extend levels. They're designed to be shown at minute 35, answered on mini-whiteboards, and used to make a real-time decision about what to do next. The [What to Listen For](/resources/the-staircase-problem-algebra-investigation/) section tells you exactly what student phrases indicate which level of understanding.
 
-## Dan Meyer: "Be less helpful."
+## Dan Meyer: be less helpful
 
 I used to over-scaffold everything. Every investigation had a worksheet with numbered steps, guided questions, and sentence frames. Students would follow the steps, fill in the blanks, and produce work that looked like understanding but was actually compliance.
 
@@ -79,7 +79,7 @@ The hardest part for me was the silence. When a student says "I'm stuck," every 
 
 **Where you'll see this on LearnLattice:** Every investigation starts with a [hook question](/resources/the-monty-hall-problem/): one provocative line designed to create what Meyer calls perplexity. "Fire grows, eats, and responds to stimulation. Is fire alive?" Students have an opinion before they've learned anything. Now they're motivated to investigate, because they want to know if they're right.
 
-## Seymour Papert: "You understand something best when you build it."
+## Seymour Papert: learn by building
 
 I used to teach density by explaining the formula, doing worked examples, and then giving practice problems. Students could calculate density. They could not explain it. They could plug numbers into d = m/v but had no intuition for why an orange floats and a grape sinks.
 
@@ -93,7 +93,7 @@ The difference in understanding is stark. Students who discovered the rule thems
 
 **Where you'll see this on LearnLattice:** The [interactive games](/games/) are all built on this principle. [Circuit Rescue](/resources/circuit-challenge-game/) doesn't teach Ohm's law and then let you build circuits. You build circuits and discover Ohm's law. [Web Keeper](/resources/ecosystem-architect-game/) doesn't explain a food web first. You draw it, change one population and see what happens to the others.
 
-## Jerome Bruner: "Concrete first. Always."
+## Jerome Bruner: concrete first
 
 My final thinker isn't the most famous, but his idea might be the most practical. Jerome Bruner's enactive-iconic-symbolic framework (often simplified to "concrete-pictorial-abstract" or CPA) says that every concept should be introduced through physical manipulation before pictures, and through pictures before symbols.
 

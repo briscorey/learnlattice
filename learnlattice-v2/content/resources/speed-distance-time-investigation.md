@@ -144,7 +144,7 @@ The Slow Race forces students to think about this relationship from an unusual d
 
 ### Part B: Building up
 
-A toy car rolls down ramps of different angles. For each angle:
+Set up the ramp on the floor and keep the path clear, so nobody trips and no car falls on a foot. A toy car rolls down ramps of different angles. For each angle:
 - Measure the distance the car travels after leaving the ramp
 - Measure the time it takes
 - Calculate the speed

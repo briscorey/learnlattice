@@ -3,7 +3,7 @@
      line pointing teachers to /newsletter/ instead of an email form. */}}
 {{- $student := or (eq .Section "games") (hasPrefix .RelPermalink "/students/") }}
 {{- if $student }}
-<p class="newsletter-teacher-note" style="max-width:720px;margin:40px auto;padding:0 20px;text-align:center;font-size:14px;color:var(--ink-muted)">Teachers: new games and labs go out in a free email every two weeks. <a href="/newsletter/">About the newsletter</a> · <a href="/privacy/">Privacy</a></p>
+<p class="newsletter-teacher-note" style="max-width:720px;margin:40px auto;padding:0 20px;text-align:center;font-size:14px;color:var(--ink-muted)">Teachers: new games and labs go out in a free email, at most every two weeks. <a href="/newsletter/">About the newsletter</a> · <a href="/privacy/">Privacy</a></p>
 {{- else }}
 <div class="newsletter-cta" id="newsletter">
   <div class="newsletter-inner">
@@ -13,14 +13,14 @@
       <div class="newsletter-art" style="float:right;width:min(30%,132px);margin:-8px -6px 6px 14px">{{ partial "art.html" (dict "name" "newsletter" "page" .) }}</div>
       {{- end }}
       <h3 class="newsletter-title">The MYP Maths & Science Newsletter for teachers</h3>
-      <p class="newsletter-desc">One email every two weeks. MYP investigations, criterion tips, thinking tasks, and ideas you can use on Monday. Free forever. Unsubscribe anytime.</p>
+      <p class="newsletter-desc">At most one email every two weeks. MYP investigations, criterion tips, thinking tasks, and ideas you can use on Monday. Free. Unsubscribe anytime.</p>
     </div>
     <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/learnlattice" method="post" target="_blank">
       <div class="newsletter-row">
         <input type="email" name="email" placeholder="your@email.com" required class="newsletter-input" aria-label="Email address">
         <button type="submit" class="newsletter-btn">Subscribe</button>
       </div>
-      <p class="newsletter-fine">No spam. No AI-generated filler. Just one teacher writing about what actually works in the MYP classroom. Your email goes straight to Buttondown, our email service, and is never sold or shared. <a href="/privacy/">Privacy</a></p>
+      <p class="newsletter-fine">No spam. Written for teachers by one MYP teacher. Your email goes straight to Buttondown, our email service, and is never sold or shared. <a href="/privacy/">Privacy</a></p>
     </form>
   </div>
 </div>

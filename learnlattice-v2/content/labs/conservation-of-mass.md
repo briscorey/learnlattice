@@ -17,7 +17,7 @@ steps:
   - "Run both containers and compare the change in mass on the graph."
   - "Try burning magnesium. Why does the mass go up? Where did the extra mass come from?"
   - "Evaluate: with the lid lifted wide, the gain is too small. Explain the error and how to reduce it."
-safety: "Wear eye protection. Only use small amounts in a sealed bottle and never seal a glass container: gas pressure can build up. Do not look directly at burning magnesium. Hot crucibles stay hot: use tongs."
+safety: "Wear eye protection. Only use small amounts in a sealed bottle and never seal a glass container: gas pressure can build up. Do not look directly at burning magnesium. Hot crucibles stay hot: use tongs. Sodium hydroxide solution burns skin and eyes, and copper sulfate is harmful: avoid contact and wash your hands."
 lessons: ["/resources/grade-8-conservation-of-mass-investigation", "/resources/the-disappearing-candle-chemistry-investigation"]
 assessments: ["/resources/grade-8-conservation-of-mass-investigation", "/resources/the-disappearing-candle-chemistry-investigation"]
 worksheet:

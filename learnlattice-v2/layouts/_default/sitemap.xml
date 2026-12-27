@@ -26,10 +26,10 @@
     <loc>{{ .Permalink }}</loc>
     {{- /* Lastmod: a list page takes the newest PUBLISHED page under it (scheduled
          posts are excluded), and no date in the future is ever emitted. */ -}}
-    {{- $lm := .Lastmod -}}
+    {{- $lm := partial "page-date.html" . -}}
     {{- if .IsNode -}}
-      {{- range first 1 (sort .RegularPagesRecursive "Lastmod" "desc") -}}
-        {{- if or $lm.IsZero (.Lastmod.After $lm) (now.Before $lm) }}{{ $lm = .Lastmod }}{{ end -}}
+      {{- range .RegularPagesRecursive -}}{{- $pd := partialCached "page-date.html" . .Path -}}
+        {{- if and (not $pd.IsZero) (not (now.Before $pd)) (or $lm.IsZero ($pd.After $lm) (now.Before $lm)) }}{{ $lm = $pd }}{{ end -}}
       {{- end -}}
     {{- end -}}
     {{- if and (not $lm.IsZero) (not (now.Before $lm)) }}
@@ -72,8 +72,9 @@
     {{- range slice "worksheet" "slides" }}{{ with partial "lab-sub-url.html" (dict "page" $pg "format" . "abs" true) }}
   <url>
     <loc>{{ . }}</loc>
-    {{- if and (not $pg.Lastmod.IsZero) (not (now.Before $pg.Lastmod)) }}
-    <lastmod>{{ $pg.Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- $pm := partial "page-date.html" $pg }}
+    {{- if and (not $pm.IsZero) (not (now.Before $pm)) }}
+    <lastmod>{{ $pm.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
     {{- end }}
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

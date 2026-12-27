@@ -43,7 +43,7 @@ listen_for:
   - level: "5-6"
     phrase: "The gap between simple and compound grows faster each year because the base amount keeps increasing"
   - level: "7-8"
-    phrase: "Compound interest is exponential: it follows A = P(1+r)^n. Doubling the rate more than doubles the final amount because the exponent amplifies the change."
+    phrase: "Compound interest is exponential: it follows A = P(1+r)^n. Over a long time, doubling the rate more than doubles the interest, because each year earns interest on the years before."
 misconceptions:
   - myth: "Compound interest is just a bit more than simple interest"
     why: "Over short periods the difference is small"
@@ -108,7 +108,7 @@ seo_description: "Free MYP maths investigation for Grades 8–9: compare simple 
 
 Would you rather receive **€1,000,000 today** or **€1 that doubles every day for 30 days**?
 
-Most people take the million. But the doubling €1 is worth **€536,870,912** on Day 30 (that is \\(2^{29}\\) yen, because Day 1 is €1).
+Most people take the million. But the doubling €1 is worth **€536,870,912** on Day 30 (that is \\(2^{29}\\) euros, because Day 1 is €1).
 
 On Day 20, it was only €524,288. The final 10 days added over 536 million. That is exponential growth: it starts slowly, then explodes.
 

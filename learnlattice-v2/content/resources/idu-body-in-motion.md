@@ -48,19 +48,19 @@ teacher_moves:
   - title: "The speed-time graph is the key insight"
     description: "Average speed disguises the acceleration phase. When students plot speed against time (using split times over 10m intervals), they discover the shape is not linear, it curves, peaks, and may even decline."
   - title: "Compare to Bolt"
-    description: "Overlay student data with Bolt's 100m split data (freely available). The mathematical comparison reveals why elite sprinters are extraordinary, the difference is in the acceleration phase, not the top speed."
+    description: "Overlay student data with Bolt's 100m split data (freely available). The comparison shows what makes elite sprinters different: they reach a much higher top speed, and they lose less of it before the finish."
 btc_practices:
   - "Outdoor data collection in random groups"
   - "Vertical whiteboards for speed-time graph construction"
   - "Oral problem delivery"
 timeline: '0-5 min: Present the hook. | 5-10 min: Warmup in pairs. | 10-30 min: Main investigation in groups. | 30-40 min: Gallery walk or class discussion. | 40-48 min: Exit ticket.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "There is only one correct method"
-  why: "Textbooks typically show one approach"
-  truth: "Multiple methods can reach the same answer. Comparing methods deepens understanding."
+- myth: "Average speed is the same as top speed"
+  why: "One number seems enough to describe a sprint"
+  truth: "Bolt averaged 37.6 km/h over 100 m, but his top speed was 44.72 km/h. The start is slow, so the average is always lower."
+- myth: "A flat line on a speed-time graph means the runner has stopped"
+  why: "On a distance-time graph a flat line does mean stopped"
+  truth: "On a speed-time graph a flat line means a steady speed. The runner has stopped only when the line is at zero."
 self_check:
 - level: Getting started
   items:
@@ -122,6 +122,8 @@ This investigation connects MYP Mathematics (algebra, graphing, statistics) with
 ## Unit Structure (4-5 Lessons)
 
 ### Lesson 1: Data Collection (Measuring Human Performance)
+
+**Safety.** Warm up first. Follow your school's medical notes: a student who should not sprint or jump can time and record. Use a flat, dry, clear track with space to slow down after the finish.
 
 **Outdoor session.** Students work in groups of 4 to measure:
 

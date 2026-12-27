@@ -54,12 +54,12 @@ btc_practices:
   - "Whole-class map construction"
 timeline: '0-5 min: Present the hook. | 5-10 min: Warmup in pairs. | 10-30 min: Main investigation in groups. | 30-40 min: Gallery walk or class discussion. | 40-48 min: Exit ticket.'
 misconceptions:
-- myth: "Checking a few cases proves a formula"
-  why: "If it works for 5 values it must always work"
-  truth: "Verification is not proof. A formula must work for ALL values, not just the ones tested."
-- myth: "There is only one correct method"
-  why: "Textbooks typically show one approach"
-  truth: "Multiple methods can reach the same answer. Comparing methods deepens understanding."
+- myth: "Scientists can say which day an earthquake will happen"
+  why: "Weather forecasts give a day, so students expect the same"
+  truth: "Nobody can predict the day of an earthquake. Scientists estimate the chance of one over many years, which is why the maps show risk, not dates."
+- myth: "Magnitude 6 is only a little stronger than magnitude 5"
+  why: "The numbers 5 and 6 are close together"
+  truth: "Each step of 1 means ten times more ground movement on a seismograph and about 32 times more energy."
 self_check:
 - level: Getting started
   items:

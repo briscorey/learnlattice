@@ -72,7 +72,7 @@ A power is a short way to write repeated multiplication: a<sup>3</sup> means a �
 
 Words to know: in 5<sup>3</sup>, the **base** is 5 and the **index** is 3 (also called the power or exponent; the plural of index is **indices**). 5<sup>3</sup> is read "5 to the power 3" and means 5 × 5 × 5 = 125. A **coefficient** is the number in front of a letter, like the 12 in 12x<sup>8</sup>.
 
-### Why a<sup>0</sup> = 1 and a<sup>−1</sup> = ½: follow the pattern
+### Why 2<sup>0</sup> = 1 and 2<sup>−1</sup> = ½: follow the pattern
 
 Each step to the right divides by 2, and the index goes down by 1. The pattern does not stop at 2<sup>1</sup>.
 

@@ -1,7 +1,7 @@
 ---
 title: "The Colour-Changing Cabbage"
 date: 2025-12-08
-description: "Red cabbage juice turns pink in lemon juice and green in baking soda. But it is the same liquid. What is it detecting?"
+description: "Red cabbage juice turns pink in lemon juice and blue-green in baking soda. But it is the same liquid. What is it detecting?"
 subjects:
   - "Chemistry"
 year_levels:
@@ -20,10 +20,10 @@ global-contexts:
 statement_of_inquiry: "Indicators reveal invisible properties of substances, and a colour change is evidence of a chemical difference."
 difficulty: "approaching"
 duration: "1 lesson"
-hook: "Red cabbage juice turns pink in lemon juice and green in baking soda. But it is the same liquid. What is it detecting?"
+hook: "Red cabbage juice turns pink in lemon juice and blue-green in baking soda. But it is the same liquid. What is it detecting?"
 warmup: "Sort these into two groups: lemon juice, vinegar, baking soda, soap, orange juice, milk. What rule did you use?"
 seo_title: "The Colour-Changing Cabbage | MYP Chemistry | Grade 6-7"
-seo_description: "Red cabbage juice turns pink in lemon juice and green in baking soda. But it is the same liquid. What is it detecting? Free MYP Chemistry resource."
+seo_description: "Red cabbage juice turns pink in lemon juice and blue-green in baking soda. But it is the same liquid. What is it detecting? Free MYP Chemistry resource."
 teacher_moves:
   - title: "Colours first, words later"
     description: "Let students line up their tubes by colour before you say acid, base or pH. The colour sequence they build is the pH scale; the vocabulary then names something they have already seen."
@@ -64,9 +64,9 @@ sentence_starters:
   - "The limitation of this finding is..."
 listen_for:
 - level: "3-4"
-  phrase: "The lemon juice went pink and the soap went green"
+  phrase: "The lemon juice went pink and the soap went blue-green"
 - level: "5-6"
-  phrase: "Lemon juice and vinegar are acids because they turned the indicator pink; baking soda and soap are bases because they turned it green"
+  phrase: "Lemon juice and vinegar are acids because they turned the indicator pink; baking soda and soap are bases because they turned it blue or green"
 - level: "7-8"
   phrase: "Our neutral point was hard to hit because one drop changed the colour, and judging purple by eye is subjective, so a pH meter would give more precise results"
 misconceptions:

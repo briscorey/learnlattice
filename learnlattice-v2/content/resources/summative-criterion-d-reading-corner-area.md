@@ -327,7 +327,7 @@ With the shelf, £120.00 − £117.20 = £2.80 is left. Teacher note: a student 
 
 **Q11a** (2 marks): no, Leila's answer does not make sense: each 2.5 m length can give only one of the edges, because 2 + 1.5 = 3.5 m, 1.5 + 1.5 = 3 m and 2 + 2 = 4 m are all longer than 2.5 m, so 4 lengths are needed, £16.80, not £12.60 (1 mark). Says whether and how the plan changes, for example "£4.20 more, so I take out a cushion" (1 mark).
 
-**Q11b** (2 marks): floor left for reading: 9 − 0.375 = 8.625 m², about 8.6 m², more than the 6 × 1 = 6 m² six readers need (1 mark). A real reason, for example: beanbags take more than 1 m² each, the narrow 1.5 m arms of the L limit where people can sit, the cut-out corner must stay clear for the fire exit, or students need space to get in and out (1 mark).
+**Q11b** (2 marks): floor left for reading: 9 − 0.375 = 8.625 m², about 8.6 m², more than the 6 × 1 = 6 m² six readers need (1 mark). A real reason, for example: beanbags take more than 1 m² each, the narrow parts of the L (1.5 m and 2 m wide) limit where people can sit, the cut-out corner must stay clear for the fire exit, or students need space to get in and out (1 mark).
 
 **Total: 31 marks**
 
@@ -390,7 +390,7 @@ With the shelf, £120.00 − £117.20 = £2.80 is left. Teacher note: a student 
 >
 > Q11a: Leila is wrong. The pieces are 2, 1.5, 2 and 1.5 m and no two fit in 2.5 m, so we need 4 lengths: £16.80. My plan: tiles £66, strip £16.80, shelf £32 = £114.80. No money for cushions, so we'd ask families to lend cushions instead of buying them.
 >
-> Q11b: 9 − 0.375 = 8.625 m², so 6 readers have room on paper. But the arms of the L are only 1.5 m wide and beanbags are about 1 m across, so it's tight, and nobody can sit in the cut-out because of the fire exit.
+> Q11b: 9 − 0.375 = 8.625 m², so 6 readers have room on paper. But one arm of the L is only 1.5 m wide and beanbags are about 1 m across, so it's tight, and nobody can sit in the cut-out because of the fire exit.
 
 **Why this level:** all five strands are met and the work is correct. The student explains why the angle and the area are approximate and gives them to a sensible accuracy, changes the tile order because of cutting and checks the edging edge by edge, then changes the plan to stay within £120 and justifies the trade-off. The space check uses the shape of the room, not only the area. Part A is brief (one mark lost). 30 marks. Best fit: 8.
 

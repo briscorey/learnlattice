@@ -15,6 +15,7 @@
 {{- $isBlogList := and (eq .Section "blog") .IsSection -}}
 {{- /* og:type: "article" only for regular content pages; the home page, sections, hubs, paginated lists and the
        site's own tool and info pages (content/pages) are "website". Front matter og_type overrides. */ -}}
+{{- $modDate := partial "page-date.html" . }}{{ if $modDate.IsZero }}{{ $modDate = .Date }}{{ end -}}
 {{- $ogType := cond (or .IsNode .Params.hub .Params.pager (eq .Section "pages")) "website" "article" -}}
 {{- with .Params.og_type }}{{ $ogType = . }}{{ end -}}
 {{- /* Clean URL for the alternative HTML outputs (lab worksheet.html / slides.html): Cloudflare Pages serves
@@ -90,7 +91,7 @@
 {{- with .Date }}
 <meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
 {{- end }}
-{{- with .Lastmod }}
+{{- with partial "page-date.html" . }}
 <meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
 {{- end }}
 <meta property="article:author" content="Corey Zocchi">
@@ -117,29 +118,31 @@
 {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "name": {{ .Title | jsonify }},
-  "headline": {{ $title | jsonify }},
-  "description": {{ .Description | jsonify }},
-  "url": {{ .Permalink | jsonify }},
-  "image": {{ printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" $ogImage) | jsonify }},
+  "name": {{ .Title | jsonify | safeJS }},
+  "headline": {{ $title | jsonify | safeJS }},
+  "description": {{ .Description | jsonify | safeJS }},
+  "url": {{ .Permalink | jsonify | safeJS }},
+  "image": {{ printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" $ogImage) | jsonify | safeJS }},
   "learningResourceType": ["Simulation", "Virtual lab", "Experiment"],
   "interactivityType": "active",
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "educationalLevel": {{ .Params.grades | default (slice) | jsonify }},
+  "educationalLevel": {{ .Params.grades | default (slice) | jsonify | safeJS }},
   {{- with $ages }}"typicalAgeRange": "{{ index . 0 }}-{{ index . 1 }}",{{ end }}
-  "about": {{ index $parts 0 | jsonify }},
-  "teaches": {{ (cond (gt (len $parts) 1) (index $parts 1) $topic) | jsonify }},
-  {{- with .Params.question }}"abstract": {{ . | jsonify }},{{ end }}
+  "about": {{ index $parts 0 | jsonify | safeJS }},
+  "teaches": {{ (cond (gt (len $parts) 1) (index $parts 1) $topic) | jsonify | safeJS }},
+  {{- with .Params.question }}"abstract": {{ . | jsonify | safeJS }},{{ end }}
   "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}],
   {{- $mypSubj := "MYP Sciences" -}}
   {{- if or (in (.Params.subjects | default slice) "Mathematics") (gt (len (findRE `(?i)\bmath` (printf "%s %v" $topic (.Params.subjects | default slice)) 1)) 0) }}{{ $mypSubj = "MYP Mathematics" }}{{ end -}}
   "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalFramework", "educationalFramework": "IB Middle Years Programme", "targetName": "{{ $mypSubj }}"}{{ range .Params.criteria }}, {"@type": "AlignmentObject", "alignmentType": "assesses", "educationalFramework": "IB {{ $mypSubj }} assessment criteria", "targetName": "Criterion {{ . }}"}{{ end }}{{ if templates.Exists "partials/seo/alignment-jsonld.html" }}{{ range partial "seo/alignment-jsonld.html" . }}, {{ . | jsonify | safeJS }}{{ end }}{{ end }}],
   "provider": {"@type": "Organization", "name": "LearnLattice", "url": "{{ .Site.BaseURL }}"},
   "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ .Site.BaseURL }}about/"},
-  "datePublished": "{{ .Date.Format "2006-01-02" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}"
+  {{- if not .Date.IsZero }}
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",{{ end }}{{ if not $modDate.IsZero }}
+  "dateModified": "{{ $modDate.Format "2006-01-02" }}",{{ end }}
+  "creditText": "LearnLattice"
 }
 </script>
 {{- end }}
@@ -328,8 +331,10 @@
   {{- with index .Params "key-concepts" }}{{ with index . 0 }}
   "keywords": "{{ . }}, IB MYP, Middle Years Programme",
   {{- end }}{{ end }}
-  "datePublished": "{{ .Date.Format "2006-01-02" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}"
+  {{- if not .Date.IsZero }}
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",{{ end }}{{ if not $modDate.IsZero }}
+  "dateModified": "{{ $modDate.Format "2006-01-02" }}",{{ end }}
+  "creditText": "LearnLattice"
 }
 </script>
 
@@ -343,7 +348,7 @@
   "url": "{{ $url }}",
   "image": "{{ .Site.BaseURL }}{{ strings.TrimPrefix "/" $ogImage }}",
   "datePublished": "{{ .Date.Format "2006-01-02" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
+  "dateModified": "{{ $modDate.Format "2006-01-02" }}",
   "author": {
     "@type": "Person",
     "name": "Corey Zocchi",
@@ -365,36 +370,18 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": {{ .Title | jsonify }},
-  "description": {{ $desc | truncate 300 | jsonify }},
-  "url": {{ $url | jsonify }},
+  "name": {{ .Title | jsonify | safeJS }},
+  "description": {{ $desc | truncate 300 | jsonify | safeJS }},
+  "url": {{ $url | jsonify | safeJS }},
   "inLanguage": "en",
-  "isPartOf": {"@type": "WebSite", "name": {{ $siteName | jsonify }}, "url": "{{ .Site.BaseURL }}"},
+  "isPartOf": {"@type": "WebSite", "name": {{ $siteName | jsonify | safeJS }}, "url": "{{ .Site.BaseURL }}"},
   "mainEntity": {
     "@type": "Blog",
-    "name": {{ .Title | jsonify }},
-    "url": {{ $url | jsonify }},
+    "name": {{ .Title | jsonify | safeJS }},
+    "url": {{ $url | jsonify | safeJS }},
     "author": {"@type": "Person", "name": "Corey Zocchi", "url": "{{ .Site.BaseURL }}about/"},
-    "blogPost": [{{ range $i, $p := first 10 .RegularPages.ByDate.Reverse }}{{ if $i }}, {{ end }}{"@type": "BlogPosting", "headline": {{ $p.Title | jsonify }}, "url": {{ $p.Permalink | jsonify }}, "datePublished": "{{ $p.Date.Format "2006-01-02" }}"}{{ end }}]
+    "blogPost": [{{ range $i, $p := first 10 .RegularPages.ByDate.Reverse }}{{ if $i }}, {{ end }}{"@type": "BlogPosting", "headline": {{ $p.Title | jsonify | safeJS }}, "url": {{ $p.Permalink | jsonify | safeJS }}, "datePublished": "{{ $p.Date.Format "2006-01-02" }}"}{{ end }}]
   }
-}
-</script>
-
-{{- else if $isAssessment }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is MYP {{ .Title }}?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{{ $desc | truncate 300 }}"
-      }
-    }
-  ]
 }
 </script>
 
@@ -449,7 +436,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": {{ (site.GetPage "/blog").Title | default "Blog" | jsonify }},
+      "name": {{ (site.GetPage "/blog").Title | default "Blog" | jsonify | safeJS }},
       "item": "{{ .Site.BaseURL }}blog/"
     },
     {

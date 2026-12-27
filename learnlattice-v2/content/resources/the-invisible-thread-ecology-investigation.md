@@ -48,7 +48,7 @@ hints:
   - "Pick one organism in the food web. List everything it eats and everything that eats it."
   - "Now remove that organism. What happens to the things that ate it? What happens to the things it ate?"
   - "The cascade effect means one removal can affect the whole web. Which organism causes the most damage when removed?"
-  - "Try the [Web Keeper](/resources/ecosystem-architect-game/) game to test your predictions visually."
+  - "Try the Web Keeper game to test your predictions visually."
 
 difficulty: "exceeding"
 duration: "2–3 lessons"
@@ -282,7 +282,21 @@ Nitrogen is essential for protein and DNA synthesis in all living things. In man
 
 ### Part A: The Food Web Analysis
 
-You are given a food web diagram of a Pacific coastal ecosystem (provided on the insert sheet). It includes: phytoplankton, zooplankton, herring, salmon, orcas, sea otters, sea urchins, kelp, rockfish, harbor seals, and bald eagles.
+Draw a food web of a Pacific coastal ecosystem. Each arrow points from the food to the animal that eats it.
+
+| Food | Eaten by |
+|---|---|
+| Phytoplankton | zooplankton |
+| Zooplankton | herring, rockfish |
+| Herring | salmon, rockfish, harbour seals, bald eagles |
+| Salmon | harbour seals, bald eagles, orcas |
+| Rockfish | harbour seals |
+| Harbour seals | orcas |
+| Kelp | sea urchins |
+| Sea urchins | sea otters |
+| Sea otters | orcas (sometimes) |
+
+Check your web with a partner before you start. Keep it beside you for every scenario.
 
 For each scenario below, trace the cascade effects through the food web. For each species affected, write whether the population would *increase*, *decrease*, or *uncertain*, and explain the chain of causation.
 

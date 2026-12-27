@@ -110,7 +110,7 @@ warm_up:
     the lesson.'
   time: 5 minutes
 exit_ticket:
-- A die gives these counts in 60 rolls: 9, 12, 8, 11, 14, 6. What is the total distance from 10? Is it unusual for a fair die?
+- "A die gives these counts in 60 rolls: 9, 12, 8, 11, 14, 6. What is the total distance from 10? Is it unusual for a fair die?"
 - Why is 17 sixes in 60 rolls stronger evidence if you suspected the 6 before you rolled?
 - If you rolled a 6 five times in a row, would you suspect cheating? Why or why not?
 quick_check:

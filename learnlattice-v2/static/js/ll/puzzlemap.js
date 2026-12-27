@@ -38,8 +38,8 @@
         steps: ['A broken calculator: only 1, 5, + and × work, and it works left to right. Every number from 1 to 30 is a square on the map.',
           'Predict: which number from 1 to 30 needs the most key presses?',
           'Your turn: press keys to make numbers. Each number you make lights up its square with your number of presses.',
-          'The fewest presses for every number, found by building up from cheap numbers. Darker means more presses. 29 is the hardest: 11 presses.',
-          'Notice the shortcuts: typing 11 or 15 is only 2 presses, and × jumps a long way. 30 = 1 + 5 × 5 needs just 5 presses, but 29 needs 11.'],
+          'The fewest presses for every number, found by building up from cheap numbers. Darker means more presses. 29 is the hardest: 11 presses, because 11 can be typed as one number.',
+          'Notice the shortcuts: typing 11 or 15 is only 2 presses, and × jumps a long way. Typing 1 + 5 × 5 from left to right makes 30 in just 5 presses, but 29 needs 11.'],
         q: 'which number from 1 to 30 needs the most key presses?', ans: 29
       }
     };

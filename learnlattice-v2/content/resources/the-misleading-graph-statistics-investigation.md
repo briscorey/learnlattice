@@ -334,9 +334,9 @@ Datasets to choose from:
 > *A government minister claims: "Our education policy is working. Average test scores rose 12% over the past four years."*
 > *An opposition politician claims: "Our schools are in crisis. The majority of students are still below the national benchmark."*
 
-You are given the full dataset (provided on the insert sheet): test scores for 8,000 students, showing a mean rise from 58 to 65 out of 100, but a median that moved from 49 to 51, with the largest gains concentrated among students who were already performing at 70+.
+Here is what the test scores of 8,000 students show. The mean rose from 58 to 65 out of 100. The median moved only from 49 to 51. The largest gains were among students who were already scoring 70 or more.
 
-1. Calculate the mean and median for both years.
+1. Work out how much the mean and the median changed, in marks and as a percentage of the first value.
 2. Are both politicians' claims mathematically accurate?
 3. Which statistical measure better represents what is happening for "most students"?
 4. Write a 150-word summary of the data for a general newspaper audience that is both accurate and fair to all parties.

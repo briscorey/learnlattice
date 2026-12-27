@@ -158,7 +158,7 @@ pages:
 - {page: "blog/enhancing-the-myp-what-changes", type: blog, score: 50, missing: [practice, visual, faq, author]}
 - {page: "blog/exit-tickets-that-actually-change-tomorrows-lesson", type: blog, score: 39, missing: [practice, visual, faq, seo, words]}
 - {page: "blog/fair-test-or-not-a-10-minute-starter", type: blog, score: 61, missing: [faq, practice, words]}
-- {page: "blog/five-criterion-b-mistakes", type: blog, score: 46, missing: [visual, faq, seo, words, practice]}
+- {page: "blog/five-criterion-b-mistakes", type: blog, score: 47, missing: [visual, faq, seo, words, practice]}
 - {page: "blog/five-myp-science-investigations", type: blog, score: 58, missing: [visual, faq, seo, words]}
 - {page: "blog/from-map-data-to-tomorrows-practice", type: blog, score: 56, missing: [practice, faq, words, structure]}
 - {page: "blog/from-statement-of-inquiry-to-central-idea", type: blog, score: 61, missing: [practice, faq, words]}
@@ -278,7 +278,7 @@ pages:
 - {page: "resources/criterion-b-assessment-statistical-claims", type: task, score: 40, missing: [pack, rubric, summary, visual, marking]}
 - {page: "resources/criterion-b-exemplar-bouncing-ball", type: exemplar, score: 94, missing: [task]}
 - {page: "resources/criterion-b-exemplar-geometric-growth", type: exemplar, score: 65, missing: [criteria, visual, pack, summary, words]}
-- {page: "resources/criterion-b-exemplar-number-patterns", type: exemplar, score: 72, missing: [visual, pack, summary, pins, seo]}
+- {page: "resources/criterion-b-exemplar-number-patterns", type: exemplar, score: 73, missing: [visual, pack, summary, pins, seo]}
 - {page: "resources/criterion-b-exemplar-plant-growth", type: exemplar, score: 73, missing: [visual, pack, summary, kit, words]}
 - {page: "resources/criterion-c-exemplar-lab-report", type: exemplar, score: 54, missing: [criteria, using, visual, pack, summary]}
 - {page: "resources/criterion-d-exemplar-ecosystem-impact", type: exemplar, score: 61, missing: [criteria, visual, pack, summary, kit]}

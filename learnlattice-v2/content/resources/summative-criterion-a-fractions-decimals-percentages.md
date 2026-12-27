@@ -424,7 +424,7 @@ If a student's total reaches a band but the condition is not met, give the highe
 
 ### Sample response at level 7–8
 
-**Section totals:** Part A 8/8, Part B 8/8, Part C 11/12, Part D 6/8. **Total 33.**
+**Section totals:** Part A 8/8, Part B 8/8, Part C 11/12, Part D 7/8. **Total 34.**
 
 > Q9a: Start with 100 bacteria. After 1 hour 200, after 2 hours 400. The increase is 400 − 100 = 300, which is 300% of the start, not 200%. The second doubling doubles the new amount.
 >
@@ -432,7 +432,7 @@ If a student's total reaches a band but the condition is not met, give the highe
 >
 > Q10: 7/40 = 0.175 and 9/25 = 0.36 stop, 5/12 = 0.41666... repeats. 40 and 25 can be made into 1000 and 100, but 12 can't be made into a power of 10.
 
-**Why this level:** the unfamiliar Part D problems are solved with a well-chosen method (a concrete starting population) and a correct generalisation. The Q10 reason is correct in substance, but stops short of naming the prime factors 2 and 5 (one mark lost). 33 marks with 6 in Part D meets the level 8 condition. Best fit: 8.
+**Why this level:** the unfamiliar Part D problems are solved with a well-chosen method (a concrete starting population) and a correct generalisation. The Q10 reason is correct in substance, but stops short of naming the prime factors 2 and 5 (one mark lost). 34 marks with 7 in Part D meets the level 8 condition. Best fit: 8.
 
 ## Teaching Notes
 
