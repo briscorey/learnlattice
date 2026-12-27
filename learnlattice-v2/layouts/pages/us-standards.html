@@ -1,0 +1,71 @@
+{{- /* /us-standards/: "Not an IB school?" One grade at a time, or type a code. Data: data/us_standards.yaml. Without JavaScript every group is open. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/us-standards.css") }}{{ end }}
+{{ define "main" }}{{- $d := site.Data.us_standards }}
+<div class="us">
+{{ partial "page-hero.html" (dict "page" . "tone" "blue" "kicker" "Free · no login · grades 6 to 10" "title" "Not an IB school? Start here" "lead" "Worksheets, virtual labs, games and comics, sorted by US standard. They work in any middle school class." "art" "generators") }}
+<section class="us-find" id="find" aria-labelledby="us-f">
+  <h2 id="us-f">Find your standard</h2>
+  <div class="us-bar" hidden data-us-bar>
+    <label for="us-q">Type a code or a skill</label>
+    <input id="us-q" type="search" placeholder="7.EE.B.4 or fractions" autocomplete="off" spellcheck="false" data-us-q>
+    <div class="us-tabs" role="group" aria-label="Grade">{{ range $i, $g := $d.groups }}<button type="button" data-us-tab="{{ .id }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ .label }}</button>{{ end }}</div>
+  </div>
+  <p class="us-n" role="status" data-us-n></p>
+  {{- $seen := newScratch }}
+  {{- range $d.groups }}{{ $g := . }}
+  <section class="us-g" data-us-g="{{ .id }}" aria-labelledby="us-{{ .id }}">
+    <h3 id="us-{{ .id }}">{{ .label }} <small>{{ .set }}</small></h3>
+    <ul class="us-rows">
+    {{- range .rows }}
+      {{- if $seen.Get .code }}{{ errorf "us_standards.yaml: %s is there twice" .code }}{{ end }}{{ $seen.Set .code true }}
+      <li id="{{ .code }}" data-us-r="{{ .code }}" data-us-w="{{ $g.label | lower }} {{ .also }}"><span class="us-c">{{ .code }}</span><b>{{ .say }}</b><span class="us-l">{{ range partial "us-items.html" . }}<a href="{{ .u }}" style="--k:{{ .c | safeCSS }}"><small>{{ .k }}</small> {{ .t }}</a>{{ end }}</span></li>
+    {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  <details class="us-more" id="no-code"><summary>Good topics with no exact code</summary>
+    <p>We could not find an honest match for these, so we say so. Many US classes still teach them.</p>
+    <ul class="us-rows">{{ range $d.no_code }}<li><b>{{ .t }}</b><span class="us-l">{{ range partial "us-items.html" . }}<a href="{{ .u }}" style="--k:{{ .c | safeCSS }}"><small>{{ .k }}</small> {{ .t }}</a>{{ end }}</span></li>{{ end }}</ul>
+  </details>
+</section>
+
+<section class="us-myp" id="myp" aria-labelledby="us-m">
+  <h2 id="us-m">What do the MYP words mean?</h2>
+  <p>MYP is the middle school programme of the International Baccalaureate (IB). You will see four of its words on this site.</p>
+  <ul class="us-cards">
+    <li style="--k:#FFC93C"><b>MYP Year 2</b><span>Grade 7. Add 5 to the MYP year.</span></li>
+    <li style="--k:#FF8FB4"><b>Criterion A, B, C or D</b><span>The kind of skill a task tests. A: knowing. B: investigating. C: explaining maths, or working with science data. D: using it in real life.</span></li>
+    <li style="--k:#7CC98F"><b>Levels 1 to 8</b><span>The rubric score. 7 and 8 are the top.</span></li>
+    <li style="--k:#7CC8F5"><b>Statement of inquiry</b><span>The big idea of a unit. Skip it if you do not need it.</span></li>
+  </ul>
+  <div class="us-t"><table><caption>The same class in each country</caption><thead><tr><th scope="col">US</th><th scope="col">Age</th><th scope="col">England</th><th scope="col">Australia</th><th scope="col">MYP</th></tr></thead><tbody>{{ range $d.grades }}<tr><th scope="row">{{ index . 0 }}</th>{{ range after 1 . }}<td>{{ . }}</td>{{ end }}</tr>{{ end }}</tbody></table></div>
+</section>
+
+<section class="us-words" id="words" aria-labelledby="us-w">
+  <h2 id="us-w">British words you will meet</h2>
+  <ul>{{ range $d.words }}<li><span>{{ index . 0 }}</span> <b>{{ index . 1 }}</b></li>{{ end }}</ul>
+  <p>Every worksheet maker can print on US Letter paper. Choose it under “Paper”.</p>
+</section>
+<p class="us-note">These matches are our own, checked against published Common Core and NGSS lists. State versions differ, so check yours. LearnLattice is not connected to or endorsed by the groups behind either set of standards. <a href="/about/#contact">Found a wrong code? Tell me.</a></p>
+</div>
+{{ .Store.Set "nl" (dict "t" "New free worksheets and labs, by email" "d" "At most one email every two weeks, with new labs, worksheets, games and comics. Some of it is for IB schools. Free. Unsubscribe anytime.") }}{{ partial "newsletter.html" . }}
+<script>(function(){
+var R=document.querySelector('.us'),q=R.querySelector('[data-us-q]'),n=R.querySelector('[data-us-n]'),T=[].slice.call(R.querySelectorAll('[data-us-tab]')),G=[].slice.call(R.querySelectorAll('[data-us-g]')),more=R.querySelector('.us-more'),cur=T[0].getAttribute('data-us-tab');
+function key(s){return s.toLowerCase().replace(/ccss|math|content|ngss|[^a-z0-9]/g,'')}
+/* t: the row's words, its grade and the US words in `also`. 7.EE.4 finds 7.EE.B.4a, and A-REI.6 finds HSA-REI.C.6 */
+function codes(c){var p=c.split('.'),a=[key(c)];if(p.length>2)a.push(key(p.slice(0,-2).join('.')+'.'+p[p.length-1]));return a.concat(a.map(function(x){return x.replace(/^hs/,'')}))}
+var rows=[].map.call(R.querySelectorAll('[data-us-r]'),function(li){return{li:li,c:codes(li.getAttribute('data-us-r')),t:(li.textContent+' '+li.getAttribute('data-us-w')).toLowerCase().replace(/grade (\d)/g,'grade_$1')}});
+function isCode(s){return /^ccss|^ngss/i.test(s)|| /^(\d|hs|ms|[anfgs]-)/i.test(s)&&/\d/.test(s)&&!/\s[a-z]{3}/i.test(s)||/^(hs|ms)-?[a-z]/i.test(s)}
+function draw(){
+ var s=q.value.trim().replace(/(\d+)th( grade)?/i,'grade $1').replace(/grade (\d)/i,'grade_$1').replace(/^ccss\W*(math)?\W*(content)?\W*$/i,''),hits=0;
+ if(!s){rows.forEach(function(r){r.li.hidden=false});G.forEach(function(g){g.hidden=g.getAttribute('data-us-g')!==cur});T.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-us-tab')===cur)});n.textContent='';more.hidden=false;return}
+ var k=key(s),code=isCode(s),w=s.toLowerCase().split(/\s+/);
+ rows.forEach(function(r){var ok=code?r.c.some(function(c){return c.indexOf(k)===0||(k.length>c.length&&k.indexOf(c)===0)}):w.every(function(x){return r.t.indexOf(x.replace(/s$/,''))>=0});r.li.hidden=!ok;if(ok)hits++});
+ G.forEach(function(g){g.hidden=!g.querySelector('[data-us-r]:not([hidden])')});T.forEach(function(b){b.setAttribute('aria-pressed','false')});more.hidden=hits>0;more.open=!hits;
+ n.textContent=hits?hits+(hits===1?' standard':' standards'):'Nothing for that yet. Try a skill word, such as “slope”, or look at the topics below.'}
+T.forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-us-tab');q.value='';draw()})});
+q.addEventListener('input',draw);
+function go(){var h=decodeURIComponent(location.hash.slice(1)),e=h&&document.getElementById(h);if(e&&e.hasAttribute('data-us-r')){cur=e.closest('[data-us-g]').getAttribute('data-us-g');q.value='';draw();e.scrollIntoView({block:'center'})}else if(h==='no-code')more.open=true}
+R.querySelector('[data-us-bar]').hidden=false;draw();go();addEventListener('hashchange',go);
+})()</script>
+{{ end }}

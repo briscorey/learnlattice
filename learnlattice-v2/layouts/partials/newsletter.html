@@ -12,8 +12,8 @@
       {{- if ne .Section "worksheets" }}
       <div class="newsletter-art" style="float:right;width:min(30%,132px);margin:-8px -6px 6px 14px">{{ partial "art.html" (dict "name" "newsletter" "page" .) }}</div>
       {{- end }}
-      <h3 class="newsletter-title">The MYP Maths & Science Newsletter for teachers</h3>
-      <p class="newsletter-desc">At most one email every two weeks. MYP investigations, criterion tips, thinking tasks, and ideas you can use on Monday. Free. Unsubscribe anytime.</p>
+      <h3 class="newsletter-title">{{ with .Store.Get "nl" }}{{ .t }}{{ else }}The MYP Maths & Science Newsletter for teachers{{ end }}</h3>
+      <p class="newsletter-desc">{{ with .Store.Get "nl" }}{{ .d }}{{ else }}At most one email every two weeks. MYP investigations, criterion tips, thinking tasks, and ideas you can use on Monday. Free. Unsubscribe anytime.{{ end }}</p>
     </div>
     <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/learnlattice" method="post" target="_blank">
       <div class="newsletter-row">

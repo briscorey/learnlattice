@@ -20,7 +20,7 @@ curriculum:
   - label: "GCSE"
     value: "Physics and Combined Science, electricity (AQA 4.2): Q = It, V = IR, R total = R₁ + R₂ in series, the current and p.d. rules for series and parallel circuits, P = VI, P = I²R and E = Pt. GCSE asks students to explain why two resistors in parallel have less resistance than either one, but not to calculate it, so gold parallel-resistance questions go beyond GCSE"
   - label: "NGSS"
-    value: "HS-PS3-1 (a computational model of energy flowing into and out of a system), with disciplinary core ideas PS3.A (energy, including the energy of electric currents) and PS3.B (energy transferred by electric currents), and the practice of using mathematics and computational thinking. NGSS does not name V = IR, so the formulas here are the maths behind those energy transfers"
+    value: "No exact match. It supports disciplinary core ideas PS3.A (energy, including the energy of electric currents) and PS3.B (energy transferred by electric currents), and the practice of using mathematics and computational thinking. NGSS does not name V = IR, so the formulas here are the maths behind those energy transfers"
   - label: "Levels"
     value: "Bronze V = IR for any one quantity and Q = It, with mA to A, kΩ to Ω and minutes to seconds; silver P = VI, P = I²R, I = P ÷ V, E = Pt in J and kJ, energy in kWh and the cost of electricity; gold series circuits (total resistance, current, the p.d. across one resistor) and parallel circuits (branch currents, the current from the battery, and the combined resistance 1/R = 1/R₁ + 1/R₂, marked Extended)"
 related:

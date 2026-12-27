@@ -18,7 +18,7 @@ curriculum:
   - label: "GCSE"
     value: "Chemistry and Combined Science, conservation of mass and balanced chemical equations (AQA 4.3.1.1): write word equations and balanced symbol equations"
   - label: "NGSS"
-    value: "MS-PS1-5 (the number of atoms does not change in a reaction, so mass is conserved) for bronze and silver; HS-PS1-7 (atoms and mass are conserved, shown with numbers) for gold"
+    value: "HS-PS1-7 (atoms, and so mass, are conserved in a reaction, shown with numbers). Bronze questions that only count atoms also support MS-PS1-5, but the middle school standard leaves out balancing equations"
   - label: "Levels"
     value: "Bronze counting atoms (brackets too) and simple reactions of elements, silver three or four substances and a missing number, gold combustion of fuels, polyatomic ions in brackets and word equations"
 related:

@@ -49,7 +49,7 @@
   </section>
   {{ partial "eal/support-panel.html" . }}
   <div class="labs-brief">
-    <section><h2>About this lab</h2><p>{{ .Description }}</p></section>
+    <section><h2>About this lab</h2><p>{{ .Description }}</p>{{ with partialCached "us-codes.html" site "us" }}{{ with index . $.File.ContentBaseName }}<p>US standard: {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="/us-standards/#{{ $c }}">{{ $c }}</a>{{ end }}</p>{{ end }}{{ end }}</section>
     {{ with .Params.steps }}<section><h2>Try this</h2><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
     {{- /* grade10: one exam-level step for Grade 10 classes (only on labs whose `grades` include it) */}}
     {{ with .Params.grade10 }}<section class="labs-g10"><h2>Grade 10 challenge</h2><p>{{ . }}</p></section>{{ end }}

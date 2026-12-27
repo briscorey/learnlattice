@@ -538,7 +538,7 @@ skills:
     icon: balance
     job: "balance chemical equations"
     grades: "Grades 8–10"
-    tags: ["MYP Years 3–5", "GCSE Chemistry", "NGSS MS-PS1-5"]
+    tags: ["MYP Years 3–5", "GCSE Chemistry", "NGSS HS-PS1-7"]
     blurb: "Real reactions, from H₂ + O₂ → H₂O to octane burning and Al₂(SO₄)₃: count atoms, balance, and turn word equations into symbol equations."
     sample: "2H₂ + O₂ → 2H₂O"
     levels: ["Count atoms, simple reactions", "Three or four substances, a missing number", "Combustion, brackets, word equations"]
@@ -568,7 +568,7 @@ skills:
     icon: magnet
     job: "choose and order separation techniques"
     grades: "Grades 6–8"
-    tags: ["MYP Sciences Years 1–3", "KS3 and GCSE Chemistry", "NGSS MS-PS1-2"]
+    tags: ["MYP Sciences Years 1–3", "KS3 and GCSE Chemistry", "NGSS PS1.A"]
     blurb: "From a magnet for iron filings to the order that separates iron, sand and salt, percentage yield and Rf values: labelled apparatus and chromatograms drawn to scale, one colour per technique."
     sample: "Iron, sand, salt: magnet, dissolve, filter, evaporate"
     levels: ["The technique, the property, the apparatus", "Steps in order, percentage and yield", "Rf values, fractional distillation, errors"]
@@ -673,7 +673,7 @@ skills:
     icon: bolt
     job: "calculate current, voltage, power and cost"
     grades: "Grades 8–10"
-    tags: ["MYP Years 3–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS HS-PS3-1"]
+    tags: ["MYP Years 3–5", "GCSE Physics", "IGCSE Physics 0625", "NGSS PS3.B"]
     blurb: "Circuits drawn with standard symbols: V = IR and Q = It with mA and kΩ, power, kWh and the cost of electricity, then series and parallel circuits, answers to 3 s.f. where needed."
     sample: "I = 6 V ÷ 4700 Ω = 1.28 mA"
     levels: ["V = IR, Q = It, mA, kΩ, minutes", "P = VI, P = I²R, E = Pt, kWh, cost", "Series and parallel circuits"]

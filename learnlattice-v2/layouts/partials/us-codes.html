@@ -1,0 +1,4 @@
+{{- /* lab file name -> its US codes, from data/us_standards.yaml. Call: {{ partialCached "us-codes.html" site "us" }} */ -}}
+{{- $m := newScratch -}}{{- $m.Set "x" dict -}}
+{{- range site.Data.us_standards.groups }}{{ range $r := .rows }}{{ range .labs }}{{ $x := $m.Get "x" }}{{ $m.Set "x" (merge $x (dict . ((index $x .) | default slice | append $r.code))) }}{{ end }}{{ end }}{{ end -}}
+{{- return ($m.Get "x") -}}

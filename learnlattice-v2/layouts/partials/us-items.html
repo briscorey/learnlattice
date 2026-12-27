@@ -1,0 +1,8 @@
+{{- /* The pages behind one row of data/us_standards.yaml, as {k kind, i icon, c colour, t title, u address}. Stops the build on a name that does not exist. */ -}}
+{{- $r := . -}}{{- $o := slice -}}
+{{- range $r.sheets }}{{- $id := . -}}{{- $s := where site.Data.worksheets.skills "id" $id -}}{{- if not $s }}{{ errorf "us_standards.yaml: no worksheet %q" $id }}{{ end -}}{{- with index $s 0 }}{{ $o = $o | append (dict "k" "Worksheet" "i" "worksheet" "c" "#D9C6F5" "t" .title "u" .url) }}{{ end -}}{{- end -}}
+{{- range $x := slice (slice "labs" "Virtual lab" "beaker" "#A9D3F5") (slice "games" "Game" "gamepad" "#FFE48A") (slice "comics" "Comic" "speech" "#FFC9A8") -}}
+  {{- range index $r (index $x 0) }}{{- $p := site.GetPage (printf "/%s/%s" (index $x 0) .) -}}{{- if not $p }}{{ errorf "us_standards.yaml: no %s page %q" (index $x 0) . }}{{ else -}}
+    {{- $o = $o | append (dict "k" (index $x 1) "i" (index $x 2) "c" (index $x 3) "t" ($p.Params.short_title | default $p.Params.name | default $p.Title) "u" ($p.Params.home | default $p.RelPermalink)) }}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return $o -}}
