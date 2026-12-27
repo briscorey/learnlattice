@@ -54,6 +54,7 @@ Only your own: `static/js/games/<id>.js`, `content/games/<id>.md`, and your scra
 ## Test it like a player
 A light page is already served: `http://127.0.0.1:8800/dev/<id>?level=silver&code=TEST` (class games: `&topic=light&teams=3`). Do not start or stop servers.
 - `python3 tools/play_game.py <id>` plays every level on laptop (1280×700) and phone (390×800) with the bot, including wrong moves, and writes pictures to `/tmp/games/<id>/`: LOOK at them with Read and be hard on them. It waits its turn for the browser (the machine has 2 cores; run it when you have something to see, not after each line).
+- `python3 tools/game_fit.py <built site or preview address> [OUT_DIR]` starts every game on the REAL pages at four widths. The dev page does not load the site's `main.css`, whose phone rules once shrank the drawings away from the tap positions, so run this before a merge.
 - Then write one short Playwright script of your own that plays with real mouse clicks and drags (not the bot): the bot can pass while a button is covered.
 - Ask at every picture: is it beautiful and full of colour? Would a 12-year-old know what to do in 5 seconds? Is anything cut off, overlapping, tiny, or empty? Fix, then look again. At least two rounds of this.
 

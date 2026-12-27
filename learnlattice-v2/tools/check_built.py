@@ -325,7 +325,9 @@ def check_seo_head(pub, today=None):
     """Built HTML heads: no article:*_time or JSON-LD datePublished/dateModified after today, no canonical,
     og:url or sitemap <loc> ending in .html, at most one robots meta tag. Self-test: tests/check_seo_head.test.py"""
     import datetime
-    today = today or datetime.date.today().isoformat()
+    # "Today" is the latest date anywhere on Earth (UTC+14): a page merged in the morning in Asia is dated a day ahead of
+    # the UTC clock on GitHub and Cloudflare, and that is not a leak.
+    today = today or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=14)).date().isoformat()
     out = []
     for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True):
         rel = "/" + os.path.relpath(f, pub).replace(os.sep, "/")
