@@ -10,6 +10,7 @@ weight: 21
 game: float-fleet
 mode: topic
 name: "Float Fleet"
+was: "Density Dash"
 line: "Build it, drop it in, and let the water answer."
 subject: science
 topic_id: density

@@ -1,4 +1,5 @@
 ---
+search_terms: ["cell explorer", "cell explorer game"]
 layout: llgame
 play: cell-city
 title: "Cell Parts Game: Cell City (Grades 6–9)"

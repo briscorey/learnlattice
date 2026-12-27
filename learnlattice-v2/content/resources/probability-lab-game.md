@@ -1,4 +1,5 @@
 ---
+search_terms: ["probability lab", "probability lab game"]
 layout: llgame
 play: snail-derby
 title: "Probability Game: Snail Race (Grades 6–9)"

@@ -1,16 +1,7 @@
 {{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/vocabulary.css" "/css/vocabulary.css" }}">{{ end }}
 {{ define "main" }}
 
-<section class="vocab-hero">
-  <div class="vocab-hero-inner">
-    <div class="vocab-hero-kicker">For Students</div>
-    <h1>Visual Vocabulary</h1>
-    <p>Every key term from MYP Mathematics and Science: explained with visuals, not just words.</p>
-    <div class="vocab-search-wrap">
-      <input type="text" id="vocabSearch" class="vocab-search" placeholder="Search 102 terms..." oninput="filterVocab()">
-    </div>
-  </div>
-</section>
+{{ $box := `<input type="search" id="vocabSearch" aria-label="Search the words" placeholder="Search 102 words…" oninput="filterVocab()">` }}{{ partial "page-hero.html" (dict "page" . "tone" "blue" "kicker" "For students" "title" "Visual Vocabulary" "lead" "The key words of maths and science, with a picture and an example for each." "art" "students" "more" $box) }}
 
 {{/* ── FILTER BAR ── */}}
 <section class="vocab-filters">

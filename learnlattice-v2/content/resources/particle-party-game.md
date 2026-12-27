@@ -1,4 +1,5 @@
 ---
+search_terms: ["particle party", "particle party game"]
 layout: llgame
 play: state-shifter
 title: "States of Matter Game: State Shifter (Grades 6–8)"

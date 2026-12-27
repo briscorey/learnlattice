@@ -1,12 +1,6 @@
 {{ define "main" }}
 
-<section class="cb-hero">
-  <div class="cb-hero-inner">
-    <div class="cb-hero-kicker">Assessment Toolkit</div>
-    <h1>Report Comment Bank</h1>
-    <p>Select subject, criterion, and achievement level. Get ready-to-use comments you can personalise and paste into ManageBac or Toddle.</p>
-  </div>
-</section>
+{{ partial "page-hero.html" (dict "page" . "tone" "green" "kicker" "Reports · free" "title" "Report Comment Bank" "lead" "Choose a subject, a criterion and a level. Copy a comment, then make it yours before you paste it into ManageBac or Toddle." "art" "assessment") }}
 
 <section class="cb-app" id="commentBank">
   <div class="cb-filters">

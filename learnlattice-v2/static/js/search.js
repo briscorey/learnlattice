@@ -8,6 +8,8 @@
    "eal" does not find "real"). Plural "s" is ignored. Single letters and digits only count inside "criterion B"
    (or "criteria B and C") and "grade 7", which filter by the criterion and the grade, or as whole words ("b").
    Every word must match; when nothing matches them all, the pages that match most of them are shown.
+   Words teachers type that the pages do not use (WORDS) are read as the site's own word; a word nobody uses is read as
+   the closest word that is on the site (one or two letters off), and the screen says so.
    Ranking: exact title, then title words, then type and subject, then keywords, then the summary.
    Tested by tests/search.test.js (node), against a built index. */
 (function (root) {
@@ -23,6 +25,77 @@
     'Three-Act Task': 'film', 'IDU': 'link', 'Lab Activity': 'flask', 'Criterion B Pack': 'crit-b', 'Exam Practice': 'stopwatch'
   };
   var SUBJ_TONE = { mathematics: 'teal', biology: 'sky', physics: 'sky', chemistry: 'rose', 'earth science': 'amber', 'space science': 'amber', ecology: 'teal', science: 'sky' };
+
+  /* What people type -> what the pages say. Whole words only; the longest phrase first. Right side: words of the index. */
+  var WORDS = {
+    'slope intercept': 'straight line graphs', slope: 'straight line graphs', slopes: 'straight line graphs', gradient: 'straight line graphs', 'y mx b': 'straight line graphs', 'linear equations': 'solving equations',
+    esl: 'eal', ell: 'eal', efl: 'eal', 'english learners': 'eal', newcomers: 'eal',
+    integers: 'negative numbers', integer: 'negative numbers', 'directed numbers': 'negative numbers',
+    'distributive property': 'expanding brackets', 'distributive law': 'expanding brackets', foil: 'expanding double brackets', factoring: 'factorising', factorizing: 'factorising', factorize: 'factorising', factor: 'factors',
+    exponents: 'index laws', exponent: 'index laws', 'laws of exponents': 'index laws', 'exponent rules': 'index laws', powers: 'index laws', 'scientific notation': 'standard form',
+    sohcahtoa: 'trigonometry', 'soh cah toa': 'trigonometry', trig: 'trigonometry', sine: 'trigonometry', cosine: 'trigonometry',
+    pemdas: 'order of operations', bodmas: 'order of operations', bidmas: 'order of operations', gemdas: 'order of operations',
+    gcf: 'factors and multiples', lcm: 'factors and multiples', hcf: 'factors and multiples', gcd: 'factors and multiples', 'prime factorization': 'factors and multiples',
+    'surface area': 'packaging', 'systems of equations': 'simultaneous equations', 'system of equations': 'simultaneous equations', 'literal equations': 'rearranging formulas', 'combining like terms': 'simplifying expressions', 'like terms': 'simplifying expressions',
+    'arithmetic sequences': 'nth term', 'arithmetic sequence': 'nth term', 'central tendency': 'averages', 'circle graphs': 'pie charts', 'circle graph': 'pie charts', scatterplot: 'scatter graphs', 'scatter plot': 'scatter graphs', 'scatter plots': 'scatter graphs', 'rational numbers': 'fractions decimals', 'unit rate': 'ratio proportion', 'unit rates': 'ratio proportion',
+    jeopardy: 'question board', kahoot: 'class review game', blooket: 'class review game', gimkit: 'class review game', bingo: 'class bingo', 'escape room': 'locked lab', quizlet: 'pair up', charades: 'say it', taboo: 'say it',
+    math: 'mathematics', maths: 'mathematics', homework: 'worksheet', printables: 'worksheet', printable: 'worksheet', handout: 'worksheet', powerpoint: 'lab slides', ppt: 'lab slides', 'bell ringer': 'thinking task', 'bell work': 'thinking task', bellringer: 'thinking task', starter: 'thinking task', starters: 'thinking task', 'do now': 'thinking task',
+    'lesson plan': 'unit plan', 'lesson plans': 'unit plan', 'unit plans': 'unit plan', 'marking scheme': 'rubric', 'grading rubric': 'rubric', simulation: 'virtual lab', simulations: 'virtual lab', phet: 'virtual lab', practical: 'virtual lab',
+    'plant cells': 'cells', mitosis: 'cells', 'simple circuits': 'circuits', ohm: 'resistance', 'ohms law': 'resistance', 'mole ratio': 'moles', stoichiometry: 'moles', 'states of matter': 'particles and states', 'food chain': 'ecosystems', 'food chains': 'ecosystems', dna: 'genetics', heredity: 'genetics', 'electromagnetic spectrum': 'light spectrum', 'chemical equations': 'balancing equations', 'titration': 'neutralisation', 'acids and bases': 'acids and alkalis', bases: 'alkalis', distillation: 'separating mixtures'
+  };
+  var MAXW = 3;
+  /* "6th grade math" -> "grade 6 math"; then the WORDS list, longest phrase first. */
+  function translate(q) {
+    var w = fold(q).replace(/['’]/g, '').replace(/\b(\d{1,2})(?:st|nd|rd|th)[ -]grade(?:rs?)?\b/g, 'grade $1').split(/[^a-z0-9]+/).filter(Boolean), out = [];
+    for (var i = 0; i < w.length;) {
+      for (var n = Math.min(MAXW, w.length - i), hitOne = ''; n > 0; n--) {
+        var k = w.slice(i, i + n).join(' ');
+        if (Object.prototype.hasOwnProperty.call(WORDS, k)) { hitOne = WORDS[k]; break; }
+      }
+      if (hitOne) { out.push(hitOne); i += n; } else { out.push(w[i]); i++; }
+    }
+    return out.join(' ');
+  }
+  /* How many letters are wrong between two words (a swapped pair counts once); stops caring above `max`. */
+  function off(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var p2 = [], p1 = [], c = [], i, j;
+    for (j = 0; j <= b.length; j++) p1[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      c = [i]; var low = i;
+      for (j = 1; j <= b.length; j++) {
+        c[j] = Math.min(p1[j] + 1, c[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+        if (c[j] < low) low = c[j];
+      }
+      if (low > max) return max + 1;
+      p2 = p1; p1 = c;
+    }
+    return p1[b.length];
+  }
+  /* The site's own words with how often they appear, most used first. */
+  function lexicon(items) {
+    if (items._lex) return items._lex;
+    var n = {};
+    items.forEach(function (it) { it.tw.concat(it.kws, it.yw).forEach(function (w) { if (w.length > 3 && !/\d/.test(w)) n[w] = (n[w] || 0) + 1; }); });
+    var l = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; });
+    try { Object.defineProperty(items, '_lex', { value: l }); } catch (e) { items._lex = l; }
+    return l;
+  }
+  /* "pythagora" (a word without its s) -> "pythagoras", as a title writes it */
+  function surface(items, w) {
+    for (var i = 0; i < items.length; i++) {
+      var l = fold(items[i].title).split(/[^a-z0-9]+/);
+      for (var j = 0; j < l.length; j++) if (l[j] && stem(l[j]) === w) return l[j];
+    }
+    return w;
+  }
+  function nearest(items, w) {
+    if (w.length < 5) return '';
+    var max = w.length >= 8 ? 2 : 1, best = '', bd = max + 1, bare = w.replace(/s$/, ''); /* the lists hold words without the plural s */
+    lexicon(items).forEach(function (x) { if (bd > 1) { var d = Math.min(off(w, x, max), off(bare, x, max)); if (d < bd) { bd = d; best = x; } } });
+    return best;
+  }
 
   function fold(s) {
     s = String(s || '').toLowerCase();
@@ -76,7 +149,7 @@
       if (STOP.indexOf(' ' + w + ' ') > -1) continue;
       toks.push(stem(w));
     }
-    return { toks: toks, crit: crit, grade: grade, phrase: fold(q).replace(/[^a-z0-9]+/g, ' ').trim() };
+    return { raw: q, toks: toks, crit: crit, grade: grade, phrase: fold(q).replace(/[^a-z0-9]+/g, ' ').trim() };
   }
 
   /* 2 = the whole word, 1 = the start of a word (3+ letters typed), 0 = no match */
@@ -89,7 +162,7 @@
     return best;
   }
   /* Small tie-breakers: the site's main tools come first among equally good matches. */
-  var BOOST = { 'Virtual lab': 6, 'Worksheet generator': 6, 'EAL unit': 4, 'Rubric guide': 4, 'Explainer': 2 };
+  var BOOST = { 'Virtual lab': 6, 'Worksheet generator': 6, 'Unit plan': 5, 'EAL unit': 4, 'Rubric guide': 4, 'Explainer': 2 };
   var FIELDS = [['tw', 60, 40], ['yw', 45, 30], ['kws', 25, 15], ['dw', 10, 6]];
 
   function scoreItem(it, p) {
@@ -110,15 +183,40 @@
     else if (p.phrase.length > 2 && it.ft.lastIndexOf(p.phrase, 0) === 0) s += 120;
     if (p.toks.length > 1 && p.toks.every(function (w) { return hit(it.tw, w); })) s += 40;
     for (c = 0; c < p.crit.length; c++) s += it.tcrit.indexOf(p.crit[c]) > -1 ? 30 : 10;
-    if (p.grade) s += 5;
+    if (p.grade) s += it.type === 'Grade' ? 60 : 5;
+    if (p.toks.length && it.tw[0] === p.toks[0]) s += 4; /* the page is about this word, not only naming it */
     s += BOOST[it.type] || 0;
     return { it: it, s: s, m: matched };
   }
 
-  /* Rank items for a query. Returns [{it, s}] best first, or null for an empty query. */
+  /* Rank items for a query. Returns [{it, s}] best first, or null for an empty query. `read` on the list: the words it
+     was read as ("photosynthesis"), when that is not what was typed; `toks`: the words to highlight. */
   function rank(items, q) {
-    var p = typeof q === 'string' ? parse(q) : q;
+    var p = typeof q === 'string' ? parse(q) : q, plain = fold(p.raw).replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean).join(' ');
+    var said = p.raw == null ? plain : translate(p.raw);
+    if (said === plain) return rankWords(items, p);
+    var p2 = parse(said), a, b;
+    if (p.grade && !p2.grade) p2.grade = p.grade;
+    a = rankWords(items, p2); b = rankWords(items, p);
+    if (!a || !a.length) return b;
+    /* pages that really use the typed words come after; an exact title or front matter search stays first */
+    var own = b && !b.partial && !b.read ? b : [], first = own.filter(function (r) { return r.s >= 600; });
+    var out = first.concat(a.filter(function (r) { return !first.some(function (x) { return x.it === r.it; }); }));
+    own.forEach(function (r) { if (!out.some(function (x) { return x.it === r.it; })) out.push(r); });
+    out.partial = a.partial; out.read = a.read; out.toks = a.toks.concat(p.toks);
+    return out;
+  }
+  function rankWords(items, p) {
     if (!p.toks.length && !p.crit && !p.grade) return null;
+    /* a word that no page has: try the closest word that one has */
+    var read = '';
+    var toks = p.toks.map(function (w) {
+      if (w.length < 5 || items.some(function (it) { return hit(it.tw, w) || hit(it.yw, w) || hit(it.kws, w) || hit(it.dw, w); })) return w;
+      var n = nearest(items, w);
+      if (n) { var asWritten = surface(items, n); read = read ? read + ' ' + asWritten : asWritten; }
+      return n || w;
+    });
+    if (read) p = { toks: toks, crit: p.crit, grade: p.grade, phrase: toks.join(' ') };
     var all = [];
     for (var i = 0; i < items.length; i++) { var r = scoreItem(items[i], p); if (r) all.push(r); }
     var full = all.filter(function (r) { return r.m === p.toks.length; });
@@ -129,6 +227,7 @@
     }
     var out = full.sort(function (a, b) { return b.s - a.s || a.it.title.length - b.it.title.length; });
     out.partial = !!full.partial;
+    out.read = read; out.toks = p.toks;
     return out;
   }
 
@@ -175,13 +274,13 @@
     return h;
   }
 
-  var api = { load: load, rank: rank, parse: parse, prep: prep, words: words, crits: crits, esc: esc, icon: icon, tone: tone, typeChip: typeChip, gradeLabel: gradeLabel, grades: grades, mark: mark };
+  var api = { load: load, rank: rank, translate: translate, parse: parse, prep: prep, words: words, crits: crits, esc: esc, icon: icon, tone: tone, typeChip: typeChip, gradeLabel: gradeLabel, grades: grades, mark: mark };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.llSearch = api;
 
   /* ── Header search dialog (A11Y-02/03): built on first use; hidden (not just transparent) when closed, so
      nothing in it is in the tab order; focus stays inside while open and returns to the trigger on close. ── */
-  var overlay, input, list, empty, none, status, items = null, active = -1, opener = null, closeT;
+  var overlay, input, list, empty, none, read, status, items = null, active = -1, opener = null, closeT;
   var MAX = 10;
 
   function build() {
@@ -204,8 +303,11 @@
         return '<button type="button" class="search-chip" data-q="' + q + '">' + q + '</button>';
       }).join('') + '</div></div>' +
       '<div id="searchNone" class="search-state" hidden><p class="search-state-text">No results for “<strong id="searchNoneTerm"></strong>”</p>' +
-      '<p class="search-state-sub">Try a topic (density, fractions), a type (lab, worksheet, game) or a grade.</p></div>' +
-      '<ul id="searchList" class="search-list" role="listbox" aria-label="Search results"></ul></div>' +
+      '<p class="search-state-sub">Try one word, or start here:</p><div class="search-suggestions">' +
+      [['Labs', '/labs/'], ['Worksheets', '/worksheets/'], ['Games', '/games/'], ['Tests', '/assessment/'], ['Maths topics', '/subjects/mathematics/'], ['Science topics', '/subjects/science/'], ['Topics for students', '/students/']].map(function (l) {
+        return '<a class="search-chip" href="' + l[1] + '">' + l[0] + '</a>';
+      }).join('') + '</div></div>' +
+      '<p id="searchRead" class="search-read" style="margin:0;padding:10px 18px 4px;font-size:15px" hidden></p><ul id="searchList" class="search-list" role="listbox" aria-label="Search results"></ul></div>' +
       '<p id="searchStatus" class="sr-only" role="status" aria-live="polite"></p>' +
       '<div class="search-footer"><span aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move</span><span aria-hidden="true"><kbd>↵</kbd> open</span>' +
       '<span aria-hidden="true"><kbd>Esc</kbd> close</span><a href="/resources/" id="searchAll" class="search-all">All results and filters <span aria-hidden="true">→</span></a></div></div>';
@@ -214,6 +316,7 @@
     list = overlay.querySelector('#searchList');
     empty = overlay.querySelector('#searchEmpty');
     none = overlay.querySelector('#searchNone');
+    read = overlay.querySelector('#searchRead');
     status = overlay.querySelector('#searchStatus');
 
     overlay.addEventListener('click', function (e) {
@@ -268,6 +371,7 @@
     empty.hidden = state !== 'empty';
     none.hidden = state !== 'none';
     list.hidden = state !== 'list';
+    if (state !== 'list') read.hidden = true;
     input.setAttribute('aria-expanded', state === 'list' ? 'true' : 'false');
     if (state !== 'list') { list.innerHTML = ''; input.removeAttribute('aria-activedescendant'); }
   }
@@ -278,7 +382,7 @@
     active = -1;
     if (!q) { show('empty'); status.textContent = ''; return; }
     if (!items) { status.textContent = 'Loading…'; return; }
-    var p = parse(q), hits = rank(items, p);
+    var hits = rank(items, q);
     if (!hits || !hits.length) {
       show('none');
       overlay.querySelector('#searchNoneTerm').textContent = q;
@@ -289,12 +393,14 @@
       var it = h.it, desc = it.desc.length > 110 ? it.desc.slice(0, 110) + '…' : it.desc, meta = [it.subjects[0], gradeLabel(it.grades)].filter(Boolean);
       return '<li class="sr-item" role="option" id="sr-opt-' + i + '" aria-selected="false" data-url="' + esc(it.url) + '">' +
         '<span class="sr-icon sr-icon--' + tone(it) + '">' + icon(it.type) + '</span>' +
-        '<span class="sr-body"><span class="sr-title">' + mark(it.title, p.toks) + '</span>' +
-        (desc ? '<span class="sr-desc">' + mark(desc, p.toks) + '</span>' : '') +
+        '<span class="sr-body"><span class="sr-title">' + mark(it.title, hits.toks) + '</span>' +
+        (desc ? '<span class="sr-desc">' + mark(desc, hits.toks) + '</span>' : '') +
         '<span class="sr-tags">' + typeChip(it) + meta.map(function (m) { return '<span class="sr-tag">' + esc(m) + '</span>'; }).join('') + '</span></span></li>';
     }).join('');
     show('list');
-    status.textContent = (hits.partial ? 'No exact match. ' : '') + hits.length + ' result' + (hits.length === 1 ? '' : 's') + (hits.length > MAX ? ', showing the top ' + MAX : '');
+    read.hidden = !hits.read;
+    if (hits.read) read.innerHTML = 'Showing results for <b>' + esc(hits.read) + '</b>';
+    status.textContent = (hits.read ? 'Showing results for ' + hits.read + '. ' : '') + (hits.partial ? 'No exact match. ' : '') + hits.length + ' result' + (hits.length === 1 ? '' : 's') + (hits.length > MAX ? ', showing the top ' + MAX : '');
   }
 
   function open(q) {

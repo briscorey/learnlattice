@@ -5,7 +5,7 @@
   Call (cached; build once): {{ $items := partialCached "shelf/collect.html" site "shelf" }}
 
   Sources: resources (partial resources-live.html, minus is-hidden.html), virtual labs (content/labs), live worksheet
-  generators (data/worksheets.yaml) and the teach tools (data/teach_tools.yaml: worked examples, interactive and
+  generators (data/worksheets.yaml), topic games (content/games) and the teach tools (data/teach_tools.yaml: worked examples, interactive and
   /understand/ explainers). Registries: data/jobs.yaml (type or kind -> column + tag), data/subject_topics.yaml
   (raw topic values -> topic key). Grades: partial shelf/grades.html (5 -> 6, 6–10 kept).
   A page tagged Mathematics AND Science (or a discipline) is placed once on EACH subject, flagged multi_subject.
@@ -154,6 +154,25 @@
           "criteria" slice "flagship" false "date" $date "dscore" (.score | default 50) "subtopic" (.subtopic | default "")
           "words" "" "shelf" (.shelf | default "") "home" (.home | default "")
           "multi_subject" false "no_discipline" false "lab_override" false "warmup" false) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* 5. topic games under /games/ (content/games; the older ones have a page in content/resources and came with the
+         resources): the topic and chip come from `shelf` in data/topic_sets.yaml */ -}}
+  {{- $gset := index site.Data.topic_sets (cond $isM "maths" "science") -}}
+  {{- range where site.RegularPages "Section" "games" -}}
+    {{- $g := . -}}
+    {{- if and .Params.game .Params.topic_id (not .Params.home) -}}
+      {{- range where $gset "id" .Params.topic_id -}}
+        {{- $sh := split .shelf "/" -}}
+        {{- $gr := slice }}{{ range $g.Params.grades }}{{ $gr = $gr | append (int (strings.TrimPrefix "Grade " .)) }}{{ end -}}
+        {{- $raw = $raw | append (dict
+            "src" "game" "title" $g.Title "url" $g.RelPermalink "type" "Game" "jobkey" "Game" "jobset" "types"
+            "cands" (slice (index $sh 0)) "grades" $gr "inferred" false
+            "criteria" slice "flagship" false "date" $g.Date "dscore" 50 "subtopic" (index $sh 1)
+            "words" "" "shelf" "" "home" ""
+            "multi_subject" false "no_discipline" false "lab_override" false "warmup" false) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 

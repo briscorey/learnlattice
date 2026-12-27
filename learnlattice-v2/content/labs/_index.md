@@ -1,4 +1,5 @@
 ---
+search_terms: ["labs", "virtual lab", "virtual labs", "lab slides"]
 title: "Virtual Labs"
 seo_title: "Virtual Science Labs for MYP Grades 6 to 10 | LearnLattice"
 cascade:

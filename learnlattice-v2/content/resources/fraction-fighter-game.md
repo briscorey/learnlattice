@@ -1,4 +1,5 @@
 ---
+search_terms: ["fraction fighter", "fraction fighter game"]
 layout: llgame
 play: potion-pour
 title: "Fractions Game: Potion Pour (Grades 6–7)"

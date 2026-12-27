@@ -1,13 +1,7 @@
 {{ define "main" }}
 
-<section class="ab-hero">
-  <div class="ab-hero-inner">
-    <a href="/assessment/" class="ab-back">← Assessment Toolkit</a>
-    <h1>{{ partial "icon.html" "clipboard" }} MYP Assessment Builder</h1>
-    <p>Describe your real-world context in detail. The more specific you are, the more useful the output.</p>
-    <p class="ab-hero-note">Mathematics and Sciences use different criteria, and the prompts change with the MYP year of the grade you choose. The level expectations are LearnLattice clarifications for teachers, not official IB wording: check them against your school's subject guide.</p>
-  </div>
-</section>
+{{ partial "page-hero.html" (dict "page" . "tone" "pink" "back" (dict "u" "/assessment/" "t" "All assessment help") "title" "MYP Assessment Builder" "lead" "Describe a real situation your students know. The more detail you give, the better the task and rubric." "art" "assessment") }}
+<p class="ab-hero-note" style="max-width:1160px;margin:6px auto 18px;padding:0 24px">Maths and Sciences use different criteria, and the prompts change with the MYP year of the grade you choose. The level expectations are LearnLattice clarifications for teachers, not official IB wording: check them against your school's subject guide.</p>
 
 <section class="ab-app" id="abApp">
   <div class="ab-form" id="abForm">

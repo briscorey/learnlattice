@@ -1,4 +1,5 @@
 ---
+search_terms: ["ecosystem architect", "ecosystem architect game"]
 layout: llgame
 play: web-keeper
 title: "Food Web Game: Web Keeper (Grades 6–9)"

@@ -10,6 +10,7 @@ weight: 39
 game: rule-machine
 mode: topic
 name: "Rule Machine"
+was: "Pattern Lab"
 line: "Feed the machine, find its rule, prove it."
 subject: maths
 topic_id: sequences

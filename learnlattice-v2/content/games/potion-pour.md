@@ -10,6 +10,7 @@ weight: 31
 game: potion-pour
 mode: topic
 name: "Potion Pour"
+was: "Fraction Fighter"
 line: "Cut the marks, tie the ribbon, pour the potion."
 subject: maths
 topic_id: fractions

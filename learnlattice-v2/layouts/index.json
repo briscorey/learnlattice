@@ -47,14 +47,15 @@
         {{- if gt (len $parts) 1 }}{{ $kw = $kw | append (index $parts 1) }}{{ end -}}
         {{- with .Params.grades }}{{ range partial "grades/of.html" (dict "grades" .) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
         {{- range .Params.criteria }}{{ $kw = $kw | append (printf "Criterion %s" .) }}{{ end -}}
-        {{- $kw = $kw | append "experiment practical simulation" -}}
+        {{- $kw = $kw | append "experiment practical simulation lesson slides" -}}
       {{- else }}{{ $type = "Hub" }}{{ $subj = slice "Science" }}{{ $kw = $kw | append "virtual labs experiments" }}{{ end -}}
     {{- else if eq $sec "worksheets" -}}
-      {{- $subj = slice "Mathematics" -}}
+      {{- $subj = cond (hasPrefix $u "/worksheets/science/") (slice "Science") (cond (eq $u "/worksheets/") (slice "Mathematics" "Science") (slice "Mathematics")) -}}
       {{- $type = cond (and .IsPage (isset .Params "skill")) "Worksheet generator" "Hub" -}}
       {{- with findRE `\d+` (string (.Params.grades | default "")) }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
       {{- with .Params.skill -}}
         {{- range where site.Data.worksheets.skills "id" . -}}
+          {{- if in (slice "Physics" "Chemistry" "Biology") .branch }}{{ $subj = slice .branch "Science" }}{{ end -}}
           {{- $kw = $kw | append .branch (.topic | default "") (.job | default "") -}}
           {{- range .tags }}{{ $kw = $kw | append . }}{{ end -}}
         {{- end -}}
@@ -89,7 +90,7 @@
     {{- else if eq $sec "year-levels" -}}
       {{- $type = cond (eq $u "/year-levels/") "Hub" "Grade" -}}
       {{- with findRE `\d+` .Title }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
-      {{- $kw = $kw | append "year level maths science" -}}
+      {{- $kw = $kw | append "year level maths mathematics science" -}}
     {{- else if eq $sec "subjects" -}}
       {{- $type = "Subject hub" -}}
       {{- if in (slice "Algebra" "Fractions & Ratios" "Geometry" "Number Sense" "Statistics & Probability" "Mathematics") .Title }}{{ $subj = slice "Mathematics" }}{{ $kw = $kw | append "maths" }}{{ else if ne $u "/subjects/" }}{{ $subj = uniq (slice .Title "Science") }}{{ end -}}
@@ -103,10 +104,16 @@
       {{- $kw = $kw | append "rubric assessment marking" -}}
     {{- else if eq $sec "sequences" -}}
       {{- $type = "Unit plan" -}}
+      {{- with .Params.search_subjects }}{{ $subj = . }}{{ end }}{{ with findRE `\d+` (string (.Params.grades | default "")) }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
     {{- else if eq $sec "games" -}}
       {{- $type = cond (or .Params.game .Params.topic) "Game" "Hub" }}{{ $kw = $kw | append "game games play review no prep" -}}
       {{- with .Params.grades }}{{ range . }}{{ $grades = $grades | append (int (strings.TrimPrefix "Grade " .)) }}{{ end }}{{ end -}}
-      {{- if eq .Params.subject "maths" }}{{ $subj = slice "Mathematics" }}{{ end -}}
+      {{- /* a game's subject: maths, its science shelf (data/topic_sets.yaml), or both for the class games of any topic */ -}}
+      {{- $gt := .Params.topic_id | default (.Params.topic | default "") -}}
+      {{- if eq .Params.subject "maths" }}{{ $subj = slice "Mathematics" }}{{ else if $gt -}}
+        {{- range where site.Data.topic_sets.maths "id" $gt }}{{ $subj = slice "Mathematics" }}{{ end -}}
+        {{- range where site.Data.topic_sets.science "id" $gt }}{{ $subj = slice (index (dict "physics" "Physics" "chemistry" "Chemistry" "biology" "Biology" "earth-space" "Earth Science") (index (split .shelf "/") 0)) "Science" }}{{ end -}}
+      {{- else }}{{ $subj = slice "Mathematics" "Science" }}{{ end -}}
     {{- else if hasPrefix $u "/students/" -}}
       {{- $type = "Student tool" }}{{ $kw = $kw | append "students revision" -}}
     {{- end -}}

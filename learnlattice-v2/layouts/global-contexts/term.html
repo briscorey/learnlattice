@@ -11,14 +11,7 @@
 }}
 {{ $meta := index $data $concept }}
 
-<section class="concept-hero concept-hero--{{ with $meta }}{{ .color }}{{ else }}teal{{ end }}">
-  <div class="concept-hero-inner">
-    <a href="/key-concepts/" class="concept-back">← All Global Contexts</a>
-    <span class="concept-hero-icon">{{ with $meta }}{{ partial "icon.html" .icon }}{{ else }}{{ partial "icon.html" "clip" }}{{ end }}</span>
-    <div class="concept-hero-kicker">MYP Global Context</div>
-    <h1>{{ $concept }}</h1>
-  </div>
-</section>
+{{ $ic := "clip" }}{{ $tn := "blue" }}{{ with $meta }}{{ $ic = .icon }}{{ $tn = index (dict "teal" "blue" "blue" "blue" "violet" "" "amber" "amber" "rose" "pink" "green" "green") .color }}{{ end }}{{ partial "page-hero.html" (dict "page" . "tone" $tn "back" (dict "u" "/global-contexts/" "t" "All global contexts") "kicker" "MYP global context" "title" .Title "icon" $ic) }}
 
 {{ with .Content }}
 <section class="concept-content-section">

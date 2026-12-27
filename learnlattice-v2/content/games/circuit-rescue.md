@@ -10,6 +10,7 @@ weight: 15
 game: circuit-rescue
 mode: topic
 name: "Circuit Rescue"
+was: "Circuit Challenge"
 line: "Repair the circuits and light the dark town."
 subject: science
 topic_id: electricity

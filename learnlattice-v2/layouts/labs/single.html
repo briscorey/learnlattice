@@ -74,6 +74,7 @@
       <a class="lab-ws-btn lab-ws-btn-2" href="{{ . }}?scaffold=1">Scaffolded worksheet</a>{{ end }}
     </div>
   </div>
+  {{ partial "topic-row.html" (dict "page" .) }}
   {{ partial "lab-assess.html" . }}
   {{ with .Params.lessons }}{{ range . }}{{ with site.GetPage . }}
   <a class="labs-lesson-link" href="{{ .RelPermalink }}">Related lesson: {{ .Title }} <span>&rarr;</span></a>

@@ -10,6 +10,7 @@ weight: 38
 game: snail-derby
 mode: topic
 name: "Snail Race"
+was: "Probability Lab"
 line: "Choose the snail with the best chance, then watch the race."
 subject: maths
 topic_id: probability

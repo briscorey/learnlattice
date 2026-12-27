@@ -11,7 +11,7 @@
 #            (nothing here but `words`: the word games of that unit)
 science:
   - {id: light, t: "Light", icon: ray, colour: frac, words: light, labs: [reflection, refraction, colour, lenses], practise: light, check: {url: /games/mirror-maze/, t: "Mirror Maze game"}}
-  - {id: forces, t: "Forces", icon: force, colour: num, see: {help: forces}, words: forces-and-motion, labs: [friction, spring, newtons-second-law, ramp], practise: forces, check: {quick: forces}}
+  - {id: forces, t: "Forces", icon: force, colour: num, see: {help: forces}, words: forces-and-motion, labs: [friction, spring, newtons-second-law, ramp], practise: speed-distance-time, check: {quick: forces}}
   - {id: electricity, t: "Electricity", icon: circuit, colour: frac, see: {help: circuits}, words: electricity-and-magnetism, labs: [circuits, resistance, electromagnet], practise: electricity, check: {url: /resources/circuit-challenge-game/, t: "Circuit Rescue game"}}
   - {id: energy, t: "Energy", icon: bolt, colour: frac, see: {help: energy}, labs: [bouncing-ball, insulation, fuels], practise: energy, check: {quick: energy}}
   - {id: waves, t: "Waves and sound", icon: wave, colour: num, see: {help: waves}, labs: [sound-waves], practise: waves, check: {url: /games/wave-match/, t: "Wave Match game"}}

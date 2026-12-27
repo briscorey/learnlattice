@@ -7,6 +7,7 @@ seo_description: "A free seven-week MYP algebra unit for Grades 7–8 in teachin
 date: 2026-12-08
 url: "/sequences/algebra-unit/"
 layout: "unit"
+search_subjects: ["Mathematics"]
 # Plain-text maths, as on the generator pages: no KaTeX, so this sign-up page loads no third-party script.
 math: false
 # The week-by-week plan below was drafted for the owner to check before launch.

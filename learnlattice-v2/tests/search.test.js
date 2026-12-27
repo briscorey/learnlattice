@@ -113,6 +113,25 @@ const teacher = [
   ['grade 7', '/year-levels/grade-7/', 1],
   ['worked example density', '/worked-examples/calculating-density.html', 1],
   ['particles explainer', '/understand/particles-and-states/', 1],
+  // words the pages do not use (WORDS in search.js), and small spelling mistakes
+  ['slope', '/worksheets/algebra/straight-line-graphs/', 1],
+  ['ESL', '/eal/', 1],
+  ['integers', '/worksheets/number/negative-numbers/', 2],
+  ['distributive property', '/worksheets/algebra/expanding-brackets/', 1],
+  ['exponents', '/resources/understand-index-laws/', 1],
+  ['scientific notation', '/worksheets/number/standard-form/', 1],
+  ['jeopardy', '/games/question-board/', 1],
+  ['sohcahtoa', '/worksheets/geometry/trigonometry/', 1],
+  ['homework', '/worksheets/', 1],
+  ['6th grade math', '/year-levels/grade-6/', 1],
+  ['games', '/games/', 1],
+  ['cell explorer', '/resources/cell-explorer-game/', 1],
+  ['light unit', '/sequences/light-unit/', 1],
+  ['pythagarus', '/worksheets/geometry/pythagoras/', 1],
+  ['fotosynthesis', '/labs/photosynthesis/', 1],
+  ['photosythesis', '/labs/photosynthesis/', 1],
+  ['densty', '/worksheets/science/physics/density/', 1],
+  ['equasions', '/worksheets/algebra/solving-equations/', 4],
 ];
 for (const [q, want, n] of teacher) {
   const got = top(all, q, n);
@@ -122,6 +141,11 @@ for (const [q, want, n] of teacher) {
 ok((S.rank(all, 'criterion B') || []).every(h => h.it.crit.includes('B')), '"criterion B" returns only Criterion B pages');
 // "EAL chemistry" top 4 are all EAL units
 ok(top(all, 'EAL chemistry', 4).every(u => u.startsWith('/eal/')), '"EAL chemistry": the top 4 are EAL pages');
+ok(S.rank(all, 'pythagarus').read === 'pythagoras' && !S.rank(all, 'pythagoras').read, 'a corrected spelling is named; a right one is not');
+ok((S.rank(all, 'xyzzyq') || []).length === 0, 'nonsense still finds nothing');
+const GAMES = all.filter(i => i.type === 'Game');
+ok(GAMES.every(i => i.subjects.length), 'every game has a subject: ' + GAMES.filter(i => !i.subjects.length).map(i => i.url).join(' '));
+ok(all.filter(i => i.url.startsWith('/worksheets/science/')).every(i => i.subjects.includes('Science')), 'science worksheets are listed under Science');
 // "b" alone does not flood: only whole-token matches
 ok((S.rank(all, 'b') || []).every(h => h.it.tw.includes('b') || h.it.kws.includes('b') || h.it.dw.includes('b') || h.it.yw.includes('b')), '"b" only matches the whole token');
 finish();

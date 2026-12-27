@@ -6,6 +6,7 @@
     {{ partial "keep-share.html" (dict "page" . "type" "Explainer" "class" true) }}
     {{ .Content }}
     {{ partial "visual/myth-flip.html" . }}
+    {{ partial "topic-row.html" (dict "page" .) }}
     {{ with .Params.next }}<h2>Keep going</h2><div class="ll-cards">{{ range . }}<a class="ll-card {{ .color | default "ll-c-teal" }}" href="{{ .url }}"><span class="ll-card-icon">{{ partial "icon.html" (.icon | default "bulb") }}</span><strong>{{ .title }}</strong><small>{{ .desc }}</small></a>{{ end }}</div>{{ end }}
     {{ partial "visual/share.html" . }}
   </div>

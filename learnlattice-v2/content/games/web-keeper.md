@@ -10,6 +10,7 @@ weight: 18
 game: web-keeper
 mode: topic
 name: "Web Keeper"
+was: "Ecosystem Architect"
 line: "Build a food web, change one thing, and see who goes up or down."
 subject: science
 topic_id: ecosystems

@@ -13,9 +13,9 @@ LearnLattice revision quizzes are free, interactive review tools for IB Middle Y
 
 ### Available Quizzes
 
-**MYP Earth Science (Grade 6):** 40 questions across 5 stages covering Earth's layers, convection currents, plate tectonics, tectonic plate names, plate boundaries, continental drift, earthquakes and volcanoes.
+**MYP Earth Science (Grade 6):** 50 questions across 5 stages covering Earth's layers, convection currents, plate tectonics, tectonic plate names, plate boundaries, continental drift, earthquakes and volcanoes.
 
-**MYP Forces & Motion (Grade 7):** 39 questions across 5 stages covering types of forces, net force, Newton's three laws, mass vs weight, gravity, simple machines, levers and gears.
+**MYP Forces & Motion (Grade 7):** 43 questions across 5 stages covering types of forces, net force, Newton's three laws, mass vs weight, gravity, simple machines, levers and gears.
 
 Revising maths? Use the [timed practice sessions](/revision/), the [formula sheets](/students/formulas/) and the [games](/games/).
 

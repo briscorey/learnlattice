@@ -15,6 +15,12 @@ reading_time: 10
 cover:
   subject: eal
   icons: [bulb, speech, question]
+# "Use this tomorrow": the pages this post talks about (layouts/partials/topic-row.html)
+use:
+  - {k: task, t: "The Staircase Problem", u: /resources/the-staircase-problem-algebra-investigation/}
+  - {k: sheet, t: "The nth term", u: /worksheets/algebra/nth-term/}
+  - {k: words, t: "Sequence words, with pictures", u: /eal/sequences-and-patterns/}
+  - {k: class, t: "Class games on sequences", u: /games/topics/sequences/}
 ---
 
 ## The Problem Nobody Talks About

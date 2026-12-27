@@ -26,7 +26,7 @@ related_concepts:
   - "Consequences"
   - "Evidence"
 global-contexts:
-  - "Globalisation and Sustainability"
+  - "Globalization and Sustainability"
 statement_of_inquiry: "New uses of science can solve one problem and raise others, so decisions need evidence from more than one side."
 difficulty: "meeting"
 duration: "2 lessons"

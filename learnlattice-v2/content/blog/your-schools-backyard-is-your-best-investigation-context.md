@@ -15,6 +15,12 @@ reading_time: 6
 cover:
   subject: ecology
   icons: [seedling, magnifier, leaf]
+# "Use this tomorrow": the pages this post talks about (layouts/partials/topic-row.html)
+use:
+  - {k: task, t: "Schoolyard Ecosystem Investigation", u: /resources/grade-6-schoolyard-ecosystem-investigation/}
+  - {k: task, t: "Biodiversity in Two Habitats", u: /resources/investigating-biodiversity-in-two-habitats/}
+  - {k: lab, t: "Estimating a Population with Quadrats", u: /labs/quadrats/}
+  - {k: words, t: "Ecosystem words, with pictures", u: /eal/ecosystems/}
 ---
 
 There is a version of MYP investigations that goes like this: a fictional company needs students to analyse data. A made-up town has a pollution problem. A generic sports league provides statistics.

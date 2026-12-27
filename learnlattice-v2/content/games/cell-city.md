@@ -10,6 +10,7 @@ weight: 14
 game: cell-city
 mode: topic
 name: "Cell City"
+was: "Cell Explorer"
 line: "Run a living cell: every job must reach the right part."
 subject: science
 topic_id: cells

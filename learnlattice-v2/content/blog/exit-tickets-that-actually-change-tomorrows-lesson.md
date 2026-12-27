@@ -15,6 +15,11 @@ reading_time: 5
 cover:
   subject: assessment
   icons: [note, target, pen]
+# "Use this tomorrow": the pages this post talks about (layouts/partials/topic-row.html)
+use:
+  - {k: class, t: "Question Board, any topic", u: /games/question-board/}
+  - {k: class, t: "35 topics of quick review questions", u: /games/}
+  - {k: sheet, t: "Bronze, silver and gold practice", u: /worksheets/}
 ---
 
 I used to collect exit tickets, glance at them after school, feel vaguely informed, and then plan tomorrow's lesson the same way I would have planned it anyway. The exit tickets were theatre. I was performing formative assessment without actually being formative.
