@@ -326,15 +326,15 @@ Sources: coin data, US Mint coin specifications; note mass, uscurrency.gov; note
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion D, Applying mathematics in real-life contexts, using the MYP Year 1 descriptors. Criterion D has five strands: (i) identify the relevant elements of the real-life situation, (ii) select appropriate mathematical strategies when solving the real-life situation, (iii) apply the selected mathematical strategies successfully to reach a solution, (iv) explain the degree of accuracy of the solution, and (v) describe whether the solution makes sense in the context of the real-life situation. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion D, Applying mathematics in real-life contexts, using our own summary of the MYP Year 1 descriptors. Criterion D has five strands: (i) identify the facts that matter in the situation, (ii) choose well-suited mathematics to model the situation, (iii) use it well to reach a solution, (iv) explain how accurate the answer is, and (v) describe whether the answer makes sense in real life. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the headlines. |
-| 1–2 | identifies some of the elements of the real-life situation; applies mathematical strategies to find a solution to the real-life situation, with limited success. | Notices \$1 a second or the coin thickness; works out one conversion, with errors or without a clear method. |
-| 3–4 | identifies the relevant elements of the real-life situation; selects, with some success, adequate mathematical strategies to model the real-life situation; applies mathematical strategies to reach a solution to the real-life situation; describes whether the solution makes sense in the context of the real-life situation. | Converts a million seconds to about 11.6 days; finds the coin stack height, perhaps with a unit slip; gives verdicts on some headlines with a simple reason. |
-| 5–6 | identifies the relevant elements of the real-life situation; selects adequate mathematical strategies to model the real-life situation; applies the selected mathematical strategies to reach a valid solution to the real-life situation; describes the degree of accuracy of the solution; describes whether the solution makes sense in the context of the real-life situation. | Correct times, counting days, heights and masses; describes which answers are estimates; a verdict with a calculation for every headline. |
-| 7–8 | identifies the relevant elements of the real-life situation; selects appropriate mathematical strategies to model the real-life situation; applies the selected mathematical strategies to reach a correct solution to the real-life situation; explains the degree of accuracy of the solution; explains whether the solution makes sense in the context of the real-life situation. | Everything correct, including scientific notation; explains why the note answers are only good to about 2 significant figures and the counting answer depends on an assumption; separates "false" from "misleading" with evidence and writes an accurate headline. |
+| 0 | does not reach level 1 yet. | No relevant work on the headlines. |
+| 1–2 | identifies some of the facts that matter in the situation; uses some mathematics on it, but reaches only part of a solution. | Notices \$1 a second or the coin thickness; works out one conversion, with errors or without a clear method. |
+| 3–4 | identifies the facts that matter in the situation; chooses some workable mathematics to model the situation; uses it to reach a solution; describes whether the answer makes sense in real life. | Converts a million seconds to about 11.6 days; finds the coin stack height, perhaps with a unit slip; gives verdicts on some headlines with a simple reason. |
+| 5–6 | identifies the facts that matter in the situation; chooses workable mathematics to model the situation; uses it to reach a valid solution; describes how accurate the answer is; describes whether the answer makes sense in real life. | Correct times, counting days, heights and masses; describes which answers are estimates; a verdict with a calculation for every headline. |
+| 7–8 | identifies the facts that matter in the situation; chooses well-suited mathematics to model the situation; uses it to reach a correct solution; explains how accurate the answer is; explains whether the answer makes sense in real life. | Everything correct, including scientific notation; explains why the note answers are only good to about 2 significant figures and the counting answer depends on an assumption; separates "false" from "misleading" with evidence and writes an accurate headline. |
 
 ## Marking Guide
 
@@ -451,7 +451,7 @@ Use the worked answers to check the mathematics, then decide the level by best f
 |------|--------------|-----------|
 | Part A | Criterion D | i. Identify the relevant elements of each headline |
 | Parts B and C | Criterion D | ii and iii. Select and apply strategies: unit conversion and scaling by a million |
-| Part D | Criterion D | iv. Explain the degree of accuracy of the solution |
+| Part D | Criterion D | iv. Explain how accurate the answer is |
 | Part E | Criterion D | v. Describe whether each claim makes sense in context |
 | Part F | Criterion D | iii and v. Extension: a trillion, sharing a fortune, the doubling cent |
 

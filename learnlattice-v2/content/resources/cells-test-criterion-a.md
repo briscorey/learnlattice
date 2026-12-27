@@ -28,7 +28,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "The structure of a cell helps us explain what it does and judge claims about living things."
 difficulty: "meeting"
-duration: "50 minutes"
+duration: "55 minutes"
 seo_title: "MYP Cells Test PDF: Science Criterion A, Grades 7–8"
 seo_description: "Free printable MYP Science Criterion A test on cells for Grades 7–8. Student paper and teacher copy as PDFs, answers, mark scheme, level guide and Word file."
 owner_review: true
@@ -91,7 +91,7 @@ differentiated:
   approaching: "Read the questions aloud to students who need it, and allow a bilingual dictionary. Do not give out a cells word list: its meanings would answer some of Part 1."
   meeting: "Students sit the paper as written: 50 minutes, with a calculator."
   exceeding: "Ask students who finish early to design a better test for the face cream in question 14, with a control group and something to measure."
-timeline: "0–5 min: Warm-up and instructions. | 5–14 min: Part 1. | 14–26 min: Part 2. | 26–40 min: Part 3. | 40–55 min: Part 4, check and collect."
+timeline: "0–5 min: Hand out the paper and read the instructions. In a 50-minute lesson, do this the day before. | 5–14 min: Part 1. | 14–26 min: Part 2. | 26–40 min: Part 3. | 40–55 min: Part 4, check and collect."
 parent_summary: "Your child is taking a test on cells. It checks what they know, how they explain it and whether they can use it to judge a claim they have not seen before."
 journal_prompts:
   - "Which part felt right for you: too short, about right or too hard?"

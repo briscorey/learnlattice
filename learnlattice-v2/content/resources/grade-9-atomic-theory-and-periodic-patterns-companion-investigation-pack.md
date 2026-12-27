@@ -172,7 +172,7 @@ Students do not handle alkali metals. Any demonstration with lithium, sodium or 
 
 | Task | Criterion | Strand (Year 4) |
 |---|---|---|
-| Graphs and trend descriptions (Task 1) | C: Processing and evaluating | i (present data), ii (interpret data and explain results) |
-| Electron explanations (Tasks 2 and 3) | A: Knowing and understanding | i (explain scientific knowledge) |
+| Graphs and trend descriptions (Task 1) | C: Processing and evaluating | i (present data), ii (say what the data shows and explain results) |
+| Electron explanations (Tasks 2 and 3) | A: Knowing and understanding | i (explain the science) |
 | Predictions (Task 4) | A: Knowing and understanding | ii (apply knowledge to unfamiliar situations) |
-| Reliability of predictions (Task 5) | A: Knowing and understanding | iii (analyse and evaluate information to make scientifically supported judgements) |
+| Reliability of predictions (Task 5) | A: Knowing and understanding | iii (analyse and evaluate information to reach a judgement backed by science) |

@@ -270,15 +270,15 @@ All the pizzas have the same thickness and toppings.
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the pizzas. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Finds an area or a price per square inch with help; predicts that a bigger pizza has "more" area. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Correct areas and prices per square inch; completes the table; says "double the diameter, four times the area". |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Leaves areas in terms of π to see the squares; states "multiply the diameter by k, the area is multiplied by k²"; verifies it for 12 to 16 inches (16/9 ≈ 1.78) and for small to large (4). |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus a general argument: \\(\frac{\pi (kd)^2}{4} = k^2 \times \frac{\pi d^2}{4}\\) for any d, so the rule holds for every pizza; uses it to find fair prices. |
+| 0 | does not reach level 1 yet. | No relevant work on the pizzas. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Finds an area or a price per square inch with help; predicts that a bigger pizza has "more" area. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Correct areas and prices per square inch; completes the table; says "double the diameter, four times the area". |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Leaves areas in terms of π to see the squares; states "multiply the diameter by k, the area is multiplied by k²"; verifies it for 12 to 16 inches (16/9 ≈ 1.78) and for small to large (4). |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a general argument: \\(\frac{\pi (kd)^2}{4} = k^2 \times \frac{\pi d^2}{4}\\) for any d, so the rule holds for every pizza; uses it to find fair prices. |
 
 ## Marking Guide
 

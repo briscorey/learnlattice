@@ -179,9 +179,9 @@ The boiling plateau lasts much longer than the melting plateau because separatin
 
 | Task | Criterion | Strand (Year 3) |
 |---|---|---|
-| Prediction with a reason | B: Inquiring and designing | ii (formulate a testable hypothesis using scientific reasoning) |
+| Prediction with a reason | B: Inquiring and designing | ii (formulate a hypothesis that can be tested, with scientific reasons) |
 | Method, variables, safety | B: Inquiring and designing | iii (manipulate variables and collect data), iv (design the investigation) |
-| Graph and annotations | C: Processing and evaluating | i (present collected and transformed data), ii (interpret data and explain results) |
+| Graph and annotations | C: Processing and evaluating | i (present collected and transformed data), ii (say what the data shows and explain results) |
 | Evaluation question | C: Processing and evaluating | iv (discuss the validity of the method), v (describe improvements) |
 
 > **Teaching tip:** if students' water boils at 97 to 99°C, do not call it wrong. Ask what could cause it: thermometer calibration, impurities, or lower air pressure at altitude.

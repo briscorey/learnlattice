@@ -195,7 +195,7 @@ $$P_{\text{exp}}(\text{4}) = \frac{8}{30} \approx 0.267 = 26.7\%$$
 
 Theoretical probability: 16.7%. Is this suspicious? Maybe. But 30 rolls is not much evidence.
 
-**Key words:** theoretical probability, experimental probability, expected frequency (rolls × probability), total distance from 10 (add up how far each face's count is from 10, ignoring signs), simulation, loaded die.
+**Key words:** theoretical probability (the probability you can work out without a trial), experimental probability (how often it happened ÷ number of trials), expected frequency (rolls × probability), total distance from 10 (add up how far each face's count is from 10, ignoring signs), simulation (a model that acts like the real thing), loaded die (a die that is not fair).
 
 ### Part A: Your 60 Rolls
 
@@ -275,31 +275,31 @@ Suppose your die shows a 4 in 26.7% of rolls (8 out of 30, as in the worked exam
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, and Criterion C, Communicating, using the MYP Year 3 descriptors. Your teacher finds the level that best fits your work as a whole for each criterion.
+This task is assessed with MYP Criterion B, Investigating patterns, and Criterion C, Communicating, using our own summary of the MYP Year 3 descriptors. Your teacher finds the level that best fits your work as a whole for each criterion.
 
 ### Criterion B: Investigating patterns
 
-Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules.
+Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the dice. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Rolls and tallies with help; predicts "about 10 of each". |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Completes the 60-roll table and the total distance; suggests "more rolls give results closer to 1/6" or "group E looks different" without using the tables. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Uses Table 1 or 2 to say how unusual each group's die is; describes the sample-size pattern (the same proportion is more convincing with more rolls); checks the pooled 240 rolls against the range 29–52. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus a decision rule with its false-alarm rate from the table, an explanation of why the loaded die is hard to catch in 60 rolls, and a justified design (enough rolls, the face named in advance) tested on group E's 240 rolls. |
+| 0 | does not reach level 1 yet. | No relevant work on the dice. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Rolls and tallies with help; predicts "about 10 of each". |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Completes the 60-roll table and the total distance; suggests "more rolls give results closer to 1/6" or "group E looks different" without using the tables. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Uses Table 1 or 2 to say how unusual each group's die is; describes the sample-size pattern (the same proportion is more convincing with more rolls); checks the pooled 240 rolls against the range 29–52. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a decision rule with its false-alarm rate from the table, an explanation of why the loaded die is hard to catch in 60 rolls, and a justified design (enough rolls, the face named in advance) tested on group E's 240 rolls. |
 
 ### Criterion C: Communicating
 
-Criterion C has five strands: (i) use appropriate mathematical language (notation, symbols and terminology) in both oral and written explanations, (ii) use appropriate forms of mathematical representation to present information, (iii) move between different forms of mathematical representation, (iv) communicate complete and coherent mathematical lines of reasoning, and (v) organise information using a logical structure.
+Criterion C has five strands: (i) use correct mathematical words, notation and symbols, (ii) use suitable tables, graphs and diagrams, (iii) move between words, tables, graphs and formulas, (iv) communicate reasoning that is complete and easy to follow, and (v) set out the work in a logical order.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant written work. |
-| 1–2 | uses limited mathematical language; uses limited forms of mathematical representation to present information; communicates through lines of reasoning that are difficult to interpret. | A tally with no totals; a verdict of "fair" or "unfair" with no evidence. |
-| 3–4 | uses some appropriate mathematical language; uses appropriate forms of mathematical representation to present information adequately; communicates through lines of reasoning that are able to be understood, although these are not always coherent; adequately organises information using a logical structure. | A complete frequency table with some probabilities; a verdict that quotes one number from the data. |
-| 5–6 | usually uses appropriate mathematical language; usually uses appropriate forms of mathematical representation to present information correctly; moves between different forms of mathematical representation with some success; communicates through lines of reasoning that are clear although not always coherent or complete; presents work that is usually organised using a logical structure. | Correct tables with experimental probabilities as fractions and decimals; the verdict on each group quotes the table ("about 32 in 1,000"); one step of the argument is missing, such as how sure they are. |
-| 7–8 | consistently uses appropriate mathematical language; uses appropriate forms of mathematical representation to consistently present information correctly; moves effectively between different forms of mathematical representation; communicates through lines of reasoning that are complete and coherent; presents work that is consistently organised using a logical structure. | Uses expected frequency, experimental probability and "out of 1,000 fair dice" precisely; moves between the class table, the simulation tables and a bar chart; the conclusion says what the evidence shows, how strong it is and what would change the verdict. |
+| 0 | does not reach level 1 yet. | No relevant written work. |
+| 1–2 | uses a little mathematical vocabulary; uses few tables, graphs or diagrams; communicates reasoning that is hard to follow. | A tally with no totals; a verdict of "fair" or "unfair" with no evidence. |
+| 3–4 | uses some correct mathematical vocabulary; uses suitable tables, graphs or diagrams that a reader can use; communicates reasoning that can be understood, but does not always join up; sets out the work well enough to follow. | A complete frequency table with some probabilities; a verdict that quotes one number from the data. |
+| 5–6 | uses correct mathematical vocabulary most of the time; uses suitable tables, graphs and diagrams, and most are correct; moves between words, tables, graphs and formulas some of the time; communicates reasoning that is clear, with some gaps; sets out most of the work in a logical order. | Correct tables with experimental probabilities as fractions and decimals; the verdict on each group quotes the table ("about 32 in 1,000"); one step of the argument is missing, such as how sure they are. |
+| 7–8 | uses correct mathematical vocabulary all the way through; uses suitable tables, graphs and diagrams, and they are correct all the way through; moves easily between words, tables, graphs and formulas; communicates reasoning that is complete and easy to follow; sets out the work in a logical order all the way through. | Uses expected frequency, experimental probability and "out of 1,000 fair dice" precisely; moves between the class table, the simulation tables and a bar chart; the conclusion says what the evidence shows, how strong it is and what would change the verdict. |
 
 **Band clarifications.** "Unfair" with no reference to how often a fair die does the same cannot reach 5–6 in Criterion B. A correct verdict on group E that claims certainty ("it is definitely loaded") after 60 rolls is capped at 5–6 in both criteria: the 7–8 response says how sure it is and why.
 

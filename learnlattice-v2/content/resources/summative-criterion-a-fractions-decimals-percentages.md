@@ -317,15 +317,15 @@ $$\frac{3}{16}, \quad \frac{7}{30}, \quad \frac{11}{20}$$
 
 ## Task-Specific Rubric
 
-This test is assessed with MYP Criterion A, Knowing and understanding. Criterion A has three strands: (i) select appropriate mathematics when solving problems in both familiar and unfamiliar situations, (ii) apply the selected mathematics successfully when solving problems, and (iii) solve problems correctly in a variety of contexts. The levels step up by how hard the problems are and how familiar the situation is, and each section of the test matches one band.
+This test is assessed with MYP Criterion A, Knowing and understanding. Criterion A has three strands: (i) choose the right mathematics for problems, both familiar and new, (ii) use it successfully, and (iii) solve problems correctly in different contexts. The levels step up by how hard the problems are and how familiar the situation is, and each section of the test matches one band.
 
 | Level | The student... | In this test, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No correct answers. |
-| 1–2 | selects appropriate mathematics when solving simple problems in familiar situations; applies the selected mathematics successfully when solving these problems; generally solves these problems correctly in a variety of contexts. | Part A: converts simple fractions, decimals and percentages (quarters, fifths, tenths) mostly correctly. |
-| 3–4 | selects appropriate mathematics when solving more complex problems in familiar situations; applies the selected mathematics successfully when solving these problems; generally solves these problems correctly in a variety of contexts. | Parts A and B: completes the eighths in the table, orders the four numbers by converting them to one form, and shows that 1/3 is not 0.3. |
-| 5–6 | selects appropriate mathematics when solving challenging problems in familiar situations; applies the selected mathematics successfully when solving these problems; generally solves these problems correctly in a variety of contexts. | Part C: multi-step price problems with each percentage taken of the right amount, the 15% claim tested with a calculation, and scores compared as percentages. |
-| 7–8 | selects appropriate mathematics when solving challenging problems in both familiar and unfamiliar situations; applies the selected mathematics successfully when solving these problems; generally solves these problems correctly in a variety of contexts. | Part D: explains why two doublings is a 300% increase, generalises to (2^n − 1) × 100%, and uses the factors of the denominator to explain which fractions terminate. |
+| 0 | does not reach level 1 yet. | No correct answers. |
+| 1–2 | chooses the right mathematics for simple problems of a kind they know; uses it successfully; usually solves them correctly, in different contexts. | Part A: converts simple fractions, decimals and percentages (quarters, fifths, tenths) mostly correctly. |
+| 3–4 | chooses the right mathematics for more complex problems of a kind they know; uses it successfully; usually solves them correctly, in different contexts. | Parts A and B: completes the eighths in the table, orders the four numbers by converting them to one form, and shows that 1/3 is not 0.3. |
+| 5–6 | chooses the right mathematics for challenging problems of a kind they know; uses it successfully; usually solves them correctly, in different contexts. | Part C: multi-step price problems with each percentage taken of the right amount, the 15% claim tested with a calculation, and scores compared as percentages. |
+| 7–8 | chooses the right mathematics for challenging problems, both familiar and new; uses it successfully; usually solves them correctly, in different contexts. | Part D: explains why two doublings is a 300% increase, generalises to (2^n − 1) × 100%, and uses the factors of the denominator to explain which fractions terminate. |
 
 ## Marking Guide
 

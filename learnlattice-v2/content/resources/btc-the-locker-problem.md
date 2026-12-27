@@ -199,7 +199,7 @@ A corridor has lockers numbered 1, 2, 3 and so on, all closed. Students walk pas
 
 ## Answers and Marking Guide
 
-Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) select and apply problem-solving techniques to discover patterns, (ii) describe patterns as relationships or general rules consistent with findings, (iii) verify and justify those relationships or rules.
+Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) select and apply problem-solving techniques to uncover patterns, (ii) write patterns as general rules that fit the results, (iii) verify and justify those relationships or rules.
 
 ### Part A (strand i)
 

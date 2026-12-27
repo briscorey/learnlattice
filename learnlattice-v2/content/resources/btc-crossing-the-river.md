@@ -191,15 +191,15 @@ Students can start immediately by acting it out, but the hook is just large enou
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the crossings. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Solves 1 adult and 2 children with help; predicts the next case by adding 4. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Solves 1, 2 and 3 adults (5, 9, 13); notices that each adult adds 4; suggests a rule in words. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Completes the table to 4 adults; writes 4n + 1; uses it to predict 10 adults (41) and checks it against the crossings; adapts the method for 3 children. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus a reason: the four-crossing ferry cycle moves one adult and returns both children to the start, so it repeats for any number of adults, and the final crossing of the two children gives the + 1. Explains the 4n + 3 rule for 3 children the same way. |
+| 0 | does not reach level 1 yet. | No relevant work on the crossings. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Solves 1 adult and 2 children with help; predicts the next case by adding 4. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Solves 1, 2 and 3 adults (5, 9, 13); notices that each adult adds 4; suggests a rule in words. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Completes the table to 4 adults; writes 4n + 1; uses it to predict 10 adults (41) and checks it against the crossings; adapts the method for 3 children. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a reason: the four-crossing ferry cycle moves one adult and returns both children to the start, so it repeats for any number of adults, and the final crossing of the two children gives the + 1. Explains the 4n + 3 rule for 3 children the same way. |
 
 **Band clarifications.** The answer 13 on its own is level 3–4 at most: the criterion is about the pattern and the rule. A rule from the table (4n + 1) with a check is 5–6. For 7–8 the student must explain both numbers in the rule from the crossings themselves, not from the table.
 

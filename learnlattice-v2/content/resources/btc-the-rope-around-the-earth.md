@@ -186,15 +186,15 @@ The problem takes thirty seconds to tell and almost everyone's intuition is wron
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the rope problem. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Completes one or two rows of the table with help; notices the gaps look similar; predicts the gap for the Earth. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Completes the table; states that the gap is always about 0.159 m; suggests that the size of the object does not matter. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | Completes the table accurately; writes the rule h = L ÷ 2π; checks it with a new extra length (such as 2 m giving 0.318 m); answers Part D using the rule. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus the algebra 2π(R + h) = 2πR + L, so h = L ÷ 2π, with a clear explanation that 2πR is on both sides and cancels, so the gap is the same for every sphere. |
+| 0 | does not reach level 1 yet. | No relevant work on the rope problem. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Completes one or two rows of the table with help; notices the gaps look similar; predicts the gap for the Earth. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Completes the table; states that the gap is always about 0.159 m; suggests that the size of the object does not matter. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Completes the table accurately; writes the rule h = L ÷ 2π; checks it with a new extra length (such as 2 m giving 0.318 m); answers Part D using the rule. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus the algebra 2π(R + h) = 2πR + L, so h = L ÷ 2π, with a clear explanation that 2πR is on both sides and cancels, so the gap is the same for every sphere. |
 
 **Band clarifications.** The table alone, however accurate, verifies the pattern but does not justify it: 7–8 needs the general algebra with R as a letter. A rule written only for 1 m of extra rope (h = 1 ÷ 2π) is 5–6 if it is verified, and 7–8 if it is justified and then applied to other extra lengths. Rounding slips (0.159 against 0.160) do not lower the level if the method is clear.
 

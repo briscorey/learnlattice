@@ -130,7 +130,7 @@ The three strands of MYP Criterion B (Investigating patterns):
 | Strand | Evidence |
 |--------|----------|
 | i. Select and apply problem-solving techniques to discover patterns | Choose between trial, tables, or graphical approaches; systematically test values that satisfy both constraints |
-| ii. Describe patterns as general rules consistent with findings | Explain why the intersection represents the solution |
+| ii. Describe patterns as general rules that fit the results | Explain why the intersection represents the solution |
 | iii. Verify (and, from Year 3, justify) general rules | Substitute the answer back into both original equations |
 
 ## EAL Scaffolds

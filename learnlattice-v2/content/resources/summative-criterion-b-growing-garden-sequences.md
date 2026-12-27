@@ -244,25 +244,25 @@ Shade the garden bed in your drawings and leave the border white. Count only the
 ### Part D: Justify the rule (strand iii)
 
 8. Explain why your rule works for every week. Refer to the structure of the diagram: where does each part of your formula appear in the picture?
-9. One student suggests the rule T = 4(n + 1). Another suggests T = 4n + 4. Are these rules the same? Prove or disprove it, and show how 4(n + 1) could also come from the picture.
+9. Write your rule in a second way that looks different but always gives the same answer. Prove that the two rules are the same, and show how the second one could also come from the picture.
 10. Could a border ever use exactly 150 tiles? Explain.
 
 ### Part E: Stretch
 
 11. Now count every tile in the garden: the bed and the border together. Show that Week n uses (n + 2)² tiles altogether.
-12. Use your answer to question 11 to give a different reason why the border has 4n + 4 tiles.
+12. Use your answer to question 11 to give a different reason why your border rule is true.
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the garden. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Draws some gardens (perhaps with the Week 1 scaffold) and counts some border tiles; predicts the next week; the table may have errors. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Correct diagrams and table (8, 12, 16, 20, 24); "it goes up by 4"; suggests a rule, which may be wrong (n + 4) or untested; Week 20 found by counting on. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | T = 4n + 4 (or 4(n + 1)); Week 20 = 84 and Week 50 = 204; tests the rule on two weeks; solves 4n + 4 = 200 to get Week 49. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct, plus a justification from the picture (4n from the four sides, + 4 from the corners), an algebraic proof that 4(n + 1) = 4n + 4, and a reason why 150 is impossible (every border is a multiple of 4). |
+| 0 | does not reach level 1 yet. | No relevant work on the garden. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Draws some gardens (perhaps with the Week 1 scaffold) and counts some border tiles; predicts the next week; the table may have errors. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Correct diagrams and table (8, 12, 16, 20, 24); "it goes up by 4"; suggests a rule, which may be wrong (n + 4) or untested; Week 20 found by counting on. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | T = 4n + 4 (or 4(n + 1)); Week 20 = 84 and Week 50 = 204; tests the rule on two weeks; solves 4n + 4 = 200 to get Week 49. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct, plus a justification from the picture (4n from the four sides, + 4 from the corners), an algebraic proof that 4(n + 1) = 4n + 4, and a reason why 150 is impossible (every border is a multiple of 4). |
 
 **Band clarifications.** Correct values with no rule cap the work at 4. A rule found by trial with no check is a 5 at most. Explaining the + 4 as "because the first term is 8 and 8 − 4 = 4" is a correct algebraic reason but not a justification from the structure: best fit 6. Part E is not needed for 8.
 
@@ -302,7 +302,7 @@ Use the marks to locate the work, then decide the final level by best fit agains
 
 **Q8** (3 marks): each of the four sides of the bed has n border tiles next to it, giving 4n (1 mark); the four corner tiles touch no side of the bed, giving + 4 (1 mark); the explanation is tied to the diagram (labelled or coloured), not to the table, and says it works for any n because every garden is built this way (1 mark). For Week 3: 4 × 3 + 4 = 16.
 
-**Q9** (2 marks): 4(n + 1) = 4n + 4 by expanding the bracket, so the rules are the same for every n (1 mark for the algebraic proof; testing values only earns 1 mark in total). 4(n + 1) comes from cutting the border into four equal strips, each a side of n plus one corner, so n + 1 tiles (1 mark).
+**Q9** (2 marks): the most likely pair is 4n + 4 and 4(n + 1). 4(n + 1) = 4n + 4 by expanding the bracket, so the rules are the same for every n (1 mark for the algebraic proof; testing values only earns 1 mark in total). 4(n + 1) comes from cutting the border into four equal strips, each a side of n plus one corner, so n + 1 tiles (1 mark).
 
 **Q10** (2 marks): no. 4n + 4 = 150 gives 4n = 146 and n = 36.5, not a whole week (1 mark). Better: every border is 4(n + 1), a multiple of 4, and 150 is not a multiple of 4 (1 mark for the general reason).
 

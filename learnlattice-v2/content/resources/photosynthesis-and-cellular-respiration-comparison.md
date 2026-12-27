@@ -187,6 +187,6 @@ Write a paragraph explaining how photosynthesis and respiration are connected in
 
 | Task | Criterion | Strand (Year 3) |
 |---|---|---|
-| Claim sorting and comparison table | A: Knowing and understanding | i (explain scientific knowledge) |
-| Indicator data questions | C: Processing and evaluating | ii (interpret data and explain results using scientific reasoning), iv (evaluate the validity of the method), v (improvements) |
+| Claim sorting and comparison table | A: Knowing and understanding | i (explain the science) |
+| Indicator data questions | C: Processing and evaluating | ii (say what the data shows and explain results using scientific reasoning), iv (evaluate the validity of the method), v (improvements) |
 | System explanation | A: Knowing and understanding | ii (apply knowledge), iii (make a scientifically supported judgement) |

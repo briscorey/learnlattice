@@ -186,7 +186,7 @@ Find the power rating on three appliances at home and estimate what each costs t
 
 | Task | Criterion | Strand (Year 4) |
 |---|---|---|
-| Prediction for the lamp graph | B: Inquiring and designing | ii (formulate a testable hypothesis using scientific reasoning) |
+| Prediction for the lamp graph | B: Inquiring and designing | ii (formulate a hypothesis that can be tested, with scientific reasons) |
 | Circuit, variables and safety | B: Inquiring and designing | iii (manipulate variables, collect data), iv (design the investigation) |
-| Graphs and resistance calculations | C: Processing and evaluating | i (present data), ii (interpret data and explain results) |
+| Graphs and resistance calculations | C: Processing and evaluating | i (present data), ii (say what the data shows and explain results) |
 | Heating and improvements | C: Processing and evaluating | iv (validity of the method), v (improvements) |

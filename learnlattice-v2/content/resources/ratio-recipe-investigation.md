@@ -215,7 +215,7 @@ A second pancake recipe for 4 people uses cup measures, so every scaled amount i
 
 ## Answers and Marking Guide
 
-Judge the level against the Criterion D strands: (i) identify the relevant elements, (ii) select appropriate strategies, (iii) apply them to reach a solution, (iv) describe the degree of accuracy, (v) discuss whether the solution makes sense in context. Parts B and C also give evidence for Criterion B (describing and verifying a general rule).
+Judge the level against the Criterion D strands: (i) identify the facts that matter, (ii) select appropriate strategies, (iii) apply them to reach a solution, (iv) describe the degree of accuracy, (v) discuss whether the solution makes sense in context. Parts B and C also give evidence for Criterion B (describing and verifying a general rule).
 
 ### Hook
 

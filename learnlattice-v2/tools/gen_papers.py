@@ -210,7 +210,7 @@ h1{font:680 27pt/1.08 FR,Georgia,serif;margin:7pt 0 5pt}
 .nm{display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:16pt;padding:15pt 17pt 13pt;font-size:11pt}.nm div{display:flex;gap:7pt;align-items:end}.nm i{flex:1;border-bottom:1.2pt solid #1F2A2E;height:15pt}
 .box{border:1.3pt solid #9AA8AE;border-radius:9pt;padding:10pt 14pt;margin-top:12pt}
 .box h2{font-size:14pt;margin:0 0 6pt}
-.kw{display:grid;grid-template-columns:1fr 1fr;gap:4pt 18pt;margin:0;font-size:11.2pt;line-height:1.34}.kw div{break-inside:avoid}
+.kw{display:grid;grid-template-columns:1fr 1fr;gap:4pt 18pt;margin:0;font-size:11.2pt;line-height:1.34}.kw div{break-inside:avoid}.kw.many{font-size:9.8pt;gap:2pt 16pt;line-height:1.26}.kw.most{font-size:8.8pt;gap:1pt 16pt;line-height:1.16}.tb{break-inside:avoid}
 .ck div{display:flex;gap:8pt;align-items:baseline;font-size:11.2pt;margin:0 0 4pt}.ck s{width:10pt;height:10pt;border:1.2pt solid #1F2A2E;border-radius:2pt;flex:none}
 .tb{border:1.6pt solid #1F2A2E;border-radius:9pt;margin-top:12pt;padding:9pt 14pt 12pt}.tb h2{font-size:12pt;margin:0 0 8pt}
 .tb-r{display:flex;gap:9pt;align-items:stretch}.tb-r>div{flex:1;border:1.2pt solid #1F2A2E;border-radius:6pt;text-align:center;padding:4pt 4pt 5pt;font-size:9.8pt;line-height:1.2;display:flex;flex-direction:column}
@@ -337,7 +337,7 @@ class Paper:
             for w in words:
                 m = re.match(r"^(.*?)\s*\((.*)\)$", w)
                 items.append("<div><b>%s</b>%s</div>" % (inline((m.group(1) if m else w)), ": " + inline(m.group(2)) if m else ""))
-            out += '<div class="box"><h2>Key words</h2><div class="kw">%s</div></div>' % "".join(items)
+            out += '<div class="box"><h2>Key words</h2><div class="kw%s">%s</div></div>' % (" many most" if len(items) > 12 else " many" if len(items) > 7 else "", "".join(items))
         checks = [i for lv in (self.fm.get("self_check") or []) for i in lv.get("items") or []][:4]
         if checks and c.get("checks", True):
             out += '<div class="box ck"><h2>Before you hand it in</h2>%s</div>' % "".join("<div><s></s><span>%s</span></div>" % inline(x) for x in checks)
@@ -578,11 +578,15 @@ class PaperMixin:
 
     def student_part(self):
         self._student = True
-        for sec in self.m.student:
-            sec.box = (0, False)          # the space comes after each question instead of at the end of a part
         self._asked = {it["text"] for sec in self.m.student for b in sec.blocks if b[0] == "ol" for it in b[1]}
         super().student_part()
         self._student = False
+
+    def question_spaces(self, sec):
+        k = next(i for i, b in enumerate(sec.blocks) if b[0] == "ol")
+        self.blocks(sec.blocks[:k], student=True)
+        self.part_extras(sec)
+        self.blocks(sec.blocks[k:], student=True)  # list_block below adds the space of data/papers.yaml
 
     def _svg_png(self, src):
         from playwright.sync_api import sync_playwright
@@ -617,6 +621,10 @@ class PaperMixin:
             kids = [("ul", [dict(x, text="☐  " + x["text"]) for x in ch[1]]) if ch[0] == "ul" else ch for ch in it["children"]]
             super().list_block(("ol", [dict(it, children=kids)]), container, depth)
             kind, _, arg = str(self.space.get(it["n"], "none") if it["text"] in self._asked else "none").partition(" ")
+            if kind == "table5" and "|" in arg:
+                names, cols = (x.split(";") for x in arg.split("|"))
+                self.table(cols, [[r] + [""] * (len(cols) - 1) for r in names], student=True)
+                continue
             if kind in ("grid", "axes"):
                 self.image(gp.grid_png(self.width_cm - 0.4, 8.5), self.width_cm - 0.4)
                 continue
@@ -640,7 +648,7 @@ class PaperDocx(PaperMixin, gp.DocxWriter):
 
 
 def needs_word(slug):
-    return bool(re.search(r"\]\(/img/papers/|\*\*\[\d\]\*\*", gp.read_page(gp.page_path(slug))[1])) or load()["pages"][slug].get("word")
+    return True        # every paper: its Word pack has the same writing space as the PDF
 
 
 def word(slugs=None):

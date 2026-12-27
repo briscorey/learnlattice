@@ -172,7 +172,7 @@ Telescope time on the James Webb Space Telescope is limited and precious. Write 
 | Task | Criterion | Strand (Year 4) |
 |---|---|---|
 | Parts A and B: applying the habitable zone model | A: Knowing and understanding | ii (apply scientific knowledge to solve problems in unfamiliar situations) |
-| Part A Q2 and the limits of the model | A: Knowing and understanding | iii (analyse and evaluate information to make scientifically supported judgements) |
-| Part C: telescope time proposal | D: Reflecting on the impacts of science | i (explain how science is applied to a problem), ii (discuss and evaluate implications), iii (apply scientific language), iv (document sources) |
+| Part A Q2 and the limits of the model | A: Knowing and understanding | iii (analyse and evaluate information to reach a judgement backed by science) |
+| Part C: telescope time proposal | D: Reflecting on the impacts of science | i (explain how science is applied to a problem), ii (discuss and evaluate implications), iii (apply scientific language), iv (give sources) |
 
 > **Teaching tip:** planet data come from the NASA Exoplanet Archive and published TRAPPIST-1 studies; values are rounded. Ask students to cite where they find any extra data.

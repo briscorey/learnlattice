@@ -55,7 +55,7 @@ misconceptions:
   - myth: "Recycling steel is pointless because it still needs energy"
     why: "Melting scrap uses a furnace"
     truth: "Melting scrap still uses energy, but it avoids mining and processing iron ore and coal. The World Steel Association (worldsteel) estimates each tonne of scrap used avoids about 1.5 t of carbon dioxide."
-timeline: "0–10 min: Sort-the-cans hook. | 10–30 min: Electromagnets in the virtual lab. | 30–50 min: Read Sources A to D and work out the gains and costs. | Lesson 2, 0–45 min: Write the report to the council. | 45–50 min: References and self-check."
+timeline: "0–10 min: Sort-the-cans hook. | 10–30 min: Electromagnets in the virtual lab. | 30–50 min: Read Sources A to C and work out the gains and costs. | Lesson 2, 0–45 min: Write the report to the council. | 45–50 min: References and self-check."
 listen_for:
   - level: "3-4"
     phrase: "The magnet picks up the steel so it is better for the environment."
@@ -152,7 +152,7 @@ Then read the message from the town council: **"Our recycling centre sorts steel
   <span class="tm-phase-time">Lesson 1, 30–50 min</span>
   <div class="tm-phase-body">
     <div class="tm-phase-title">Read the sources</div>
-    <p>Sources A to D. Students work out the extra steel recovered, then the carbon dioxide, ore and coal avoided, and the money.</p>
+    <p>Sources A to C. Students work out the extra steel recovered, then the carbon dioxide, ore and coal avoided, and the money.</p>
   </div>
 </div>
 
@@ -202,7 +202,7 @@ The electromagnet is one of the clearest cases of physics turned into industry. 
 
 The town's recycling centre receives mixed cans and scrap. Today, workers on a conveyor belt pick out the steel by hand. A company offers to install a **magnetic sorting line**: a large electromagnet hangs over the belt and lifts the steel off, while aluminium and other materials pass underneath. Write a report describing how the science works, discussing what buying the line would mean, and recommending what the council should do.
 
-**Key words:** electromagnet, coil, turns, current, core, magnetic field, magnetic material, attract, ferrous, non-ferrous, recycle, raw materials, carbon dioxide emissions, implication, source, reference.
+**Key words:** electromagnet (a magnet made by a current in a coil), coil (wire wrapped round and round), turns (the number of times the wire goes round), current (the flow of charge round a circuit), core (the metal inside the coil), magnetic field (the space where a magnet can push or pull), magnetic material (a material that a magnet attracts), attract (pull towards), ferrous (made of iron or steel), non-ferrous (metal with no iron in it), recycle (use the material again to make something new), raw materials (natural materials used to make things), carbon dioxide emissions (carbon dioxide gas that is given off), implication (something that happens as a result), source (where information comes from), reference (details of a source, so others can find it).
 
 ### Start in the Virtual Lab
 
@@ -275,7 +275,7 @@ These views are **illustrative**: they were written for this task to show differ
 
 ### Part C: Your Report (strand iii)
 
-10. Write your report (about 500 to 700 words) with headings, using the key words correctly.
+10. Write your report (about 250 to 350 words) with headings. Choose the most important points from your answers and give your recommendation. Do not write everything again. Use the key words correctly.
 
 ### Part D: Your Sources (strand iv)
 
@@ -283,15 +283,15 @@ These views are **illustrative**: they were written for this task to show differ
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Sciences Criterion D, Reflecting on the impacts of science, using the **Year 3** descriptors (Grade 7 classes whose school uses the Year 1 descriptors: see the Teaching Notes). Criterion D has four strands. At the end of Year 3 students should be able to: (i) describe the ways in which science is applied and used to address a specific problem or issue; (ii) discuss and analyse the various implications of using science and its application in solving a specific problem or issue; (iii) apply scientific language effectively; (iv) document the work of others and sources of information used. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Sciences Criterion D, Reflecting on the impacts of science, using the **Year 3** descriptors (Grade 7 classes whose school uses the Year 1 descriptors: see the Teaching Notes), in our own words. Criterion D has four strands. At the end of Year 3 students should be able to: (i) describe how science is used to deal with a real problem; (ii) discuss and analyse the effects of using science on this problem; (iii) use scientific words well; (iv) give the sources they used. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student is able to... | In this task, that looks like... |
 |---|---|---|
-| 0 | The student does not reach a standard described by any of the descriptors below. | No relevant report. |
-| 1–2 | (i) state the ways in which science is used to address a specific problem or issue; (ii) state the implications of the use of science to solve a specific problem or issue, interacting with a factor; (iii) apply scientific language to communicate understanding but does so with limited success; (iv) document sources, with limited success. | "Magnets pick up metal"; "it is good for the environment"; key words misused; sources missing. |
-| 3–4 | (i) outline the ways in which science is used to address a specific problem or issue; (ii) outline the implications of using science to solve a specific problem or issue, interacting with a factor; (iii) sometimes apply scientific language to communicate understanding; (iv) sometimes document sources correctly. | Outlines that an electromagnet lifts steel; outlines one or two implications with factors (less landfill, cost); some key words; some sources referenced. |
-| 5–6 | (i) summarise the ways in which science is applied and used to address a specific problem or issue; (ii) describe the implications of using science and its application to solve a specific problem or issue, interacting with a factor; (iii) usually apply scientific language to communicate understanding clearly and precisely; (iv) usually document sources correctly. | Summarises how the electromagnet works (turns, current, core, switching off) and why aluminium is not attracted; describes environmental, economic and social implications with correct numbers (420 t, 630 t); a recommendation; most sources referenced correctly. |
-| 7–8 | (i) describe the ways in which science is applied and used to address a specific problem or issue; (ii) discuss and analyse the implications of using science and its application to solve a specific problem or issue, interacting with a factor; (iii) consistently apply scientific language to communicate understanding clearly and precisely; (iv) document sources completely. | Describes the whole application with lab evidence (field from the coil, magnetised core, switch-off release, why only ferrous metals are lifted) and the link to raw materials; discusses and analyses the implications, weighing carbon, money (payback) and jobs, and how certain each number is; precise language; every source documented completely, illustrative sources labelled. |
+| 0 | The work does not reach level 1 yet. | No relevant report. |
+| 1–2 | (i) state how science is used to deal with a real problem; (ii) state the effects of using science on this problem, looking at one factor; (iii) try to use scientific words, often wrongly; (iv) give sources, but with many gaps. | "Magnets pick up metal"; "it is good for the environment"; key words misused; sources missing. |
+| 3–4 | (i) outline how science is used to deal with a real problem; (ii) outline the effects of using science on this problem, looking at one factor; (iii) use scientific words some of the time; (iv) give some sources correctly. | Outlines that an electromagnet lifts steel; outlines one or two implications with factors (less landfill, cost); some key words; some sources referenced. |
+| 5–6 | (i) summarise how science is used to deal with a real problem; (ii) describe the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly most of the time; (iv) give most sources correctly. | Summarises how the electromagnet works (turns, current, core, switching off) and why aluminium is not attracted; describes environmental, economic and social implications with correct numbers (420 t, 630 t); a recommendation; most sources referenced correctly. |
+| 7–8 | (i) describe how science is used to deal with a real problem; (ii) discuss and analyse the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly all the way through; (iv) give every source in full. | Describes the whole application with lab evidence (field from the coil, magnetised core, switch-off release, why only ferrous metals are lifted) and the link to raw materials; discusses and analyses the implications, weighing carbon, money (payback) and jobs, and how certain each number is; precise language; every source documented completely, illustrative sources labelled. |
 
 ## Annotated Sample Responses
 

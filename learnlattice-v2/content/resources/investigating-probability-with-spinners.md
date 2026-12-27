@@ -249,15 +249,15 @@ Spinner 2 has red 180°, blue 90°, green 45° and yellow 45°.
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the spinners. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Records spins with help; predicts that red, the biggest sector, will come up most. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Complete frequency tables and experimental probabilities for both spinners; suggests "the bigger the angle, the more often it comes up"; a Spinner 3 attempt with red twice blue. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | States P = angle ÷ 360° and checks it on both spinners; compares group and class data and says the class is closer; designs a correct Spinner 3 and tests it. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | All of 5–6, correct, plus: describes the long-run pattern precisely (the percentage gaps shrink from an average of 5 points to 1 point, while counts can drift further); justifies the rule (equally likely stopping points round 360°); explains why Spinner 3 has only one design. |
+| 0 | does not reach level 1 yet. | No relevant work on the spinners. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Records spins with help; predicts that red, the biggest sector, will come up most. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Complete frequency tables and experimental probabilities for both spinners; suggests "the bigger the angle, the more often it comes up"; a Spinner 3 attempt with red twice blue. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | States P = angle ÷ 360° and checks it on both spinners; compares group and class data and says the class is closer; designs a correct Spinner 3 and tests it. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | All of 5–6, correct, plus: describes the long-run pattern precisely (the percentage gaps shrink from an average of 5 points to 1 point, while counts can drift further); justifies the rule (equally likely stopping points round 360°); explains why Spinner 3 has only one design. |
 
 **Band clarifications.** Calculations without a rule are 3–4. "More spins are more accurate" without numbers is 5 at most; a 6 compares the gaps. A Spinner 3 design that is never tested is 5 at most, because strand iii needs verification. For Grade 6 classes on the MYP Year 1 descriptors, see the note in Teaching Notes.
 

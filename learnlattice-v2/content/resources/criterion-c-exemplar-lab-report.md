@@ -60,7 +60,7 @@ exit_ticket:
 quick_check:
   - type: recall
     q: "List the five strands of MYP science Criterion C."
-    a: "Present collected and transformed data; interpret data and describe results using scientific reasoning; discuss the validity of a hypothesis; discuss the validity of the method; describe improvements or extensions to the method."
+    a: "Present collected and transformed data; say what the data shows and describe results using scientific reasoning; discuss the validity of a hypothesis; discuss the validity of the method; describe improvements to the method or next steps."
   - type: apply
     q: "Response C's three times at 20°C were 145 s, 152 s and 138 s. What are the mean and range?"
     a: "Mean = (145 + 152 + 138) ÷ 3 = 145 s. Range = 152 − 138 = 14 s."

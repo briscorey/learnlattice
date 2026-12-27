@@ -129,7 +129,7 @@ The three strands of MYP Criterion B (Investigating patterns):
 | Strand | What Students Do |
 |--------|----------|
 | i. Select and apply problem-solving techniques to discover patterns | Choose how to organise data (table, diagram, both); use first differences, visual grouping, or input-output tables |
-| ii. Describe patterns as general rules consistent with findings | Move from words → symbols → general rule |
+| ii. Describe patterns as general rules that fit the results | Move from words → symbols → general rule |
 | iii. Verify (and, from Year 3, justify) general rules | Test the rule against known values and predict new ones |
 
 ## EAL Scaffolds

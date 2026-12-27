@@ -26,7 +26,7 @@ key-concepts:
   - "Form"
 global-contexts:
   - "Identities and Relationships"
-statement_of_inquiry: The form in which we collect and present data determines what patterns we can see, and the questions we ask shape the answers we find.
+statement_of_inquiry: The form in which we record and show data determines what patterns we can see, and the questions we ask shape the answers we find.
 formula: mean = sum of values ÷ number of values
 download_url: ''
 download_label: Investigation PDF

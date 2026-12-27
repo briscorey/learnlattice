@@ -188,6 +188,61 @@ class EndToEndTest(unittest.TestCase):
             self.assertEqual(gp.leftovers_in(gp.docx_text(path)), [], s)
 
 
+class StudentPartTest(unittest.TestCase):
+    """The student part of every real pack: no answers, and room to write on a marked task."""
+
+    def test_no_answers_on_student_sheets(self):
+        import re
+        norm = lambda s: re.sub(r"\W+", "", s.lower())  # noqa: E731
+        for path, fm in gp.pages_with_pack():
+            slug = os.path.basename(path)[:-3]
+            fm, body, _ = gp.read_page(path)
+            model = gp.PackModel(slug, fm, body)
+            looks = [norm(gp.plain(r[2])) for s in model.teacher["rubric"] for b in s.blocks if b[0] == "table" for r in b[2] if len(r) > 2]
+            for name in (slug + ".docx", slug + "-eal.docx"):
+                f = os.path.join(gp.PACK_DIR, name)
+                if not os.path.exists(f):
+                    continue
+                student, _, teacher = gp.docx_text(f).partition("Part 2: Teacher notes")
+                self.assertTrue(teacher, name)
+                s = norm(student)
+                self.assertNotIn("rubricforthistask", s, name)
+                for x in looks:
+                    self.assertFalse(len(x) > 25 and x in s, "%s: the student part prints the task rubric: %s" % (name, x[:60]))
+                if model.assessed() and fm.get("hook"):
+                    self.assertNotIn(norm(gp.plain(str(fm["hook"]))), s, name + ": the hook is on the student sheet")
+
+    def test_eal_packs_keep_their_sentence_help(self):
+        import gen_eal_packs as ge
+        frames = ge.load_frames()
+        for path, fm in gp.pages_with_pack():
+            slug = os.path.basename(path)[:-3]
+            f = os.path.join(gp.PACK_DIR, slug + "-eal.docx")
+            if not os.path.exists(f):
+                continue
+            fm, body, _ = gp.read_page(path)
+            model = gp.PackModel(slug, fm, body)
+            want = sum(1 for sec in model.student if ge.part_support(sec, model, frames))
+            got = gp.docx_text(f).partition("Part 2: Teacher notes")[0].count(ge.FRAMES_TITLE.upper())
+            self.assertEqual(got, want, slug + "-eal.docx: sentence help boxes")
+
+    def test_writing_space(self):
+        m = gp.PackModel("x", {"title": "T", "subjects": ["Science"], "resource_types": ["Summative Task"], "tags": ["Criterion C"]},
+                         "## Student Task Sheet\n\n### Part A\n\n1. Why?\n\n## Marking Guide\n\n**Q1** (5 marks): x\n")
+        self.assertTrue(m.assessed())
+        self.assertEqual(m.question_marks(), {1: 5})
+        it = lambda s, n=9: {"n": n, "text": s, "children": []}  # noqa: E731
+        self.assertEqual(m.space_for(it("Plot a graph of mass against time."), {})[0], "grid")
+        self.assertEqual(m.space_for(it("Draw a line or curve of best fit through each set of points."), {}), ("none", 0))
+        self.assertEqual(m.space_for(it("Discuss the validity of the method."), {}), ("lines", 8))
+        self.assertEqual(m.space_for(it("Write a report (about 250 to 350 words)."), {}), ("lines", 35))
+        self.assertGreater(m.space_for(it("Why does it curve?", 1), m.question_marks())[1], m.space_for(it("Why does it curve?"), {})[1])
+
+    def test_timeline(self):
+        for x, when in (("0–5 min: a", "0–5 min"), ("Lesson 2, 0–45 min: b", "Lesson 2, 0–45 min"), ("60–80 min (lesson 2): c", "60–80 min (lesson 2)")):
+            self.assertEqual(gp.TIMELINE.match(x).group(1).strip(), when)
+
+
 if __name__ == "__main__":
     if not HAVE_DOCX:
         print("gen_packs.test: python-docx or pandoc missing, end-to-end tests will be skipped")

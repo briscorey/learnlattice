@@ -147,7 +147,7 @@ Describe the question your investigation will test.
 
 ### Part (ii): Hypothesis (strand ii)
 
-Write a testable hypothesis and explain it using scientific reasoning.
+Write a hypothesis that can be tested and explain it using scientific reasoning.
 
 ### Part (iii): Variables and data (strand iii)
 
@@ -165,7 +165,7 @@ After the investigation, present and process your data, describe the relationshi
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Inquiring and designing. Criterion B has four strands: (i) describe a problem or question to be tested, (ii) outline and explain a testable hypothesis using scientific reasoning, (iii) describe how to manipulate the variables and how sufficient, relevant data will be collected, (iv) design a logical, complete and safe method. Your teacher finds the level that best fits your plan as a whole.
+This task is assessed with MYP Criterion B, Inquiring and designing. Criterion B has four strands: (i) describe a problem or question to be tested, (ii) outline and explain a hypothesis that can be tested, with scientific reasons, (iii) describe how each variable will be changed, measured or kept the same and how enough useful data will be collected, (iv) design a logical, complete and safe method. Your teacher finds the level that best fits your plan as a whole.
 
 | Level | In this task, your plan... |
 |---|---|

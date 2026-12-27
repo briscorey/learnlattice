@@ -30,7 +30,7 @@ global-contexts:
   - "Scientific and Technical Innovation"
 statement_of_inquiry: "Showing the same change in different forms helps other people follow and trust our reasoning."
 difficulty: "meeting"
-duration: "50 minutes"
+duration: "55 minutes"
 seo_title: "The Fish Tank: MYP Maths Criterion C Task PDF (Free)"
 seo_description: "Free printable MYP Maths Criterion C task on linear relationships, Grades 7–8. Student paper and teacher copy as PDFs, mark scheme, level guide and Word file."
 owner_review: true
@@ -94,7 +94,7 @@ differentiated:
   approaching: "Offer the sentence starters on a card and a word list with variable, expression, equation and solution in the home language. Do not label the axes for the student: that is what is being assessed."
   meeting: "Students sit the task as written: 50 minutes, ruler and pencil, no calculator."
   exceeding: "Ask students who finish early to write a third tank that is never equal to the first one, and to explain how a reader can tell."
-timeline: "0–5 min: Warm-up and instructions. | 5–14 min: Part 1. | 14–27 min: Part 2. | 27–40 min: Part 3. | 40–55 min: Part 4, check and collect."
+timeline: "0–5 min: Hand out the paper and read the instructions. In a 50-minute lesson, do this the day before. | 5–14 min: Part 1. | 14–27 min: Part 2. | 27–40 min: Part 3. | 40–55 min: Part 4, check and collect."
 parent_summary: "Your child is learning to explain maths so that other people can follow it. In this task they show one situation in words, symbols, a table and a graph, then write a full solution."
 journal_prompts:
   - "Which form was clearest to you: the words, the rule, the table or the graph? Why?"

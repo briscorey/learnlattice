@@ -223,7 +223,7 @@ The 100 coins are worth **€26.15** and weigh **446.7 g**.
 
 ## Answers and Marking Guide
 
-Judge the level against the Criterion D strands: (i) identify the relevant elements of the real-life situation, (ii) select appropriate strategies to model it, (iii) apply them to reach a solution, (iv) explain the degree of accuracy, (v) explain whether the solution makes sense in context. Part E's comparison of methods and the "how many scoops" scaling also give evidence for Criterion B (describing and verifying a relationship).
+Judge the level against the Criterion D strands: (i) identify the facts that matter in the situation, (ii) select appropriate strategies to model it, (iii) apply them to reach a solution, (iv) explain the degree of accuracy, (v) explain whether the solution makes sense in context. Part E's comparison of methods and the "how many scoops" scaling also give evidence for Criterion B (describing and verifying a relationship).
 
 ### Part A (strand i)
 

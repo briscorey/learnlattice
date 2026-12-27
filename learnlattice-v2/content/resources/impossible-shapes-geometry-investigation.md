@@ -268,15 +268,15 @@ A building casts a shadow 24 m long at the same time that a metre stick casts a 
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the shapes. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Tears the corners and measures with help; predicts that a square adds to 360°. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Completes the polygon table; suggests "add 180° for each extra side"; notices that sphere triangles add to more than 180°. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | States (n − 2) × 180° and checks it on a new polygon; completes the sphere table and describes the pattern (bigger triangle, bigger sum); states the triangle inequality and tests it on every row. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus reasons: the n − 2 triangles from one corner; the sphere rule (extra angle = 720° × fraction covered) stated, tested on a new triangle and explained for lunes; the Penrose triangle shown to need 270° in a flat plane. |
+| 0 | does not reach level 1 yet. | No relevant work on the shapes. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Tears the corners and measures with help; predicts that a square adds to 360°. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Completes the polygon table; suggests "add 180° for each extra side"; notices that sphere triangles add to more than 180°. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | States (n − 2) × 180° and checks it on a new polygon; completes the sphere table and describes the pattern (bigger triangle, bigger sum); states the triangle inequality and tests it on every row. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus reasons: the n − 2 triangles from one corner; the sphere rule (extra angle = 720° × fraction covered) stated, tested on a new triangle and explained for lunes; the Penrose triangle shown to need 270° in a flat plane. |
 
 **Band clarifications.** A correct rule with no reason cannot reach 7–8. Measured angles will be a few degrees out, especially on the ball: credit the pattern and the honest discussion of measurement error, not exact readings. Part F is Criterion A practice and does not affect the Criterion B level.
 

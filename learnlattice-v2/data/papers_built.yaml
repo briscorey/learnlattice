@@ -1,162 +1,162 @@
 # Written by tools/gen_papers.py. Do not edit.
 algebra-test-criterion-a:
-  source: 06a91d4e31568f9a
+  source: 95249e1e01b8bdc2
   student_kb: 202
   student_pages: 6
   teacher_kb: 162
   teacher_pages: 3
 algebra-test-criterion-a-b:
-  source: c1e1e3f835c0f73a
+  source: 7cdff22092f94179
   student_kb: 206
   student_pages: 6
   teacher_kb: 163
   teacher_pages: 3
 bus-or-tram-criterion-d:
-  source: b1fd0fd1fec08c1e
+  source: 8c5b7aae3df58d9a
   student_kb: 184
   student_pages: 6
   teacher_kb: 143
   teacher_pages: 3
 catching-the-picture-criterion-c:
-  source: d3683ba43c35e36a
+  source: 3482d09e927d39cb
   student_kb: 199
   student_pages: 7
   teacher_kb: 175
   teacher_pages: 4
 cells-test-criterion-a:
-  source: ce21ea0edeb9aafd
+  source: 5287d070c94738dd
   student_kb: 219
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 cells-test-criterion-a-b:
-  source: 0177311be7372ee3
+  source: 7d057d68842ffef0
   student_kb: 222
   student_pages: 7
   teacher_kb: 157
   teacher_pages: 3
 electricity-test-criterion-a:
-  source: 43d62942501cd57b
+  source: 57cca36486c469ee
   student_kb: 209
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 forces-test-criterion-a:
-  source: 8ef0b9a7328196f8
+  source: cc22e16362dc7cab
   student_kb: 209
   student_pages: 6
   teacher_kb: 158
   teacher_pages: 3
 light-test-criterion-a:
-  source: b1798d4c63caf60b
+  source: 63e9fb01a36f7d59
   student_kb: 206
   student_pages: 5
   teacher_kb: 161
   teacher_pages: 3
 lights-out-streetlights-criterion-d:
-  source: 28119829eff5df40
+  source: a250dfe0a5bbdc0e
   student_kb: 171
   student_pages: 6
   teacher_kb: 143
   teacher_pages: 3
 magnets-at-the-recycling-centre-criterion-d:
-  source: 15b4031338817956
-  student_kb: 215
+  source: a2540baf498c88d0
+  student_kb: 218
   student_pages: 8
   teacher_kb: 119
   teacher_pages: 3
 matchstick-grids-criterion-b:
-  source: 418051b8c241ff5c
+  source: ddaa72476fd6a4a1
   student_kb: 190
   student_pages: 5
   teacher_kb: 154
   teacher_pages: 3
 measuring-cells-microscope-criterion-c:
-  source: cbf2b98040583316
-  student_kb: 205
+  source: 449b2c0289c298d2
+  student_kb: 207
   student_pages: 7
-  teacher_kb: 200
+  teacher_kb: 199
   teacher_pages: 6
 meat-without-the-animal-criterion-d:
-  source: 50e2a3021bb85d1e
+  source: 673c0bd7925e76bb
   student_kb: 175
   student_pages: 6
   teacher_kb: 149
   teacher_pages: 3
 quadratics-test-criterion-a:
-  source: 0f7eed3239e6795a
+  source: c56880d393bb4019
   student_kb: 199
   student_pages: 5
   teacher_kb: 165
   teacher_pages: 3
 resistance-of-a-wire-criterion-c:
-  source: 1f89e5ecc35420ce
-  student_kb: 227
+  source: aaf09530a963b4e0
+  student_kb: 229
   student_pages: 8
-  teacher_kb: 218
+  teacher_kb: 217
   teacher_pages: 6
 slower-streets-speed-limit-criterion-d:
-  source: 0b3e14d70a308c05
+  source: 484b7156a54e467a
   student_kb: 175
   student_pages: 6
   teacher_kb: 153
   teacher_pages: 3
 stretching-a-spring-criterion-c:
-  source: a50638a65e9981c2
-  student_kb: 221
+  source: 1d437fde0e90096a
+  student_kb: 223
   student_pages: 8
-  teacher_kb: 216
+  teacher_kb: 215
   teacher_pages: 6
 summative-criterion-b-growing-garden-sequences:
-  source: 94e40d86fdcef791
+  source: 30b3e44e9f95b4b9
   student_kb: 193
   student_pages: 5
   teacher_kb: 223
   teacher_pages: 5
 the-aquarium-window-refraction-challenge:
-  source: 677f54bae0de898c
-  student_kb: 187
+  source: db43b08832466066
+  student_kb: 189
   student_pages: 6
   teacher_kb: 125
   teacher_pages: 3
 the-cooling-cup-criterion-c:
-  source: 52d1f577bee4b482
+  source: 9147309b48b35a6d
   student_kb: 200
   student_pages: 5
   teacher_kb: 167
   teacher_pages: 4
 the-fish-tank-criterion-c:
-  source: 37602c93a726f56d
+  source: b9363fc3b5152448
   student_kb: 196
   student_pages: 5
   teacher_kb: 161
   teacher_pages: 3
 the-mobile-phone-plan-problem:
-  source: 7d79cb5965f89af7
+  source: 22fefc545337f797
   student_kb: 201
   student_pages: 7
   teacher_kb: 184
   teacher_pages: 5
 the-robot-race-forces-challenge:
-  source: 001fb44e7f748800
-  student_kb: 182
+  source: 29369c321d6a4b3d
+  student_kb: 184
   student_pages: 6
   teacher_kb: 117
   teacher_pages: 3
 the-scrapyard-electromagnet:
-  source: 05646d1c1844bb72
-  student_kb: 188
+  source: 93a43d8e5cc11d6d
+  student_kb: 190
   student_pages: 6
   teacher_kb: 130
   teacher_pages: 3
 thirsty-cells-osmosis-challenge:
-  source: 9c5cc033f634b15b
-  student_kb: 175
+  source: 16d7dbda37c5d95c
+  student_kb: 177
   student_pages: 6
-  teacher_kb: 112
+  teacher_kb: 113
   teacher_pages: 3
 trigonometry-test-criterion-a:
-  source: 98753d9b4f65d1ac
+  source: 1afe5e933d34c1e8
   student_kb: 206
   student_pages: 5
   teacher_kb: 166

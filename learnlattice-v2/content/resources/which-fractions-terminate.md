@@ -183,15 +183,15 @@ Some fractions become decimals that stop: 1/4 = 0.25. Others become decimals tha
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 1 descriptors. Criterion B has three strands: (i) apply mathematical problem-solving techniques to recognise patterns, (ii) describe patterns as relationships or general rules consistent with findings, and (iii) verify whether the pattern works for other examples. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 1 descriptors. Criterion B has three strands: (i) use problem-solving methods to find patterns, (ii) write patterns as general rules that fit the results, and (iii) verify whether the pattern works for other examples. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the decimals. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to recognise simple patterns; states predictions consistent with patterns. | Converts some unit fractions with help; predicts that 1/40 "will stop because 1/4 stops". |
-| 3–4 | applies mathematical problem-solving techniques to recognise patterns; suggests relationships or general rules consistent with findings. | Completes most of the table correctly; notices that halves, quarters, fifths and tenths stop; suggests a rule such as "denominators made from 2 and 5", without prime factors or tests. |
-| 5–6 | applies mathematical problem-solving techniques to recognise patterns; describes patterns as relationships or general rules consistent with findings; verifies whether the pattern works for another example. | Correct table with prime factors; states the rule "only prime factors 2 and 5"; tests it on the Part C fractions with mostly correct predictions; may miss the need to simplify first. |
-| 7–8 | selects and applies mathematical problem-solving techniques to recognise patterns; describes patterns as relationships or general rules consistent with correct findings; verifies whether the pattern works for other examples. | Everything correct; the rule says "in lowest terms"; the student uses the simplifying cases (3/12, 21/28, 9/24, 6/15) to improve the rule, chooses both fractions over 60 with a reason, and explains the rule with 10 = 2 × 5. |
+| 0 | does not reach level 1 yet. | No relevant work on the decimals. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Converts some unit fractions with help; predicts that 1/40 "will stop because 1/4 stops". |
+| 3–4 | uses problem-solving methods to find patterns; suggests relationships or general rules consistent with findings. | Completes most of the table correctly; notices that halves, quarters, fifths and tenths stop; suggests a rule such as "denominators made from 2 and 5", without prime factors or tests. |
+| 5–6 | uses problem-solving methods to find patterns; describes patterns as general rules that fit the results; verifies whether the pattern works for another example. | Correct table with prime factors; states the rule "only prime factors 2 and 5"; tests it on the Part C fractions with mostly correct predictions; may miss the need to simplify first. |
+| 7–8 | selects and uses problem-solving methods to find patterns; describes patterns as relationships or general rules consistent with correct findings; verifies whether the pattern works for other examples. | Everything correct; the rule says "in lowest terms"; the student uses the simplifying cases (3/12, 21/28, 9/24, 6/15) to improve the rule, chooses both fractions over 60 with a reason, and explains the rule with 10 = 2 × 5. |
 
 ## Marking Guide
 

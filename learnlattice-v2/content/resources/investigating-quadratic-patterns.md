@@ -249,15 +249,15 @@ A growing square has 1 tile, then 4 tiles (2 by 2), then 9 tiles (3 by 3), and s
 
 ## Task-Specific Rubric
 
-This task is assessed with MYP Criterion B, Investigating patterns, using the MYP Year 3 descriptors. Criterion B has three strands: (i) select and apply mathematical problem-solving techniques to discover complex patterns, (ii) describe patterns as relationships and/or general rules consistent with findings, and (iii) verify and justify relationships and/or general rules. Your teacher finds the level that best fits your work as a whole.
+This task is assessed with MYP Criterion B, Investigating patterns, using our own summary of the MYP Year 3 descriptors. Criterion B has three strands: (i) choose and use problem-solving methods to uncover complex patterns, (ii) write the patterns as general rules that fit the results, and (iii) test the rules and justify why they always work. Your teacher finds the level that best fits your work as a whole.
 
 | Level | The student... | In this task, that looks like... |
 |---|---|---|
-| 0 | does not reach a standard described by any of the descriptors below. | No relevant work on the sequences. |
-| 1–2 | applies, with teacher support, mathematical problem-solving techniques to discover simple patterns; states predictions consistent with patterns. | Draws some squares with help; predicts the next square number or the next difference. |
-| 3–4 | applies mathematical problem-solving techniques to discover simple patterns; suggests relationships and/or general rules consistent with findings. | Correct difference tables for the squares and some of Part B; notices that the second differences are constant; suggests \\(n^2\\) for the squares and perhaps \\(n(n + 1)\\) for the rectangles. |
-| 5–6 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with findings; verifies these relationships and/or general rules. | All tables correct; describes "the second difference is twice the number in front of \\(n^2\\)"; finds \\(2n^2 + n + 1\\) and verifies it on the 6th and 7th terms. |
-| 7–8 | selects and applies mathematical problem-solving techniques to discover complex patterns; describes patterns as relationships and/or general rules consistent with correct findings; verifies and justifies these relationships and/or general rules. | Everything at 5–6, correct throughout, plus a general justification: the picture argument (each new square adds \\(2n + 1\\) tiles) and the algebra showing the second difference of \\(an^2 + bn + c\\) is \\(2a\\). |
+| 0 | does not reach level 1 yet. | No relevant work on the sequences. |
+| 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Draws some squares with help; predicts the next square number or the next difference. |
+| 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Correct difference tables for the squares and some of Part B; notices that the second differences are constant; suggests \\(n^2\\) for the squares and perhaps \\(n(n + 1)\\) for the rectangles. |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | All tables correct; describes "the second difference is twice the number in front of \\(n^2\\)"; finds \\(2n^2 + n + 1\\) and verifies it on the 6th and 7th terms. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a general justification: the picture argument (each new square adds \\(2n + 1\\) tiles) and the algebra showing the second difference of \\(an^2 + bn + c\\) is \\(2a\\). |
 
 ## Marking Guide
 

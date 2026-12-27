@@ -183,5 +183,5 @@ The three strands of MYP Criterion B (Investigating patterns):
 | Strand | Evidence |
 |--------|----------|
 | i. Select and apply problem-solving techniques to discover patterns | Choose measurement subjects, define "close enough"; systematic measurement, ratio calculation, percentage error |
-| ii. Describe patterns as general rules consistent with findings | Evaluate whether data supports or refutes the golden ratio claim |
+| ii. Describe patterns as general rules that fit the results | Evaluate whether data supports or refutes the golden ratio claim |
 | iii. Verify (and, from Year 3, justify) general rules | Apply critical thinking to distinguish genuine patterns from confirmation bias |

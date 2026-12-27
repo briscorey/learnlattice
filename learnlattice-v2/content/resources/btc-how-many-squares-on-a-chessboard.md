@@ -200,7 +200,7 @@ A chessboard is an 8 × 8 grid of small squares. Squares of other sizes are made
 
 ## Answers and Marking Guide
 
-Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) select and apply problem-solving techniques to discover patterns, (ii) describe patterns as relationships or general rules consistent with findings, (iii) verify and justify those relationships or rules. Part B's table and the written explanations in Parts C and D also give evidence for Criterion C (communicating).
+Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) select and apply problem-solving techniques to uncover patterns, (ii) write patterns as general rules that fit the results, (iii) verify and justify those relationships or rules. Part B's table and the written explanations in Parts C and D also give evidence for Criterion C (communicating).
 
 ### Part A (strand i)
 

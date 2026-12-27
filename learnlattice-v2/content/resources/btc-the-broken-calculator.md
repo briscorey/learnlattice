@@ -149,7 +149,7 @@ Can you make every number from 1 to 30?
 
 **BTC Practices Used:** Thinking task with accessible entry (everyone can make small numbers), random groups, vertical non-permanent surfaces. Competition element (fewest key presses) drives engagement.
 
-**MYP Criterion B Connection:** Students investigate which numbers are "expensive" (many key presses), discover patterns, and can generalise about the role of multiplication vs addition in efficient number construction.
+**MYP Criterion B Connection:** Students investigate which numbers are "expensive" (many key presses), uncover patterns, and can generalise about the role of multiplication vs addition in efficient number construction.
 
 **MYP Criterion C Connection:** The table format requires systematic communication. The justification for which extra key is most useful requires clear mathematical argument.
 
