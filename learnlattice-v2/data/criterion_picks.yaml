@@ -26,7 +26,7 @@ math-c:
   picks:
     - {grade: 7, slug: the-fish-tank-criterion-c}
     - {grade: 8, slug: grade-8-scatter-graphs-investigation}
-    - {grade: 9, slug: is-it-always-proportional}
+    - {grade: 9, slug: the-short-cut-criterion-c}
     - {grade: 10, slug: the-cooling-cup-criterion-c}
   more: {url: /assessment/, text: "All assessment tasks"}
 math-d:

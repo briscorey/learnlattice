@@ -1,0 +1,25 @@
+# The Grade 9 maths Criterion C task, The Short Cut (/assessment/grade-9-maths/).
+- page: resources/the-short-cut-criterion-c
+  what: "Q4 the walk round the edge, sizes 1 to 4"
+  compute: "', '.join(str(30 * n + 40 * n) for n in (1, 2, 3, 4))"
+  expect: "70, 140, 210, 280"
+  contains: ["| Short side (m) | 30 | 60 | 90 | 120 |", "| Long side (m) | 40 | 80 | 120 | 160 |"]
+- page: resources/the-short-cut-criterion-c
+  what: "Q4 the short cut by Pythagoras; Q7 the saving is 20n"
+  compute: "', '.join('%d' % math.hypot(30 * n, 40 * n) for n in (1, 2, 3, 4)) if all(70 * n - math.hypot(30 * n, 40 * n) == 20 * n for n in (1, 2, 3, 4)) else 'x'"
+  expect: "50, 100, 150, 200"
+  contains: ["S = 20n", "(1, 70) and (4, 280), (1, 50) and (4, 200)"]
+- page: resources/the-short-cut-criterion-c
+  what: "Q10 the 5 m by 12 m garden; Q11 and Q12 6, 8, 10"
+  compute: "'%d m shorter' % (5 + 12 - math.hypot(5, 12)) if math.hypot(6, 8) == 10 and 5 ** 2 + 12 ** 2 == 169 else 'x'"
+  expect: "4 m shorter"
+  contains: ["c² = 5² + 12² = 169, so c = 13", "5 + 12 = 17", "36 + 64 = 100"]
+- page: resources/the-short-cut-criterion-c
+  what: "Q13 the 8 m by 15 m example: 23² − 17² = 2 × 8 × 15"
+  compute: "'2 × 8 × 15 = %d' % (23 ** 2 - 17 ** 2) if math.hypot(8, 15) == 17 and 2 * 8 * 15 == 240 else 'x'"
+  expect: "2 × 8 × 15 = 240"
+  contains: ["23² = 529 and 17² = 289"]
+- page: resources/the-short-cut-criterion-c
+  what: "Q13 the fact given in the question: (a + b)² = a² + 2ab + b²"
+  compute: "'(a + b)² = a² + 2ab + b²' if all((a + b) ** 2 == a * a + 2 * a * b + b * b for a in range(1, 9) for b in range(1, 9)) else 'x'"
+  expect: "(a + b)² = a² + 2ab + b²"

@@ -75,6 +75,7 @@ sets:
     url: /assessment/grade-9-maths/
     papers:
       - {criterion: A, slug: lines-and-triangles-test-criterion-a, topic: "Lines and triangles"}
+      - {criterion: C, slug: the-short-cut-criterion-c, topic: "Pythagoras"}
   grade-10-maths:
     title: "Grade 10 maths"
     subject: math
@@ -270,3 +271,9 @@ pages:
     beside: [lines-pole, lines-graph]
     space: {1: line, 2: line, 3: none, 4: "work 0.8", 5: "work 0.5", 6: line, 7: none, 8: "work 3.6", 9: line, 10: "work 2", 11: "work 2.4", 12: "work 0.5", 13: "work 1.2",
             14: "work 4.6", 15: "work 3", 16: "work 2.6", 17: "work 1.6", 18: "blank 6.4", 19: "work 4.4", 20: "blank 5.6"}
+  the-short-cut-criterion-c:
+    set: grade-9-maths
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    right: [short-cut-park]
+    space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 2", 6: axes, 7: line, 8: "lines 3", 9: "lines 1", 10: "blank 7.2", 11: "blank 6.6", 12: "blank 2.2", 13: "solution"}
