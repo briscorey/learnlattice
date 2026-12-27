@@ -68,6 +68,13 @@ sets:
     papers:       # two topics so far, both Criterion A
       - {criterion: A, slug: particles-and-mixtures-test-criterion-a, topic: "Particles and mixtures"}
       - {criterion: A, slug: chemical-reactions-test-criterion-a, topic: "Chemical reactions"}
+  grade-6-maths:
+    title: "Grade 6 maths"
+    subject: math
+    grades: "Grade 6"
+    url: /assessment/grade-6-maths/
+    papers:
+      - {criterion: C, slug: the-party-drink-criterion-c, topic: "Ratio"}
   grade-9-maths:
     title: "Grade 9 maths"
     subject: math
@@ -277,3 +284,8 @@ pages:
     need: "Pen, pencil and ruler. No calculator."
     right: [short-cut-park]
     space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 2", 6: axes, 7: line, 8: "lines 3", 9: "lines 1", 10: "blank 7.2", 11: "blank 6.6", 12: "blank 2.2", 13: "solution"}
+  the-party-drink-criterion-c:
+    set: grade-6-maths
+    score: parts
+    need: "Pen, pencil and ruler. Two coloured pencils help. No calculator."
+    space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 2", 6: "grid 6.4", 7: line, 8: "lines 3", 9: line, 10: "blank 7.2", 11: "blank 6.6", 12: "blank 2.2", 13: "solution"}
