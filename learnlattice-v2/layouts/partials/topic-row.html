@@ -20,7 +20,7 @@
 {{- $items := $guides | append ($set.items | default slice) -}}
 {{- with .items -}}{{- $items = slice -}}{{- range . -}}{{- $items = $items | append . -}}{{- end -}}{{- end -}}{{- $all := .items -}}{{- $heading := .heading -}}
 {{- if $items -}}
-{{- $K := dict "lab" (slice "Virtual lab" "beaker" "#A9D3F5") "sheet" (slice "Worksheet maker" "worksheet" "#D9C6F5") "game" (slice "Game" "gamepad" "#FFE48A") "class" (slice "Class games" "group" "#FFE48A") "words" (slice "EAL words" "globe-language" "#A9E2CB") "learn" (slice "Explainer" "bulb" "#FBD3A6") "test" (slice "Test" "clipboard" "#F6C3D8") "guide" (slice "Marking guide" "rubric" "#C9E4DE") "task" (slice "Lesson" "clipboard" "#FBD3A6") "unit" (slice "Unit plan" "calendar-week" "#C9E4DE") -}}
+{{- $K := dict "lab" (slice "Virtual lab" "beaker" "#A9D3F5") "sheet" (slice "Worksheet maker" "worksheet" "#D9C6F5") "game" (slice "Game" "gamepad" "#FFE48A") "class" (slice "Class games" "group" "#FFE48A") "comic" (slice "Comic" "speech" "#FFC9A8") "words" (slice "EAL words" "globe-language" "#A9E2CB") "learn" (slice "Explainer" "bulb" "#FBD3A6") "test" (slice "Test" "clipboard" "#F6C3D8") "guide" (slice "Marking guide" "rubric" "#C9E4DE") "task" (slice "Lesson" "clipboard" "#FBD3A6") "unit" (slice "Unit plan" "calendar-week" "#C9E4DE") -}}
 {{- $own := "" -}}{{- range $items -}}{{- if eq .u $u -}}{{- $own = .k -}}{{- end -}}{{- end -}}
 {{- $seen := slice -}}{{- $show := slice -}}
 {{- range $items -}}

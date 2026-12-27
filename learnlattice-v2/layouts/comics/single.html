@@ -1,0 +1,21 @@
+{{- /* A comic: the panels (made by tools/comics/<slug>.js), then three short things: words, check, teach. The bubbles can be emptied, so a
+       class can write its own words. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/comics.css") }}{{ end }}
+{{ define "main" }}
+<div class="cmx">
+{{ $more := `<button type="button" data-cm-empty aria-pressed="false">Empty the speech bubbles</button><button type="button" data-cm-print>Print</button>` }}
+{{ partial "page-hero.html" (dict "page" . "back" (dict "u" "/comics/" "t" "All comics") "tone" "amber" "kicker" (printf "Comic · %s · 2 minutes" .Params.grades) "title" .Params.short_title "lead" .Description "art" (cond (in .Params.search_subjects "Mathematics") "mathematics" "science") "more" $more) }}
+<ol class="cm-strip">{{ partial (printf "comics/%s.html" .Params.comic) . }}</ol>
+{{ with .Params.note }}<p class="cm-note">{{ . }}</p>{{ end }}
+<div class="cm-after">
+  <section><h2>Your turn</h2><ol>{{ range .Params.check }}<li>{{ .q }}<details><summary>Check</summary><p>{{ .a }}</p></details></li>{{ end }}</ol></section>
+  <section><h2>Words</h2><dl>{{ range .Params.words }}<dt>{{ .t }}</dt><dd>{{ .d }}</dd>{{ end }}</dl>
+  <h2>For teachers</h2><p>{{ .Params.stop }}</p><p>Then print it with empty bubbles. Students write what Zib and Moss say, in their own words.</p></section>
+</div>
+{{ if .Params.next }}{{ partial "topic-row.html" (dict "page" . "items" .Params.next "heading" "Try it next") }}{{ else }}{{ partial "topic-row.html" (dict "page" . "id" .Params.topic_set) }}{{ end }}
+{{- with .Site.GetPage "/comics" }}
+<section class="cm-more" aria-labelledby="cm-more-h"><h2 id="cm-more-h">More comics</h2><ul class="cm-cards cm-cards--s">{{ range where (.Pages.ByWeight) "RelPermalink" "!=" $.RelPermalink }}{{ partial "comics/card.html" . }}{{ end }}</ul></section>
+{{- end }}
+</div>
+<script>(function(){var r=document.querySelector('.cmx'),b=r.querySelector('[data-cm-empty]');b.addEventListener('click',function(){var on=r.classList.toggle('is-empty');b.setAttribute('aria-pressed',on);b.textContent=on?'Fill the speech bubbles':'Empty the speech bubbles'});r.querySelector('[data-cm-print]').addEventListener('click',function(){print()})})()</script>
+{{ end }}

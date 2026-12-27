@@ -20,7 +20,7 @@
     'Virtual lab': 'beaker', 'Worksheet generator': 'worksheet', 'EAL unit': 'globe-language', 'EAL support': 'globe-language',
     'Explainer': 'bulb', 'Worked example': 'pencil', 'Interactive': 'play', 'Game': 'gamepad', 'Hub': 'compass',
     'Subject hub': 'compass', 'Grade': 'cap', 'Rubric guide': 'rubric', 'Blog post': 'note', 'Student tool': 'student',
-    'Unit plan': 'calendar-week', 'Key concept': 'brain', 'Global context': 'globe', 'Summative Task': 'clipboard',
+    'Unit plan': 'calendar-week', 'Comic': 'speech', 'Key concept': 'brain', 'Global context': 'globe', 'Summative Task': 'clipboard',
     'Investigation': 'magnifier', 'Investigation Pack': 'magnifier', 'Exemplar': 'star', 'Thinking Task': 'thinking',
     'Three-Act Task': 'film', 'IDU': 'link', 'Lab Activity': 'flask', 'Criterion B Pack': 'crit-b', 'Exam Practice': 'stopwatch'
   };

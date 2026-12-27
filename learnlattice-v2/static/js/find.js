@@ -5,7 +5,7 @@
   var KEYS = ['subject', 'grade', 'need', 'crit', 'type'];
   /* what each type in the index is for; a type not listed shows only for a typed search (guides, hubs, blog posts) */
   var NEED = { 'Investigation': 'teach', 'Thinking Task': 'teach', 'Three-Act Task': 'teach', 'IDU': 'teach', 'Lab Activity': 'teach', 'Case Study': 'teach',
-    'Simulation Activity': 'teach', 'Comparison Task': 'teach', 'Fieldwork Study': 'teach', 'Explainer': 'teach', 'Worked example': 'teach', 'Interactive': 'teach', 'Unit plan': 'teach',
+    'Simulation Activity': 'teach', 'Comparison Task': 'teach', 'Fieldwork Study': 'teach', 'Explainer': 'teach', 'Worked example': 'teach', 'Interactive': 'teach', 'Unit plan': 'teach', 'Comic': 'teach',
     'Virtual lab': 'lab', 'Worksheet generator': 'practise', 'Game': 'practise', 'Summative Task': 'assess', 'Criterion B Pack': 'assess',
     'Investigation Pack': 'assess', 'Exemplar': 'assess', 'Exam Practice': 'assess', 'Rubric guide': 'assess', 'EAL unit': 'eal', 'EAL support': 'eal' };
   var SPACE = ['Earth Science', 'Space Science'], BIO = ['Biology', 'Ecology'];

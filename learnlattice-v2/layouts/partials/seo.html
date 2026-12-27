@@ -51,6 +51,12 @@
   {{- with partial "visual/og-image.html" . -}}{{- $ogImage = .RelPermalink -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}
 {{- end -}}
 
+{{- /* Comics: two of the comic's own panels (made by tools/comics/covers.py) */ -}}
+{{- if eq .Section "comics" -}}
+  {{- $f := printf "img/og/comics/%s.jpg" (cond .IsPage .File.ContentBaseName "_hub") -}}
+  {{- if fileExists (printf "static/%s" $f) -}}{{- $ogImage = printf "/%s" $f -}}{{- $ogImageType = "image/jpeg" -}}{{- end -}}
+{{- end -}}
+
 {{- /* Virtual labs: share card with the lab's own bench (made by tools/lab-images.py) */ -}}
 {{- if eq .Section "labs" -}}
   {{- $f := cond .IsPage (printf "img/og/labs/%s.jpg" .File.ContentBaseName) "img/og/labs/_hub.jpg" -}}

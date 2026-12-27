@@ -1,0 +1,15 @@
+{{- /* /comics/: every comic, then how to use one in a lesson. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/comics.css") }}{{ end }}
+{{ define "main" }}
+<div class="cmx">
+{{ partial "page-hero.html" (dict "page" . "tone" "amber" "kicker" "Free · 2 minutes each · prints on one page" "title" "Maths and science comics" "lead" "Zib jumps to the wrong idea. Moss asks the good question. Each comic fixes one mistake that students often make." "art" "students") }}
+<ul class="cm-cards">{{ range .Pages.ByWeight }}{{ partial "comics/card.html" . }}{{ end }}</ul>
+<section class="cm-how" aria-labelledby="cm-how-h"><h2 id="cm-how-h">Three ways to use one</h2>
+<ul>
+  <li style="--k:#FFC93C"><b>Start a lesson</b><span>Show it on the board. Stop where the teacher note says and ask what comes next.</span></li>
+  <li style="--k:#FF8FB4"><b>Empty the bubbles</b><span>Print it without words. Students write what Zib and Moss say.</span></li>
+  <li style="--k:#7CC98F"><b>Check at the end</b><span>Three quick questions sit under every comic, with answers.</span></li>
+</ul></section>
+</div>
+{{ partial "newsletter.html" . }}
+{{ end }}
