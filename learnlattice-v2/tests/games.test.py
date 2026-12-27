@@ -100,6 +100,11 @@ class Games(unittest.TestCase):
             found = set(re.findall(r"[\U0001F300-\U0001FAFF]", read(p)))
             self.assertEqual(found, set(), os.path.basename(p))
 
+    def test_drawings_are_not_capped_by_the_site_css(self):
+        """main.css caps div, svg and canvas on phones; the stage must opt out or drawings and taps drift apart."""
+        css = read(os.path.join(ROOT, "static/css/games.css"))
+        self.assertIn(".llg-fit,.llg-svg,.llg-cv{max-width:none!important;min-height:0!important}", css)
+
 
 if __name__ == "__main__":
     unittest.main()

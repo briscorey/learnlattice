@@ -25,6 +25,9 @@
 .llg-stage{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip;background:var(--g-sky)}
 .llg-fit{position:absolute;left:0;top:0;transform-origin:0 0;font-size:20px}
 .llg-svg,.llg-cv{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.llg-svg text{font-family:'Atkinson Hyperlegible',sans-serif}
+/* main.css caps every div, svg and canvas at 100% of its parent (phones) or 100vw, both !important. The drawing area is laid out at its
+   design size and then scaled, so a cap here shrinks the picture away from the tap positions. tools/game_fit.py checks real pages. */
+.llg-fit,.llg-svg,.llg-cv{max-width:none!important;min-height:0!important}.llg-svg{overflow:visible!important}
 @keyframes llgShake{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}.llg-shake{animation:llgShake .32s}
 .llg-bit{position:absolute;width:13px;height:13px;margin:-6px;border:1.5px solid var(--ink);pointer-events:none;z-index:30;animation:llgBit .85s cubic-bezier(.2,.7,.4,1) forwards}@keyframes llgBit{70%{opacity:1}to{transform:translate(var(--dx),calc(var(--dy) + 40px)) rotate(var(--r));opacity:0}}
 .llg-float{position:absolute;z-index:31;font:700 30px/1 'Fraunces',serif;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;text-shadow:0 0 6px #fff,0 0 6px #fff,0 0 6px #fff;animation:llgFloat 1.25s ease-out forwards}@keyframes llgFloat{15%{transform:translate(-50%,-70%) scale(1.15)}75%{opacity:1}to{transform:translate(-50%,-190%);opacity:0}}
