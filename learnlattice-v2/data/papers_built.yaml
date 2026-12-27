@@ -35,6 +35,12 @@ cells-test-criterion-a-b:
   student_pages: 7
   teacher_kb: 157
   teacher_pages: 3
+chemical-reactions-test-criterion-a:
+  source: 95a727d0881d078f
+  student_kb: 216
+  student_pages: 5
+  teacher_kb: 168
+  teacher_pages: 3
 electricity-test-criterion-a:
   source: 57cca36486c469ee
   student_kb: 209
@@ -82,6 +88,12 @@ meat-without-the-animal-criterion-d:
   student_kb: 175
   student_pages: 6
   teacher_kb: 149
+  teacher_pages: 3
+particles-and-mixtures-test-criterion-a:
+  source: 48da5f78e6b51989
+  student_kb: 259
+  student_pages: 5
+  teacher_kb: 170
   teacher_pages: 3
 quadratics-test-criterion-a:
   source: c56880d393bb4019

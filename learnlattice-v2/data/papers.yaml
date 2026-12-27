@@ -60,6 +60,14 @@ sets:
       - {criterion: B, slug: the-scrapyard-electromagnet}
       - {criterion: C, slug: resistance-of-a-wire-criterion-c}
       - {criterion: D, slug: magnets-at-the-recycling-centre-criterion-d}
+  chemistry:
+    title: "Chemistry"
+    subject: science
+    grades: "Grades 6–9"
+    url: /assessment/chemistry/
+    papers:       # two topics so far, both Criterion A
+      - {criterion: A, slug: particles-and-mixtures-test-criterion-a, topic: "Particles and mixtures"}
+      - {criterion: A, slug: chemical-reactions-test-criterion-a, topic: "Chemical reactions"}
   grade-10-maths:
     title: "Grade 10 maths"
     subject: math
@@ -237,3 +245,14 @@ pages:
     need: "Pen and calculator, and a device for the virtual lab."
     space: {1: "lines 3", 2: "lines 3", 3: "lines 3", 4: "lines 9", 5: "lines 5", 6: "blank 5", 7: "blank 6", 8: "lines 15", 9: "lines 6", 10: "lines 30", 11: "lines 6"}
     break: ["Source A", "Part A", "Part B", "Part C"]
+  particles-and-mixtures-test-criterion-a:
+    set: chemistry
+    beside: [chem-filter]
+    score: parts
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "letters P Q R S", 2: none, 3: line, 4: none, 5: line, 6: "lines 3", 7: "lines 2", 8: "lines 3", 9: "lines 1", 10: "lines 3", 11: "work 2.4", 12: none, 13: "lines 7", 14: "lines 7"}
+  chemical-reactions-test-criterion-a:
+    set: chemistry
+    score: parts
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "letters P Q R S", 2: none, 3: line, 4: line, 5: line, 6: "lines 3", 7: "work 1.8", 8: "lines 2", 9: "lines 1", 10: "lines 4", 11: "lines 3", 12: line, 13: "lines 2", 14: "lines 7", 15: "lines 7"}
