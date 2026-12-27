@@ -1,0 +1,24 @@
+{{- /* The staff meeting pack: pictures and downloads (part="files", also small="true" in a post), the 20-minute plan (part="plan") or the
+       sorted jobs (part="sort"). Files: tools/staff_pack/. */ -}}
+{{- $p := .Get "part" | default "files" -}}{{- $dl := "/downloads/enhanced-myp/" -}}
+{{- if not (.Page.Store.Get "sp") }}{{ .Page.Store.Set "sp" true }}
+<style>.sp-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0 26px}.sp-c{display:flex;flex-direction:column;gap:12px;padding:16px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:10px;background:var(--surface-card,#fff);box-shadow:6px 6px 0 var(--k)}.sp-c :is(h3,p){margin:0}.sp-im{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sp-im img{display:block;width:100%;height:auto;margin:0;border:1.5px solid #1F2A2E;border-radius:4px}.sp-c a.sp-b{display:inline-flex;align-items:center;align-self:flex-start;gap:8px;min-height:48px;margin-top:auto;padding:4px 20px;box-sizing:border-box;border:2px solid #1F2A2E;border-radius:999px;background:var(--k);color:#1F2A2E;font-weight:700;text-decoration:none}.sp-c a.sp-b:hover{text-decoration:underline}.sp-c a.sp-b:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}.sp-b .ink-icon{width:24px;height:24px;color:#1F2A2E;--icon-ink:#1F2A2E;--icon-accent:#1F2A2E}.sp-p,.sp-s ul{list-style:none;margin:0;padding:0}.sp-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 26px}.sp-p li{margin:0;padding:14px 16px;border:2px solid #1F2A2E;border-radius:10px;background:var(--k);color:#1F2A2E}.sp-p b{display:block;font-size:1.1rem}.sp-p small{display:block;margin-top:6px;font-weight:700;font-size:.92rem}.sp-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 26px}.sp-s section{padding:14px 16px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:10px;background:var(--surface-card,#fff);box-shadow:6px 6px 0 var(--k)}.sp-s h3{display:inline-block;margin:0 0 10px;padding:2px 14px;border-radius:999px;background:var(--k);color:#1F2A2E}.sp-s li{margin:0 0 12px}.sp-s li b,.sp-s li span{display:block}.sp-s li span{font-size:.95rem}@media (max-width:760px){.sp-f,.sp-s{grid-template-columns:minmax(0,1fr)}}</style>
+{{- end }}
+{{- if eq $p "files" }}
+<div class="sp-f">
+  <div class="sp-c" style="--k:#FFC93C"><div class="sp-im">{{ range slice 1 3 4 6 }}<img src="/img/enhanced-myp/slide-{{ . }}.webp" alt="" width="720" height="405" loading="lazy" decoding="async">{{ end }}</div><h3>Ten slides</h3><p>PowerPoint, with speaker notes and timings. Change anything you like.</p><a class="sp-b" href="{{ $dl }}enhanced-myp-staff-meeting.pptx" download>{{ partial "icon.html" "slides" }}Get the slides</a></div>
+  <div class="sp-c" style="--k:#7CC8F5"><div class="sp-im">{{ range slice 1 2 }}<img src="/img/enhanced-myp/handout-{{ . }}.webp" alt="" width="560" height="792" loading="lazy" decoding="async">{{ end }}</div><h3>Two-page handout</h3><p>Page 1 is the summary. Page 2 is the sorting task and a space for your next step.</p><a class="sp-b" href="{{ $dl }}enhanced-myp-staff-handout.pdf" download>{{ partial "icon.html" "printer" }}Get the handout</a></div>
+</div>
+{{- else if eq $p "plan" }}
+<ol class="sp-p">
+{{- range slice (slice "What we know" "Dates, changes, what goes and what stays. Slides 1 to 5." "11 minutes" "#FFE48A") (slice "Keep, change or wait?" "Pairs sort twelve jobs, then compare. Slides 6 and 7." "6 minutes" "#A9DDB5") (slice "One small step" "Each team picks one unit and one person. Slides 8 and 9." "3 minutes" "#FFC1D5") (slice "Questions" "What we do not know yet. Slide 10." "If there is time" "#BFE3FA") }}
+  <li style="--k:{{ index . 3 | safeCSS }}"><b>{{ index . 0 }}</b>{{ index . 1 }}<small>{{ index . 2 }}</small></li>
+{{- end }}
+</ol>
+{{- else }}
+<div class="sp-s">
+{{- range slice (slice "k" "Keep" "#7CC98F") (slice "c" "Change" "#FFC93C") (slice "w" "Wait" "#7CC8F5") }}{{ $a := . }}
+  <section style="--k:{{ index . 2 | safeCSS }}"><h3>{{ index . 1 }}</h3><ul>{{ range where site.Data.staff_pack.cards "a" (index $a 0) }}<li><b>{{ .t }}</b><span>{{ .why }}</span></li>{{ end }}</ul></section>
+{{- end }}
+</div>
+{{- end }}
