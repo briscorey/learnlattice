@@ -26,8 +26,8 @@ science:
   - {id: acids, shelf: chemistry/acids, labs: [neutralisation, antacid], words: acids-and-alkalis, test: chemistry, tags: ["Acids and Bases", "Indicators"]}
   - {id: reactions, shelf: chemistry/reactions, labs: [reaction-rates, conservation-of-mass, rusting, reactivity, exo-endo, fuels, electrolysis], sheets: [balancing-equations, moles], words: chemical-reactions, test: chemistry, tags: ["Chemical Reactions", "Chemical Change", "Reaction Rates", "Conservation of Mass", "Combustion", "Electrolysis", "Rusting", "Oxidation", "Corrosion", "Fuels", "Collision Theory"]}
   - {id: atoms, shelf: chemistry/atoms, labs: [flame-tests], sheets: [atomic-structure], tags: ["Atomic Theory", "Periodic Table", "Elements and Compounds", "Flame Tests"]}
-  - {id: earth, shelf: earth-space/tectonics, labs: [crystals], tags: ["Plate Tectonics", "Rocks", "Seafloor Spreading", "Continental Drift", "Earthquakes", "Crystals"]}
-  - {id: space, shelf: earth-space/solar, labs: [moon-phases, planet-weight], sheets: [space-scale], comics: [why-is-summer-hot], tags: ["Solar System", "Space Science", "Stars", "Exoplanets", "Moon Phases", "Orbits", "Astronomy", "Planetary Science", "Light-Year", "Seasons", "Axial Tilt"]}
+  - {id: earth, shelf: earth-space/tectonics, labs: [crystals], test: earth-and-space, tags: ["Plate Tectonics", "Rocks", "Weathering", "Seafloor Spreading", "Continental Drift", "Earthquakes", "Crystals"]}
+  - {id: space, shelf: earth-space/solar, labs: [moon-phases, planet-weight], sheets: [space-scale], comics: [why-is-summer-hot], test: earth-and-space, tags: ["Solar System", "Space Science", "Stars", "Exoplanets", "Moon Phases", "Orbits", "Astronomy", "Planetary Science", "Light-Year", "Seasons", "Axial Tilt"]}
 maths:
   - {id: negatives, shelf: number/negatives, sheets: [negative-numbers], comics: [below-zero]}
   - {id: order, shelf: number/negatives, sheets: [order-of-operations]}

@@ -1,6 +1,7 @@
 ---
 title: "Granite or Basalt? The Cooling Crystals Challenge: MYP Criterion B (Grades 6–7)"
 date: 2026-12-09
+lastmod: 2026-12-28
 description: "MYP Sciences Criterion B summative: students design a fair test of how the cooling rate of a melt affects crystal size, using melted salol on slides as a model for magma, to explain a museum's granite and basalt. Year 1 rubric, annotated samples, virtual lab and Word pack."
 hook: "Granite and basalt both began as melted rock. One has crystals you can see across the room; the other's are too small to see at all. How could you test why, with a few drops of salol and a microscope?"
 subjects:
@@ -34,8 +35,8 @@ global-contexts:
 statement_of_inquiry: "The size of the crystals in a rock records how fast it cooled, and a model in the lab lets us test that story."
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "Granite or Basalt? Cooling Crystals: MYP Science Criterion B Task | LearnLattice"
-seo_description: "Free MYP Sciences Criterion B task (Grades 6–7): design a fair test of cooling rate and crystal size with salol on slides, to explain granite and basalt. Year 1 rubric, annotated samples at three bands, virtual lab, Word pack."
+seo_title: "Granite or Basalt? MYP Science Criterion B Task (PDF)"
+seo_description: "Free printable MYP Science Criterion B task, Grades 6–7: plan a fair test of cooling rate and crystal size. PDFs, rubric, sample answers and a virtual lab."
 task_bank: "science-bc"
 bank_criterion: "B"
 lab: "/labs/crystals/"
@@ -203,11 +204,13 @@ Crystals are a gift for a first design task: the result is beautiful, quick (a s
 
 Granite and basalt are both **igneous rocks**: they formed when melted rock cooled and turned solid. Granite has large crystals you can see easily. Basalt's crystals are so small that you need a microscope to see them.
 
+![Two rocks at the same size. Granite has large crystals in white, pink and black. Basalt is dark grey, and its crystals are too small to see.](/img/papers/es-two-rocks.svg)
+
 Granite forms from **magma** that cools deep underground. Basalt forms from **lava** that cools at or near the surface. A museum wants an experiment for its display that shows why the crystals are so different.
 
 Melting rock needs a temperature of over 700 °C, so in the lab we use a **model**: **salol**, a substance that melts at 42 °C. A few drops of melted salol on a microscope slide crystallise as they cool, and you can watch the crystals grow under a microscope.
 
-**Key words:** igneous rock (rock made when magma or lava cools), magma (melted rock under the ground), lava (melted rock on the surface), crystal (a solid with a regular shape and flat faces), melt, cool, model (something simple that stands for something real), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), repeat (do the same measurement again), mean (add the values, then divide by how many), prediction (what you think will happen).
+**Key words:** igneous rock (rock made when magma or lava cools), magma (melted rock under the ground), lava (melted rock on the surface), crystal (a solid with a regular shape and flat faces), melt (change from solid to liquid), cool (become less hot), model (something simple that stands for something real), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), repeat (do the same measurement again), mean (add the values, then divide by how many), prediction (what you think will happen).
 
 ### The Virtual Lab
 
@@ -231,7 +234,7 @@ It measures, as the salol cools, **the percentage that has crystallised**, **the
 
 ### Part C: Your Variables
 
-5. Copy and complete the table.
+5. Complete the table.
 
 | Variable | What it is in my investigation | How I will change, measure or keep it the same |
 |---|---|---|
@@ -347,3 +350,5 @@ Decide the level by best fit across the four strands, not by averaging. Use this
 **Using it as a summative:** collect the plan at the end of lesson 1. The lab run in lesson 2 gives crystal counts and lengths for a Criterion C task. For Grade 7 classes on the Year 3 descriptors, the strands rise to "describe" and the prediction becomes a hypothesis explained with scientific reasoning (see the Grade 7–8 tasks in the [science task bank](/assessment/myp-science-assessment-tasks/)).
 
 **Real lab version:** salol (phenyl 2-hydroxybenzoate) is an irritant to the skin and eyes and harmful to aquatic life. The teacher melts it in a boiling tube standing in a beaker of water at about 50 to 60 °C from a kettle, never over a naked flame. Students wear eye protection and disposable gloves, use a dropper, and handle slides by the edges. Warm slides sit on a water bath at 38 °C (below salol's melting point); cold slides sit on ice in a Petri dish, dried before use. Used salol and slides go in the solid waste, not down the sink. A microscope with an eyepiece graticule (calibrated against a stage micrometer) or a hand lens with a mm scale is enough for measurement.
+
+**Next:** [The Rock Shaker](/resources/the-rock-shaker-criterion-c/) gives students a full set of rock data to process for Criterion C.

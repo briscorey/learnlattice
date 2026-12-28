@@ -44,7 +44,7 @@ science-a:
   picks:
     - {grade: 6, slug: particles-and-mixtures-test-criterion-a}
     - {grade: 7, slug: cells-test-criterion-a}
-    - {grade: 8, slug: forces-and-falling-investigation}
+    - {grade: 8, slug: earth-and-space-test-criterion-a}
     - {grade: 9, slug: chemical-reactions-test-criterion-a}
     - {grade: 10, slug: genetics-test-criterion-a}
   more: {url: /worksheets/science/, text: "Practise any topic with a science worksheet generator"}
