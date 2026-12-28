@@ -1,6 +1,7 @@
 ---
 title: "Is This Game Fair: MYP Criterion B (Grades 6–7)"
 date: 2025-12-08
+lastmod: 2026-12-28
 description: "Students investigate fairness in simple games by collecting experimental data, comparing to theoretical probability, and determining whether a game is biased."
 subjects:
   - "Mathematics"
@@ -29,8 +30,8 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 owner_review: true
 hook: "Player A wins if the sum is even. Player B wins if the sum is odd. Is this fair? How do you KNOW?"
-seo_title: "Is This Game Fair: MYP Criterion B (Grades 6–7) | LearnLattice"
-seo_description: "Free MYP Criterion B probability investigation: play two-dice games, pool the class data, build the 6×6 sample space and decide which games are fair. Answers and a Word pack."
+seo_title: "Is This Game Fair? Dice Probability Task (MYP B) PDF"
+seo_description: "Free printable probability investigation for MYP Criterion B, Grades 6–7: play two-dice games, list the 36 outcomes and test for fairness. PDFs and Word."
 teacher_moves:
   - title: "Vote before you roll"
     description: "Ask every student to vote fair or unfair for the sum game and for the product game before any dice come out. Most vote 'fair' for both. Keep the votes on the board: the product game's 27 to 9 split is far more striking when the class predicted 50:50."
@@ -146,7 +147,9 @@ Two players take turns rolling two dice and adding the results.
 - Player A scores a point if the sum is **even**
 - Player B scores a point if the sum is **odd**
 
-**Key words:** outcome (one possible result), sample space (the list of every possible outcome), experimental probability (how often something happened in your trials), theoretical probability (how often it should happen, from the sample space), fair (every player has the same chance of winning).
+![Two examples. A dice with 2 and a dice with 4 make 6, which is even, so Player A scores. A dice with 3 and a dice with 4 make 7, which is odd, so Player B scores.](/img/papers/prob-dice-game.svg)
+
+**Key words:** sum (the answer when you add), product (the answer when you multiply), difference (the bigger number − the smaller number), prime number (a number with exactly two factors, such as 2, 3 or 5), tally (small lines that you draw to count), outcome (one possible result), sample space (the list of every possible outcome), experimental probability (how often something happened in your trials), theoretical probability (how often it should happen, from the sample space), fair (every player has the same chance of winning).
 
 ### Part A: Play and Record
 
@@ -156,7 +159,7 @@ Two players take turns rolling two dice and adding the results.
 
 ### Part B: Pool the Class Data
 
-Here are the results of one class. Each group played 36 rounds.
+Here is an example of the results of one class. Each group played 36 rounds.
 
 | Group | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -188,9 +191,21 @@ For each game, use a sample space to find each player's chance of winning. Decid
 16. Change the scoring in the difference game so that it becomes fair, without changing which player wins each roll.
 17. Design a new two-dice game that looks fair but is not. Prove it with a sample space, then swap with another pair and see if they can spot the bias.
 
-## Answers and Marking Guide
+## Task-Specific Rubric
 
-Use the answers to check the mathematics, then judge the level against the Criterion B strands: (i) apply problem-solving techniques to uncover patterns, (ii) write patterns as general rules that fit the results, (iii) verify (and from Year 3, justify) those rules.
+This task is assessed with MYP Mathematics Criterion B, Investigating patterns. The criterion has three strands: (i) use problem-solving techniques to find patterns; (ii) describe the patterns as rules that fit the results; (iii) verify the rules. The descriptions below are written for this task, so use them next to your school's published criteria.
+
+| Level | What the work shows in this task |
+|---|---|
+| 0 | No relevant work on the games. |
+| 1–2 | Records some rounds and says who won more often. With help, fills in part of the 36 outcomes. Decides if a game is fair by feeling or from one set of results. |
+| 3–4 | Finds an experimental probability and completes the sample space. Counts the even and the odd sums, and says that the game is fair because the numbers are equal. |
+| 5–6 | Uses the sample space for the other games and gives the chance of each player. Describes the pattern in the grid. Says why one group's result can be far from one half. |
+| 7–8 | All the games in Part D are correct, with a reason and not only a count, such as "the product is odd only when both dice are odd". Makes an unfair game fair and checks it. Designs a new game and proves that it is unfair. |
+
+## Marking Guide
+
+Use the answers to check the mathematics, then decide the level by best fit against the rubric.
 
 ### Part A (strand i)
 
@@ -217,7 +232,7 @@ Use the answers to check the mathematics, then judge the level against the Crite
 
 ### Part E (strand iii)
 
-16. Player A wins 24 of 36 rolls and Player B 12, so give Player B 2 points for each win and Player A 1 point. Each player then expects \\(\frac{24}{36} \times 1 = \frac{12}{36} \times 2 = \frac{2}{3}\\) of a point per roll.
+16. Player A wins 24 of 36 rolls and Player B 12, so give Player B 2 points for each win and Player A 1 point. Each player then expects 2/3 of a point per roll: 24/36 × 1 for Player A and 12/36 × 2 for Player B.
 17. Any game with a correct sample-space proof. Strong answers explain why the game looks fair (equal-sounding categories, or equal numbers of sums rather than equal numbers of outcomes).
 
 ## Teaching Notes
@@ -233,18 +248,10 @@ Use the answers to check the mathematics, then judge the level against the Crite
 - **Sentence frame:** "The theoretical probability is ___, but our experiment gave ___. This is because..."
 - **Word bank:** fair, biased, sample space, experimental, theoretical, outcome, equally likely
 
+**Next:** [The Probability Test](/resources/probability-test-criterion-a/) checks the same ideas for Criterion A.
+
 ## Differentiation
 
 - **Approaching:** use the provided sample space grid with the sums filled in, and focus on counting.
 - **Meeting:** create your own sample space and compare experimental with theoretical probability for all five games.
 - **Exceeding:** design and prove an unfair game, fix the difference game with points, and explain the discrepancy between one group's results and the theory.
-
-## Assessment Alignment
-
-The three strands of MYP Criterion B (Investigating patterns):
-
-| Strand | Evidence |
-|--------|----------|
-| i. Select and apply problem-solving techniques to discover patterns | Collect data systematically (36 rounds, pooled results); use sample space diagrams |
-| ii. Describe patterns as general rules that fit the results | Compare experimental and theoretical probabilities; describe the chequerboard of even and odd sums |
-| iii. Verify (and, from Year 3, justify) general rules | Test whether each game in Part D is fair, and prove a designed game's bias |

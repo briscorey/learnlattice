@@ -817,7 +817,77 @@ def asteroid_nudge():
     return svg(630, 236, b)
 
 
+def prob_spinner():
+    """Eight equal parts: R four times, B three times, G once, and a pointer."""
+    cx, cy, r, b = 130, 126, 108, ""
+    for i, n in enumerate("RBRGRBRB"):
+        a, z, m = (math.radians(45 * i - 90 + d) for d in (0, 45, 22.5))
+        b += '<path d="M%g %gL%.1f %.1fA%g %g 0 0 1 %.1f %.1fZ" fill="%s"/>' % (cx, cy, cx + r * math.cos(a), cy + r * math.sin(a), r, r, cx + r * math.cos(z), cy + r * math.sin(z), {"R": "#F9D9D0", "B": "#CFE6F5", "G": "#CFE8BF"}[n])
+        b += text(cx + 80 * math.cos(m), cy + 80 * math.sin(m) + 8, n, 24, weight=700)
+    a = math.radians(-32)
+    b += '<path d="M%.1f %.1fL%.1f %.1f" stroke-width="5"/>' % (cx - 18 * math.cos(a), cy - 18 * math.sin(a), cx + 34 * math.cos(a), cy + 34 * math.sin(a))
+    b += '<path d="M%.1f %.1fl-7 -11l20 3l-13 14z" fill="%s" stroke-width="1"/><circle cx="%g" cy="%g" r="7" fill="#fff"/>' % (cx + 34 * math.cos(a), cy + 34 * math.sin(a), INK, cx, cy)
+    return svg(260, 250, b)
+
+
+def prob_cup():
+    """The three ways that a paper cup lands."""
+    up = '<path d="M%g 40H%gL%g 120H%gZ" fill="#FBEBD3"/><ellipse cx="%g" cy="40" rx="34" ry="8" fill="#fff"/>'
+    b = '<g transform="rotate(-78 100 88)"><path d="M66 44H134L122 122H78Z" fill="#FBEBD3"/><ellipse cx="100" cy="44" rx="34" ry="9" fill="#fff"/></g>'
+    b += '<path d="M278 40H322L334 120H266Z" fill="#FBEBD3"/><path d="M266 120q34 9 68 0"/>'
+    b += up % (466, 534, 522, 478, 500)
+    b += '<path d="M20 126H580" stroke-width="1.6" stroke="#8C979E"/>'
+    return svg(600, 164, b + text(100, 154, "on its side", 19) + text(300, 154, "upside down", 19) + text(500, 154, "right way up", 19))
+
+
+def prob_two_bags():
+    """Bag X: 3 gold and 7 black. Bag Y: 5 gold and 13 black."""
+    def bag(x, w, gold, black, cols, name):
+        b = '<path d="M%g 50q-18 60 -8 104q3 10 16 10h%gq13 0 16 -10q10 -44 -8 -104z" fill="#F4F7F9"/>' % (x + 10, w - 36) + '<path d="M%g 50q%g -16 %g 0" />' % (x + 10, (w - 20) / 2, w - 20)
+        for i in range(gold + black):
+            cx, cy = x + w / 2 + (i % cols - (cols - 1) / 2) * 27, 74 + i // cols * 27
+            b += '<circle cx="%g" cy="%g" r="10.5" fill="%s" stroke-width="1.8"/>' % (cx, cy, "#F5C542" if i in PICK[gold] else INK)
+        return b + text(x + w / 2, 26, name, 20, weight=700) + text(x + w / 2, 190, "%d gold, %d black" % (gold, black), 18)
+    PICK = {3: (1, 6, 8), 5: (2, 6, 9, 13, 16)}
+    return svg(520, 204, bag(30, 180, 3, 7, 4, "Bag X") + bag(280, 220, 5, 13, 6, "Bag Y"))
+
+
+def sock(x, y, fill, turn=0):
+    return '<path transform="translate(%g %g) rotate(%g)" d="M-11 -34H11V2q0 5 5 9l12 9q7 7 1 14q-7 7 -16 1L-6 18q-5 -4 -5 -11z" fill="%s" stroke="%s" stroke-width="2.2"/>' % (x, y, turn, fill, INK if fill == "#fff" else "#5B6970")
+
+
+def prob_sock_drawer():
+    b = rect(20, 20, 460, 150, "#E9D3B0", 6) + rect(38, 34, 424, 106, "#FBF3E4", 3) + rect(20, 146, 460, 46, "#D9B98A", 6) + rect(220, 160, 60, 14, "#fff", 7)
+    for i, (f, t) in enumerate(((INK, -8), ("#fff", 6), ("#fff", -5), (INK, 9), ("#fff", 12), (INK, -10))):
+        b += sock(76 + i * 68, 88, f, t)
+    return svg(500, 206, b)
+
+
+def die(x, y, n, s=54):
+    p = {1: "4", 2: "08", 3: "048", 4: "0268", 5: "02468", 6: "035268"}[n]
+    return rect(x, y, s, s, "#fff", 10) + "".join('<circle cx="%g" cy="%g" r="5" fill="%s" stroke="none"/>' % (x + s * (.25 + .25 * (int(k) % 3)), y + s * (.25 + .25 * (int(k) // 3)), INK) for k in p)
+
+
+def prob_dice_game():
+    b = ""
+    for x, m, n, w, f in ((20, 2, 4, "even: Player A scores", "#CFE6F5"), (330, 3, 4, "odd: Player B scores", "#F9D9D0")):
+        b += die(x + 8, 16, m) + text(x + 82, 52, "+", 26) + die(x + 102, 16, n) + text(x + 178, 52, "=", 26) + '<circle cx="%g" cy="43" r="25" fill="%s"/>' % (x + 222, f) + text(x + 222, 51, str(m + n), 24, weight=700) + text(x + 128, 102, w, 19, weight=600)
+    return svg(600, 118, b)
+
+
+def prob_film_night():
+    """The three plans: open air, tent, hall."""
+    def screen(x):
+        return rect(x - 34, 78, 68, 44, "#CFE6F5", 2) + '<path d="M%g 92l14 8l-14 8z" fill="%s" stroke-width="1"/><path d="M%g 122v14M%g 122v14"/>' % (x - 5, INK, x - 24, x + 24)
+    b = '<path d="M20 136H610" stroke-width="1.6" stroke="#8C979E"/>'
+    b += '<path d="M82 52q-16 0 -16 -13q0 -13 15 -13q4 -14 20 -14q15 0 19 13q17 -1 17 13q0 14 -17 14z" fill="#E5EAED"/>' + "".join('<path d="M%g 58l-4 11" stroke="#1F6FB2"/>' % x for x in (84, 100, 116)) + screen(100)
+    b += '<path d="M228 136V70L315 22L402 70V136" fill="#FBF3E4"/><path d="M216 76L315 20L414 76" /><path d="M315 20V8l16 5l-16 5" stroke-width="2"/>' + screen(315)
+    b += '<path d="M446 136V58H614V136" fill="#F1E3D8"/><path d="M434 58L530 16L626 58Z" fill="#D9A58A"/>' + screen(530) + "".join(rect(x, 76, 18, 24, "#fff", 1, 'stroke-width="1.6"') for x in (462, 580))
+    return svg(640, 172, b + text(100, 162, "1: open air", 19, weight=600) + text(315, 162, "2: tent", 19, weight=600) + text(530, 162, "3: school hall", 19, weight=600))
+
+
 FIGS = {
+    "prob-spinner": prob_spinner, "prob-cup": prob_cup, "prob-two-bags": prob_two_bags, "prob-sock-drawer": prob_sock_drawer, "prob-dice-game": prob_dice_game, "prob-film-night": prob_film_night,
     "es-moon-orbit": moon_orbit, "es-june-tilt": june_tilt, "es-two-rocks": two_rocks, "es-rock-shaker": rock_shaker, "es-asteroid-nudge": asteroid_nudge,
     "soup-wraps": soup_wraps,
     "wave-parts": wave_parts, "ship-echo": ship_echo, "model-turbine": model_turbine, "ripple-tank": ripple_tank, "wind-farm": wind_farm,
