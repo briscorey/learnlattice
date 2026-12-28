@@ -97,7 +97,7 @@ journal_prompts:
   - "Is it possible to have economic growth without environmental damage? What would that look like?"
   - "If a development helps 10 million people but drives one species to extinction, is it justified?"
 parent_summary: "Your child investigated how human development affects ecosystems by analysing before-and-after data from a real case study. They evaluated trade-offs between human benefit and environmental cost, and explored mitigation strategies. Ask them: was the development justified?"
-seo_title: "Before and After | Human Impact on Ecosystems | MYP Science Grade 8"
+seo_title: "Human Impact on Ecosystems: Satellite Image Task, Grade 8"
 seo_description: "Free MYP Science investigation for Grade 8. Students analyse satellite images and biodiversity data to evaluate human impact on ecosystems."
 ---
 

@@ -94,7 +94,7 @@ journal_prompts:
   - "If your body is a machine, what job does breathing do?"
   - "How would you explain respiration to a 10-year-old?"
 parent_summary: "Your child investigated why we breathe faster during exercise. They measured their own breathing rate, graphed the recovery pattern, and connected it to cellular respiration. Ask them: why does breathing stay fast even after you stop running?"
-seo_title: "The Breathing Rate Mystery | MYP Criterion B Biology"
+seo_title: "The Breathing Rate Mystery: Exercise Experiment (MYP B)"
 seo_description: "You breathe 12 times a minute at rest, and twice that after 30 star jumps. Students measure, graph and explain the link between exercise and breathing."
 ---
 

@@ -31,7 +31,7 @@ formula: ""
 difficulty: "meeting"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Processing and Evaluating a Lab Report"
+seo_title: "MYP Science Criterion C Examples: Annotated Lab Reports"
 seo_description: "Three annotated MYP Criterion C lab reports on temperature and dissolving, from Level 3-4 to Level 7-8: data tables, graphs, interpretation and evaluation."
 teacher_moves:
   - title: "Hide the levels"

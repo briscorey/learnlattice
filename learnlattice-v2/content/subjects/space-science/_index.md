@@ -6,4 +6,5 @@ layout: "shelf-topic"
 shelf_subject: "science"
 shelf_topic: "earth-space"
 shelf_subs: ["solar", "stars"]
+seo_title: "MYP Space Science Lessons: Moon, Planets and Stars"
 ---

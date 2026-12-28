@@ -31,7 +31,7 @@ global-contexts:
 statement_of_inquiry: "Body systems interact to deliver what every cell needs and to keep conditions inside the body balanced."
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Explaining Body Systems"
+seo_title: "MYP Science Criterion A Examples: Body Systems"
 seo_description: "Three annotated MYP Criterion A answers on how the digestive and circulatory systems supply cells with glucose, from Level 3-4 to Level 7-8."
 teacher_moves:
   - title: "Mark before you read the annotations"

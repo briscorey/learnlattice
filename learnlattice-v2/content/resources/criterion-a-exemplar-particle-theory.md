@@ -33,7 +33,7 @@ formula: "density = mass ÷ volume"
 difficulty: "meeting"
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Particle Theory | LearnLattice"
+seo_title: "MYP Science Criterion A Examples: Why Ice Floats"
 seo_description: "Three annotated MYP Criterion A answers on why ice floats, using particle theory and density, from Level 3-4 to Level 7-8."
 teacher_moves:
   - title: "Demonstrate first"

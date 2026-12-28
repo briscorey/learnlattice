@@ -76,7 +76,7 @@ differentiated:
   approaching: "Use the planning frame for parts (a) to (d). Choose two sizes of sugar piece only."
   meeting: "Plan with four sizes and three trials each, and explain how you will keep the test fair."
   exceeding: "Explain how you will standardise the 'crushed' condition and define the end point, and justify the number of trials."
-seo_title: "Criterion B Assessment: Experimental Investigation"
+seo_title: "Dissolving Rate: MYP Science Criterion B Task with Examples"
 seo_description: "A ready-to-use MYP science Criterion B task on surface area and dissolving rate, with three annotated student plans, sample data and a Criterion C follow-up."
 lastmod: 2026-12-05
 ---

@@ -36,7 +36,7 @@ review_notes:
   - "Rubric, sample responses and all answers new: please check the misère and take 1, 3 or 4 answers"
 hook: "21 counters. Two players. Take 1, 2 or 3 each turn. Take the last counter and you win. Is there a strategy that always wins?"
 warmup: "Play with 5 counters first. Can the first player always win? What about 4 counters?"
-seo_title: "The Nim Game: MYP Criterion B (Grades 6–8) | LearnLattice"
+seo_title: "The Nim Game: Find the Winning Strategy (MYP Criterion B)"
 seo_description: "The Nim Game: a free MYP Criterion B thinking task. 21 counters, take 1, 2 or 3, last counter wins. Student sheet, rubric, sample responses, full solutions and a Word pack."
 teacher_moves:
   - title: "Lose on purpose, then win every time"

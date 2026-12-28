@@ -100,7 +100,7 @@ journal_prompts:
 - "What is the most counterintuitive thing you learned today?"
 - "If the ISS suddenly stopped moving forward, what would happen?"
 - "Why do you think we say astronauts experience 'weightlessness' when gravity is almost as strong as on the ground?"
-seo_title: "What Keeps Satellites in Orbit? | LearnLattice"
+seo_title: "What Keeps Satellites in Orbit? Newton's Cannonball Task"
 seo_description: "Free MYP space science investigation into orbits through Newton's cannonball and ISS tracking data, and why orbiting means always falling."
 exit_ticket:
 - "Explain in two sentences why the ISS does not crash into Earth, using the words falling and sideways."

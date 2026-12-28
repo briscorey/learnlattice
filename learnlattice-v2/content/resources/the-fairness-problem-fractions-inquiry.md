@@ -128,7 +128,7 @@ journal_prompts:
 - What method did you find most reliable for comparing?
 - When in real life do you need to compare fractions?
 - What would you tell someone who thinks 1/3 is less than 1/4?
-seo_title: "The Fairness Problem: MYP Criterion D (Grades 6–7) | LearnLattice"
+seo_title: "The Fairness Problem: Fractions as Division (Grades 6–7)"
 seo_description: "Three people share 2 pizzas; two share 1. Who gets more? One question opens an investigation into fractions as division, fair sharing and representations."
 differentiated:
   approaching: "Work through the guided version with scaffolded tables. Focus on describing the pattern you see."

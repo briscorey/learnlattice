@@ -30,7 +30,7 @@ difficulty: "approaching"
 duration: "1 lesson"
 hook: "A student resizes a 4:3 photo to fit a 16:9 screen. It looks stretched. What went wrong, and how do you fix it?"
 warmup: "Draw a rectangle that is 4 cm × 3 cm. Now draw one that is 8 cm × 6 cm. Do they look the same shape? What if you drew 8 cm × 3 cm?"
-seo_title: "The Shrinking Photo 3-Act Task: MYP Criteria C and D (Grades 6–7)"
+seo_title: "The Shrinking Photo 3-Act Task: Ratio and Scale Factor"
 seo_description: "Free 3-Act maths task for MYP. Students investigate why resized photos look distorted using ratio, proportion, and scale factors. Criterion D."
 teacher_moves:
   - title: "Start with the table, not the formula"

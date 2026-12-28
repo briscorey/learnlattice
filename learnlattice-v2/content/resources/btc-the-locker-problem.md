@@ -33,7 +33,7 @@ owner_review: true
 hook: "1000 students walk past 1000 lockers. Student 1 opens them all. Student 2 closes every second one. Student 3 changes every third. Which lockers end up open?"
 warmup: "Start with 10 lockers and 10 students. Use O and C on your whiteboard to track the state of each locker."
 seo_title: "The Locker Problem: MYP Criterion B (Grades 7–9) | LearnLattice"
-seo_description: "Free MYP Criterion B thinking task: 1000 students, 1000 lockers, which stay open? Factors and perfect squares, student sheet, full answers and an editable Word pack."
+seo_description: "The locker problem: 1000 students, 1000 lockers. Which stay open, and why? A free MYP Criterion B thinking task on factors and square numbers, with answers."
 teacher_moves:
   - title: "Simulate before you theorise"
     description: "Ten lockers on a whiteboard, O and C, one student at a time. The pattern only feels surprising to students who have flipped the doors themselves, so resist any talk of factors until the table is full."

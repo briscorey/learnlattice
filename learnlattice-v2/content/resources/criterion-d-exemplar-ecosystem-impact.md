@@ -33,7 +33,7 @@ formula: ''
 difficulty: exceeding
 download_url: ''
 download_label: Assessment Exemplar PDF
-seo_title: "What Does Level 7 Look Like? Ecosystem Impact | LearnLattice"
+seo_title: "MYP Science Criterion D Examples: Draining a Wetland"
 seo_description: "Three annotated MYP Criterion D responses on draining a wetland for housing, from Level 3-4 to Level 7-8, and where science ends and values begin."
 warmup: "List everything a wetland does for a town, even if nobody pays for it. Then list everything 300 new homes would do for the same town. Which list was easier to write?"
 teacher_moves:

@@ -40,7 +40,7 @@ teacher_moves:
     description: "The comparison between micro-habitats is where the science happens. Quadrats in different areas give the comparison; several quadrats in the same area give replication. Both are needed."
 difficulty: "approaching"
 duration: "2–3 lessons"
-seo_title: "What Lives in Our Schoolyard? | MYP Criterion B Ecology"
+seo_title: "What Lives in Our Schoolyard? Quadrat Survey (Grade 6)"
 seo_description: "Every schoolyard is an ecosystem. This investigation sends students outside with quadrats to measure species richness and compare micro-habitats."
 timeline: '0-5 min: Predict the number of species. | 5-10 min: Demonstrate placing a quadrat and recording. | 10-35 min: Fieldwork in two locations per group. | 35-45 min: Pool class data. | 45-50 min: Exit ticket. | Lesson 2: analysis and tiered tasks.'
 warmup: "How many different kinds of living thing do you think are in our schoolyard right now? Write a number. Then list every kind you can think of in one minute. Which groups did you forget (fungi? lichens? insects?)"

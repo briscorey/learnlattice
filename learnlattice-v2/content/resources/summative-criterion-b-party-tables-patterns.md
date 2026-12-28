@@ -33,7 +33,7 @@ statement_of_inquiry: "Describing a pattern as a general rule lets us plan for a
 formula: "Seats in a row of n square tables = 2n + 2"
 difficulty: "meeting"
 duration: "50 minutes"
-seo_title: "The Party Tables: MYP Criterion B (Grade 6) | LearnLattice"
+seo_title: "The Party Tables: Number Patterns PDF (MYP B, Grade 6)"
 seo_description: "The Party Tables: MYP Criterion B summative for Grade 6. Students find, test and explain the rules 2n + 2 and 4n + 2 for rows of tables. Rubric, mark scheme, annotated samples."
 owner_review: true
 review_notes:

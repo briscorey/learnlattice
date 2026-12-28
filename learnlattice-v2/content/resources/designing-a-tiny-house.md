@@ -33,7 +33,7 @@ statement_of_inquiry: "Measurement and scale let us model a space before it exis
 reasoning_branch: "Spatial reasoning"
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "Designing a Tiny House: MYP Criterion D (Grades 7–8) | LearnLattice"
+seo_title: "Designing a Tiny House: Area and Scale, MYP Criterion D"
 seo_description: "Free MYP Criterion D real-life task: design a tiny house with area, perimeter, a 1:50 scale drawing and cost per square metre. Rubric, mark scheme, sample answers."
 teacher_moves:
   - title: "Let the constraints do the teaching"

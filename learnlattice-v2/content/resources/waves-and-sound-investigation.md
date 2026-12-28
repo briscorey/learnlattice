@@ -102,7 +102,7 @@ misconceptions:
   why: We associate 'more' sound with 'higher' sound
   truth: Loudness is amplitude (height of the wave). Pitch is frequency (speed of
     vibration). They are independent.
-seo_title: "Can You See Sound? | Waves and Sound | MYP Physics Grade 8-9"
+seo_title: "Can You See Sound? Waves and Frequency Investigation"
 seo_description: "Salt on a vibrating speaker makes sound visible. Students link frequency, wavelength and v = fλ. Free MYP Physics investigation for Grades 8-9."
 exit_ticket:
 - "What happened to the salt pattern when you increased the frequency?"

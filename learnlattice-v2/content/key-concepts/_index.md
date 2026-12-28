@@ -2,6 +2,7 @@
 title: "MYP Key Concepts"
 description: "Browse MYP maths and science resources by Key Concept: Change, Form, Logic, Relationships and Systems. Plan units around big ideas, not just topics."
 url: "/key-concepts/"
+seo_title: "MYP Key Concepts for Maths and Science: Lessons and Tasks"
 ---
 
 ## Browse by Key Concept

@@ -33,7 +33,7 @@ download_url: ""
 download_label: "Investigation Pack PDF"
 difficulty: "approaching"
 duration: "over 4–5 weeks"
-seo_title: "The Moon Journal | MYP Space Science Crit B & Crit C"
+seo_title: "The Moon Journal: Observe the Phases of the Moon (Grade 6)"
 seo_description: "A month-long Moon journal for Grade 6: observe and draw the Moon, discover the cycle of phases and explain it with a Sun-Earth-Moon model."
 teacher_moves:
   - title: "Mornings count too"

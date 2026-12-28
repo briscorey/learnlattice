@@ -33,7 +33,7 @@ global-contexts:
 statement_of_inquiry: "Modelling the relationship between use and cost helps consumers see past the headline price and make informed choices."
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "The Mobile Phone Plan Problem: MYP Criterion D (Grades 7–8) | LearnLattice"
+seo_title: "The Mobile Phone Plan Problem: Linear Graphs PDF (MYP D)"
 seo_description: "Free MYP Criterion D task: compare phone plans with linear models, break-even points and graphs. Task-specific rubric, worked mark scheme, annotated samples, Word pack."
 warmup: "Show two plans only: £5 a month plus £1.50 per GB, or £20 a month for unlimited data. Ask: which would you pick, and what would you need to know first? Collect the 'it depends' answers: that is the whole task in one sentence."
 teacher_moves:

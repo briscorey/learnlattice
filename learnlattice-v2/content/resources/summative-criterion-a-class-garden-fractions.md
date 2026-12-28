@@ -31,7 +31,7 @@ global-contexts:
 statement_of_inquiry: "Expressing the same quantity as a fraction, a decimal, a percentage or a ratio helps a community share and plan its resources."
 difficulty: "meeting"
 duration: "50 minutes"
-seo_title: "The Class Garden: MYP Criterion A Test (Grade 6) | LearnLattice"
+seo_title: "The Class Garden: Fractions Test PDF (MYP A, Grade 6)"
 seo_description: "The Class Garden: a Grade 6 MYP Criterion A test on fractions, decimals, percentages and ratio. Four sections, full mark scheme, grade boundaries and a Version B."
 owner_review: true
 review_notes:

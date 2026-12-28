@@ -34,7 +34,7 @@ review_notes:
   - "Boat rule made explicit: one adult, or one or two children"
 hook: "Three adults and two children need to cross a river. The boat holds one adult or two children. What is the fewest number of crossings?"
 warmup: "If there is 1 adult and 2 children, how many crossings? Act it out with your group."
-seo_title: "Crossing the River: MYP Criterion B (Grades 6–7) | LearnLattice"
+seo_title: "Crossing the River: The 4n + 1 Pattern, MYP Criterion B"
 seo_description: "Crossing the River: a free MYP Criterion B thinking task. 3 adults and 2 children need 13 crossings; find the rule 4n + 1 and why. Student sheet, rubric, solutions and a Word pack."
 teacher_moves:
   - title: "Act it out first"

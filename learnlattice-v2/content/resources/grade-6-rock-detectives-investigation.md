@@ -95,7 +95,7 @@ differentiated:
   approaching: Use the property card (crystals, grains, layers, banding, fossils) and classify five rocks.
   meeting: Classify all the rocks, justify each with two properties, and build a dichotomous key.
   exceeding: Complete Part C and explain the rock with crystals and layers.
-seo_title: "Rock Detectives | MYP Earth Science Crit A & Crit B"
+seo_title: "Rock Detectives: Classify Rocks with a Key (Grade 6)"
 seo_description: "Every rock tells a story. Students classify mystery rocks from their own observations, build a dichotomous key and plan a porosity test. MYP Criteria A and B, Grade 6."
 lastmod: 2026-12-09
 ---

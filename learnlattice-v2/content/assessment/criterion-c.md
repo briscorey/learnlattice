@@ -7,6 +7,7 @@ layout: "rubric-card"
 criterion: "C"
 criterion_name: "Communicating"
 color: "#2E7A4C"
+seo_title: "MYP Maths Criterion C Rubric in Plain English (1–8)"
 ---
 
 ## What Is MYP Criterion C?

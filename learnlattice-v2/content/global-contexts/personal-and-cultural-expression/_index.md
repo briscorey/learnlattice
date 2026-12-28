@@ -1,6 +1,7 @@
 ---
 title: "Personal and Cultural Expression"
 description: "Free MYP resources in the Global Context of Personal and Cultural Expression: the mathematics of art, music and design, and the science of culture."
+seo_title: "Personal and Cultural Expression: MYP Global Context Lessons"
 ---
 
 ## 🎨 Personal and Cultural Expression

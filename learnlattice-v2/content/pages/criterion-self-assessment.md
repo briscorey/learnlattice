@@ -7,4 +7,5 @@ layout: "student-tool"
 tool_line: "Pick a criterion. Read each level, then choose the one that sounds like your work."
 tool_src: "/interactives/criterion-self-assessment.html"
 tool_height: "1100"
+seo_title: "MYP Criteria Self-Assessment for Students: Levels 1–8"
 ---

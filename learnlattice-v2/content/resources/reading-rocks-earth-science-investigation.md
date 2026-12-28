@@ -111,7 +111,7 @@ journal_prompts:
 - What clue in a rock's texture tells you the most about its history?
 - How is reading a rock like reading a story?
 - If you found an unknown rock, what would you check first?
-seo_title: "Reading Rocks: How We Know What We Cannot See | LearnLattice"
+seo_title: "Reading Rocks: Evidence for Plate Tectonics (Grades 7–9)"
 seo_description: "Build the evidence case for plate tectonics: continental fit, magnetic stripes, earthquake maps and GPS. Free MYP Earth Science investigation, Grades 7-9."
 exit_ticket:
 - "Why is there no ocean floor older than about 200 million years, when land rocks can be 4 billion years old?"

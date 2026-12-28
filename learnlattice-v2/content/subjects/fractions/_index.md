@@ -6,6 +6,8 @@ layout: "shelf-topic"
 shelf_subject: "mathematics"
 shelf_topic: "fractions-ratio"
 refresher: {id: "fractions", label: "fractions"}
+seo_title: "MYP Fractions and Ratio Lessons and Investigations"
+seo_description: "Free MYP lessons and investigations on fractions, ratio and proportion for Grades 6–8, with worksheet makers, games and printable tests."
 ---
 
 ## Free MYP Fractions and Ratios Resources

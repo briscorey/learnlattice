@@ -22,7 +22,7 @@ difficulty: "meeting"
 duration: "over 6 weeks"
 hook: "Bury a banana peel and a plastic bag side by side. Check back every week for six weeks. One shrinks away to almost nothing. The other looks exactly the same. Why?"
 warmup: "Sort these items by how long you think they take to decompose: banana peel, newspaper, plastic bottle, aluminium can, glass bottle, apple core, cotton t-shirt."
-seo_title: "The Decomposition Race | MYP Ecology | Grade 7-8"
+seo_title: "The Decomposition Race: Decomposer Experiment, Grades 7–8"
 seo_description: "Bury five materials, dig them up weekly for six weeks and measure what decomposers do. Free MYP Ecology investigation for Grades 7-8."
 teacher_moves:
   - title: "Hook first, instructions second"

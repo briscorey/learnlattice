@@ -1,6 +1,7 @@
 ---
 title: "Identities and Relationships"
 description: "Free MYP resources in the Global Context of Identities and Relationships: who we are and how we relate to others, through health and growth."
+seo_title: "Identities and Relationships: MYP Global Context Lessons"
 ---
 
 ## 🪞 Identities and Relationships

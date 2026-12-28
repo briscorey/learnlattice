@@ -5,4 +5,5 @@ seo_description: "Build criterion-aligned MYP assessment tasks in minutes: task 
 url: "/assessment/builder/"
 layout: "assessment-tool"
 tool_height: "950"
+seo_title: "MYP Assessment Builder: Make a Task and Rubric (Free)"
 ---

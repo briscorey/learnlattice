@@ -35,7 +35,7 @@ statement_of_inquiry: "Measuring and modelling a space with area, perimeter and 
 formula: "Area of the L-shape = 4 × 3 − 2 × 1.5 = 9 m²"
 difficulty: "meeting"
 duration: "60 minutes"
-seo_title: "The Reading Corner: MYP Criterion D (Grade 6) | LearnLattice"
+seo_title: "The Reading Corner: Area and Scale PDF (MYP D, Grade 6)"
 seo_description: "The Reading Corner: MYP Criterion D for Grade 6. Students plan a reading corner with a scale drawing, area and perimeter of an L-shape, angles and a budget. Rubric, mark scheme, samples."
 owner_review: true
 review_notes:
