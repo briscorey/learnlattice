@@ -47,7 +47,7 @@ maths:
   - {id: pythagoras, shelf: geometry/triangles, sheets: [pythagoras, trigonometry], learn: /resources/understand-trigonometric-ratios/, test: grade-9-maths, tags: ["Trigonometry", "Similarity", "Similar Triangles"]}
   - {id: transformations, shelf: geometry/transformations, tags: ["Transformations", "Translations", "Reflections", "Rotations", "Tessellations"]}
   - {id: averages, shelf: statistics/averages, sheets: [averages, pie-charts], tags: ["Averages", "Bar Charts"]}
-  - {id: probability, shelf: statistics/probability, sheets: [probability, two-way-tables], comics: [six-must-be-next], tags: ["Probability", "Chance", "Conditional Probability", "Tree Diagrams", "Experimental Probability", "Theoretical Probability"]}
+  - {id: probability, shelf: statistics/probability, sheets: [probability, two-way-tables], comics: [six-must-be-next], test: probability, tags: ["Probability", "Chance", "Conditional Probability", "Tree Diagrams", "Experimental Probability", "Theoretical Probability"]}
   - {id: scatter, name: Scatter graphs, sheets: [scatter-graphs], learn: /resources/understand-scatter-graphs/, tags: ["Scatter Graphs", "Correlation", "Line of Best Fit"]}
   - {id: data, name: Handling data, sheets: [processing-data], learn: /understand/graphs-and-anomalies/}
 # a page that several topics share: the topic its own row shows

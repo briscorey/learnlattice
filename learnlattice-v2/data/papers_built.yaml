@@ -113,6 +113,12 @@ instant-cold-pack-challenge:
   student_pages: 6
   teacher_kb: 122
   teacher_pages: 3
+is-this-game-fair:
+  source: 9bde624d074aac38
+  student_kb: 209
+  student_pages: 6
+  teacher_kb: 131
+  teacher_pages: 3
 keep-it-hot-insulation-challenge:
   source: 161e6c88f58e3862
   student_kb: 200
@@ -191,6 +197,12 @@ pea-plant-ratios-criterion-c:
   student_pages: 7
   teacher_kb: 219
   teacher_pages: 6
+probability-test-criterion-a:
+  source: 054e37dc0d16d0d0
+  student_kb: 222
+  student_pages: 5
+  teacher_kb: 163
+  teacher_pages: 3
 quadratics-test-criterion-a:
   source: 6afdd0dfed88d141
   student_kb: 199
@@ -335,6 +347,12 @@ the-mobile-phone-plan-problem:
   student_pages: 7
   teacher_kb: 184
   teacher_pages: 5
+the-outdoor-film-night-criterion-d:
+  source: 7105bf55b4c2ad88
+  student_kb: 194
+  student_pages: 7
+  teacher_kb: 146
+  teacher_pages: 3
 the-party-drink-criterion-c:
   source: e9d3071658dad566
   student_kb: 223
@@ -370,6 +388,12 @@ the-short-cut-criterion-c:
   student_kb: 219
   student_pages: 5
   teacher_kb: 162
+  teacher_pages: 3
+the-sock-drawer-criterion-c:
+  source: 7068258e8a4dc210
+  student_kb: 200
+  student_pages: 5
+  teacher_kb: 167
   teacher_pages: 3
 the-sunrise-drink-diffusion-challenge:
   source: eb2145fcd0e91c51
