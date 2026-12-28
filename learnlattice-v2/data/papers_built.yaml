@@ -77,6 +77,12 @@ electricity-test-criterion-a:
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
+energy-and-waves-test-criterion-a:
+  source: 6807454c2d9dd22c
+  student_kb: 222
+  student_pages: 5
+  teacher_kb: 172
+  teacher_pages: 3
 forces-test-criterion-a:
   source: 0a473b92eeef52a2
   student_kb: 209
@@ -179,6 +185,12 @@ resistance-of-a-wire-criterion-c:
   student_pages: 8
   teacher_kb: 217
   teacher_pages: 6
+ripples-in-a-tank-criterion-c:
+  source: c3ea7a27b64813f1
+  student_kb: 203
+  student_pages: 7
+  teacher_kb: 154
+  teacher_pages: 3
 same-genes-different-plants-criterion-b:
   source: 956879c944774c45
   student_kb: 178
@@ -287,6 +299,12 @@ the-hot-chocolate-stall-criterion-c:
   student_pages: 5
   teacher_kb: 165
   teacher_pages: 3
+the-little-wind-turbine-criterion-b:
+  source: 8a530d899efae2ec
+  student_kb: 177
+  student_pages: 6
+  teacher_kb: 144
+  teacher_pages: 3
 the-mobile-phone-plan-problem:
   source: 780d29bcb29d3d85
   student_kb: 201
@@ -328,6 +346,12 @@ the-sunrise-drink-diffusion-challenge:
   student_kb: 183
   student_pages: 6
   teacher_kb: 121
+  teacher_pages: 3
+the-wind-farm-on-the-hill-criterion-d:
+  source: be706eeedc1feeaa
+  student_kb: 183
+  student_pages: 6
+  teacher_kb: 152
   teacher_pages: 3
 thirsty-cells-osmosis-challenge:
   source: d6c224a0fd4f6fcf

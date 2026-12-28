@@ -651,7 +651,73 @@ def clones():
     return svg(570, 234, b)
 
 
+def sine(x0, x1, y, amp, lam, step=3):
+    n = int((x1 - x0) / step)
+    return " ".join("%.1f,%.1f" % (x0 + i * step, y - amp * math.sin(i * step / lam * 2 * math.pi)) for i in range(n + 1))
+
+
+def wave_parts():
+    lam, y, amp, x0 = 180, 120, 56, 30
+    b = '<path d="M%d %dH%d" stroke-width="1.6" stroke-dasharray="7 6"/>' % (x0 - 10, y, x0 + 3 * lam + 10)
+    b += '<polyline points="%s" stroke="#1F6FB2" stroke-width="4"/>' % sine(x0, x0 + 3 * lam, y, amp, lam)
+    c1, c2, c3 = x0 + lam / 4, x0 + 5 * lam / 4, x0 + 9 * lam / 4
+    b += arrow(c1, y - 2, c1, y - amp + 3) + label(c1, y - amp / 2, c1 - 18, y + 40, "P")
+    b += arrow(c1, y - amp - 16, c2, y - amp - 16) + label((c1 + c2) / 2, y - amp - 16, (c1 + c2) / 2, y - amp - 46, "Q")
+    b += label(c3, y - amp, c3 + 56, y - amp - 30, "R") + label(x0 + 7 * lam / 4, y + amp, x0 + 7 * lam / 4 + 52, y + amp + 26, "S")
+    return svg(620, 222, b)
+
+
+def ship_echo():
+    b = rect(0, 62, 560, 146, "#DCEEF9", 0, 'stroke="none"') + '<polyline points="%s" stroke="#1F6FB2" stroke-width="2.4"/>' % sine(0, 561, 62, 4, 56)
+    b += '<path d="M0 200q70 -14 140 -2t140 2t140 -4t140 6V226H0Z" fill="#E9D8BF"/>'
+    b += '<path d="M200 50H360L340 78H222Z" fill="#F4B6A6"/><path d="M240 50V30H300V50M300 38H320V50" fill="#fff"/>'
+    b += '<path d="M262 82V190M256 178l6 13l6-13" stroke-width="2.6"/><path d="M300 194V86M294 98l6-13l6 13" stroke-width="2.6" stroke-dasharray="8 5"/>'
+    b += text(250, 142, "sound", 18, "end") + text(314, 142, "echo", 18, "start") + text(540, 192, "sea bed", 18, "end")
+    return svg(560, 226, b)
+
+
+def rotor(x, y, r, tint="#fff", turn=0, w=.13):
+    """Three blades and a hub."""
+    b = ""
+    for k in range(3):
+        a = math.radians(turn - 90 + 120 * k); ux, uy = math.cos(a), math.sin(a); px, py = -uy * r * w, ux * r * w
+        b += '<path d="M%.1f %.1fL%.1f %.1fL%.1f %.1fL%.1f %.1fZ" fill="%s" stroke-width="2"/>' % (
+            x, y, x + ux * r * .22 + px, y + uy * r * .22 + py, x + ux * r, y + uy * r, x + ux * r * .15 - px * .35, y + uy * r * .15 - py * .35, tint)
+    return b + '<circle cx="%g" cy="%g" r="%.1f" fill="%s"/>' % (x, y, max(3, r * .09), INK)
+
+
+def model_turbine():
+    b = '<circle cx="96" cy="92" r="62" fill="#E3EEF8"/><path d="M96 154V190M62 200H130M70 190H122V200" fill="#C9D8E4"/>'
+    for k in range(4):
+        a = math.radians(45 + 90 * k); b += '<ellipse cx="%.1f" cy="%.1f" rx="24" ry="12" transform="rotate(%d %.1f %.1f)" fill="#9DBEDB" stroke-width="1.8"/>' % (96 + 28 * math.cos(a), 92 + 28 * math.sin(a), 45 + 90 * k, 96 + 28 * math.cos(a), 92 + 28 * math.sin(a))
+    b += '<circle cx="96" cy="92" r="7" fill="%s"/>' % INK
+    b += "".join('<path d="M176 %gH236M227 %gl9 6l-9 6" stroke-width="2"/>' % (y, y - 6) for y in (62, 92, 122)) + text(206, 44, "wind", 18)
+    b += '<path d="M330 100V200M300 200H360" stroke-width="3"/>' + rotor(330, 92, 74, "#FFE3B8") + text(330, 224, "model turbine", 18) + text(96, 224, "fan", 18)
+    b += '<path d="M334 150C400 150 400 176 446 176M334 162C394 162 394 188 446 188" stroke-width="2"/>'
+    b += rect(446, 116, 96, 84, "#F4F7F9", 8) + rect(458, 128, 72, 32, "#DFF0D8", 4) + text(494, 151, "0.42 V", 18, weight=700) + text(494, 224, "voltmeter", 18)
+    return svg(580, 236, b)
+
+
+def ripple_tank():
+    b = rect(20, 14, 560, 150, "#DCEEF9", 8) + rect(40, 34, 12, 110, "#8A6B4E", 3)
+    b += "".join('<path d="M%d 34V144" stroke="#1F6FB2" stroke-width="4"/>' % x for x in range(110, 561, 56))
+    b += '<path d="M410 188H470M461 182l9 6l-9 6" stroke-width="2"/>' + text(480, 194, "waves move", 18, "start")
+    b += arrow(110, 182, 390, 182) + text(250, 206, "5 waves", 18, weight=700) + text(46, 186, "bar", 18)
+    return svg(600, 216, b)
+
+
+def wind_farm():
+    b = '<path d="M0 170C120 96 260 70 360 92S560 150 640 170V206H0Z" fill="#CFE8BF"/>'
+    for x, y, r, t in ((130, 120, 34, 10), (220, 98, 36, 50), (316, 92, 36, 85), (412, 104, 36, 25), (500, 132, 34, 70)):
+        b += '<path d="M%g %gL%g %gL%g %gL%g %gZ" fill="#fff" stroke-width="2"/>' % (x - 1.6, y - 52, x - 4, y + 12, x + 4, y + 12, x + 1.6, y - 52) + rotor(x, y - 52, r, "#fff", t, .1)
+    b += '<path d="M0 188C160 160 420 170 640 184V214H0Z" fill="#A9D18E"/>'
+    for x, y, c in ((90, 176, "#F4B6A6"), (130, 184, "#FFE3B8"), (176, 174, "#E3EEF8"), (214, 184, "#F4B6A6")):
+        b += rect(x, y, 26, 18, c) + '<path d="M%g %gL%g %gL%g %gZ" fill="#B5651D"/>' % (x - 4, y, x + 13, y - 13, x + 30, y)
+    return svg(640, 214, b)
+
+
 FIGS = {
+    "wave-parts": wave_parts, "ship-echo": ship_echo, "model-turbine": model_turbine, "ripple-tank": ripple_tank, "wind-farm": wind_farm,
     "gen-cell-to-gene": cell_to_gene, "gen-family-tree": family_tree, "gen-clones": clones,
     "circle-parts": circle_parts, "cylinder-tin": cylinder_tin, "garden-semicircle": garden_semicircle,
     "tennis-tube": tennis_tube, "paper-tubes": paper_tubes, "scaling-boxes": scaling_boxes,
