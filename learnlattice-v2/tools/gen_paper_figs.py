@@ -739,7 +739,86 @@ def soup_wraps():
     return svg(590, 204, b)
 
 
+def sunlight(x, ys, w=70):
+    return "".join('<path d="M%g %gh%gM%g %gl9 6l-9 6" stroke-width="2.2"/>' % (x, y, w, x + w - 9, y - 6) for y in ys)
+
+
+def moon_orbit():
+    """The Moon at four places, seen from above, with the sunlit half white. Letters in the order top, right, bottom, left."""
+    cx, cy, r, m = 350, 164, 98, 21
+    b = text(20, 58, "sunlight", 18, "start") + sunlight(20, (84, 124, 164, 204, 244), 110)
+    b += '<circle cx="%g" cy="%g" r="%g" stroke-width="1.6" stroke-dasharray="6 6"/>' % (cx, cy, r)
+
+    def half(x, y, q, tint):
+        return ('<circle cx="%g" cy="%g" r="%g" fill="%s"/><path d="M%g %gA%g %g 0 0 1 %g %gZ" fill="%s"/>' % (x, y, q, tint, x, y - q, q, q, x, y + q, INK))
+    b += half(cx, cy, 34, "#CFE6F5") + text(cx, cy + 58, "Earth", 18, weight=600)
+    for x, y, n, tx, ty in ((cx, cy - r, "P", cx, cy - r - 30), (cx + r, cy, "Q", cx + r + 38, cy + 7), (cx, cy + r, "R", cx, cy + r + 44), (cx - r, cy, "S", cx - r - 38, cy + 7)):
+        b += half(x, y, m, "#fff") + text(tx, ty, n, 22, weight=700)
+    return svg(520, 318, b)
+
+
+def june_tilt():
+    """Earth in June: the axis leans 23.4 degrees towards the Sun on the left, and the right half is dark."""
+    cx, cy, r, a = 330, 132, 88, math.radians(23.4)
+    ux, uy = -math.sin(a), -math.cos(a)                       # from the centre to the North Pole
+    b = text(20, 30, "sunlight", 18, "start") + sunlight(20, (56, 94, 132, 170, 208), 150)
+    b += '<circle cx="%g" cy="%g" r="%g" fill="#CFE6F5"/><path d="M%g %gA%g %g 0 0 1 %g %gZ" fill="#8C979E"/>' % (cx, cy, r, cx, cy - r, r, r, cx, cy + r)
+    b += '<path d="M%.1f %.1fL%.1f %.1f" stroke-width="2.6" stroke-dasharray="9 6"/>' % (cx + ux * (r + 26), cy + uy * (r + 26), cx - ux * (r + 26), cy - uy * (r + 26))
+    b += '<path d="M%.1f %.1fL%.1f %.1f" stroke-width="2.6"/>' % (cx + uy * r, cy - ux * r, cx - uy * r, cy + ux * r)
+    b += '<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/>' % (cx + ux * r, cy + uy * r, INK)
+    b += text(cx + ux * r - 16, cy + uy * r - 8, "North Pole", 18, "end", 600) + text(cx + 92, cy - 32, "equator", 18, "start", 600) + text(cx - ux * (r + 26) + 12, cy - uy * (r + 26) + 4, "axis", 18, "start")
+    b += text(cx + 100, 40, "day on the left,", 17, "start") + text(cx + 100, 62, "night on the right", 17, "start")
+    return svg(580, 266, b)
+
+
+def two_rocks():
+    """Granite with large crystals and basalt with crystals too small to see, side by side at the same size."""
+    rnd, b = random.Random(7), ""
+    w, h, nx, ny, y0 = 230, 130, 9, 5, 16
+    pt = {(i, j): (20 + w * i / nx + (rnd.uniform(-8, 8) if 0 < i < nx else 0), y0 + h * j / ny + (rnd.uniform(-8, 8) if 0 < j < ny else 0)) for i in range(nx + 1) for j in range(ny + 1)}
+    for i in range(nx):
+        for j in range(ny):
+            q = [pt[i, j], pt[i + 1, j], pt[i + 1, j + 1], pt[i, j + 1]]
+            b += '<path d="M%sZ" fill="%s" stroke-width="1.5"/>' % ("L".join("%.1f %.1f" % p for p in q), rnd.choice(["#fff", "#fff", "#F3D9CF", "#F3D9CF", "#D9DDDF", INK]))
+    b += rect(20, y0, w, h, "none", 0) + rect(300, y0, w, h, "#7C878D")
+    b += "".join('<circle cx="%.1f" cy="%.1f" r=".9" fill="%s" stroke="none"/>' % (rnd.uniform(304, 526), rnd.uniform(y0 + 4, y0 + h - 4), c) for c in ("#fff", INK) for _ in range(130))
+    b += text(135, 174, "granite", 19, weight=700) + text(135, 196, "large crystals", 17) + text(415, 174, "basalt", 19, weight=700) + text(415, 196, "crystals too small to see", 17)
+    return svg(550, 208, b)
+
+
+def rock(x, y, s, sharp):
+    if sharp:
+        p = [(-1, .25), (-.7, -.6), (-.1, -.95), (.5, -.55), (1, -.4), (.75, .45), (.1, .9), (-.55, .7)]
+        return '<path d="M%sZ" fill="#E9D3B0"/>' % "L".join("%.1f %.1f" % (x + s * a, y + s * c) for a, c in p)
+    return '<ellipse cx="%g" cy="%g" rx="%.1f" ry="%.1f" fill="#E9D3B0"/>' % (x, y, s * .78, s * .62)
+
+
+def rock_shaker():
+    """Shake, sieve, weigh, and what happens to one piece of rock."""
+    def step(x):
+        return '<path d="M%g 104h34M%g 98l9 6l-9 6" stroke-width="2"/>' % (x, x + 25)
+    b = rect(44, 34, 60, 16, "#C9D8E4", 4) + rect(34, 50, 80, 112, "#fff", 12) + '<path d="M36 92H112V150q0 10 -10 10H46q-10 0 -10 -10z" fill="#DCEEF9" stroke-width="1.4"/>'
+    b += "".join(rock(x, y, 11, True) for x, y in ((52, 146), (74, 149), (97, 145), (62, 126), (87, 126)))
+    b += '<path d="M22 70q-9 14 0 28M12 64q-13 20 0 40M126 70q9 14 0 28M136 64q13 20 0 40" stroke-width="2"/>' + text(74, 190, "shake", 18)
+    b += step(158) + '<path d="M214 78H294L282 118H226Z" fill="#fff"/>' + "".join('<path d="M%g 118v6" stroke-width="2"/>' % x for x in range(230, 282, 8))
+    b += "".join(rock(x, 106, 10, True) for x in (236, 254, 272)) + '<path d="M240 134v16M254 134v22M268 134v16" stroke="#1F6FB2" stroke-width="2.2" stroke-dasharray="4 5"/>' + text(254, 190, "sieve", 18)
+    b += step(312) + '<path d="M366 100H446M406 100V116" stroke-width="3"/>' + "".join(rock(x, 88, 10, True) for x in (386, 406, 426)) + rect(366, 116, 80, 44, "#F4F7F9", 6) + text(406, 145, "44.1 g", 17, weight=700) + text(406, 190, "weigh", 18)
+    b += '<path d="M480 24V200" stroke-width="1.4" stroke-dasharray="5 5"/>' + rock(544, 62, 34, True) + text(544, 116, "sharp corners", 17) + rock(544, 150, 32, False) + text(544, 190, "round", 17)
+    return svg(620, 206, b)
+
+
+def asteroid_nudge():
+    """The old path leads to Earth (dashed); after the push the new path passes next to it."""
+    b = '<path d="M90 60L508 150" stroke-width="2.2" stroke-dasharray="9 7"/><path d="M222 88.5Q400 118 600 46" stroke="#1F6FB2" stroke-width="3.4"/><path d="M588 43l13 2.6l-8 10.6" stroke="#1F6FB2" stroke-width="3"/>'
+    b += '<circle cx="548" cy="160" r="44" fill="#CFE6F5"/><path d="M522 142q12 -14 28 -8q-2 16 -14 20q-14 0 -14 -12zM552 172q14 -8 26 2q-4 14 -14 16q-10 -4 -12 -18z" fill="#CFE8BF" stroke-width="1.6"/>' + text(548, 224, "Earth", 18, weight=700)
+    b += '<path d="M196 78l16 -14l20 2l14 12l-3 18l-16 12l-20 -3l-13 -11z" fill="#D8CFC2"/><circle cx="214" cy="84" r="4" stroke-width="1.5"/><circle cx="229" cy="93" r="3" stroke-width="1.5"/>' + text(224, 48, "asteroid", 18, weight=700)
+    b += '<g transform="translate(196 146) rotate(-68)">' + rect(-10, -9, 22, 18, "#fff", 2, 'stroke-width="2"') + rect(-7, -34, 15, 24, "#9DBEDB", 0, 'stroke-width="1.6"') + rect(-7, 10, 15, 24, "#9DBEDB", 0, 'stroke-width="1.6"') + '<path d="M18 0H34M27 -6l8 6l-8 6" stroke-width="2"/></g>'
+    b += text(190, 206, "spacecraft", 18, weight=700) + text(330, 144, "old path", 18) + text(20, 226, "not to scale", 16, "start") + text(430, 72, "new path", 18, fill="#1F6FB2", weight=700)
+    return svg(630, 236, b)
+
+
 FIGS = {
+    "es-moon-orbit": moon_orbit, "es-june-tilt": june_tilt, "es-two-rocks": two_rocks, "es-rock-shaker": rock_shaker, "es-asteroid-nudge": asteroid_nudge,
     "soup-wraps": soup_wraps,
     "wave-parts": wave_parts, "ship-echo": ship_echo, "model-turbine": model_turbine, "ripple-tank": ripple_tank, "wind-farm": wind_farm,
     "gen-cell-to-gene": cell_to_gene, "gen-family-tree": family_tree, "gen-clones": clones,

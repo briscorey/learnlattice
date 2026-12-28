@@ -1,0 +1,205 @@
+# Earth and space set (December 2026): every number in the answers is computed here from the numbers printed on the page.
+- page: resources/earth-and-space-test-criterion-a
+  what: "Plate distance in cm"
+  compute: "round(2.5*2000000)"
+  fmt: ",d"
+  expect: "5,000,000"
+  contains: ["2.5 × 2,000,000 = 5,000,000 cm"]
+- page: resources/earth-and-space-test-criterion-a
+  what: "Plate distance in km"
+  compute: "round(2.5*2000000/100000)"
+  fmt: "d"
+  expect: "50"
+  contains: ["5,000,000 ÷ 100,000 = 50 km"]
+- page: resources/earth-and-space-test-criterion-a
+  what: "Change in distance to the Sun"
+  compute: "152-147"
+  fmt: "d"
+  expect: "5"
+  contains: ["only 5 million km", "| 147 | 152 |"]
+- page: resources/earth-and-space-test-criterion-a
+  what: "Change in distance to the Sun, percent"
+  compute: "round((152-147)/147*100)"
+  fmt: "d"
+  expect: "3"
+  contains: ["about 3%"]
+- page: resources/earth-and-space-test-criterion-a
+  what: "First gap between earthquakes"
+  compute: "480-350"
+  fmt: "d"
+  expect: "130"
+  contains: ["130, 110 and 130 years", "480, 350, 240 and 110 years ago"]
+- page: resources/earth-and-space-test-criterion-a
+  what: "Second gap between earthquakes"
+  compute: "350-240"
+  fmt: "d"
+  expect: "110"
+  contains: ["130, 110 and 130 years"]
+- page: resources/earth-and-space-test-criterion-a
+  what: "Third gap between earthquakes"
+  compute: "240-110"
+  fmt: "d"
+  expect: "130"
+  contains: ["130, 110 and 130 years"]
+- page: resources/earth-and-space-test-criterion-a
+  what: "Quick check plates in 100 years, m"
+  compute: "3*100//100"
+  fmt: "d"
+  expect: "3"
+  contains: ["300 cm, which is 3 m"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mean mass at 2 min"
+  compute: "round((44.1+43.5+44.4)/3, 1)"
+  fmt: ".1f"
+  expect: "44.0"
+  contains: ["| 2 | 44.1 | 43.5 | 44.4 |", "| 2 | 44.0 | 0.9 | 6.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Range at 2 min"
+  compute: "round(44.4-43.5, 1)"
+  fmt: ".1f"
+  expect: "0.9"
+  contains: ["| 2 | 44.0 | 0.9 | 6.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mass lost up to 2 min"
+  compute: "round(50.0-44.0, 1)"
+  fmt: ".1f"
+  expect: "6.0"
+  contains: ["| 2 | 44.0 | 0.9 | 6.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mean mass at 4 min"
+  compute: "round((40.3+39.6+40.1)/3, 1)"
+  fmt: ".1f"
+  expect: "40.0"
+  contains: ["| 4 | 40.3 | 39.6 | 40.1 |", "| 4 | 40.0 | 0.7 | 4.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Range at 4 min"
+  compute: "round(40.3-39.6, 1)"
+  fmt: ".1f"
+  expect: "0.7"
+  contains: ["| 4 | 40.0 | 0.7 | 4.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mass lost up to 4 min"
+  compute: "round(44.0-40.0, 1)"
+  fmt: ".1f"
+  expect: "4.0"
+  contains: ["| 4 | 40.0 | 0.7 | 4.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mean mass at 6 min"
+  compute: "round((37.6+37.8)/2, 1)"
+  fmt: ".1f"
+  expect: "37.7"
+  contains: ["| 6 | 37.6 | 41.9 | 37.8 |", "| 6 | 37.7 | 0.2 | 2.3 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Range at 6 min"
+  compute: "round(37.8-37.6, 1)"
+  fmt: ".1f"
+  expect: "0.2"
+  contains: ["| 6 | 37.7 | 0.2 | 2.3 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mass lost up to 6 min"
+  compute: "round(40.0-37.7, 1)"
+  fmt: ".1f"
+  expect: "2.3"
+  contains: ["| 6 | 37.7 | 0.2 | 2.3 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mean mass at 8 min"
+  compute: "round((35.9+35.2+36.1)/3, 1)"
+  fmt: ".1f"
+  expect: "35.7"
+  contains: ["| 8 | 35.9 | 35.2 | 36.1 |", "| 8 | 35.7 | 0.9 | 2.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Range at 8 min"
+  compute: "round(36.1-35.2, 1)"
+  fmt: ".1f"
+  expect: "0.9"
+  contains: ["| 8 | 35.7 | 0.9 | 2.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mass lost up to 8 min"
+  compute: "round(37.7-35.7, 1)"
+  fmt: ".1f"
+  expect: "2.0"
+  contains: ["| 8 | 35.7 | 0.9 | 2.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mean mass at 10 min"
+  compute: "round((34.8+34.1+35.2)/3, 1)"
+  fmt: ".1f"
+  expect: "34.7"
+  contains: ["| 10 | 34.8 | 34.1 | 35.2 |", "| 10 | 34.7 | 1.1 | 1.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Range at 10 min"
+  compute: "round(35.2-34.1, 1)"
+  fmt: ".1f"
+  expect: "1.1"
+  contains: ["| 10 | 34.7 | 1.1 | 1.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mass lost up to 10 min"
+  compute: "round(35.7-34.7, 1)"
+  fmt: ".1f"
+  expect: "1.0"
+  contains: ["| 10 | 34.7 | 1.1 | 1.0 |"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mean at 6 min with the anomaly"
+  compute: "round((37.6+41.9+37.8)/3, 1)"
+  fmt: ".1f"
+  expect: "39.1"
+  contains: ["117.3 ÷ 3 = 39.1 g"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Mass lost in 10 minutes"
+  compute: "round(50.0-34.7, 1)"
+  fmt: ".1f"
+  expect: "15.3"
+  contains: ["50.0 − 34.7 = 15.3 g"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Percentage lost"
+  compute: "round(15.3/50.0*100, 1)"
+  fmt: ".1f"
+  expect: "30.6"
+  contains: ["15.3 ÷ 50.0 × 100 = 30.6%"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "First loss compared with the last"
+  compute: "round(6.0/1.0)"
+  fmt: "d"
+  expect: "6"
+  contains: ["six times the last one"]
+- page: resources/the-rock-shaker-criterion-c
+  what: "Quick check percentage"
+  compute: "20*100//80"
+  fmt: "d"
+  expect: "25"
+  contains: ["20 ÷ 80 × 100 = 25%"]
+- page: resources/nudging-an-asteroid-criterion-d
+  what: "Distance after 1 year, km"
+  compute: "round(0.02*31500000/1000)"
+  fmt: "d"
+  expect: "630"
+  contains: ["630,000 m = 630 km"]
+- page: resources/nudging-an-asteroid-criterion-d
+  what: "Distance after 10 years, km"
+  compute: "round(0.02*315000000/1000)"
+  fmt: ",d"
+  expect: "6,300"
+  contains: ["6,300,000 m = 6,300 km"]
+- page: resources/nudging-an-asteroid-criterion-d
+  what: "Distance after 6 years, to the nearest 100 km"
+  compute: "round(0.02*6*31500000/1000, -2)"
+  fmt: ",.0f"
+  expect: "3,800"
+  contains: ["about 3,800 km"]
+- page: resources/nudging-an-asteroid-criterion-d
+  what: "Seconds in a year, to the nearest 500,000"
+  compute: "round(365*24*3600/500000)*500000"
+  fmt: ",d"
+  expect: "31,500,000"
+  contains: ["| 1 year | 31,500,000 | |"]
+- page: resources/nudging-an-asteroid-criterion-d
+  what: "Quick check distance"
+  compute: "round(0.01*1000000)"
+  fmt: ",d"
+  expect: "10,000"
+  contains: ["0.01 × 1,000,000 = 10,000 m"]
+- page: resources/nudging-an-asteroid-criterion-d
+  what: "2% as one card in fifty"
+  compute: "round(1/50*100)"
+  fmt: "d"
+  expect: "2"
+  contains: ["Put 50 cards in a bag"]

@@ -99,6 +99,17 @@ sets:
       - {criterion: B, slug: the-scrapyard-electromagnet}
       - {criterion: C, slug: resistance-of-a-wire-criterion-c}
       - {criterion: D, slug: magnets-at-the-recycling-centre-criterion-d}
+  earth-space:
+    order: 9
+    title: "Earth and space"
+    subject: science
+    grades: "Grades 6–9"
+    url: /assessment/earth-and-space/
+    papers:       # Earth and space in one set, so each paper has a topic of its own
+      - {criterion: A, slug: earth-and-space-test-criterion-a, topic: "Earth and space"}
+      - {criterion: B, slug: granite-or-basalt-cooling-crystals-challenge, topic: "Rocks and crystals"}
+      - {criterion: C, slug: the-rock-shaker-criterion-c, topic: "Weathering"}
+      - {criterion: D, slug: nudging-an-asteroid-criterion-d, topic: "Asteroids"}
   chemistry:
     order: 1
     title: "Chemistry"
@@ -597,3 +608,29 @@ pages:
     need: "Pen, pencil and ruler."
     space: {1: "lines 4", 2: "lines 3", 3: "lines 3", 4: "lines 8", 5: "table 2.6", 6: "lines 6", 7: "lines 4", 8: "lines 14", 9: "blank 5", 10: "table 1.9 3", 11: "lines 4"}
     break: ["Part A", "Part C", "Part D"]
+  earth-and-space-test-criterion-a:
+    set: earth-space
+    score: parts
+    need: "Pen and calculator."
+    space: {1: none, 2: "chain 4", 3: none, 4: none, 5: "lines 2", 6: "lines 3", 7: "lines 3", 8: "lines 3", 9: "work 1.3", 10: "lines 1", 11: "lines 2", 12: "lines 3", 13: "lines 8", 14: "lines 8"}
+  granite-or-basalt-cooling-crystals-challenge:
+    set: earth-space
+    score: strands
+    strands: ["Question", "Prediction", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 5", 2: "lines 3", 3: "lines 3", 4: "lines 8", 5: "table 2.6", 6: "lines 7", 7: "lines 4", 8: "lines 14", 9: "blank 5", 10: "table 1.9 3", 11: "lines 4"}
+    break: ["Part A", "Part C", "Part D"]
+  the-rock-shaker-criterion-c:
+    set: earth-space
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "blank 8", 3: "blank 5", 4: "grid 14", 5: "lines 6", 6: "lines 8", 7: "lines 4", 8: "lines 8", 9: "lines 10", 10: "lines 10"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  nudging-an-asteroid-criterion-d:
+    set: earth-space
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 7", 2: "blank 2.6", 3: "lines 8", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
+    break: ["Source Cards", "Part A", "Part B", "Part C", "Part D"]

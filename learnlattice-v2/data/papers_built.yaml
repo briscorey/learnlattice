@@ -65,6 +65,12 @@ dissolving-sugar-criterion-c:
   student_pages: 7
   teacher_kb: 194
   teacher_pages: 6
+earth-and-space-test-criterion-a:
+  source: 8d502de1b8d15f27
+  student_kb: 237
+  student_pages: 5
+  teacher_kb: 167
+  teacher_pages: 3
 ecosystems-test-criterion-a:
   source: 4fb68bdb9b003053
   student_kb: 209
@@ -94,6 +100,12 @@ genetics-test-criterion-a:
   student_kb: 221
   student_pages: 5
   teacher_kb: 165
+  teacher_pages: 3
+granite-or-basalt-cooling-crystals-challenge:
+  source: 43dc27162e0efee2
+  student_kb: 229
+  student_pages: 6
+  teacher_kb: 123
   teacher_pages: 3
 instant-cold-pack-challenge:
   source: 15000d0d1d1affba
@@ -161,6 +173,12 @@ modelling-taxi-fares:
   student_pages: 6
   teacher_kb: 179
   teacher_pages: 5
+nudging-an-asteroid-criterion-d:
+  source: cc360384f9c4204f
+  student_kb: 204
+  student_pages: 7
+  teacher_kb: 151
+  teacher_pages: 3
 particles-and-mixtures-test-criterion-a:
   source: 109d3b0107821b2f
   student_kb: 259
@@ -328,6 +346,12 @@ the-robot-race-forces-challenge:
   student_kb: 184
   student_pages: 6
   teacher_kb: 117
+  teacher_pages: 3
+the-rock-shaker-criterion-c:
+  source: 989f15c135284e97
+  student_kb: 208
+  student_pages: 7
+  teacher_kb: 155
   teacher_pages: 3
 the-scaling-investigation:
   source: 8558eec4ce3aa14d

@@ -296,6 +296,7 @@ pages:
 - {page: "resources/designing-a-tiny-house", type: task, score: 88, missing: [kit, hook, why]}
 - {page: "resources/dissolving-sugar-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/does-the-starting-number-matter", type: task, score: 32, missing: [pack, samples, summary, visual, marking]}
+- {page: "resources/earth-and-space-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/earth-science-review-g6", type: game, score: 53, missing: [lesson, next, covers, myths, kitlite]}
 - {page: "resources/ecosystem-architect-game", type: game, score: 100, missing: []}
 - {page: "resources/ecosystem-energy-and-biodiversity-study", type: task, score: 12, missing: [kit, pack, rubric, samples, sheet]}
@@ -344,7 +345,7 @@ pages:
 - {page: "resources/grade-9-electric-principles-and-energy-companion-lab", type: task, score: 32, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/grade-9-electrolysis-investigation", type: task, score: 98, missing: [seo]}
 - {page: "resources/grade-9-stars-and-space-exploration-companion-investigation-pack", type: task, score: 31, missing: [pack, rubric, samples, summary, visual]}
-- {page: "resources/granite-or-basalt-cooling-crystals-challenge", type: task, score: 98, missing: [seo]}
+- {page: "resources/granite-or-basalt-cooling-crystals-challenge", type: task, score: 100, missing: []}
 - {page: "resources/heat-transfer-investigation", type: task, score: 84, missing: [samples, lab, seo, kit, words]}
 - {page: "resources/how-do-we-know-stars-space-investigation", type: task, score: 88, missing: [samples, lab, kit]}
 - {page: "resources/how-far-is-a-light-year", type: task, score: 85, missing: [samples, notes, kit, words]}
@@ -390,6 +391,7 @@ pages:
 - {page: "resources/natural-selection-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/newtons-second-law-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/noise-next-to-the-school-criterion-d", type: task, score: 100, missing: []}
+- {page: "resources/nudging-an-asteroid-criterion-d", type: task, score: 86, missing: [samples, hook, lab, words]}
 - {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 100, missing: []}
 - {page: "resources/pandemic-math-modeling-disease-transmission", type: task, score: 37, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/parallax-in-the-playground", type: task, score: 98, missing: [lab]}
@@ -469,6 +471,7 @@ pages:
 - {page: "resources/the-power-of-doubling", type: task, score: 100, missing: []}
 - {page: "resources/the-reaction-time-experiment", type: task, score: 32, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-robot-race-forces-challenge", type: task, score: 98, missing: [seo]}
+- {page: "resources/the-rock-shaker-criterion-c", type: task, score: 85, missing: [samples, hook, lab, words]}
 - {page: "resources/the-rusting-race", type: task, score: 88, missing: [samples, words, lab]}
 - {page: "resources/the-savings-goal-calculator", type: task, score: 87, missing: [kit, hook, why, words]}
 - {page: "resources/the-scaling-investigation", type: task, score: 86, missing: [samples, hook, words]}
