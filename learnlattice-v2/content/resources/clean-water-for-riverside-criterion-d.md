@@ -248,7 +248,7 @@ This table is **illustrative**: the costs and lifetimes were made up for this ta
 | 3. Boiling | Families boil water on wood fires | About 3,650 a year in firewood | Every day | No | Yes |
 | 4. Treatment station with a tap | Alum, settling tank, sand filter and chlorine, piped to a tap in the village | 25,000 to build, then 1,500 a year | about 20 years | Yes | Yes |
 
-To compare fairly, work out the **cost per person per year**. For option 1: \\( 6000 \div 10 \div 600 = 1.00 \\) USD per person per year.
+To compare fairly, work out the **cost per person per year**. For option 1: 6,000 ÷ 10 ÷ 600 = 1.00 USD per person per year.
 
 ### Source D: What People Say
 
@@ -289,7 +289,7 @@ This task is assessed with MYP Sciences Criterion D, Reflecting on the impacts o
 | Level | The student is able to... | In this task, that looks like... |
 |---|---|---|
 | 0 | The work does not reach level 1 yet. | No relevant letter. |
-| 1–2 |, but only in part: (i) state how science is used to deal with a real problem; (ii) state the effects of using science on this problem, looking at one factor; (iii) use scientific words to explain ideas; (iv) give sources. | "Filters clean water"; "it is good for health"; few key words; sources missing. |
+| 1–2 | Only in part: (i) state how science is used to deal with a real problem; (ii) state the effects of using science on this problem, looking at one factor; (iii) use scientific words to explain ideas; (iv) give sources. | "Filters clean water"; "it is good for health"; few key words; sources missing. |
 | 3–4 | (i) state how science is used to deal with a real problem; (ii) state the effects of using science on this problem, looking at one factor; (iii) use scientific words some of the time; (iv) give some sources correctly. | States that filtering removes mud; states one or two effects of an option with a factor; key words sometimes correct; some sources listed. |
 | 5–6 | (i) outline how science is used to deal with a real problem; (ii) outline the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly most of the time; (iv) give most sources correctly. | Outlines settling, alum and filtering with lab NTU values and why disinfection is still needed; outlines effects of two options with factors and cost per person; a recommendation; most sources referenced correctly. |
 | 7–8 | (i) summarise how science is used to deal with a real problem; (ii) describe and summarise the effects of using science on this problem, looking at one factor; (iii) use scientific words clearly and exactly all the way through; (iv) give every source in full. | Summarises how the steps work together (settling and alum protect the filter, clear water lets chlorine work) with lab evidence and the WHO targets; describes effects of several options across health, money, people and environment, with cost per person per year, and weighs them for Riverside; precise language throughout; every source referenced in full, illustrative sources labelled. |
@@ -351,7 +351,7 @@ Decide the level by best fit across the four strands, not by averaging.
 
 - **Lab answers.** Design 1: 400 NTU, 5 s. Design 2: 104.7 NTU, 126 s. Design 3 (upside down): 104.7 NTU, 437 s, because coarse grit clogs the fine sand. Design 4 (alum): 9.8 NTU, 125 s. Alum with gravel, fine sand and charcoal reaches 2.9 NTU in 152 s. Alum makes fine particles clump and sink (coagulation).
 - **Part A (strand i).** Filtration removes insoluble particles; it cannot remove germs or dissolved substances. Disinfection is still needed and works better on clear water (below 1 NTU ideally). At 7–8 the steps are linked into one system.
-- **Part B (strand ii).** Cost per person per year: sand filters \\( 6000 \div 10 \div 600 = 1.00 \\) USD; chlorine \\( 1825 \div 600 = 3.04 \\) USD; boiling \\( 3650 \div 600 = 6.08 \\) USD; station \\( (25000 \div 20 + 1500) \div 600 = 4.58 \\) USD. Factors: health (diarrhoea, germs), money, people (who collects water, who maintains the station), environment (firewood, smoke). Any recommendation earns credit if it is weighed.
+- **Part B (strand ii).** Cost per person per year: sand filters 6,000 ÷ 10 ÷ 600 = 1.00 USD; chlorine 1,825 ÷ 600 = 3.04 USD; boiling 3,650 ÷ 600 = 6.08 USD; station (25,000 ÷ 20 + 1,500) ÷ 600 = 4.58 USD. Factors: health (diarrhoea, germs), money, people (who collects water, who maintains the station), environment (firewood, smoke). Any recommendation earns credit if it is weighed.
 - **Part C (strand iii).** Key words used correctly: turbidity, NTU, filtration, sedimentation, coagulation, disinfection, microorganisms.
 - **Part D (strand iv).** In-text references and a complete list; illustrative sources labelled at 7–8.
 
@@ -359,7 +359,7 @@ Decide the level by best fit across the four strands, not by averaging.
 
 **What the virtual lab shows.** Muddy water at about 400 NTU contains coarse grit (40 NTU), silt (200 NTU) and clay and colour (160 NTU). Each layer removes a share of each kind, and fine layers clog if coarse grit reaches them. Settling alone gives 87.5 NTU through the standard filter; alum gives 9.8 NTU. The lab shows WHO reference lines and never calls the water safe to drink, because filtered water can still carry microbes.
 
-**Percentages removed.** Standard filter: \\( (400 - 104.7) \div 400 \times 100 = 73.8\% \\). Alum first: \\( (400 - 9.8) \div 400 \times 100 = 97.6\% \\). Best design: \\( (400 - 2.9) \div 400 \times 100 = 99.3\% \\).
+**Percentages removed.** Standard filter: (400 − 104.7) ÷ 400 × 100 = 73.8%. Alum first: (400 − 9.8) ÷ 400 × 100 = 97.6%. Best design: (400 − 2.9) ÷ 400 × 100 = 99.3%.
 
 **About the sources.** Sources A and B are real and were checked in December 2026. Source B links to a summary of the WHO review; the full report is WHO/FWC/WSH/17.01. Source C's costs are illustrative: they are rounded, made up to keep the arithmetic simple, and should not be quoted as real prices. Source D is illustrative.
 

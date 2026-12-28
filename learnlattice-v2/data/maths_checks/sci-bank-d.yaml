@@ -72,7 +72,7 @@
   compute: "(400 - 104.7) / 400 * 100 if round((400 - 2.9) / 400 * 100, 1) == 99.3 else None"
   fmt: ".1f"
   expect: "73.8"
-  contains: ["295.3 ÷ 400 × 100 = 73.8%", '= 99.3\% \\)']
+  contains: ["295.3 ÷ 400 × 100 = 73.8%", "= 99.3%"]
 - page: resources/clean-water-for-riverside-criterion-d
   what: "Percentage removed with alum: 97.55, stated as 97.6%"
   compute: "(400 - 9.8) / 400 * 100"

@@ -41,6 +41,18 @@ chemical-reactions-test-criterion-a:
   student_pages: 5
   teacher_kb: 168
   teacher_pages: 3
+clean-water-for-riverside-criterion-d:
+  source: 048fd23bff0b9301
+  student_kb: 230
+  student_pages: 7
+  teacher_kb: 117
+  teacher_pages: 3
+dissolving-sugar-criterion-c:
+  source: 04ff57e5de6cd55b
+  student_kb: 204
+  student_pages: 7
+  teacher_kb: 194
+  teacher_pages: 6
 electricity-test-criterion-a:
   source: 2692ceab88037c18
   student_kb: 209
@@ -52,6 +64,12 @@ forces-test-criterion-a:
   student_kb: 209
   student_pages: 6
   teacher_kb: 158
+  teacher_pages: 3
+instant-cold-pack-challenge:
+  source: 0e7974b2d8e138ef
+  student_kb: 188
+  student_pages: 6
+  teacher_kb: 122
   teacher_pages: 3
 light-test-criterion-a:
   source: 4d8226256d697b7c
@@ -95,6 +113,12 @@ meat-without-the-animal-criterion-d:
   student_pages: 6
   teacher_kb: 149
   teacher_pages: 3
+metal-league-table-reactivity-criterion-c:
+  source: d46071534f2bbcab
+  student_kb: 223
+  student_pages: 8
+  teacher_kb: 228
+  teacher_pages: 6
 particles-and-mixtures-test-criterion-a:
   source: eb2d458ce72498f0
   student_kb: 259
@@ -143,6 +167,12 @@ the-cooling-cup-criterion-c:
   student_pages: 5
   teacher_kb: 167
   teacher_pages: 4
+the-cost-of-rust-criterion-d:
+  source: 218204d5d5a89cad
+  student_kb: 216
+  student_pages: 7
+  teacher_kb: 110
+  teacher_pages: 3
 the-fish-tank-criterion-c:
   source: 726c6da1631fe09c
   student_kb: 196
@@ -178,6 +208,12 @@ the-short-cut-criterion-c:
   student_kb: 219
   student_pages: 5
   teacher_kb: 162
+  teacher_pages: 3
+the-sunrise-drink-diffusion-challenge:
+  source: c32863fa759794f1
+  student_kb: 183
+  student_pages: 6
+  teacher_kb: 121
   teacher_pages: 3
 thirsty-cells-osmosis-challenge:
   source: 16d7dbda37c5d95c

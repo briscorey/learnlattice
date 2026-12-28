@@ -21,9 +21,11 @@
   <p>{{ if $skip }}More sets, ready to print.{{ else }}Most sets cover all four criteria. Student papers and teacher copies as PDFs, free.{{ end }}</p>
   <div class="psx-g">
     {{- range $k, $s := site.Data.papers.sets }}{{ if ne $k $skip }}
+    {{- /* two topics with A to D each: show the first four papers and each letter once */ -}}
+    {{- $show := $s.papers }}{{ if $s.groups }}{{ $show = first 4 $s.papers }}{{ end }}
     <a class="psx-c" href="{{ $s.url }}">
-      <span class="psx-f" aria-hidden="true" style="--n:{{ len $s.papers }}">{{ range $i, $p := $s.papers }}<img src="/img/papers/pages/{{ $p.slug }}-1.webp" alt="" width="88" height="124" loading="lazy" decoding="async" style="--i:{{ $i }}">{{ end }}</span>
-      <span><b>{{ $s.title }}</b><small>MYP {{ if eq $s.subject "math" }}Mathematics{{ else }}Sciences{{ end }}, <span style="white-space:nowrap">{{ $s.grades }}</span></small><span class="psx-l">{{ range $s.papers }}<i style="--c:{{ index $col .criterion }}">{{ .criterion }}</i>{{ end }}</span></span>
+      <span class="psx-f" aria-hidden="true" style="--n:{{ len $show }}">{{ range $i, $p := $show }}<img src="/img/papers/pages/{{ $p.slug }}-1.webp" alt="" width="88" height="124" loading="lazy" decoding="async" style="--i:{{ $i }}">{{ end }}</span>
+      <span><b>{{ $s.title }}</b><small>MYP {{ if eq $s.subject "math" }}Mathematics{{ else }}Sciences{{ end }}, <span style="white-space:nowrap">{{ $s.grades }}</span></small><span class="psx-l">{{ range $show }}<i style="--c:{{ index $col .criterion }}">{{ .criterion }}</i>{{ end }}</span></span>
     </a>
     {{- end }}{{ end }}
   </div>

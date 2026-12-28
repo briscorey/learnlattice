@@ -65,9 +65,16 @@ sets:
     subject: science
     grades: "Grades 6–9"
     url: /assessment/chemistry/
-    papers:       # two topics so far, both Criterion A
+    groups: true  # two topics with A to D each: the page shows one heading and four small cards for each topic
+    papers:
       - {criterion: A, slug: particles-and-mixtures-test-criterion-a, topic: "Particles and mixtures"}
+      - {criterion: B, slug: the-sunrise-drink-diffusion-challenge, topic: "Particles and mixtures"}
+      - {criterion: C, slug: dissolving-sugar-criterion-c, topic: "Particles and mixtures"}
+      - {criterion: D, slug: clean-water-for-riverside-criterion-d, topic: "Particles and mixtures"}
       - {criterion: A, slug: chemical-reactions-test-criterion-a, topic: "Chemical reactions"}
+      - {criterion: B, slug: instant-cold-pack-challenge, topic: "Chemical reactions"}
+      - {criterion: C, slug: metal-league-table-reactivity-criterion-c, topic: "Chemical reactions"}
+      - {criterion: D, slug: the-cost-of-rust-criterion-d, topic: "Chemical reactions"}
   grade-6-maths:
     title: "Grade 6 maths"
     subject: math
@@ -289,3 +296,45 @@ pages:
     score: parts
     need: "Pen, pencil and ruler. Two coloured pencils help. No calculator."
     space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 2", 6: "grid 6.4", 7: line, 8: "lines 3", 9: line, 10: "blank 7.2", 11: "blank 6.6", 12: "blank 2.2", 13: "solution"}
+  the-sunrise-drink-diffusion-challenge:
+    set: chemistry
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 5", 2: "lines 3", 3: "lines 3", 4: "lines 7", 5: "table 2.6", 6: "lines 6", 7: "lines 5", 8: "lines 14", 9: "blank 5.5", 10: "table 1.9 4", 11: "lines 3"}
+    break: ["Part A", "Part C", "Part D"]
+  instant-cold-pack-challenge:
+    set: chemistry
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 5", 2: "lines 3", 3: "lines 3", 4: "lines 7", 5: "table 2.6", 6: "lines 6", 7: "lines 5", 8: "lines 14", 9: "blank 5.5", 10: "table 1.9 4", 11: "lines 3"}
+    break: ["Part A", "Part C", "Part D"]
+  dissolving-sugar-criterion-c:
+    set: chemistry
+    score: strands
+    strands: ["Present data", "Interpret", "Prediction", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 4", 2: "blank 9", 3: "grid 14", 4: none, 5: "lines 6", 6: "lines 6", 7: "lines 4", 8: "blank 6", 9: "lines 9", 10: "lines 9"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  metal-league-table-reactivity-criterion-c:
+    set: chemistry
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, coloured pencils, ruler and calculator."
+    space: {1: "lines 4", 2: "table5 Magnesium in zinc sulfate;Magnesium in iron(II) sulfate;Magnesium in copper(II) sulfate;Zinc in magnesium sulfate;Zinc in iron(II) sulfate;Zinc in copper(II) sulfate;Iron in magnesium sulfate;Iron in zinc sulfate;Iron in copper(II) sulfate;Copper in magnesium sulfate;Copper in zinc sulfate;Copper in iron(II) sulfate|Metal and solution;Mean rise (°C);Range (°C)", 3: "blank 5.4", 4: "grid 14", 5: "lines 7", 6: "lines 8", 7: "lines 6", 8: "lines 10", 9: "lines 9", 10: "lines 9"}
+    break: ["The Investigation", "Raw Data", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  clean-water-for-riverside-criterion-d:
+    set: chemistry
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator. A device for the virtual lab."
+    space: {1: "lines 2", 2: "lines 4", 3: "lines 3", 4: "lines 8", 5: "lines 5", 6: "blank 5", 7: "lines 11", 8: "lines 5", 9: "lines 21", 10: none, 11: "lines 8"}
+    break: ["Source A", "Part B", "Part C", "Part D"]
+  the-cost-of-rust-criterion-d:
+    set: chemistry
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator. A device for the virtual lab."
+    space: {1: "lines 2", 2: "lines 2", 3: "lines 3", 4: line, 5: "lines 6", 6: "lines 8", 7: "blank 3.6", 8: "lines 9", 9: "lines 3", 10: "lines 4", 11: "lines 19", 12: "lines 8"}
+    break: ["Source A", "Part B", "Part C", "Part D"]
