@@ -209,6 +209,7 @@
   links:
     - { label: "Inheritance lab", url: "/labs/inheritance/" }
     - { label: "Natural selection lab", url: "/labs/natural-selection/" }
+    - { label: "The Genetics Test (print)", url: "/resources/genetics-test-criterion-a/" }
     - { label: "Pea plant ratios task (Criterion C)", url: "/resources/pea-plant-ratios-criterion-c/" }
     - { label: "Why do we look like our parents?", url: "/resources/why-do-we-look-like-our-parents/" }
     - { label: "Superbugs task (Criterion D)", url: "/resources/superbugs-antibiotic-resistance-criterion-d/" }

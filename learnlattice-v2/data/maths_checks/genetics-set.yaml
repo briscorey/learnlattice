@@ -1,0 +1,61 @@
+# Genetics set (December 2026): the Genetics Test (A) and Same Genes, Different Plants (B).
+- page: resources/genetics-test-criterion-a
+  what: "Q5"
+  compute: "46//2"
+  fmt: "d"
+  expect: "23"
+  contains: ["46 ÷ 2 = 23"]
+- page: resources/genetics-test-criterion-a
+  what: "Q13 total"
+  compute: "152+48"
+  fmt: "d"
+  expect: "200"
+  contains: ["She grows 200 seeds: 152 plants have purple flowers and 48"]
+- page: resources/genetics-test-criterion-a
+  what: "Q13"
+  compute: "152/48"
+  fmt: ".2f"
+  expect: "3.17"
+  contains: ["= 3.17, so 3.2 : 1"]
+- page: resources/genetics-test-criterion-a
+  what: "Q13 rounded"
+  compute: "152/48"
+  fmt: ".1f"
+  expect: "3.2"
+  contains: ["3.2 : 1"]
+- page: resources/genetics-test-criterion-a
+  what: "Q11, bb from Bb x bb"
+  compute: "round(100*2/4)"
+  fmt: "d"
+  expect: "50"
+  contains: ["(1 mark): 50%"]
+- page: resources/genetics-test-criterion-a
+  what: "Q16, nn from Nn x Nn"
+  compute: "Fraction(1,4)"
+  fmt: ""
+  expect: "1/4"
+  contains: ["1/4, 0.25 or 25%"]
+- page: resources/genetics-test-criterion-a
+  what: "Zoo, cats left out"
+  compute: "12-2"
+  fmt: "d"
+  expect: "10"
+  contains: ["the last 12 cats", "the other ten cats"]
+- page: resources/same-genes-different-plants-criterion-b
+  what: "Quick check growth"
+  compute: "10.5-6"
+  fmt: ".1f"
+  expect: "4.5"
+  contains: ["10.5 − 6.0 = 4.5 cm"]
+- page: resources/same-genes-different-plants-criterion-b
+  what: "Pots"
+  compute: "5*3"
+  fmt: "d"
+  expect: "15"
+  contains: ["is 15 pots"]
+- page: resources/same-genes-different-plants-criterion-b
+  what: "Cuttings used"
+  compute: "5*4"
+  fmt: "d"
+  expect: "20"
+  contains: ["With 20 cuttings, five values with four plants each"]

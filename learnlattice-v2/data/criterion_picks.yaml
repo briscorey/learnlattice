@@ -46,6 +46,7 @@ science-a:
     - {grade: 7, slug: cells-test-criterion-a}
     - {grade: 8, slug: forces-and-falling-investigation}
     - {grade: 9, slug: chemical-reactions-test-criterion-a}
+    - {grade: 10, slug: genetics-test-criterion-a}
   more: {url: /worksheets/science/, text: "Practise any topic with a science worksheet generator"}
 science-b:
   print: the-aquarium-window-refraction-challenge

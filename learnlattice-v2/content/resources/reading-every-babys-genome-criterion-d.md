@@ -1,6 +1,7 @@
 ---
 title: "Reading Every Baby's Genome: MYP Criterion D (Grades 9–10)"
 date: 2026-12-09
+lastmod: 2026-12-28
 description: "MYP Sciences Criterion D summative: students cross pea plants in the virtual inheritance lab, then use NHS England and Cystic Fibrosis Trust information to discuss whether every newborn's genome should be sequenced. Year 3 rubric, annotated samples and Word pack."
 hook: "The heel prick test checks newborns for ten conditions. Reading a baby's whole genome could find over 200. Should every baby's genome be read, and who decides?"
 subjects:
@@ -31,8 +32,8 @@ global-contexts:
 statement_of_inquiry: "Understanding how alleles are inherited lets us test for genetic conditions early, but knowing more about our genes raises questions of consent, privacy and fairness."
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "Reading Every Baby's Genome: MYP Science Criterion D Task | LearnLattice"
-seo_description: "Free MYP Sciences Criterion D task (Grades 9–10): inheritance, cystic fibrosis and newborn genome sequencing ethics. Year 3 rubric with task-specific bands, annotated samples, virtual lab and Word pack."
+seo_title: "Reading Every Baby's Genome: MYP Science Criterion D PDF"
+seo_description: "Free printable MYP Science Criterion D task, Grades 9–10: inheritance, cystic fibrosis and testing newborn babies. PDFs, rubric, samples and Word file."
 task_bank: "science-bc"
 bank_criterion: "D"
 lab: "/labs/inheritance/"
@@ -363,7 +364,7 @@ Decide the level by best fit across the four strands, not by averaging.
 
 - **Lab answers.** Tt × Tt predicts 75% tall (3:1); Tt × tt predicts 50% (1:1). Batches of 20 vary (often 13 to 17 tall); larger samples come closer to 75%. Each seed has an independent 1 in 4 chance of being short.
 - **Part A (strand i).** Ff × Ff: FF, Ff, Ff, ff, giving 25% CF, 50% carriers, 25% neither. Heel prick: blood test for ten conditions (nine until October 2025: accept nine if the student cites the 2024 announcement); sequencing: reads the DNA, over 200 treatable conditions.
-- **Part B (strand ii).** Both carriers: \\( \frac{1}{25} \times \frac{1}{25} = \frac{1}{625} \\). Baby with CF: \\( \frac{1}{625} \times \frac{1}{4} = \frac{1}{2500} \\), so about \\( 100\,000 \div 2500 = 40 \\) babies in 100,000. Carriers among 100,000 people: about \\( 100\,000 \div 25 = 4000 \\). Assumptions: same carrier rate everywhere, random partnering. Source C: \\( 700 \div 1000 = 70\% \\) accept, 18% unsure, 12% decline. Factors: medical, ethical (consent, adult-onset results), social (privacy, trust), economic.
+- **Part B (strand ii).** Both carriers: 1/25 × 1/25 = 1/625. Baby with CF: 1/625 × 1/4 = 1/2,500, so about 100,000 ÷ 2,500 = 40 babies in 100,000. Carriers among 100,000 people: about 100,000 ÷ 25 = 4,000. Assumptions: same carrier rate everywhere, random partnering. Source C: 700 ÷ 1,000 = 70% accept, 18% unsure, 12% decline. Factors: medical, ethical (consent, adult-onset results), social (privacy, trust), economic.
 - **Part C (strand iii).** Key words used correctly: allele, genotype, phenotype, recessive, carrier, heterozygous, genome.
 - **Part D (strand iv).** CF Trust and Genomics England referenced in the text and the list; the lab referenced; Sources C and D labelled illustrative at 7–8.
 

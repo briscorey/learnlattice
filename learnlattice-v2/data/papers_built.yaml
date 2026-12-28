@@ -83,6 +83,12 @@ forces-test-criterion-a:
   student_pages: 6
   teacher_kb: 158
   teacher_pages: 3
+genetics-test-criterion-a:
+  source: ac605b4218302068
+  student_kb: 221
+  student_pages: 5
+  teacher_kb: 165
+  teacher_pages: 3
 instant-cold-pack-challenge:
   source: 15000d0d1d1affba
   student_kb: 188
@@ -149,11 +155,23 @@ particles-and-mixtures-test-criterion-a:
   student_pages: 5
   teacher_kb: 170
   teacher_pages: 3
+pea-plant-ratios-criterion-c:
+  source: 1de75c59bfb9a75d
+  student_kb: 244
+  student_pages: 7
+  teacher_kb: 219
+  teacher_pages: 6
 quadratics-test-criterion-a:
   source: 6afdd0dfed88d141
   student_kb: 199
   student_pages: 5
   teacher_kb: 165
+  teacher_pages: 3
+reading-every-babys-genome-criterion-d:
+  source: 36f275aea95bc19c
+  student_kb: 228
+  student_pages: 9
+  teacher_kb: 124
   teacher_pages: 3
 resistance-of-a-wire-criterion-c:
   source: 328ff21c4b0918bd
@@ -161,6 +179,12 @@ resistance-of-a-wire-criterion-c:
   student_pages: 8
   teacher_kb: 217
   teacher_pages: 6
+same-genes-different-plants-criterion-b:
+  source: 956879c944774c45
+  student_kb: 178
+  student_pages: 6
+  teacher_kb: 149
+  teacher_pages: 3
 slower-streets-speed-limit-criterion-d:
   source: 81a1cad0e3573c4f
   student_kb: 175
