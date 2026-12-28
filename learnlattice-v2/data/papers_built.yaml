@@ -119,6 +119,12 @@ metal-league-table-reactivity-criterion-c:
   student_pages: 8
   teacher_kb: 228
   teacher_pages: 6
+modelling-taxi-fares:
+  source: d1b7a4e7db718376
+  student_kb: 211
+  student_pages: 6
+  teacher_kb: 179
+  teacher_pages: 5
 particles-and-mixtures-test-criterion-a:
   source: 68837032f147c84b
   student_kb: 259
@@ -167,6 +173,12 @@ summative-criterion-b-party-tables-patterns:
   student_pages: 6
   teacher_kb: 199
   teacher_pages: 5
+summative-criterion-b-recurring-decimal-cycles:
+  source: b789ff34af413566
+  student_kb: 210
+  student_pages: 7
+  teacher_kb: 223
+  teacher_pages: 6
 summative-criterion-d-reading-corner-area:
   source: b5294ad1dc0f0297
   student_kb: 206

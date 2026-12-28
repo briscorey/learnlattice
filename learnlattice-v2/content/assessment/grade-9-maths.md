@@ -1,30 +1,33 @@
 ---
-title: "Grade 9 Maths Assessments: Two Printable Papers and Two Tasks"
-description: "Free Grade 9 maths papers for MYP: a Criterion A test on linear graphs, simultaneous equations and Pythagoras, and a Criterion C task on Pythagoras. Tasks for Criteria B and D too. PDFs with answers, and Word versions."
-lede: "A test on lines and triangles, and a task about a short cut across a park. Print them, mark them with the teacher copies, or change the numbers in Word. Everything is free."
+title: "Grade 9 Maths Assessments: Criteria A, B, C and D"
+description: "Four free Grade 9 maths assessments for MYP Year 4, one for each criterion: linear graphs, recurring decimals, Pythagoras and taxi fares. Print the student paper, mark with the teacher copy, or edit the Word version."
+lede: "Lines, decimals, a short cut and two taxi companies: one paper for each criterion. Print the student paper, mark with the teacher copy, or change it in Word. Everything is free."
 url: "/assessment/grade-9-maths/"
 layout: "paper-set"
 set: "grade-9-maths"
 seo_title: "Grade 9 Maths Test PDF (MYP Year 4): Criteria A to D"
-seo_description: "Free printable Grade 9 (MYP Year 4) maths papers: a Criterion A test, a Criterion C task on Pythagoras, and tasks for B and D. PDFs and Word."
+seo_description: "Free printable Grade 9 (MYP Year 4) maths papers for Criteria A, B, C and D: linear graphs, recurring decimals, Pythagoras and taxi fares. PDFs and Word."
 date: 2026-12-27
 ---
 
-## More tasks for Grade 9
+## How to use the set
 
-These tasks come as web pages with a Word version.
+You don't need all four. Choose the criterion you are reporting on and the topic your class has finished.
 
-| Criterion | Task | Topic |
+| Paper | Students need to know | Time |
 |---|---|---|
-| B: investigate a pattern | [Recurring Decimal Cycles](/resources/summative-criterion-b-recurring-decimal-cycles/) | Number |
-| C: communicate (practice) | [Is It Always Proportional?](/resources/is-it-always-proportional/) | Proportion |
-| D: real life | [Modelling Taxi Fares](/resources/modelling-taxi-fares/) | Linear models |
+| A: The Lines and Triangles Test | Straight-line graphs, simultaneous equations and Pythagoras | 50 minutes |
+| B: Recurring Decimal Cycles | Long division and prime factors | 60 minutes |
+| C: The Short Cut | Pythagoras and straight-line graphs | 50 minutes |
+| D: Modelling Taxi Fares | Finding a formula for a straight line, and average speed | 2 lessons |
+
+Would you like your class to practise Criterion C first? Try [Is It Always Proportional?](/resources/is-it-always-proportional/)
 
 ## Questions teachers ask
 
 ### Are the papers for Standard or Extended mathematics?
 
-They suit both. For a Standard class, the test's teaching notes say what to change in question 14. The Criterion C task gives students the one result they may not know.
+They suit both. For a Standard class, the test's teaching notes say what to change in question 14. The Criterion C task gives students the one result they may not know. Part D of Recurring Decimal Cycles asks for proofs, so it is the hardest page in the set.
 
 ### Does it fit Grade 8 or Algebra 1 classes in the US?
 
@@ -32,7 +35,7 @@ Mostly. The test covers slope, systems of equations and the Pythagorean theorem.
 
 ### How do I turn marks into a level?
 
-Each paper has four parts of 8 marks. Each part matches a pair of levels, so the pattern of scores points to the level. The teacher copies show how. The guide is a suggestion, not an official IB conversion, so your judgement comes last.
+It depends on the paper, and each teacher copy shows how. Papers A and C have four parts of 8 marks, one part for each pair of levels. Paper B has marks and a table of levels. Paper D uses a rubric, with one level for each strand. These guides are suggestions, not official IB conversions, so your judgement comes last.
 
 ### Can students find them online?
 
