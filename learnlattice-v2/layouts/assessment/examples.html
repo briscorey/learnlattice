@@ -1,0 +1,54 @@
+{{- /* /assessment/examples/: pick a subject and a criterion, read one question answered at three levels, then open full tasks
+       with sample answers. Featured answers: data/criteria_examples.yaml. Full tasks: partial examples-index.html (found by
+       their headings). Without JavaScript every criterion is open, one under the other. ?subject=science&criterion=C chooses. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}
+<style>{{ readFile "static/css/examples.css" | replaceRE `/\*.*?\*/` "" | safeCSS }}</style>{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/examples.js" "/js/examples.js" }}" defer></script>{{ end }}
+{{ define "main" }}
+{{- $ix := partialCached "examples-index.html" site "examples" -}}{{- $fe := site.Data.criteria_examples.featured -}}
+{{- $seen := newScratch }}{{ range $ix }}{{ range . }}{{ $seen.SetInMap "p" .page.RelPermalink 1 }}{{ end }}{{ end -}}
+<div class="sp ah xm">
+<div class="sp-hero"><div class="sp-hero-copy">
+    <p class="sp-kicker"><a href="/assessment/">← Assessment</a></p>
+    <h1>What does a 3–4, a 5–6 and a 7–8 look like?</h1>
+    <p class="sp-lead">One question, three answers, and the reason for each level.</p></div>
+  <span class="sp-hero-art">{{ partial "art-use.html" (dict "name" "assessment" "page" .) }}</span></div>
+<div class="xm-pick" data-xm-pick hidden>
+  <div class="xm-g" role="group" aria-label="Subject">{{ range slice (slice "math" "Maths") (slice "science" "Science") }}<button type="button" data-s="{{ index . 0 }}" aria-pressed="false">{{ index . 1 }}</button>{{ end }}</div>
+  <div class="xm-g" role="group" aria-label="Criterion">{{ range slice "A" "B" "C" "D" }}<button type="button" class="xm-{{ lower . }}" data-c="{{ lower . }}" aria-pressed="false" aria-label="Criterion {{ . }}">{{ . }}</button>{{ end }}</div>
+  <button type="button" class="xm-hide" data-xm-hide aria-pressed="false">Hide the levels and guess</button>
+</div>
+{{- range $s := slice "math" "science" }}{{ range $c := slice "a" "b" "c" "d" }}
+{{- $k := printf "%s-%s" $s $c }}{{ $f := index $fe $k }}{{ $list := sort (index $ix $k | default slice) "k" }}{{ $word := cond (eq $s "math") "maths" "science" }}
+{{- $from := site.GetPage (printf "/resources/%s" $f.from) }}{{ if not $from }}{{ errorf "data/criteria_examples.yaml: no page %s" $f.from }}{{ end }}
+<section class="xm-p xm-{{ $c }}" id="{{ $k }}" data-xm="{{ $k }}" aria-labelledby="{{ $k }}-h">
+  <h2 id="{{ $k }}-h"><i aria-hidden="true">{{ upper $c }}</i><span>{{ $word | title }} Criterion {{ upper $c }}: {{ (index (where (index site.Data.criteria $s) "criterion" (upper $c)) 0).name }}</span></h2>
+  <p class="xm-looks">{{ $f.looks }}</p>
+  <div class="xm-ask"><b>The question</b> <span>{{ $f.grade }}</span><p>{{ $f.ask }}</p></div>
+  <ol class="xm-as">
+  {{- range $i, $a := $f.answers }}{{ $lv := index (slice "3–4" "5–6" "7–8") $i }}
+    <li class="xm-an xm-l{{ $i }}">
+      <h3><span class="xm-lv">Level {{ $lv }}</span><button type="button" class="xm-show" hidden>Show the level</button></h3>
+      <blockquote>{{ range split $a.text "\n" }}<p>{{ . }}</p>{{ end }}</blockquote>
+      <p class="xm-why"><b>Why?</b> {{ $a.why }}</p>
+      {{- with $a.climb }}<p class="xm-climb"><b>To go up:</b> {{ . }}</p>{{ end }}
+    </li>
+  {{- end }}
+  </ol>
+  <p class="xm-from">From <a href="{{ $from.RelPermalink }}">{{ index (split $from.Title ": MYP") 0 }}</a>, a free task with a marking guide. New to this criterion? Read the <a href="/blog/myp-{{ $s }}-criterion-{{ $c }}-complete-guide/">Criterion {{ upper $c }} guide</a>.</p>
+  {{ with $list }}<h3 class="xm-more">{{ len . }} full {{ $word }} tasks with sample answers</h3>
+  <ul class="xm-list">{{ range first 6 . }}{{ template "xm-item" . }}{{ end }}</ul>
+  {{- if gt (len .) 6 }}<details class="xm-rest"><summary>Show {{ sub (len .) 6 }} more</summary><ul class="xm-list">{{ range after 6 . }}{{ template "xm-item" . }}{{ end }}</ul></details>{{ end }}{{ end }}
+</section>
+{{- end }}{{ end }}
+<section class="xm-note"><h2>How to use these answers</h2>
+  <ul>
+    <li><b>In a lesson:</b> hide the levels. Students decide which answer is which, and say why.</li>
+    <li><b>In a meeting:</b> each teacher chooses a level alone. Then compare.</li>
+    <li><b>When you mark:</b> one short answer never gives a level by itself. Look at every strand and use best fit.</li>
+  </ul>
+  <p>The answers are illustrative. They were written for LearnLattice and are not real student work or official IB examples. {{ len ($seen.Get "p") }} tasks on this site have full sample answers at three levels, with notes.</p>
+</section>
+</div>
+{{ end }}
+{{- define "xm-item" }}<li><a href="{{ .page.RelPermalink }}#{{ .id }}"><b>{{ .name }}</b><small>{{ $g := .grades }}{{ if gt (len $g) 1 }}Grades {{ index $g 0 }}–{{ index $g (sub (len $g) 1) }}{{ else }}Grade {{ index $g 0 }}{{ end }}</small></a></li>{{ end -}}

@@ -40,7 +40,7 @@
   </div>
   <ul class="ah-links">
     <li><a href="/assessment/levels/">{{ partial "icon.html" "ladder" }}<span><b>See the levels side by side</b>Ladders and marked answers</span></a></li>
-    <li><a href="/resources/?type=Exemplar">{{ partial "icon.html" "star" }}<span><b>Marked sample answers</b>With notes on every level</span></a></li>
+    <li><a href="/assessment/examples/">{{ partial "icon.html" "star" }}<span><b>Example answers</b>A 3–4, a 5–6 and a 7–8 for every criterion</span></a></li>
     <li><a href="/free-rubric-pack/">{{ partial "icon.html" "rubric" }}<span><b>Free rubric pack</b>Student-friendly, all criteria</span></a></li>
   </ul>
   <p class="ah-cards">Rubric cards for your desk: {{ range $i, $c := slice "a" "b" "c" "d" }}{{ if $i }} · {{ end }}<a href="/assessment/criterion-{{ $c }}/">Criterion {{ upper $c }}</a>{{ end }}</p>

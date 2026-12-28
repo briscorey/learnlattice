@@ -1,0 +1,22 @@
+{{- /* Every live task with sample answers at levels 3–4, 5–6 and 7–8, found by its headings, so a new one appears by itself.
+     Returns a dict: "math-a" … "science-d" → slice of (dict "page" "id" "name" "grades" "g" "k"), youngest grade first.
+     Call: partialCached "examples-index.html" site "examples". Exceptions: `only` in data/criteria_examples.yaml. */ -}}
+{{- $out := newScratch -}}{{- $only := site.Data.criteria_examples.only -}}
+{{- range partialCached "resources-live.html" site "live" -}}
+  {{- $p := . -}}{{- $slug := path.Base .File.ContentBaseName -}}
+  {{- $h := findRE `(?m)^#{2,5} (?:.*(?:[Rr]esponse|[Ss]ample).*[357][–-][468].*|.*[357][–-][468] [Rr]esponse.*)$` .RawContent -}}
+  {{- $all := delimit $h "|" -}}
+  {{- if and (findRE `3[–-]4` $all 1) (findRE `5[–-]6` $all 1) (findRE `7[–-]8` $all 1) -}}
+    {{- $first := "" }}{{ range $h }}{{ if and (not $first) (findRE `3[–-]4` . 1) }}{{ $first = . }}{{ end }}{{ end -}}
+    {{- $id := $first | replaceRE `^#+ ` "" | anchorize -}}
+    {{- $keys := index $only $slug | default slice -}}
+    {{- if not $keys -}}
+      {{- $maths := in .Params.subjects "Mathematics" -}}
+      {{- range slice "A" "B" "C" "D" }}{{ if or (in $p.Params.tags (printf "Criterion %s" .)) (in ($p.Params.resource_types | default slice) (printf "Criterion %s" .)) }}{{ $keys = $keys | append (printf "%s-%s" (cond $maths "math" "science") (lower .)) }}{{ end }}{{ end -}}
+    {{- end -}}
+    {{- $g := partial "grades/of.html" . -}}
+    {{- $name := .Title | replaceRE `^(What Does Level 7 Look Like\?|Criterion B Assessment:) ` "" | replaceRE `( Exemplar)?: MYP .*$` "" | replaceRE ` \(Grades? [^)]*\)$` "" -}}
+    {{- range $keys }}{{ $out.Add . (slice (dict "page" $p "id" $id "name" $name "grades" $g "g" (index $g 0) "k" (printf "%02d %s" (int (index $g 0)) $name))) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out.Values -}}

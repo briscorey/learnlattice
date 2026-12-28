@@ -1,0 +1,89 @@
+# /assessment/examples/ (layouts/assessment/examples.html): one short question per subject and criterion, answered at three levels.
+# The answers are illustrative and were written for LearnLattice. Every number comes from the task named in `from`
+# (check: tests/criteria_examples.test.py). `climb` says what would lift the answer to the next pair of levels.
+featured:
+  math-a:
+    from: summative-criterion-a-fractions-decimals-percentages
+    grade: "Grade 7"
+    looks: "Does the student choose the right maths, even when the problem is new?"
+    ask: "A jacket costs £480. Mia gets 25% off, and then the shop adds 10% to the new price for gift wrapping. Her friend says, “That is the same as 15% off.” Is the friend right?"
+    answers:
+      - {text: "Yes, because 25 − 10 = 15.", why: "The student works with percentages, but adds and takes them away as if they were parts of the same price.", climb: "Find the real price, one step at a time."}
+      - {text: "480 − 25% = £360. Then 10% of 360 is £36, so she pays £396. But 15% off is £408. So no.", why: "The method and every step are correct. The student does not say why the friend’s idea fails.", climb: "Say why, and test if it is true for every price."}
+      - {text: "No. The 10% is 10% of £360, not of £480. She pays 480 × 0.75 × 1.10 = £396. And 0.75 × 1.10 = 0.825, so it is 17.5% off for any price, not 15%.", why: "The student explains the mistake and finds a result that is true for every price."}
+  math-b:
+    from: summative-criterion-b-party-tables-patterns
+    grade: "Grade 6"
+    looks: "Does the student find a rule, test it and explain why it works?"
+    ask: "One square table has 4 seats. Two tables in a row have 6 seats, and three have 8. Find a rule for the number of seats."
+    answers:
+      - {text: "4, 6, 8, 10, 12. It goes up by 2 each time. For 25 tables I kept adding 2 and got 52.", why: "The pattern is correct, but it is only a step from one row to the next. There is no rule for any number of tables.", climb: "Write a rule that starts with the number of tables."}
+      - {text: "Seats = 2n + 2. I checked it with 10 tables: 2 × 10 + 2 = 22. I drew them and counted 22.", why: "The rule is correct, and the student tests it on a new number. It does not say where the 2n and the + 2 come from.", climb: "Point to each part of the rule in the picture."}
+      - {text: "Seats = 2n + 2. Each table has one seat at the top and one at the bottom, so that is 2n. The two ends always have one seat each, so + 2. It is true for a row of any length.", why: "Each part of the rule is explained from the picture, so we know that it always works."}
+  math-c:
+    from: the-sock-drawer-criterion-c
+    grade: "Grades 8–9"
+    looks: "Can a reader follow every step without asking a question?"
+    ask: "A drawer has 3 black and 3 white socks. Omar takes two without looking. He says, “The chance of a matching pair is one half.” Is he right?"
+    answers:
+      - {text: "3/6 × 2/5 = 6/30 + 6/30 = 12/30. No.", why: "The answer is correct, but the reader has to guess what each number means. The equals signs are not true either: 6/30 is not equal to 12/30.", climb: "Write one step on each line, and give each step a name."}
+      - {text: "Black, then black: 3/6 × 2/5 = 1/5.\nWhite, then white: 3/6 × 2/5 = 1/5.\nTogether: 1/5 + 1/5 = 2/5. So Omar is wrong.", why: "Every line is true and has a name. But we don’t know why the second fraction is 2/5.", climb: "Add a labelled diagram and one sentence that gives the reason."}
+      - {text: "In my tree diagram, the first sock is black or white: 3/6 each. Now 5 socks are left and 2 of them match, so each matching branch is 2/5. That gives 1/5 + 1/5 = 2/5.\nYou can also see it without the sums: after any first sock, only 2 of the 5 left match it. 2/5 is less than 1/2, so Omar is not right.", why: "The diagram, the sums and the words support each other, and the answer ends with a clear conclusion."}
+  math-d:
+    from: the-outdoor-film-night-criterion-d
+    grade: "Grades 8–9"
+    looks: "Does the maths fit the real situation, and does the student question the answer?"
+    ask: "A school sold 150 tickets at £4 for an outdoor film. If it rains, it must give all the money back. A tent costs £180. The weather app says dry, but 14 of its last 70 dry forecasts were wrong. Should the school hire the tent?"
+    answers:
+      - {text: "If it rains, the school loses £600. The tent costs only £180. So hire the tent, because it is safer.", why: "The student finds an important number and makes a choice, but does not use the chance of rain.", climb: "Use the table to find how likely the rain is."}
+      - {text: "The chance of rain is 14 ÷ 70 = 20%. The mean loss without a tent is 0.2 × 600 = £120. This is less than £180, so do not hire the tent.", why: "The model fits the situation and the maths is correct. The student does not ask how sure the 20% is, or what happens on one night.", climb: "Ask when the answer would change."}
+      - {text: "The chance of rain is about 20%, so the mean loss is £120. The tent is cheaper only if the chance is more than 180 ÷ 600 = 30%. Our 20% comes from 70 evenings, so it is an estimate, but 30% would mean 21 wrong forecasts, not 14. Still, on one night we lose £600 or nothing. If the school cannot lose £600, it should pay £180 to be safe.", why: "The student finds where the decision changes, judges the data and thinks about the people as well as the numbers."}
+  science-a:
+    from: earth-and-space-test-criterion-a
+    grade: "Grades 6–8"
+    looks: "Does the student use science and evidence to judge something new?"
+    ask: "“Summer is hot because Earth is closer to the Sun.” Earth is 147 million km from the Sun in January and 152 million km in July. City X is 2 °C in January and 19 °C in July. City Y is 23 °C in January and 10 °C in July. Is the claim right?"
+    answers:
+      - {text: "No. It is because Earth is tilted.", why: "The science is correct, but the student does not use the evidence in the question.", climb: "Find numbers that show that the claim is wrong."}
+      - {text: "No. Earth is closest to the Sun in January, but City X is only 2 °C then. So being closer does not make it hot. The reason is the tilt of Earth.", why: "The evidence and the science are both there. The student does not mention City Y, which seems to agree with the claim.", climb: "Explain the evidence that does not fit your answer."}
+      - {text: "No. City Y is 23 °C in January, so it seems to agree with the claim. But City X is 2 °C in the same month, and both cities are the same distance from the Sun. So distance cannot be the reason. The half of Earth that is tilted towards the Sun has longer days and a higher Sun, so it has summer.", why: "The student deals with all the evidence, also the part that seems to fit the claim, and gives the real reason."}
+  science-b:
+    from: keep-it-hot-insulation-challenge
+    grade: "Grades 6–7"
+    looks: "Can we test the plan, and is there a scientific reason behind it?"
+    ask: "Which wrapping keeps hot soup hot: newspaper, foil, bubble wrap or cotton wool? Write a research question and a prediction."
+    answers:
+      - {text: "Which wrapping keeps water hot the longest? I think cotton wool will keep the water hottest.", why: "We can test this, but the student does not say what to measure and gives no reason.", climb: "Name what you change and what you measure. Then add “because”."}
+      - {text: "How does the type of wrapping affect the temperature of hot water after 20 minutes? I predict that cotton wool will be the best and foil the worst, because cotton wool is thick and fluffy and foil is very thin.", why: "The question is clear. The reason tells us what the material is like, but not how heat gets out.", climb: "Explain what stops the heat."}
+      - {text: "How does the wrapping (none, newspaper, foil, bubble wrap, cotton wool) affect the temperature of 200 cm³ of hot water over 20 minutes? I predict that cotton wool will be the best. It traps a lot of air. Air is a poor conductor, and trapped air cannot move and carry the heat away.", why: "The question gives the amounts and a beaker with no wrapping to compare with. The reason uses science about air and heat."}
+  science-c:
+    from: the-rock-shaker-criterion-c
+    grade: "Grades 7–8"
+    looks: "Does the student explain the data and ask how far we can trust it?"
+    ask: "Kai shakes pieces of rock in a jar. He says, “The rock loses the same mass every two minutes.” The losses are 6.0 g, 4.0 g, 2.3 g, 2.0 g and 1.0 g. Is he right?"
+    answers:
+      - {text: "No, because the numbers are not the same. It loses less each time.", why: "This is true, and the student sees the pattern. There are no numbers in the answer and no reason.", climb: "Use two numbers, and say what happens to the rock."}
+      - {text: "No. It loses 6.0 g in the first two minutes but only 1.0 g in the last two. The sharp corners break off first. When the rock is round, less breaks off.", why: "The student uses numbers and gives a scientific reason. There could be another reason, and the student does not look for it.", climb: "Ask if something else could give the same result."}
+      - {text: "No. The first loss is six times the last one. The corners may be the reason, because after 10 minutes no piece had sharp corners. But Kai shook the jar by hand without a rest, so maybe he got tired. The data cannot tell us which reason is true. We could start with round pebbles: if the corners are the reason, the loss should be small from the start.", why: "The student finds a second possible reason in the method and suggests a test that can separate the two."}
+  science-d:
+    from: nudging-an-asteroid-criterion-d
+    grade: "Grades 8–9"
+    looks: "Does the student weigh the effects of using science, with evidence?"
+    ask: "An invented asteroid has a 2% chance of hitting Earth in 12 years. Should countries send a spacecraft to push it away now, or wait 4 years and measure it again?"
+    answers:
+      - {text: "Push it now, because it could destroy a city. NASA did it before and it worked.", why: "There is a view and one fact, but the student does not think about problems or say where the fact comes from.", climb: "Add one problem, and write the number of the source card."}
+      - {text: "Push it now. If you push early, a small change in speed becomes a big distance (Card 1). It worked in NASA’s test (Card 2). One problem is the cost, about 325 million dollars (Card 2).", why: "The science is explained, and there is a benefit and a problem with sources. The student does not weigh them against each other.", climb: "Say what would make you change your mind."}
+      - {text: "Build the spacecraft now, but launch it only if the new measurements still show a danger. An early push works better (Card 1), but 2% means that it will probably miss. One real asteroid went from 2.8% to 0.001% in a week (Card 4). A push that is too weak could move the danger to another country, so countries must decide together (Card 5).", why: "The student weighs both sides, uses the evidence and gives a decision with a condition."}
+# Tasks whose sample answers are judged on fewer criteria than their tags say: the subject and criteria that the notes under the answers name.
+only:
+  impossible-shapes-geometry-investigation: [math-b]
+  idu-sustainable-packaging-design: [math-b]
+  scaling-the-solar-system-idu: [math-d]
+  nutrition-labels-do-the-numbers-add-up: [math-d]
+  forces-and-falling-investigation: [science-a, science-b]
+  dead-or-alive-biology-investigation: [science-a]
+  criterion-b-exemplar-bouncing-ball: [science-a, science-c]
+  magnetism-and-fields-investigation: [science-c]
+  acids-bases-and-neutralisation-investigation: [science-c]
+  investigating-indicators-and-ph: [science-c]
+  reaction-rates-and-collision-theory-lab: [science-c]

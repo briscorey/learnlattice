@@ -437,11 +437,10 @@
   var headings = document.querySelectorAll('.resource-content h2');
   if (tocList && headings.length > 1) {
     headings.forEach(function(h, i) {
-      var id = 'section-' + i;
-      h.id = id;
+      var id = h.id || (h.id = 'section-' + i);   // keep the heading's own id, so a link to it still works
       var li = document.createElement('li');
       li.className = 'rs-toc-item';
-      li.innerHTML = '<a class="rs-toc-link" href="#' + id + '" data-idx="' + i + '"><span class="rs-toc-dot"></span><span>' + h.textContent.trim() + '</span></a>';
+      li.innerHTML = '<a class="rs-toc-link" href="#' + encodeURIComponent(id) + '" data-idx="' + i + '"><span class="rs-toc-dot"></span><span>' + h.textContent.trim() + '</span></a>';
       tocList.appendChild(li);
     });
 
