@@ -275,7 +275,7 @@ Use the marks to locate the work, then decide the final level by best fit agains
 
 **Q1** (3 marks): 7/16 = 0.4375 terminates; 5/24 = 0.208333... recurs; 9/75 = 3/25 = 0.12 terminates; 11/125 = 0.088 terminates (1 mark for all four decimals, 1 for all four decisions). 9/75 is simplified to 3/25 first: 75 has a factor of 3, but it cancels (1 mark).
 
-**Q2** (5 marks): 1 mark per correct row.
+**Q2** (5 marks): 1 mark per correct row. For 1/7 = 0.142857142857... the remainders are 1, 3, 2, 6, 4, 5 and then 1 again; for 1/13 they are 1, 10, 9, 12, 3, 4. A table copied from a calculator display (0.1428571429) earns the row mark only if the repeating block is identified correctly.
 
 | Fraction | Decimal | Repeating block | Period |
 |---|---|---|---|
@@ -284,8 +284,6 @@ Use the marks to locate the work, then decide the final level by best fit agains
 | 1/9 | 0.111... | 1 | 1 |
 | 1/11 | 0.090909... | 09 | 2 |
 | 1/13 | 0.076923076923... | 076923 | 6 |
-
-For 1/7 = 0.142857142857... the remainders are 1, 3, 2, 6, 4, 5 and then 1 again; for 1/13 they are 1, 10, 9, 12, 3, 4. A table copied from a calculator display (0.1428571429) earns the row mark only if the repeating block is identified correctly.
 
 **Q3** (2 marks): the period is never more than n − 1 (1 mark); for some primes it equals p − 1 (7, 17, 19, 23) and for others it is smaller (3, 11, 13, 31, 37, 41), or a big denominator does not always give a long period (27 and 37 both have period 3) (1 mark).
 
@@ -299,7 +297,7 @@ For 1/7 = 0.142857142857... the remainders are 1, 3, 2, 6, 4, 5 and then 1 again
 
 ### Part C (strand iii, verify)
 
-**Q7** (3 marks, 1 per fraction, prediction and check both needed): 1/44, 44 = 2² × 11: 2 digits before, period 2; 1/44 = 0.0227272... ✓. 1/35, 35 = 5 × 7: 1 digit before, period 6; 1/35 = 0.0285714285714... ✓. 1/52, 52 = 2² × 13: 2 digits before, period 6; 1/52 = 0.01923076923076... ✓.
+**Q7** (3 marks): 1 mark per fraction, with both a prediction and a check. 1/44, 44 = 2² × 11: 2 digits before, period 2; 1/44 = 0.0227272... ✓. 1/35, 35 = 5 × 7: 1 digit before, period 6; 1/35 = 0.0285714285714... ✓. 1/52, 52 = 2² × 13: 2 digits before, period 6; 1/52 = 0.01923076923076... ✓.
 
 **Q8** (2 marks): (a) the divisors of 30: 1, 2, 3, 5, 6, 10, 15 and 30; 15 is one of them, so it fits (1 mark). (b) the rule is about prime denominators, and 21 = 3 × 7 is not prime, so 1/21 does not break it. Strong answers add that the period of 1/21 is the lowest common multiple of the periods of 1/3 and 1/7, which is 6 (1 mark).
 

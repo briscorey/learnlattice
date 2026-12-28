@@ -92,7 +92,9 @@ sets:
     url: /assessment/grade-9-maths/
     papers:
       - {criterion: A, slug: lines-and-triangles-test-criterion-a, topic: "Lines and triangles"}
+      - {criterion: B, slug: summative-criterion-b-recurring-decimal-cycles, topic: "Recurring decimals"}
       - {criterion: C, slug: the-short-cut-criterion-c, topic: "Pythagoras"}
+      - {criterion: D, slug: modelling-taxi-fares, topic: "Linear models"}
   grade-10-maths:
     title: "Grade 10 maths"
     subject: math
@@ -369,3 +371,18 @@ pages:
             8: "table5  ; ; ; ; ; |Item;How many;Price of one;Cost + lines 4", 9: "lines 4", 10: "lines 5", 11: ["lines 5", "lines 6"]}
     break: ["The Scenario", "Part A", "Part B", "Part C", "Part D"]
     teacher_break: ["Part E (strand v)"]
+  summative-criterion-b-recurring-decimal-cycles:
+    set: grade-9-maths
+    score: marks
+    sections: {"Part A": 10, "Part B": 9, "Part C": 5, "Part D": 9}
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "table5 7/16;5/24;9/75;11/125|Fraction;Stops or repeats?;Decimal + blank 4", 2: "grid 9", 3: "lines 4", 4: "blank 2.6 + lines 3", 5: "table5 1/6;1/12;1/14;1/15;1/22;1/28|Fraction;Decimal;Digits before the repeat;Period + lines 4",
+            6: "blank 1.4 + lines 3", 7: "blank 9", 8: ["lines 3", "lines 3"], 9: "lines 9", 10: ["blank 4.4", "lines 5"], 11: "lines 10", 12: "blank 4", 13: "lines 7"}
+    break: ["The Problem", "Part B", "Part C", "Part D"]
+  modelling-taxi-fares:
+    set: grade-9-maths
+    score: strands
+    strands: ["Identify", "Model", "Solve", "Accuracy", "Makes sense"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 3", 2: "lines 3", 3: "grid 9.5 + blank 3", 4: "lines 4", 5: "blank 3.2", 6: "grid 11.5", 7: "blank 4.2", 8: "blank 3.6", 9: "blank 7", 10: "blank 4.5 + lines 4", 11: "lines 9", 12: "lines 10"}
+    break: ["The Situation", "Part B", "Part C", "Part D", "Part E"]
