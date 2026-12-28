@@ -1,259 +1,283 @@
 # Written by tools/gen_papers.py. Do not edit.
 algebra-test-criterion-a:
-  source: 2f958365aceedd25
+  source: 1df2a4eb846726c9
   student_kb: 202
   student_pages: 6
   teacher_kb: 162
   teacher_pages: 3
 algebra-test-criterion-a-b:
-  source: 68fe8036e9ceb85d
+  source: f0d0793004c4d4f6
   student_kb: 206
   student_pages: 6
   teacher_kb: 163
   teacher_pages: 3
 bus-or-tram-criterion-d:
-  source: 1dba83592acc300a
+  source: 405437c5a394b398
   student_kb: 184
   student_pages: 6
   teacher_kb: 143
   teacher_pages: 3
 catching-the-picture-criterion-c:
-  source: c4d526cafb7a7a21
+  source: 3d25981f102205dc
   student_kb: 199
   student_pages: 7
   teacher_kb: 175
   teacher_pages: 4
 cells-test-criterion-a:
-  source: b102236026828e57
+  source: 73fac4a66a45d442
   student_kb: 219
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 cells-test-criterion-a-b:
-  source: 4ed9dbea40413947
+  source: 64094a5edb3cd5f0
   student_kb: 222
   student_pages: 7
   teacher_kb: 157
   teacher_pages: 3
 chemical-reactions-test-criterion-a:
-  source: 9f4033113088b55d
+  source: b9cfc20f3d49bb02
   student_kb: 216
   student_pages: 5
   teacher_kb: 168
   teacher_pages: 3
 clean-water-for-riverside-criterion-d:
-  source: 8964c7c1deb675c6
+  source: 9a982a610b07f81c
   student_kb: 230
   student_pages: 7
   teacher_kb: 117
   teacher_pages: 3
 dissolving-sugar-criterion-c:
-  source: 42e0b0ef1db3074d
+  source: 034665c3ea951b76
   student_kb: 204
   student_pages: 7
   teacher_kb: 194
   teacher_pages: 6
 electricity-test-criterion-a:
-  source: 0e790ad1a760d6d8
+  source: d5ef7e277c006fcb
   student_kb: 209
   student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 forces-test-criterion-a:
-  source: 1618e21fba7ae528
+  source: 0a473b92eeef52a2
   student_kb: 209
   student_pages: 6
   teacher_kb: 158
   teacher_pages: 3
 instant-cold-pack-challenge:
-  source: d740a8e6f6d9d7c8
+  source: 15000d0d1d1affba
   student_kb: 188
   student_pages: 6
   teacher_kb: 122
   teacher_pages: 3
 light-test-criterion-a:
-  source: 8b6db3c7cef7bb37
+  source: f8e0d4203af8f76d
   student_kb: 206
   student_pages: 5
   teacher_kb: 161
   teacher_pages: 3
 lights-out-streetlights-criterion-d:
-  source: 0e56932843687188
+  source: 4e4786e7101e259e
   student_kb: 171
   student_pages: 6
   teacher_kb: 143
   teacher_pages: 3
 lines-and-triangles-test-criterion-a:
-  source: 3c9e3ef311c10f15
+  source: 70195572e0887d5c
   student_kb: 195
   student_pages: 5
   teacher_kb: 163
   teacher_pages: 3
 magnets-at-the-recycling-centre-criterion-d:
-  source: 34c9b5977e601d34
+  source: ea8effd9a6b17739
   student_kb: 218
   student_pages: 8
   teacher_kb: 119
   teacher_pages: 3
 matchstick-grids-criterion-b:
-  source: 0da97193f809a4e7
+  source: d622c8f36fe2e108
   student_kb: 190
   student_pages: 5
   teacher_kb: 154
   teacher_pages: 3
 measuring-cells-microscope-criterion-c:
-  source: baf18ec49599f888
+  source: f080c7ead9af63c1
   student_kb: 207
   student_pages: 7
   teacher_kb: 199
   teacher_pages: 6
 meat-without-the-animal-criterion-d:
-  source: ef1450ce4ed64c01
+  source: c8515b3e3b4fab43
   student_kb: 175
   student_pages: 6
   teacher_kb: 149
   teacher_pages: 3
 metal-league-table-reactivity-criterion-c:
-  source: d3c2d470e22d9235
+  source: 7ed49c5852145b15
   student_kb: 223
   student_pages: 8
   teacher_kb: 228
   teacher_pages: 6
 modelling-taxi-fares:
-  source: d1b7a4e7db718376
+  source: 8e7f07feabf0ea10
   student_kb: 211
   student_pages: 6
   teacher_kb: 179
   teacher_pages: 5
 particles-and-mixtures-test-criterion-a:
-  source: 68837032f147c84b
+  source: 109d3b0107821b2f
   student_kb: 259
   student_pages: 5
   teacher_kb: 170
   teacher_pages: 3
 quadratics-test-criterion-a:
-  source: 98f3ae28a97f6e00
+  source: 6afdd0dfed88d141
   student_kb: 199
   student_pages: 5
   teacher_kb: 165
   teacher_pages: 3
 resistance-of-a-wire-criterion-c:
-  source: d2ce9d02c6783f4b
+  source: 328ff21c4b0918bd
   student_kb: 229
   student_pages: 8
   teacher_kb: 217
   teacher_pages: 6
 slower-streets-speed-limit-criterion-d:
-  source: 077bc866aed5eb49
+  source: 81a1cad0e3573c4f
   student_kb: 175
   student_pages: 6
   teacher_kb: 153
   teacher_pages: 3
 stretching-a-spring-criterion-c:
-  source: 8458984dfcf8c367
+  source: b92a9226dfa6c3d9
   student_kb: 223
   student_pages: 8
   teacher_kb: 215
   teacher_pages: 6
 summative-criterion-a-class-garden-fractions:
-  source: 659ad747872ffe26
+  source: 127c02feaf03dc17
   student_kb: 187
   student_pages: 5
   teacher_kb: 212
   teacher_pages: 5
+summative-criterion-a-fractions-decimals-percentages:
+  source: ae435109075f3cfd
+  student_kb: 159
+  student_pages: 5
+  teacher_kb: 218
+  teacher_pages: 5
 summative-criterion-b-growing-garden-sequences:
-  source: 9e0b4ec547aa2f65
+  source: 8081fca43f462763
   student_kb: 193
   student_pages: 5
   teacher_kb: 223
   teacher_pages: 5
 summative-criterion-b-party-tables-patterns:
-  source: 248cca9c46e164f1
+  source: 1d2dbd521d8d68b6
   student_kb: 221
   student_pages: 6
   teacher_kb: 199
   teacher_pages: 5
 summative-criterion-b-recurring-decimal-cycles:
-  source: b789ff34af413566
+  source: 00737fc5ad69a486
   student_kb: 210
   student_pages: 7
   teacher_kb: 223
   teacher_pages: 6
+summative-criterion-c-screen-time-data:
+  source: d9883daff089464c
+  student_kb: 182
+  student_pages: 5
+  teacher_kb: 141
+  teacher_pages: 3
 summative-criterion-d-reading-corner-area:
-  source: b5294ad1dc0f0297
+  source: 37d092c37d5e0d7b
   student_kb: 206
   student_pages: 8
   teacher_kb: 214
   teacher_pages: 6
+summative-criterion-d-school-market-percentages:
+  source: caffa85194b4e4cd
+  student_kb: 180
+  student_pages: 6
+  teacher_kb: 202
+  teacher_pages: 6
 the-aquarium-window-refraction-challenge:
-  source: 08702ac83dc5679f
+  source: fc925de6224eba00
   student_kb: 189
   student_pages: 6
   teacher_kb: 125
   teacher_pages: 3
 the-cooling-cup-criterion-c:
-  source: 6a051cdf56472a4f
+  source: 0d11744e46bc5ed8
   student_kb: 200
   student_pages: 5
   teacher_kb: 167
   teacher_pages: 4
 the-cost-of-rust-criterion-d:
-  source: 903ba58c5816c393
+  source: 99423d6813e2f7ee
   student_kb: 216
   student_pages: 7
   teacher_kb: 110
   teacher_pages: 3
 the-fish-tank-criterion-c:
-  source: 42a13b1f61469f55
+  source: 74f20a8075a20a0c
   student_kb: 196
   student_pages: 5
   teacher_kb: 161
   teacher_pages: 3
 the-mobile-phone-plan-problem:
-  source: 15b40aaf62fe67fa
+  source: 780d29bcb29d3d85
   student_kb: 201
   student_pages: 7
   teacher_kb: 184
   teacher_pages: 5
 the-party-drink-criterion-c:
-  source: c7b9d660c915a0f7
+  source: e9d3071658dad566
   student_kb: 223
   student_pages: 5
   teacher_kb: 165
   teacher_pages: 3
 the-robot-race-forces-challenge:
-  source: 26dfcc6b47a6aa88
+  source: 46bcd1d5b4b46aec
   student_kb: 184
   student_pages: 6
   teacher_kb: 117
   teacher_pages: 3
 the-scrapyard-electromagnet:
-  source: b76c5ba30dbcb77d
+  source: 27823f13b37b7c38
   student_kb: 190
   student_pages: 6
   teacher_kb: 130
   teacher_pages: 3
 the-short-cut-criterion-c:
-  source: 8819fd2c67b823a4
+  source: c3b63423fbbdfdc1
   student_kb: 219
   student_pages: 5
   teacher_kb: 162
   teacher_pages: 3
 the-sunrise-drink-diffusion-challenge:
-  source: 52d5d15d697addc6
+  source: eb2145fcd0e91c51
   student_kb: 183
   student_pages: 6
   teacher_kb: 121
   teacher_pages: 3
 thirsty-cells-osmosis-challenge:
-  source: 512c1d3e80914dff
+  source: d6c224a0fd4f6fcf
   student_kb: 177
   student_pages: 6
   teacher_kb: 113
   teacher_pages: 3
 trigonometry-test-criterion-a:
-  source: bb97ddc666e2fb7c
+  source: c0e1a6c7fec7424c
   student_kb: 206
   student_pages: 5
   teacher_kb: 166
   teacher_pages: 3
+which-fractions-terminate:
+  source: 6eef609057aa7988
+  student_kb: 195
+  student_pages: 7
+  teacher_kb: 205
+  teacher_pages: 4

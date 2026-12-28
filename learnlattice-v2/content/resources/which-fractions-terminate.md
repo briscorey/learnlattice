@@ -149,7 +149,7 @@ Every Grade 6 student has met 0.333... on a calculator, and almost nobody has as
 
 Some fractions become decimals that stop: 1/4 = 0.25. Others become decimals that go on forever with a repeating pattern: 1/3 = 0.333... Which fractions stop, and why?
 
-**Key words:** terminating decimal (a decimal that stops, such as 0.25), recurring decimal (a decimal with a block of digits that repeats forever, such as 0.333..., written \\(0.\dot{3}\\)), denominator (the bottom number of a fraction), prime factor (a prime number that divides exactly into a number), lowest terms (a fraction that cannot be simplified any further).
+**Key words:** terminating decimal (a decimal that stops, such as 0.25), recurring decimal (a decimal with a block of digits that repeats forever, such as 0.333...), denominator (the bottom number of a fraction), prime factor (a prime number that divides exactly into a number), lowest terms (a fraction that cannot be simplified any further).
 
 ### Part A: Collect the Evidence
 
@@ -178,7 +178,7 @@ Some fractions become decimals that stop: 1/4 = 0.25. Others become decimals tha
 11. Predict how many decimal places each of these has, then check: 1/8, 1/16, 1/32, 1/25, 1/125, 1/40, 1/80. Write a rule that uses the number of 2s and the number of 5s.
 12. How many of the denominators from 1 to 100 give a terminating decimal for every fraction in lowest terms? List them.
 13. Write each terminating decimal as a fraction in lowest terms: 0.8, 0.36, 0.625, 0.0625, 2.48.
-14. A recurring decimal can be turned back into a fraction. If \\(x = 0.333...\\), then \\(10x = 3.333...\\). Subtract: \\(9x = 3\\), so \\(x = 1/3\\). Use this method to convert 0.666... and 0.090909...
+14. A recurring decimal can be turned back into a fraction. If x = 0.333..., then 10x = 3.333... Now subtract: 9x = 3, so x = 1/3. Use this method to convert 0.666... and 0.090909...
 15. 1/7 = 0.142857142857... Multiply 142857 by 2, 3, 4, 5 and 6. What do you notice? Does the recurring block of 1/13 do the same?
 
 ## Task-Specific Rubric
@@ -229,7 +229,7 @@ Use the worked answers to check the mathematics, then decide the level by best f
 ### Part B (strand ii)
 
 3. See the table above.
-4. Every terminating denominator has no prime factors other than 2 and 5. Every recurring denominator has at least one other prime factor (3, 7, 11, 13, 17 or 19). Rule: a unit fraction terminates when its denominator has only 2s and 5s as prime factors. Of the denominators 1 to 20, only 1, 2, 4, 5, 8, 10, 16 and 20 always terminate (for a fraction in lowest terms). Note that even and odd is not the test: 6 is even and recurs, 5 is odd and terminates.
+4. Every terminating denominator has no prime factors other than 2 and 5. Every recurring denominator has at least one other prime factor (3, 7, 11, 13, 17 or 19). Rule: a unit fraction terminates when its denominator has only 2s and 5s as prime factors. Of the denominators 1 to 20, only 1, 2, 4, 5, 8, 10, 16 and 20 always terminate (for a fraction in lowest terms).
 
 ### Part C (strand iii)
 
@@ -240,15 +240,15 @@ Use the worked answers to check the mathematics, then decide the level by best f
 ### Part D (strands ii and iii)
 
 8. 1/4 = 25/100 = 0.25 (multiply by 25 = 5 × 5); 7/20 = 35/100 = 0.35 (multiply by 5); 1/125 = 8/1000 = 0.008 (multiply by 8 = 2 × 2 × 2). Each time we multiply by the 2s or 5s that are missing to make a power of 10.
-9. Every power of 10 is made only of 2s and 5s, because 10 = 2 × 5. To turn 1/3 into a fraction over a power of 10 we would need a whole number \\(k\\) with \\(3 \times k = 10, 100, 1000, ...\\), but 3 is not a factor of any power of 10, so no such \\(k\\) exists. The division never finishes: it cycles through the same remainders for ever.
+9. Every power of 10 is made only of 2s and 5s, because 10 = 2 × 5. To turn 1/3 into a fraction over a power of 10 we would need a whole number k with 3 × k = 10, 100, 1000, ..., but 3 is not a factor of any power of 10, so no such k exists. The division never finishes: it cycles through the same remainders for ever.
 10. A fraction in lowest terms terminates exactly when its denominator has no prime factors except 2 and 5, because only then can we multiply up to a power of 10. Any other prime in the denominator can never be part of a power of 10, so the decimal recurs.
 
 ### Part E (extension)
 
-11. 1/8 = 0.125 (3 places), 1/16 = 0.0625 (4), 1/32 = 0.03125 (5), 1/25 = 0.04 (2), 1/125 = 0.008 (3), 1/40 = 0.025 (3), 1/80 = 0.0125 (4). Rule: for a denominator \\(2^a \times 5^b\\), the number of decimal places is the larger of \\(a\\) and \\(b\\), because that is the smallest power of 10 it divides.
+11. 1/8 = 0.125 (3 places), 1/16 = 0.0625 (4), 1/32 = 0.03125 (5), 1/25 = 0.04 (2), 1/125 = 0.008 (3), 1/40 = 0.025 (3), 1/80 = 0.0125 (4). Rule: for a denominator 2ᵃ × 5ᵇ, the number of decimal places is the larger of a and b, because that is the smallest power of 10 it divides.
 12. 15 denominators: 1, 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50, 64, 80, 100.
 13. 0.8 = 4/5, 0.36 = 9/25, 0.625 = 5/8, 0.0625 = 1/16, 2.48 = 62/25.
-14. 0.666... = 2/3 (\\(10x - x = 6\\), so \\(9x = 6\\)); 0.090909... = 1/11 (\\(100x - x = 9\\), so \\(99x = 9\\)).
+14. 0.666... = 2/3 (10x − x = 6, so 9x = 6); 0.090909... = 1/11 (100x − x = 9, so 99x = 9).
 15. 142857 × 2 = 285714, × 3 = 428571, × 4 = 571428, × 5 = 714285, × 6 = 857142: always the same six digits in the same cyclic order. 1/13 = 0.076923076923... also has a 6-digit block, but its multiples split into two different cycles (076923 and 153846), so it does not show the full property. 1/17 has a 16-digit block, the longest possible, and does.
 
 ### Sample response at level 3–4
@@ -297,15 +297,15 @@ Because 10 = 2 × 5, every power of 10 has only 2s and 5s as prime factors. So a
 
 ## Teaching Notes
 
-**On the hook:** a table of conversions works better than a question on its own. Students look at it and something nags at them: the pattern is almost visible. The investigation makes it fully visible. Return to the first guesses at the end and test each one.
+**On the hook:** a table of conversions works better than a question on its own. Students look at it and something nags at them: the pattern is almost visible. The investigation makes it fully visible.
 
 **On prime factorisation:** if students have not yet met it, this task motivates it: "To answer this question, we need to break any number into its prime factors." Factor trees work well for Part B.
 
-**On the calculator:** students quickly see that 1/17 and 1/19 fill the display. Ask how they know the digits will repeat at all. The remainder argument in Core Concepts is the answer for strong students; for others, the rule from Part B is enough.
+**On the calculator:** students quickly see that 1/17 and 1/19 fill the display. Ask how they know the digits will repeat at all. The remainder argument in Core Concepts is the answer for strong students.
 
 **On Part C, question 6:** this is the most important moment of the lesson. Most groups state the rule without "in lowest terms", and these four fractions break it. Let them find the failure themselves, then ask: "Is the rule wrong, or does it need one more condition?"
 
-**On Part E, question 15:** the cyclic property of 142857 comes from 7 being a prime whose recurring block has the longest possible length, 6 digits. Primes like this (7, 17, 19, 23, 29...) are called full reptend primes.
+**On Part E, question 15:** 142857 repeats in a cycle because the block of 1/7 is as long as it can be: 6 digits. Primes like this (7, 17, 19, 23, 29...) are called full reptend primes.
 
 **EAL scaffold:** the table carries most of the meaning. Word bank: terminate, recur, denominator, prime factor, simplify, lowest terms. Sentence frame: "1/___ terminates because ___ = ___ × ___, which has only 2s and 5s."
 

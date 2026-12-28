@@ -284,15 +284,11 @@ Use the marks to locate the work, then decide the final level by best fit agains
 
 **Q2** (2 marks): total cost = 6f + 3p + 80 (1 mark); revenue = 10f + 5p (1 mark). Words are fine: "6 times the number of cups, plus 3 times the number of bags, plus 80".
 
-**Q3** (3 marks): (a) Ingredients = (50 × 6) + (40 × 3) = 300 + 120 = €420. Total cost = 420 + 80 = €500. This uses exactly the whole €500 budget, so the plan fits (1 mark). (b) Revenue = (50 × 10) + (40 × 5) = 500 + 200 = €700 (1 mark). (c) Profit = 700 - 500 = €200. This does not reach the €300 goal: it is €100 short (1 mark).
+**Q3** (3 marks): (a) Ingredients = (50 × 6) + (40 × 3) = 300 + 120 = €420. Total cost = 420 + 80 = €500. This uses exactly the whole €500 budget, so the plan fits (1 mark). (b) Revenue = (50 × 10) + (40 × 5) = 500 + 200 = €700 (1 mark). (c) Profit = 700 − 500 = €200. This does not reach the €300 goal: it is €100 short (1 mark).
 
 ### Part C (strand iii)
 
-**Q4a** (1 mark): new profit per fruit cup = 12 − 6 = €6 (previously 10 − 6 = €4).
-
-**Q4b** (2 marks): percentage profit = 6 ÷ 6 × 100 = 100% (1 mark for dividing by the cost price, 1 for the answer). At €10 it was 4 ÷ 6 × 100 = 66.7%.
-
-**Q4c** (3 marks): at €12, selling 40: revenue 40 × 12 = €480, cost 40 × 6 = €240, profit from fruit cups €240. At €10, selling 50: revenue €500, cost €300, profit €200. The price increase gives more profit (€240 vs €200) even with fewer sales (1 mark each calculation, 1 for the conclusion). A student who also points out that making 50 cups but selling only 40 would give 480 − 300 = €180, worse than €200, is showing strong awareness of whether the solution makes sense.
+**Q4** (6 marks): (a, 1 mark) new profit per fruit cup = 12 − 6 = €6 (previously 10 − 6 = €4). (b, 2 marks) percentage profit = 6 ÷ 6 × 100 = 100% (1 mark for dividing by the cost price, 1 for the answer). At €10 it was 4 ÷ 6 × 100 = 66.7%. (c, 3 marks) at €12, selling 40: revenue 40 × 12 = €480, cost 40 × 6 = €240, profit from fruit cups €240. At €10, selling 50: revenue €500, cost €300, profit €200. The price increase gives more profit (€240 vs €200) even with fewer sales (1 mark each calculation, 1 for the conclusion). A student who also points out that making 50 cups but selling only 40 would give 480 − 300 = €180, worse than €200, is showing strong awareness of whether the solution makes sense.
 
 **Q5** (2 marks): budget for ingredients = 500 − 80 = €420. Fruit cups: 40 × 6 = €240. Remaining: 420 − 240 = €180. Popcorn bags: 180 ÷ 3 = 60 bags (1 mark for the remaining budget, 1 for the number of bags).
 
@@ -302,15 +298,11 @@ Teacher note: at last year's prices every item sells for 5/3 of its cost (10 ÷ 
 
 ### Part D (strand iv)
 
-**Q7a** (2 marks): revenue at 80% of the planned quantities; the cost stays the same because every item is made before the fair (1 mark for applying 80% to the quantities, 1 for the correct profit). Items sold must be whole numbers: 80% of 50 = 40, but 80% of 47 = 37.6, which should become 37 (or 38 with a reason). For the example plan: 40 fruit cups and 32 popcorn bags sold, revenue 480 + 192 = €672, profit 672 - 500 = €172, so it no longer meets the goal.
-
-**Q7b** (2 marks): gives the profit to a sensible accuracy (whole euros at most, or a rounded estimate such as "about €170"), not a long decimal, and recognises it is an estimate (1 mark). Explains why with a reason from the context: last year's figures were only "about" 60 and 90, the 80% rate comes from one stall in one year, so the third figure of €172 is not reliable (1 mark).
+**Q7** (4 marks): (a, 2 marks) revenue at 80% of the planned quantities; the cost stays the same because every item is made before the fair (1 mark for applying 80% to the quantities, 1 for the correct profit). Items sold must be whole numbers: 80% of 50 = 40, but 80% of 47 = 37.6, which should become 37 (or 38 with a reason). For the example plan: 40 fruit cups and 32 popcorn bags sold, revenue 480 + 192 = €672, profit 672 − 500 = €172, so it no longer meets the goal. (b, 2 marks) gives the profit to a sensible accuracy (whole euros at most, or a rounded estimate such as "about €170"), not a long decimal, and recognises it is an estimate (1 mark). Explains why with a reason from the context: last year's figures were only "about" 60 and 90, the 80% rate comes from one stall in one year, so the third figure of €172 is not reliable (1 mark).
 
 ### Part E (strand v)
 
-**Q8a** (2 marks): says whether the goal is met at 80% (1 mark) and discusses a trade-off with reasoning, for example "raising prices gives more profit per item but fewer people may buy", or "making fewer items cuts waste but also caps revenue", or "for the example plan, fruit cups at €16 and popcorn at €5 would just reach €300 at 80% (40 × 16 + 32 × 5 = €800), but €16 is far above last year's price, so fewer cups would sell" (1 mark).
-
-**Q8b** (2 marks): names a real factor (weather, number of visitors, competition from other stalls, leftover fruit that cannot be kept, ingredient prices rising, donations of ingredients) (1 mark) and explains its effect on the profit (1 mark).
+**Q8** (4 marks): (a, 2 marks) says whether the goal is met at 80% (1 mark) and discusses a trade-off with reasoning, for example "raising prices gives more profit per item but fewer people may buy", or "making fewer items cuts waste but also caps revenue", or "for the example plan, fruit cups at €16 and popcorn at €5 would just reach €300 at 80% (40 × 16 + 32 × 5 = €800), but €16 is far above last year's price, so fewer cups would sell" (1 mark). (b, 2 marks) names a real factor (weather, number of visitors, competition from other stalls, leftover fruit that cannot be kept, ingredient prices rising, donations of ingredients) (1 mark) and explains its effect on the profit (1 mark).
 
 **Total: 27 marks**
 

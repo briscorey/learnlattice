@@ -11,6 +11,7 @@
 #   b        an unseen version B for newsletter readers: papers/<slug>-b.md
 sets:
   algebra:
+    order: 3
     title: "Algebra"
     subject: math
     grades: "Grades 7–8"
@@ -21,6 +22,7 @@ sets:
       - {criterion: C, slug: the-fish-tank-criterion-c}
       - {criterion: D, slug: the-mobile-phone-plan-problem}
   cells:
+    order: 2
     title: "Cells"
     subject: science
     grades: "Grades 6–9"
@@ -31,6 +33,7 @@ sets:
       - {criterion: C, slug: measuring-cells-microscope-criterion-c}
       - {criterion: D, slug: meat-without-the-animal-criterion-d}
   light:
+    order: 3
     title: "Light"
     subject: science
     grades: "Grades 7–9"
@@ -41,6 +44,7 @@ sets:
       - {criterion: C, slug: catching-the-picture-criterion-c}
       - {criterion: D, slug: lights-out-streetlights-criterion-d}
   forces:
+    order: 4
     title: "Forces"
     subject: science
     grades: "Grades 7–9"
@@ -51,6 +55,7 @@ sets:
       - {criterion: C, slug: stretching-a-spring-criterion-c}
       - {criterion: D, slug: slower-streets-speed-limit-criterion-d}
   electricity:
+    order: 5
     title: "Electricity and magnets"
     subject: science
     grades: "Grades 7–10"
@@ -61,6 +66,7 @@ sets:
       - {criterion: C, slug: resistance-of-a-wire-criterion-c}
       - {criterion: D, slug: magnets-at-the-recycling-centre-criterion-d}
   chemistry:
+    order: 1
     title: "Chemistry"
     subject: science
     grades: "Grades 6–9"
@@ -76,6 +82,7 @@ sets:
       - {criterion: C, slug: metal-league-table-reactivity-criterion-c, topic: "Chemical reactions"}
       - {criterion: D, slug: the-cost-of-rust-criterion-d, topic: "Chemical reactions"}
   grade-6-maths:
+    order: 1
     title: "Grade 6 maths"
     subject: math
     grades: "Grade 6"
@@ -85,7 +92,19 @@ sets:
       - {criterion: B, slug: summative-criterion-b-party-tables-patterns, topic: "Patterns"}
       - {criterion: C, slug: the-party-drink-criterion-c, topic: "Ratio"}
       - {criterion: D, slug: summative-criterion-d-reading-corner-area, topic: "Area"}
+  grade-7-maths:
+    order: 2
+    title: "Grade 7 maths"
+    subject: math
+    grades: "Grade 7"
+    url: /assessment/grade-7-maths/
+    papers:
+      - {criterion: A, slug: summative-criterion-a-fractions-decimals-percentages, topic: "Fractions and percentages"}
+      - {criterion: B, slug: which-fractions-terminate, topic: "Terminating decimals"}
+      - {criterion: C, slug: summative-criterion-c-screen-time-data, topic: "Statistics"}
+      - {criterion: D, slug: summative-criterion-d-school-market-percentages, topic: "Profit"}
   grade-9-maths:
+    order: 4
     title: "Grade 9 maths"
     subject: math
     grades: "Grade 9"
@@ -96,6 +115,7 @@ sets:
       - {criterion: C, slug: the-short-cut-criterion-c, topic: "Pythagoras"}
       - {criterion: D, slug: modelling-taxi-fares, topic: "Linear models"}
   grade-10-maths:
+    order: 5
     title: "Grade 10 maths"
     subject: math
     grades: "Grade 10"
@@ -386,3 +406,38 @@ pages:
     need: "Pen, pencil, ruler and calculator."
     space: {1: "lines 3", 2: "lines 3", 3: "grid 9.5 + blank 3", 4: "lines 4", 5: "blank 3.2", 6: "grid 11.5", 7: "blank 4.2", 8: "blank 3.6", 9: "blank 7", 10: "blank 4.5 + lines 4", 11: "lines 9", 12: "lines 10"}
     break: ["The Situation", "Part B", "Part C", "Part D", "Part E"]
+  summative-criterion-a-fractions-decimals-percentages:
+    set: grade-7-maths
+    score: marks
+    sections: {"Part A": 8, "Part B": 8, "Part C": 12, "Part D": 8}
+    need: "Pen, pencil and ruler. A calculator for Part C only."
+    space: {1: [line, line, line, line], 2: "table 1", 3: "work 2", 4: "lines 3", 5: ["work 0.6", "work 0.6", "work 0.6"],
+            6: ["work 1.8", "work 1.8", "blank 2 + lines 3"], 7: "blank 2.4", 8: "work 2.2", 9: ["lines 5", "lines 5"], 10: "blank 4.5 + lines 4"}
+    break: ["Part A", "Part B", "Part C", "Part D"]
+    teacher_break: ["Version A: Part C, out of 12", "Grade boundaries"]
+  which-fractions-terminate:
+    set: grade-7-maths
+    score: strands
+    strands: ["Find patterns", "Write a rule", "Verify"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "table5 1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20|Denominator;Decimal;Stops or repeats?;Prime factors (question 3)", 2: "lines 3", 3: none, 4: "lines 5",
+            5: "table5 1/32;3/7;7/20;5/12;11/25;17/48;1/125;13/98|Fraction;My prediction;Decimal (calculator)", 6: "blank 2 + lines 4", 7: "lines 4", 8: "blank 4", 9: "lines 5", 10: "lines 7",
+            11: "table5 1/8;1/16;1/32;1/25;1/125;1/40;1/80|Fraction;My prediction;Decimal places + lines 3", 12: "lines 3", 13: "blank 2.6", 14: "blank 4.4", 15: "blank 3 + lines 3"}
+    break: ["The Question", "Part D", "Part E"]
+  summative-criterion-c-screen-time-data:
+    set: grade-7-maths
+    score: marks
+    extra: {"Order": 2}      # marks for the whole task, not for one question
+    sections: {"Part A": 6, "Part B": 8, "Part C": 9, "Order": 2}
+    need: "Pen, pencil, ruler and coloured pencils. A calculator."
+    space: {1: "blank 5", 2: "blank 7", 3: "lines 2", 4: "grid 7.6 + grid 7.6", 5: "lines 4", 6: ["lines 4", "lines 6"], 7: "lines 11"}
+    break: ["The Data", "Part B"]
+  summative-criterion-d-school-market-percentages:
+    set: grade-7-maths
+    score: marks
+    sections: {"Part A": 2, "Part B": 5, "Part C": 12, "Part D": 4, "Part E": 4}
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "lines 4", 3: ["work 2.4", "work 1.8", "work 1.8"], 4: ["work 1", "work 1.6", "blank 2.4 + lines 2"], 5: "work 2.4", 6: "blank 9 + lines 6",
+            7: ["work 3.4", "lines 4"], 8: ["lines 4", "lines 4"]}
+    break: ["The Scenario", "Part B", "Part C", "Part D"]
+    teacher_break: ["Part C (strand iii)"]
