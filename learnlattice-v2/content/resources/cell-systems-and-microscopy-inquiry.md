@@ -86,7 +86,7 @@ differentiated:
   approaching: Use the labelled photo card to help you find and draw the structures. Focus on the nucleus, membrane, wall and cytoplasm.
   meeting: Draw and label plant and animal cells at the correct magnification, and explain two differences.
   exceeding: Design a fair test for Part C, including how you will make your results reliable, and explain how osmosis links to homeostasis.
-seo_title: "Cell Systems and Microscopy Inquiry | LearnLattice"
+seo_title: "Cell Microscopy Investigation: Organelles and Transport"
 seo_description: "A guided biology investigation that links organelles, specialised cells, transport, and homeostasis through microscope work and modelling tasks."
 lastmod: 2026-12-05
 ---

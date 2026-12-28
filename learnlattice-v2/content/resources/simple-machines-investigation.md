@@ -45,7 +45,7 @@ teacher_moves:
     description: "After the demo, ask students to find levers in the classroom. Scissors, hole punches, door handles. The concept transfers immediately."
 difficulty: "approaching"
 duration: "2 lessons"
-seo_title: "The Impossible Lift | Levers and Mechanical Advantage | MYP Physics"
+seo_title: "The Impossible Lift: Levers and Mechanical Advantage"
 seo_description: "Can one student lift a teacher using only a plank and a block? An investigation into levers and mechanical advantage through a seemingly impossible task."
 timeline: "0-5 min: Lift-the-teacher demonstration. | 5-10 min: Why did moving the teacher change things? | 10-35 min: Part A and the ruler lever investigation. | 35-45 min: Share results, introduce mechanical advantage. | 45-50 min: Exit ticket."
 warmup: "Try to open a tight paint-tin lid with your fingers, then with a coin, then with a long spoon handle. Which is easiest? In pairs, agree on what changed and why it helped (2 minutes)."

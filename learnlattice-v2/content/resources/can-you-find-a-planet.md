@@ -29,7 +29,7 @@ difficulty: "exceeding"
 duration: "2 lessons"
 hook: "In 2017, astronomers announced seven Earth-sized planets orbiting a star 40 light-years away. Nobody has ever photographed them. How do you discover a planet you cannot see?"
 warmup: "You cannot see inside a wrapped present. How many different ways can you figure out what is inside WITHOUT opening it? List as many methods as you can in 2 minutes."
-seo_title: "Can You Find a Planet You Cannot See? | MYP Space Science"
+seo_title: "Can You Find a Planet You Cannot See? Transit Method Lab"
 seo_description: "Model the exoplanet transit method with a lamp, a ball and a light sensor, calculate percentage dimming, and compare planet sizes from transit data. MYP Grades 8-9."
 teacher_moves:
   - title: "Predictions before data"

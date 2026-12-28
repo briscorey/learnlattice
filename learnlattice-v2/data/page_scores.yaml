@@ -253,7 +253,7 @@ pages:
 - {page: "resources/btc-painting-the-cube", type: thinking, score: 37, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-the-broken-calculator", type: thinking, score: 37, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-the-locker-problem", type: thinking, score: 100, missing: []}
-- {page: "resources/btc-the-prison-problem", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
+- {page: "resources/btc-the-prison-problem", type: thinking, score: 37, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-the-rope-around-the-earth", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-the-tax-collector", type: thinking, score: 98, missing: [why]}
 - {page: "resources/btc-the-water-jug-problem", type: thinking, score: 100, missing: []}

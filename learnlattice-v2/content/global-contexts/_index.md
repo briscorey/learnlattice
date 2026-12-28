@@ -2,6 +2,7 @@
 title: "MYP Global Contexts"
 description: "Browse MYP maths and science resources by Global Context, from Scientific and Technical Innovation to Globalization and Sustainability."
 url: "/global-contexts/"
+seo_title: "MYP Global Contexts: Maths and Science Lessons for Each"
 ---
 
 ## Browse by Global Context

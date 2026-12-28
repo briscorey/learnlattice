@@ -32,7 +32,7 @@ related_concepts:
 global-contexts:
   - "Globalization and Sustainability"
 statement_of_inquiry: "Ecosystems demonstrate how interconnected relationships sustain or disrupt environmental balance."
-seo_title: "Ecosystem Energy and Biodiversity Study | LearnLattice"
+seo_title: "Biodiversity Fieldwork: Food Webs and Habitat Sampling"
 seo_description: "An ecology fieldwork resource focused on food webs, biodiversity sampling, and evaluating human impact using real habitat data. Free MYP Ecology resource."
 lastmod: 2026-12-05
 ---

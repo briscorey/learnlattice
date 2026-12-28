@@ -129,7 +129,7 @@ journal_prompts:
 - What is the difference between checking cases and proving a rule?
 - Could the 180° rule ever break? Where did it break today, and why?
 hook: "Can you draw a triangle with three right angles? On paper, no. On a ball, yes."
-seo_title: "Impossible Shapes: MYP Criterion B (Grades 7–8) | LearnLattice"
+seo_title: "Impossible Shapes: Polygon Angles, MYP Criterion B"
 seo_description: "Impossible shapes: students find the polygon angle rule, draw a triangle with three right angles on a ball and explain the Penrose triangle. Rubric, samples, Word pack."
 differentiated:
   approaching: "Give printed polygons (triangle to octagon) with the triangles from one corner already drawn, and a table with columns for sides, triangles and angle sum. On the ball, give a globe with the octant triangle already marked so students only measure and add the angles."

@@ -73,7 +73,7 @@ differentiated:
   approaching: "Use the planning frame: question, prediction (I think... because...), variables table, numbered method."
   meeting: "Write your plan without the frame, including how many plants you will use and how often you will measure."
   exceeding: "Explain how you will make sure height does not mislead you, and how you will keep the no-water group from receiving any moisture."
-seo_title: "Criterion B Assessment: What Do Plants Need? | LearnLattice"
+seo_title: "What Do Plants Need? MYP Science Criterion B Task (Grade 6)"
 seo_description: "A Grade 6 MYP science Criterion B task: design an experiment to test what plants need to grow. Three annotated student plans at Levels 3-4, 5-6 and 7-8, plus a Criterion C follow-up."
 lastmod: 2026-12-05
 ---

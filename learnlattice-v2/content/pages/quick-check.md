@@ -6,4 +6,5 @@ layout: "student-tool"
 tool_line: "5 questions, 2 minutes. Pick a topic and see what you know."
 tool_src: "/interactives/quick-check.html"
 tool_height: "850"
+seo_title: "Quick Check Quizzes for MYP Maths and Science (2 Minutes)"
 ---

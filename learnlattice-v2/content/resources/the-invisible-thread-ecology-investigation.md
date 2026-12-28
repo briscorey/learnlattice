@@ -118,8 +118,8 @@ journal_prompts:
 - Why is the keystone species often not the biggest or strongest?
 - How does this change how you think about conservation?
 - What would happen if you added a new species to the web?
-seo_title: "The Invisible Thread | Food Webs and Trophic Cascades | MYP Ecology"
-seo_description: "A fishing boat thousands of kilometres away can collapse a forest. A single missing nutrient can shut down an entire ocean."
+seo_title: "The Invisible Thread: Food Webs and Trophic Cascades"
+seo_description: "How can one lost species change a whole forest or ocean? A free MYP ecology investigation into food webs, keystone species and trophic cascades."
 exit_ticket:
 - "Name one species affected by the hunting of sea otters that the otters never ate or were eaten by, and trace the chain."
 - "In the lake data, which nutrient was the limiting factor? Give the evidence."

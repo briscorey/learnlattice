@@ -22,7 +22,7 @@ difficulty: "meeting"
 duration: "1–2 lessons"
 hook: "A grandfather clock keeps time with a swinging pendulum. But what controls how fast it swings: the weight, the angle or the length? Only one of these really matters. Which one?"
 warmup: "Swing your arm like a pendulum. Now swing it faster. What did you change: the weight, the push, or the length? Can you swing it faster without changing anything?"
-seo_title: "The Pendulum Question | MYP Physics | Grade 7-8"
+seo_title: "Pendulum Investigation: Mass, Angle or Length? (Grades 7–8)"
 seo_description: "Mass, angle or length: which one controls the period of a pendulum? Students design fair tests for all three. Free MYP Physics investigation, Grades 7-8."
 teacher_moves:
   - title: "Predictions before data"

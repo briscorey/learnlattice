@@ -6,4 +6,6 @@ layout: "student-tool"
 tool_line: "Big ideas in short, plain sentences. Tap a topic to open it."
 tool_src: "/interactives/simple-explainers.html"
 tool_height: "850"
+seo_title: "Simple Explainers: MYP Maths and Science in Plain English"
+seo_description: "Key MYP maths and science topics explained in short, simple sentences. Start here if a lesson or a task does not make sense yet."
 ---

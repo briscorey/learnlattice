@@ -33,7 +33,7 @@ statement_of_inquiry: "Modelling how money grows lets us plan for a goal, but a 
 reasoning_branch: "Thinking with models"
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "The Savings Goal Calculator: MYP Criterion D (Grades 8–9) | LearnLattice"
+seo_title: "The Savings Goal Calculator: Compound Interest, MYP D"
 seo_description: "Free MYP Criterion D task: simple vs compound interest, the time to reach a savings goal and a spreadsheet model, with a rubric and sample answers."
 teacher_moves:
   - title: "Predict before you calculate"

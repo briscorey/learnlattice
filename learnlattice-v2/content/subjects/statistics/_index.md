@@ -7,6 +7,7 @@ layout: "shelf-topic"
 shelf_subject: "mathematics"
 shelf_topic: "statistics"
 refresher: {id: "mean-median-mode", label: "mean, median and mode"}
+seo_title: "MYP Statistics and Probability Lessons and Tasks"
 ---
 
 ## Free MYP Statistics and Probability Resources

@@ -105,7 +105,7 @@ differentiated:
   approaching: Build the circuits from the picture cards and complete the voltage table.
   meeting: Build both circuits, measure the voltages and write the rule for each type of circuit.
   exceeding: Complete the Part C design, including the current calculation and safety concerns.
-seo_title: "The Circuit Detective | MYP Physics Crit A & Crit B"
+seo_title: "The Circuit Detective: Series and Parallel Circuits Task"
 seo_description: "Series and parallel circuits through a diagnostic problem: build circuits, measure voltages, use V = IR and design a safe lighting system. MYP Criteria A to D, Grades 8-9."
 lastmod: 2026-12-05
 eal_unit: "electricity-and-magnetism"

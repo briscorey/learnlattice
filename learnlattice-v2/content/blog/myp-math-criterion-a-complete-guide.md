@@ -2,7 +2,7 @@
 title: "MYP Mathematics Criterion A: The Complete Teacher's Guide to Knowing and Understanding"
 date: 2026-01-20
 description: "Everything MYP mathematics teachers need to know about Criterion A: what each achievement level really means, how to design tasks that assess genuine understanding, common mistakes to avoid, and free resources for every grade level."
-seo_title: "MYP Maths Criterion A: Knowing & Understanding Guide"
+seo_title: "MYP Maths Criterion A: Levels 1–8 Explained, with Tasks"
 seo_description: "A complete free guide to MYP Mathematics Criterion A: the rubric in plain language, task design tips and annotated exemplars for Grades 6–10."
 pillar: "Craft"
 reading_time: 12

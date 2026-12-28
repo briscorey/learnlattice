@@ -7,6 +7,7 @@ layout: "rubric-card"
 criterion: "A"
 criterion_name: "Knowing and Understanding"
 color: "#1F6FB2"
+seo_title: "MYP Maths Criterion A Rubric in Plain English (1–8)"
 ---
 
 ## What Is MYP Criterion A?

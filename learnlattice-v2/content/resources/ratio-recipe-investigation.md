@@ -109,7 +109,7 @@ differentiated:
   approaching: "Use only Part A and the first two rounds of Part D. Give a ratio table with the columns 'for 4', 'for 1' and 'for n' so students find the amount for one person first, then multiply. Provide fraction strips for the cup measures."
   meeting: "Complete Parts A to D, then answer Part E: round the impractical amounts and explain which parts of cooking do not scale."
   exceeding: "Part C and beyond: compare the two chocolate recipes both ways and explain why the answers differ, then scale a real recipe from home for the class, with a shopping list in the units the shop sells."
-seo_title: "The Recipe Problem: MYP Criterion D (Grades 6–7) | LearnLattice"
+seo_title: "The Recipe Problem: Ratio and Scaling, MYP Criterion D"
 seo_description: "Free MYP Criterion D ratio task: scale a pancake recipe from 4 to 7 people, fix a bakery's scaling and work with cup fractions. Worked answers and an editable Word pack."
 summary_card:
   visual: recipe-scale

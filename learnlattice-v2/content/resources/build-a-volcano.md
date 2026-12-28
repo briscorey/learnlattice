@@ -29,7 +29,7 @@ difficulty: "approaching"
 duration: "1–2 lessons"
 hook: "Everyone has seen a baking soda volcano. But can you explain what is actually happening inside a real volcano?"
 warmup: "Name everything you think you know about volcanoes. Now sort your list into 'things I am sure about' and 'things I am guessing'. Be honest."
-seo_title: "Build a Volcano, Then Explain It | MYP Earth Science Grades 6-7"
+seo_title: "Build a Volcano, Then Explain It: Grades 6–7 Earth Science"
 seo_description: "Turn the baking soda volcano into real science: build the model, compare it with a real volcano feature by feature, and explain what drives eruptions. MYP Criterion A, Grades 6-7."
 teacher_moves:
   - title: "Predictions before the eruption"

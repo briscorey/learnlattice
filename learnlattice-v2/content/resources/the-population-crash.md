@@ -22,7 +22,7 @@ difficulty: "exceeding"
 duration: "1–2 lessons"
 hook: "A population of deer doubles every year on an island with no predators. Year 0: 10. Year 1: 20. Year 2: 40. Year 10: 10,240. A few years later, almost all of them are dead. What happened?"
 warmup: "Fold a piece of paper in half. Now fold it again. And again. How many times can you fold it? If you could fold it 50 times, how thick would it be? (Hint: it would reach most of the way to the Sun.)"
-seo_title: "The Population Crash | Free MYP Ecology Investigation"
+seo_title: "The Population Crash: Carrying Capacity Investigation"
 seo_description: "Model exponential growth, carrying capacity and overshoot with the real St. Matthew Island reindeer crash and a dice simulation. Free MYP Ecology investigation."
 teacher_moves:
   - title: "Predictions before data"

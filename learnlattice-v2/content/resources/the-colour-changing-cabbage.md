@@ -22,7 +22,7 @@ difficulty: "approaching"
 duration: "1 lesson"
 hook: "Red cabbage juice turns pink in lemon juice and blue-green in baking soda. But it is the same liquid. What is it detecting?"
 warmup: "Sort these into two groups: lemon juice, vinegar, baking soda, soap, orange juice, milk. What rule did you use?"
-seo_title: "The Colour-Changing Cabbage | MYP Chemistry | Grade 6-7"
+seo_title: "Red Cabbage Indicator Experiment: Acids and Alkalis"
 seo_description: "Red cabbage juice turns pink in lemon juice and blue-green in baking soda. But it is the same liquid. What is it detecting? Free MYP Chemistry resource."
 teacher_moves:
   - title: "Colours first, words later"

@@ -149,7 +149,7 @@ journal_prompts:
 - Was writing the formula or proving it harder? Why?
 - Did working with a partner change how you approached this?
 - If you had to teach someone this formula, how would you explain it?
-seo_title: "The Staircase Problem: MYP Criterion B (Grades 7–9) | LearnLattice"
+seo_title: "The Staircase Problem: Triangular Numbers, MYP Criterion B"
 seo_description: "How many blocks build a staircase 100 steps high? An MYP algebra investigation that moves students from counting to pattern to formula to proof."
 summary_card:
   visual: staircase

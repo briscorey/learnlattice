@@ -6,4 +6,6 @@ shelf_subject: "science"
 shelf_topic: "earth-space"
 shelf_subs: ["rocks", "tectonics", "climate"]
 refresher: {id: "plate-tectonics", label: "plate tectonics"}
+seo_title: "MYP Earth Science Lessons: Rocks, Plates and Earthquakes"
+seo_description: "Free MYP Earth science lessons for Grades 6–10: plate tectonics, earthquakes, volcanoes and rocks, with investigations, a virtual lab and printable tests."
 ---

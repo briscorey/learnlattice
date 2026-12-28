@@ -10,4 +10,5 @@ cascade:
     build:
       render: never
       list: never
+seo_title: "MYP Maths and Science Lessons by Grade, Grades 6–10"
 ---

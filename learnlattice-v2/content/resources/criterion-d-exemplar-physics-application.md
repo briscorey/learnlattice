@@ -32,7 +32,7 @@ global-contexts:
 statement_of_inquiry: "Applying our understanding of forces to design structures involves trade-offs between safety, cost and impact on people and the environment."
 download_url: ""
 download_label: "Assessment Exemplar PDF"
-seo_title: "What Does Level 7 Look Like? Physics in Engineering"
+seo_title: "MYP Science Criterion D Examples: Bridge Design"
 seo_description: "Three annotated MYP Criterion D responses on bridge design (forces, materials, cost and environmental impact), from Level 3-4 to Level 7-8."
 teacher_moves:
   - title: "Build a beam first"

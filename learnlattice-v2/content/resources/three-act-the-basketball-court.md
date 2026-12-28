@@ -35,7 +35,7 @@ review_notes:
   - "The 6 m/s running speed in Part D is an assumption for discussion, not a measured figure"
 hook: "A basketball player runs a full-court fast break. How far did she actually run?"
 warmup: "A basketball court is 28 m long and 15 m wide. Without calculating, is the diagonal from one corner to the opposite corner nearer 30 m, 35 m or 43 m? Now check with Pythagoras."
-seo_title: "The Basketball Court 3-Act Task: MYP Criteria C and D (Grades 8–9)"
+seo_title: "The Basketball Court 3-Act Task: Pythagoras (Grades 8–9)"
 seo_description: "The Basketball Court 3-Act Task: students use Pythagoras on a coordinate court to find how far a player runs on a fast break (32.3 m). Answers, sequel and Word pack."
 teacher_moves:
   - title: "Freeze the clip, then ask for a guess"

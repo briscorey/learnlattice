@@ -33,7 +33,7 @@ global-contexts:
 statement_of_inquiry: "Linear models reveal how prices are built, and testing their assumptions shows when a model can be trusted."
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "Modelling Taxi Fares: MYP Criterion D (Grades 8–9) | LearnLattice"
+seo_title: "Modelling Taxi Fares: Linear Graphs, MYP Criterion D"
 seo_description: "Free MYP Criterion D task: find a taxi fare model from receipts, interpret gradient and intercept, compare a per-minute ride app. Rubric, mark scheme, annotated samples, Word pack."
 warmup: "Show two receipts from the same taxi: 2.0 km for €7.60 and 9.0 km for €20.20. Ask: what would 0 km cost? Why would a taxi charge you anything for 0 km?"
 teacher_moves:

@@ -109,8 +109,8 @@ differentiated:
   approaching: "Use the bottle demonstration and a labelled diagram of the three holes. Rank the streams from furthest to shortest and complete the sentence frame: the deeper the hole, the ___ the pressure, because ___."
   meeting: "Measure the stream distance for all five holes, plot it against depth, and use the particle model to explain the pattern. Calculate the pressure on a diver at 10 m with P = ρgh."
   exceeding: "Calculate the pressure at the bottom of the Mariana Trench, explain why P = ρgh makes pressure rise linearly with depth, and evaluate whether stream distance is a fair measure of pressure when the holes sit at different heights above the table."
-seo_title: "Why Do Your Ears Pop? | Pressure and Depth | MYP Physics"
-seo_description: "Dive underwater and your ears hurt. Fly in a plane and they pop. Climb a mountain and a sealed bag of chips inflates."
+seo_title: "Why Do Your Ears Pop? Pressure and Depth Investigation"
+seo_description: "Why do your ears hurt under water and pop in a plane? A free MYP physics investigation into pressure, depth and altitude, with data to analyse."
 ---
 
 

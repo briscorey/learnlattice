@@ -113,7 +113,7 @@ differentiated:
   meeting: Complete the investigation independently. Explain the patterns you find using evidence.
   exceeding: Extend the investigation with your own question. Evaluate your method and suggest improvements.
 seo_title: "Data Investigation Assessment: MYP Criterion B (Grades 8–9)"
-seo_description: "A ready-to-use MYP Criterion B assessment task on statistical investigation with annotated student responses at levels 3-4, 5-6, and 7-8."
+seo_description: "A statistics investigation for MYP Criterion B, Grades 8–9: averages, scatter graphs and correlation, with annotated student answers at three levels."
 ---
 
 

@@ -36,7 +36,7 @@ review_notes:
   - "Uses euro coins so every number can be checked against the ECB table; the Teaching Notes explain how to use your local currency"
 hook: "A jar is full of coins. How much money is in it?"
 warmup: "Without counting, how many coins are in this handful? Write a guess, then count. Was your guess too high or too low, and by how much?"
-seo_title: "The Coin Jar 3-Act Task: MYP Criteria B and D (Grades 6–7)"
+seo_title: "The Coin Jar 3-Act Task: Estimating with Mass (Grades 6–7)"
 seo_description: "The Coin Jar 3-Act Task: students estimate the money in a jar of coins by mass, by a sample scoop and by volume, then judge each method. Answers, sequel and Word pack."
 teacher_moves:
   - title: "Guess before any numbers"

@@ -7,6 +7,7 @@ layout: "shelf-topic"
 shelf_subject: "mathematics"
 shelf_topic: "number"
 refresher: {id: "negative-numbers", label: "negative numbers"}
+seo_title: "Number Sense: MYP Maths Lessons and Investigations"
 ---
 
 ## Free MYP Number Sense Resources
