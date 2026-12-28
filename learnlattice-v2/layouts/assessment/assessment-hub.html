@@ -2,6 +2,7 @@
        examples and command terms moved to /assessment/levels/ in December 2026; old #links are sent on below. */ -}}
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}
 <script>(function(h){if(['#ladders','#exemplars-interactive','#three-answers','#command-terms'].indexOf(h)>-1)location.replace('/assessment/levels/'+h)})(location.hash)</script>{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/paper-picker.js" "/js/paper-picker.js" }}" defer></script>{{ end }}
 {{ define "main" }}
 <div class="sp ah">
 <div class="sp-hero">
@@ -18,9 +19,11 @@
   <a class="ah-door ah-door--r" href="#reports">{{ partial "icon.html" "speech" }}<b>Write reports</b><span>Grades and comments</span></a>
 </div>
 
-<div class="ah-sec" id="print">{{ partial "paper-sets.html" (dict "page" .) }}
+<div class="ah-sec" id="print">
+  {{ partial "paper-picker.html" (dict "start" 0 "row" true "level" 2 "title" "Find a paper to print" "css" true) }}
+  {{ partial "paper-sets.html" (dict "page" . "title" "Or take a whole set" "lead" "One topic or one grade, with a paper for each criterion.") }}
   <ul class="ah-links">
-    <li><a href="/resources/?need=assess">{{ partial "icon.html" "magnifier" }}<span><b>Find any task or test</b>By subject, grade and criterion</span></a></li>
+    <li><a href="/resources/?need=assess">{{ partial "icon.html" "magnifier" }}<span><b>Task finder</b>More tasks and lessons, not only the papers</span></a></li>
     <li><a href="/assessment/myp-science-assessment-tasks/">{{ partial "icon.html" "beaker" }}<span><b>Science task bank</b>Criterion B, C and D tasks</span></a></li>
     <li><a href="/assessment/builder/">{{ partial "icon.html" "puzzle" }}<span><b>Assessment builder</b>Make your own task and rubric</span></a></li>
   </ul>

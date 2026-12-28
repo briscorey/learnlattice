@@ -1,0 +1,36 @@
+{{- /* Paper picker: every printable paper in data/papers.yaml, narrowed by grade, subject and criterion. A new paper appears by
+     itself. In the blog post (shortcode paper-picker) and at the top of /assessment/.
+     Call: {{ partial "paper-picker.html" (dict "start" 6) }}
+       start   papers that show before a choice. They are in the HTML; paper-picker.js adds the picture and the two PDF links of
+               any other paper when it is first shown, so the page stays light. 0 = nothing until the first tap
+       row     true: the three groups of buttons stand side by side on a wide screen
+       title   the heading; level = 2 or 3
+       css     true: print the styles here (a page where the picker is in the first view); else link /css/paper-picker.css
+     Without JavaScript a <noscript> style opens every paper. A link can choose for the reader: ?grade=8&subject=science&criterion=C */ -}}
+{{- $start := .start | default 0 -}}{{- $h := printf "h%d" (int (.level | default 3)) -}}
+{{- $sets := slice -}}{{- range $k, $s := site.Data.papers.sets }}{{ $sets = $sets | append $s }}{{ end -}}
+{{- $papers := slice -}}{{- $seen := slice -}}
+{{- range slice "math" "science" }}{{ range $s := sort (where $sets "subject" .) "order" }}{{ range $s.papers -}}
+  {{- if not (in $seen .slug) }}{{ $seen = $seen | append .slug }}
+  {{- $p := site.GetPage (printf "/resources/%s" .slug) }}{{ if not $p }}{{ errorf "paper-picker: no page for %q" .slug }}{{ end }}
+  {{- $papers = $papers | append (dict "p" $p "c" .criterion "s" $s "t" (.topic | default $s.title) "slug" .slug) }}{{ end -}}
+{{- end }}{{ end }}{{ end -}}
+{{ if .css }}<style>{{ readFile "static/css/paper-picker.css" | replaceRE `/\*.*?\*/` "" | safeCSS }}</style>{{ end }}
+<section class="ppk{{ if .row }} ppk--row{{ end }}" data-ppk="{{ $start }}" aria-labelledby="ppk-h">
+  {{ printf "<%s id=\"ppk-h\" class=\"ppk-h\">%s</%s>" $h (.title | default "Tap what you need") $h | safeHTML }}
+  <div class="ppk-r">
+  <div class="ppk-f" role="group" aria-label="Grade"><b>Grade</b>{{ range seq 6 10 }}<button type="button" data-k="g" data-v="{{ . }}" aria-pressed="false" aria-label="Grade {{ . }}">{{ . }}</button>{{ end }}</div>
+  <div class="ppk-f" role="group" aria-label="Subject"><b>Subject</b><button type="button" data-k="s" data-v="math" aria-pressed="false">Maths</button><button type="button" data-k="s" data-v="science" aria-pressed="false">Science</button></div>
+  <div class="ppk-f" role="group" aria-label="Criterion"><b>Criterion</b>{{ range slice "A" "B" "C" "D" }}<button type="button" class="ppk-{{ . }}" data-k="c" data-v="{{ . }}" aria-pressed="false" aria-label="Criterion {{ . }}">{{ . }}</button>{{ end }}</div>
+  </div>
+  <p class="ppk-n"><span role="status" data-ppk-n>{{ len $papers }} papers{{ if not $start }}. Tap a grade to start.{{ end }}</span> <button type="button" data-ppk-clear hidden>Clear</button></p>
+  <ul class="ppk-l">
+  {{- range $i, $x := $papers }}{{ $g := partial "grades/of.html" $x.p }}
+    <li class="ppk-{{ $x.c }}" data-g="{{ delimit $g " " }}" data-s="{{ $x.s.subject }}"{{ if ge $i $start }} hidden{{ end }}><b>{{ if lt $i $start }}<img src="/img/papers/pages/{{ $x.slug }}-1.webp" width="74" height="105" alt="" loading="lazy">{{ end }}</b><div><a class="ppk-t" href="{{ $x.p.RelPermalink }}"><i>{{ $x.c }}</i>{{ index (split (index (split $x.p.Title ":") 0) " Summative") 0 | replaceRE `\?.*` "?" }}</a><small>{{ partial "grades/label.html" $g }} · {{ $x.t }} · {{ $x.p.Params.duration }}</small>{{ if lt $i $start }}<span><a href="/downloads/papers/{{ $x.slug }}-student.pdf">Student PDF</a><a href="/downloads/papers/{{ $x.slug }}-teacher.pdf">Answers</a></span>{{ end }}</div></li>
+  {{- end }}
+  </ul>
+  <button type="button" class="ppk-more" data-ppk-more{{ if not $start }} hidden{{ end }}>Show more papers</button>
+  <p class="ppk-w" data-ppk-w{{ if not $start }} hidden{{ end }}>Tap the name of a paper to look inside it and to get the Word file.</p>
+  <p class="ppk-0" data-ppk-0 hidden>No printable paper for this mix yet. Try one grade up or down, or look in the <a href="/resources/">task finder</a>.</p>
+  <noscript><style>.ppk li[hidden]{display:grid!important}.ppk-f,.ppk-more{display:none!important}</style></noscript>
+</section>

@@ -17,8 +17,8 @@
 </style>
 {{- $col := dict "A" "#1F6FB2" "B" "#2E7A4C" "C" "#B4570C" "D" "#A6155B" }}
 <section class="psx" aria-labelledby="psx-h">
-  <h2 id="psx-h">Print and teach: Criteria A, B, C and D</h2>
-  <p>{{ if $skip }}More sets, ready to print.{{ else }}Every set covers all four criteria. Student papers and teacher copies as PDFs, free.{{ end }}</p>
+  <h2 id="psx-h">{{ .title | default "Print and teach: Criteria A, B, C and D" }}</h2>
+  <p>{{ if $skip }}More sets, ready to print.{{ else if .lead }}{{ .lead }}{{ else }}Every set covers all four criteria. Student papers and teacher copies as PDFs, free.{{ end }}</p>
   <div class="psx-2">
     {{- $sets := slice }}{{ range $k, $s := site.Data.papers.sets }}{{ if ne $k $skip }}{{ $sets = $sets | append $s }}{{ end }}{{ end }}
     {{- range slice (slice "math" "Maths") (slice "science" "Science") }}

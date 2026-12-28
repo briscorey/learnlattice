@@ -2,6 +2,7 @@
 .ppk { margin: 1.6rem 0 2.2rem; padding: 1.1rem 1.2rem 1.2rem; border: 1.5px solid var(--ink-pen, #1b2338); border-radius: 8px; background: var(--surface-card, #fff); box-shadow: 5px 5px 0 #D8C3F4; }
 .ppk-A { --c: #1F6FB2; --w: #E3EEF8; } .ppk-B { --c: #2E7A4C; --w: #DFF3E6; } .ppk-C { --c: #B4570C; --w: #FBEBDC; } .ppk-D { --c: #A6155B; --w: #FBE3EE; }
 .ppk .ppk-h { margin: 0 0 .8rem; font-size: 1.4rem; }
+.ppk--row { max-width: 1104px; margin: 30px auto 40px; padding: 1.2rem 1.4rem .5rem; } .ppk--row .ppk-h { font: 700 clamp(1.5rem, 3vw, 2rem)/1.15 'Fraunces', 'Fraunces Fallback', serif; color: var(--ink); }
 .ppk-f { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .6rem; }
 .ppk-f > b { width: 5.4rem; font-size: 1rem; }
 .ppk button { min-width: 46px; min-height: 44px; padding: .3rem .85rem; border: 1.5px solid var(--ink-pen, #1b2338); border-radius: 6px; background: transparent; color: inherit; font: 700 1rem/1.2 var(--font-body, sans-serif); cursor: pointer; }
@@ -23,6 +24,7 @@
 .ppk button.ppk-more { display: block; width: 100%; margin-top: 1rem; background: #EFE6FB; color: #1b2338; } .ppk button.ppk-more[hidden] { display: none; }
 .ppk p.ppk-w { margin: .8rem 0 0; font-size: 1rem; color: var(--ink-light); }
 .ppk p.ppk-0 { margin: .4rem 0 0; }
+@media (min-width: 900px) { .ppk--row .ppk-r { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 2.4rem; } .ppk--row .ppk-f { margin: 0; } .ppk--row .ppk-f > b { width: 100%; } }
 @media (max-width: 560px) { .ppk { padding: .9rem .8rem 1rem; } .ppk-f { gap: .35rem; } .ppk-f > b { width: 100%; } .ppk button { padding: .3rem .7rem; } .ppk-f button { flex: 1 1 0; }
   .ppk .ppk-l li { grid-template-columns: 60px minmax(0, 1fr); gap: .35rem .75rem; } .ppk-l > li > b { grid-row: span 2; min-height: 85px; } .ppk .ppk-l img { width: 60px; }
   .ppk-l > li > div { display: contents; } .ppk-l li small { margin: 0; } .ppk-l li span { grid-column: 1 / -1; margin-top: .25rem; } .ppk .ppk-l span a { flex: 1 1 0; justify-content: center; } }
