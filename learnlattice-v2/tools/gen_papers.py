@@ -80,6 +80,15 @@ def grid(cm):
 
 
 def space_html(spec):
+    """The writing space under a question. "grid 6 + lines 2": two spaces, one after the other."""
+    return "".join(one_space(x) for x in str(spec).split(" + "))
+
+
+SUB = re.compile(r"^[a-h]\)\s")
+SAID = re.compile(r"\s*\(\d+ marks?\)$")       # "(3 marks)" in the text, when a mark box shows the same number
+
+
+def one_space(spec):
     kind, _, arg = str(spec or "none").partition(" ")
     if kind == "none":
         return ""
@@ -93,6 +102,8 @@ def space_html(spec):
         return ruled(arg)
     if kind == "grid":
         return grid(arg)
+    if kind == "grid1":       # 1 cm squares, for scale drawings
+        return grid(arg).replace('class="grid"', 'class="grid cm"', 1)
     if kind == "axes":
         return axes()
     if kind == "letters":
@@ -160,7 +171,12 @@ def blocks_html(blocks, ctx=None):
                 m = MARK.search(it["text"])
                 marks = int(m.group(1)) if m else ctx["marks"].get(n)
                 txt = MARK.sub("", it["text"])
-                spec = str(ctx["space"].get(n, "lines 3"))
+                spec = ctx["space"].get(n, "lines 3")
+                parts = list(spec) if isinstance(spec, list) else []       # a), b), c): one space after each part
+                spec = "none" if parts else str(spec)
+                if marks:
+                    txt = SAID.sub("", txt)
+                first = space_html(parts.pop(0)) if parts and SUB.match(txt) else ""
                 if spec.startswith("grid"):
                     txt = txt.replace(" on squared paper", " on the squares")
                 kids = ""
@@ -168,8 +184,12 @@ def blocks_html(blocks, ctx=None):
                 for ch in it["children"]:
                     if ch[0] == "ul":
                         kids += '<div class="ticks">%s</div>' % "".join('<div><s></s><span>%s</span></div>' % inline(x["text"]) for x in ch[1])
+                    elif ch[0] == "p" and (parts or marks):
+                        kids += blocks_html([("p", SAID.sub("", ch[1]) if marks else ch[1])], ctx) + (space_html(parts.pop(0)) if parts and SUB.match(ch[1]) else "")
                     else:
                         kids += blocks_html([ch], ctx)
+                if parts:
+                    raise ValueError("data/papers.yaml: question %s has fewer parts than spaces" % n)
                 # a table right after the last question of a list belongs to that question
                 nxt = blocks[k + 1] if j == len(b[1]) - 1 and k + 1 < len(blocks) else None
                 if nxt and nxt[0] == "table":
@@ -179,8 +199,8 @@ def blocks_html(blocks, ctx=None):
                     kids += table_html(nxt[1], body, True, cm)
                     pend = k + 1
                 ctx["total"] += marks or 0
-                out.append('<div class="q"><div class="qn">%s</div><div class="qb">%s<div class="qt">%s</div>%s%s</div>%s</div>' % (
-                    n, side, inline(txt), kids, space_html(spec), '<div class="mk"><i></i><span>/ %d</span></div>' % marks if marks else ""))
+                out.append('<div class="q"><div class="qn">%s</div><div class="qb">%s<div class="qt">%s</div>%s%s%s</div>%s</div>' % (
+                    n, side, inline(txt), first, kids, space_html(spec), '<div class="mk"><i></i><span>/ %d</span></div>' % marks if marks else ""))
         elif t == "table":
             if pend != k:
                 out.append(table_html(b[1], b[2], ctx is not None))
@@ -225,7 +245,7 @@ section{break-inside:auto}.new{break-before:page}
 .mk{width:42pt;height:25pt;border:1.3pt solid #1F2A2E;border-radius:5pt;display:flex;justify-content:flex-end;align-items:center;padding-right:5pt;font-size:10.5pt;font-weight:700}
 .qb{min-width:0}.ans{display:flex;gap:6pt;align-items:end;justify-content:flex-end;font-size:9.5pt;color:#46545A;margin-top:9pt}.ans i{width:5.4cm;border-bottom:1.1pt solid #1F2A2E;height:13pt}
 .ruled i{display:block;border-bottom:.8pt solid #8C9AA0;height:.86cm}
-.grid{margin-top:5pt;border:.8pt solid #9FB0B7;background-image:linear-gradient(#C3CFD4 .5pt,transparent .5pt),linear-gradient(90deg,#C3CFD4 .5pt,transparent .5pt);background-size:.5cm .5cm}
+.grid{margin-top:5pt;border:.8pt solid #9FB0B7;background-image:linear-gradient(#C3CFD4 .5pt,transparent .5pt),linear-gradient(90deg,#C3CFD4 .5pt,transparent .5pt);background-size:.5cm .5cm}.grid.cm{background-size:1cm 1cm}.qb>.ans+p,.qb>.ruled+p,.qb>.blank+p{margin-top:9pt}
 .axes{display:block;width:100%%;margin-top:5pt}
 .ticks{display:grid;grid-template-columns:1fr 1fr;gap:5pt 14pt;margin:3pt 0}.ticks div{display:flex;gap:8pt;align-items:center}.ticks s{width:13pt;height:13pt;border:1.3pt solid #1F2A2E;border-radius:3pt;flex:none}
 .letters{display:grid;grid-template-columns:1fr 1fr;gap:7pt 22pt;margin-top:4pt}.letters div{display:flex;gap:9pt;align-items:end}.letters b{width:16pt}.letters i,.chain i{flex:1;border-bottom:1.1pt solid #1F2A2E;height:17pt}
@@ -305,7 +325,11 @@ class Paper:
             num = ["i", "ii", "iii", "iv", "v"]
             cells = "".join("<div>%s<br>(%s)<em>/ 8</em></div>" % (esc(s), num[i]) for i, s in enumerate(c["strands"]))
         else:
-            cells = "<div>Total marks<em>/ %d</em></div>" % sum(self.marks.values())
+            total = sum(self.marks.values())
+            secs = c.get("sections") or {}       # marks for each part, when the level depends on them
+            if secs and sum(secs.values()) != total:
+                raise ValueError("%s: the sections add up to %d, not %d" % (self.slug, sum(secs.values()), total))
+            cells = "".join("<div>%s<em>/ %d</em></div>" % (esc(k), v) for k, v in secs.items()) + "<div>%s<em>/ %d</em></div>" % ("Total" if secs else "Total marks", total)
         return '<div class="tb"><h2>For your teacher</h2><div class="tb-r">%s<div class="lv"><b>Criterion %s level</b><em>/ 8</em></div></div></div>' % (cells, self.crit)
 
     def student(self):
@@ -432,6 +456,10 @@ class Paper:
                 "<tr><td>%s</td><td>%s</td></tr>" % (inline(x["myth"]), inline(x["truth"])) for x in fm["misconceptions"])
         if lev.get("Teaching Notes"):
             out += "<h2>Teaching notes</h2>" + blocks_html(lev["Teaching Notes"])
+        for t in self.cfg.get("teacher_break") or []:      # a heading that starts a new page, so its table is not split
+            if "<h3>%s</h3>" % t not in out:
+                raise ValueError("%s: no heading %r in the marking guide" % (self.slug, t))
+            out = out.replace("<h3>%s</h3>" % t, '<h3 style="break-before:page">%s</h3>' % t, 1)
         return shell(out, COL[self.crit], "T")
 
     def keyed(self, blocks):
@@ -619,13 +647,31 @@ class PaperMixin:
             return super().list_block(b, container, depth)
         for it in b[1]:
             kids = [("ul", [dict(x, text="☐  " + x["text"]) for x in ch[1]]) if ch[0] == "ul" else ch for ch in it["children"]]
+            spec = self.space.get(it["n"], "none") if it["text"] in self._asked else "none"
+            if isinstance(spec, list):           # a), b), c): one space after each part
+                spec = list(spec)
+                super().list_block(("ol", [dict(it, children=[])]), container, depth)
+                if SUB.match(it["text"]):
+                    self.space_below(spec.pop(0))
+                for ch in kids:
+                    super().blocks([ch], container, True)
+                    if ch[0] == "p":
+                        self.doc.paragraphs[-1].paragraph_format.left_indent = self.Cm(0.75)
+                    if spec and ch[0] == "p" and SUB.match(ch[1]):
+                        self.space_below(spec.pop(0))
+                continue
             super().list_block(("ol", [dict(it, children=kids)]), container, depth)
-            kind, _, arg = str(self.space.get(it["n"], "none") if it["text"] in self._asked else "none").partition(" ")
+            self.space_below(spec)
+        return None
+
+    def space_below(self, spec):
+        for one in str(spec).split(" + "):
+            kind, _, arg = one.partition(" ")
             if kind == "table5" and "|" in arg:
                 names, cols = (x.split(";") for x in arg.split("|"))
                 self.table(cols, [[r] + [""] * (len(cols) - 1) for r in names], student=True)
                 continue
-            if kind in ("grid", "axes"):
+            if kind in ("grid", "grid1", "axes"):
                 self.image(gp.grid_png(self.width_cm - 0.4, 8.5), self.width_cm - 0.4)
                 continue
             n = {"line": 1, "letters": len(arg.split()), "chain": 1, "solution": 16}.get(kind)
@@ -640,7 +686,6 @@ class PaperMixin:
                 pPr.append(self.parse_xml('<w:pBdr %s><w:bottom w:val="single" w:sz="4" w:space="1" w:color="8C9AA0"/><w:between w:val="single" w:sz="4" w:space="1" w:color="8C9AA0"/></w:pBdr>' % self.nsdecls("w")))
             if n:
                 self.para("", after=4)
-        return None
 
 
 class PaperDocx(PaperMixin, gp.DocxWriter):

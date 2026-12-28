@@ -204,7 +204,7 @@ Every school has a corner that someone wants to turn into a reading space, and p
 
 ## Student Task Sheet
 
-**MYP Criterion D: Applying mathematics in real-life contexts.** Time: 60 minutes. Show your working and explain your reasoning in sentences. There may be more than one valid approach. You may use a calculator. You need squared paper, a ruler and a protractor.
+**MYP Criterion D: Applying mathematics in real-life contexts.** Time: 60 minutes. Show your working and explain your reasoning in sentences. There may be more than one valid approach. You may use a calculator. You need a ruler, a protractor and squared paper (the printed paper has the squares).
 
 ### The Scenario
 
@@ -325,9 +325,7 @@ With the shelf, £120.00 − £117.20 = £2.80 is left. Teacher note: a student 
 
 ### Part E (strand v)
 
-**Q11a** (2 marks): no, Leila's answer does not make sense: each 2.5 m length can give only one of the edges, because 2 + 1.5 = 3.5 m, 1.5 + 1.5 = 3 m and 2 + 2 = 4 m are all longer than 2.5 m, so 4 lengths are needed, £16.80, not £12.60 (1 mark). Says whether and how the plan changes, for example "£4.20 more, so I take out a cushion" (1 mark).
-
-**Q11b** (2 marks): floor left for reading: 9 − 0.375 = 8.625 m², about 8.6 m², more than the 6 × 1 = 6 m² six readers need (1 mark). A real reason, for example: beanbags take more than 1 m² each, the narrow parts of the L (1.5 m and 2 m wide) limit where people can sit, the cut-out corner must stay clear for the fire exit, or students need space to get in and out (1 mark).
+**Q11** (4 marks): (a) no, Leila's answer does not make sense: each 2.5 m length can give only one of the edges, because 2 + 1.5 = 3.5 m, 1.5 + 1.5 = 3 m and 2 + 2 = 4 m are all longer than 2.5 m, so 4 lengths are needed, £16.80, not £12.60 (1 mark). Says whether and how the plan changes, for example "£4.20 more, so I take out a cushion" (1 mark). (b) Floor left for reading: 9 − 0.375 = 8.625 m², about 8.6 m², more than the 6 × 1 = 6 m² six readers need (1 mark). A real reason, for example: beanbags take more than 1 m² each, the narrow parts of the L (1.5 m and 2 m wide) limit where people can sit, the cut-out corner must stay clear for the fire exit, or students need space to get in and out (1 mark).
 
 **Total: 31 marks**
 

@@ -468,7 +468,20 @@ def party_drink():
     return svg(440, 170, b)
 
 
+def class_garden():
+    """20 beds in 4 rows of 5: 8 tomatoes, 5 carrots, 4 herbs, 3 flowers. Letters, so it also works in black and white."""
+    look = {"T": ("#F6C3BC", "tomatoes"), "C": ("#FBD9A5", "carrots"), "H": ("#C9E6BD", "herbs"), "F": ("#DCCBF2", "flowers")}
+    b = '<rect x="10" y="10" width="340" height="236" rx="10" fill="#F3EADC" stroke="#8A6B45" stroke-width="3"/>'
+    for i, c in enumerate("TTTTTTTTCCCCCHHHHFFF"):
+        x, y = 22 + i % 5 * 64, 21 + i // 5 * 55
+        b += rect(x, y, 58, 48, look[c][0], 7) + text(x + 29, y + 32, c, 21, weight=700)
+    for j, (c, (fill, name)) in enumerate(look.items()):
+        b += rect(376, 40 + j * 48, 34, 30, fill, 6) + text(393, 62 + j * 48, c, 18, weight=700) + text(420, 62 + j * 48, name, 18, "start")
+    return svg(508, 256, b)
+
+
 FIGS = {
+    "class-garden": class_garden,
     "party-drink": party_drink,
     "short-cut-park": short_cut_park,
     "lines-graph": line_graph, "lines-hypotenuse": hypotenuse, "lines-pole": pole_cable,
