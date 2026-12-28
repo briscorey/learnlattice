@@ -32,8 +32,19 @@ sets:
       - {criterion: B, slug: thirsty-cells-osmosis-challenge}
       - {criterion: C, slug: measuring-cells-microscope-criterion-c}
       - {criterion: D, slug: meat-without-the-animal-criterion-d}
-  light:
+  ecology:
     order: 3
+    title: "Ecosystems"
+    subject: science
+    grades: "Grades 6–9"
+    url: /assessment/ecosystems/
+    papers:
+      - {criterion: A, slug: ecosystems-test-criterion-a}
+      - {criterion: B, slug: worn-out-field-quadrat-challenge}
+      - {criterion: C, slug: daisies-by-the-path-criterion-c}
+      - {criterion: D, slug: the-beaver-question-criterion-d}
+  light:
+    order: 4
     title: "Light"
     subject: science
     grades: "Grades 7–9"
@@ -44,7 +55,7 @@ sets:
       - {criterion: C, slug: catching-the-picture-criterion-c}
       - {criterion: D, slug: lights-out-streetlights-criterion-d}
   forces:
-    order: 4
+    order: 5
     title: "Forces"
     subject: science
     grades: "Grades 7–9"
@@ -55,7 +66,7 @@ sets:
       - {criterion: C, slug: stretching-a-spring-criterion-c}
       - {criterion: D, slug: slower-streets-speed-limit-criterion-d}
   electricity:
-    order: 5
+    order: 6
     title: "Electricity and magnets"
     subject: science
     grades: "Grades 7–10"
@@ -441,3 +452,29 @@ pages:
             7: ["work 3.4", "lines 4"], 8: ["lines 4", "lines 4"]}
     break: ["The Scenario", "Part B", "Part C", "Part D"]
     teacher_break: ["Part C (strand iii)"]
+  ecosystems-test-criterion-a:
+    set: ecology
+    score: parts
+    need: "Pen, ruler and calculator."
+    space: {1: none, 2: none, 3: "lines 2", 4: line, 5: line, 6: "lines 3", 7: none, 8: "lines 3", 9: "lines 3", 10: "work 2.4", 11: "lines 2", 12: "lines 3", 13: "lines 3", 14: "lines 7", 15: "lines 8"}
+  worn-out-field-quadrat-challenge:
+    set: ecology
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 4", 2: "lines 3", 3: "lines 4", 4: "lines 9", 5: "table 2.6", 6: "lines 6", 7: "lines 5", 8: "lines 3", 9: "lines 14", 10: "blank 5.5", 11: "table 1.9 4"}
+    break: ["Part B", "Part C", "Part D"]
+  daisies-by-the-path-criterion-c:
+    set: ecology
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "blank 8", 3: "work 2.4", 4: "grid 14", 5: "lines 6", 6: "lines 8", 7: "lines 4", 8: "lines 10", 9: "lines 9", 10: "lines 9"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  the-beaver-question-criterion-d:
+    set: ecology
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen."
+    space: {1: "lines 6", 2: "lines 7", 3: "lines 7", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
+    break: ["Part A", "Part B", "Part C", "Part D"]

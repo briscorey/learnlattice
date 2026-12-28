@@ -1,0 +1,122 @@
+# Ecosystems set (December 2026): the Ecosystems Test (A), the Worn-Out Field (B) and Daisies by the Path (C).
+# Every mean, estimate and comparison in the answers is computed here from the numbers printed on the page.
+- page: resources/ecosystems-test-criterion-a
+  what: "Dandelions in one square metre"
+  compute: "35/10"
+  fmt: ".1f"
+  expect: "3.5"
+  contains: ["35 ÷ 10 = 3.5", "count 35 dandelions in total"]
+- page: resources/ecosystems-test-criterion-a
+  what: "Dandelions in the whole field"
+  compute: "round(35/10*400)"
+  fmt: ",d"
+  expect: "1,400"
+  contains: ["3.5 × 400 = 1,400"]
+- page: resources/ecosystems-test-criterion-a
+  what: "Quick check daisies in 100 square metres"
+  compute: "20//5*100"
+  fmt: "d"
+  expect: "400"
+  contains: ["4 × 100 = 400 daisies"]
+- page: resources/worn-out-field-quadrat-challenge
+  what: "Quadrat area"
+  compute: "0.5*0.5"
+  fmt: ".2f"
+  expect: "0.25"
+  contains: ["0.25 m² quadrat"]
+- page: resources/worn-out-field-quadrat-challenge
+  what: "Quick check mean of five quadrats"
+  compute: "(4+6+5+3+7)//5"
+  fmt: "d"
+  expect: "5"
+  contains: ["25 ÷ 5 = 5 daisies"]
+- page: resources/worn-out-field-quadrat-challenge
+  what: "Six distances with five quadrats"
+  compute: "6*5"
+  fmt: "d"
+  expect: "30"
+  contains: ["is 30 counts"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Mean daisies at 1 m"
+  compute: "round((0+1+1+2+0)/5, 1)"
+  fmt: ".1f"
+  expect: "0.8"
+  contains: ["| 1 | 0 | 1 | 1 | 2 | 0 |", "| 1 | 0.8 | 2 |"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Mean daisies at 2 m"
+  compute: "round((2+3+3+2+4)/5, 1)"
+  fmt: ".1f"
+  expect: "2.8"
+  contains: ["| 2 | 2 | 3 | 3 | 2 | 4 |", "| 2 | 2.8 | 2 |"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Mean daisies at 4 m"
+  compute: "round((6+7+5+6+7)/5, 1)"
+  fmt: ".1f"
+  expect: "6.2"
+  contains: ["| 4 | 6 | 7 | 5 | 6 | 7 |", "| 4 | 6.2 | 2 |"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Mean daisies at 6 m"
+  compute: "round((8+9+8+7+9)/5, 1)"
+  fmt: ".1f"
+  expect: "8.2"
+  contains: ["| 6 | 8 | 9 | 8 | 7 | 9 |", "| 6 | 8.2 | 2 |"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Mean daisies at 8 m without the anomaly"
+  compute: "round((9+8+10+9)/4, 1)"
+  fmt: ".1f"
+  expect: "9.0"
+  contains: ["| 8 | 9 | 8 | 10 | 1 | 9 |", "| 8 | 9.0 | 2 |"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Mean daisies at 10 m"
+  compute: "round((9+10+8+10+9)/5, 1)"
+  fmt: ".1f"
+  expect: "9.2"
+  contains: ["| 10 | 9 | 10 | 8 | 10 | 9 |", "| 10 | 9.2 | 2 |"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Mean at 8 m with the anomaly"
+  compute: "(9+8+10+1+9)/5"
+  fmt: ".1f"
+  expect: "7.4"
+  contains: ["37 ÷ 5 = 7.4"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Daisies in 1 square metre at 10 m"
+  compute: "9.2/0.25"
+  fmt: ".1f"
+  expect: "36.8"
+  contains: ["9.2 ÷ 0.25 = 36.8"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Rise from 1 m to 4 m"
+  compute: "6.2-0.8"
+  fmt: ".1f"
+  expect: "5.4"
+  contains: ["rises by 5.4 daisies"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Rise from 8 m to 10 m"
+  compute: "9.2-9.0"
+  fmt: ".1f"
+  expect: "0.2"
+  contains: ["rises by only 0.2"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Double the mean at 1 m"
+  compute: "2*0.8"
+  fmt: ".1f"
+  expect: "1.6"
+  contains: ["double 0.8 is 1.6"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Double the mean at 2 m"
+  compute: "2*2.8"
+  fmt: ".1f"
+  expect: "5.6"
+  contains: ["double 2.8 is 5.6"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Double the mean at 4 m"
+  compute: "2*6.2"
+  fmt: ".1f"
+  expect: "12.4"
+  contains: ["double 6.2 is 12.4"]
+- page: resources/daisies-by-the-path-criterion-c
+  what: "Quick check in 1 square metre"
+  compute: "6*4"
+  fmt: "d"
+  expect: "24"
+  contains: ["6 × 4 = 24 daisies"]
