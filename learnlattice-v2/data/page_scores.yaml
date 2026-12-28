@@ -162,6 +162,7 @@ pages:
 - {page: "blog/fair-test-or-not-a-10-minute-starter", type: blog, score: 61, missing: [faq, practice, words]}
 - {page: "blog/five-criterion-b-mistakes", type: blog, score: 47, missing: [visual, faq, seo, words, practice]}
 - {page: "blog/five-myp-science-investigations", type: blog, score: 58, missing: [visual, faq, seo, words]}
+- {page: "blog/free-printable-myp-assessments", type: blog, score: 87, missing: [practice, words]}
 - {page: "blog/from-map-data-to-tomorrows-practice", type: blog, score: 56, missing: [practice, faq, words, structure]}
 - {page: "blog/from-statement-of-inquiry-to-central-idea", type: blog, score: 61, missing: [practice, faq, words]}
 - {page: "blog/how-i-use-ai-to-plan-and-where-i-dont", type: blog, score: 62, missing: [practice, faq, words]}
@@ -169,7 +170,7 @@ pages:
 - {page: "blog/integers-without-the-tricks", type: blog, score: 59, missing: [practice, faq, words]}
 - {page: "blog/making-the-particle-model-visible", type: blog, score: 63, missing: [faq, practice, words]}
 - {page: "blog/maths-criterion-a-familiar-and-unfamiliar", type: blog, score: 60, missing: [practice, faq, words]}
-- {page: "blog/myp-grade-boundaries-calculator", type: blog, score: 100, missing: []}
+- {page: "blog/myp-grade-boundaries-calculator", type: blog, score: 97, missing: [practice]}
 - {page: "blog/myp-math-criterion-a-complete-guide", type: blog, score: 98, missing: [author]}
 - {page: "blog/myp-math-criterion-b-complete-guide", type: blog, score: 98, missing: [author]}
 - {page: "blog/myp-math-criterion-c-complete-guide", type: blog, score: 95, missing: [words, author]}

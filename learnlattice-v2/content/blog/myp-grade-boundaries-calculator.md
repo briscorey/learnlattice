@@ -76,12 +76,9 @@ A level 6 is not 75%, and a 20 out of 32 is not 63%. Each level is a description
 
 This matters most when a test has marks. A student can collect many marks on short recall questions and still not show the thinking that levels 7 and 8 ask for. One way round this is to build the paper in parts, with each part aimed at one pair of levels, and to look at the highest part the student can manage securely.
 
-Our two free papers work this way, with a marking guide that suggests a level:
+Our Criterion A tests work this way, with a marking guide that suggests a level. Try the [algebra test](/resources/algebra-test-criterion-a/) or the [cells test](/resources/cells-test-criterion-a/).
 
-- [Algebra test, Criterion A](/resources/algebra-test-criterion-a/), as a PDF and a Word file
-- [Cells test, Criterion A](/resources/cells-test-criterion-a/), as a PDF and a Word file
-
-The full [algebra set](/assessment/algebra/) and [cells set](/assessment/cells/) have one task for each criterion, so you can collect levels for A, B, C and D in one unit.
+To collect levels for A, B, C and D, pick a grade and a topic from the [free printable MYP assessments](/blog/free-printable-myp-assessments/). Every paper comes as a PDF and a Word file.
 
 ## When a criterion is missing
 
