@@ -282,8 +282,9 @@ for (const level of L.LEVELS) {
     }
   }
 }
-// two slips can share a value (2 × 0.5 and 0.5 ÷ 0.5): then either hint will do
-function slipClash(q, x) { return q.slips.filter(y => Math.abs(Math.abs(y[0]) - x) < 0.006 * x).length > 1; }
+// two slips can share a value (2 × 0.5 and 0.5 ÷ 0.5): then either hint will do.
+// 1%: 1.0055 and 1.0124 both round to 1.01 (3 s.f.)
+function slipClash(q, x) { return q.slips.filter(y => Math.abs(Math.abs(y[0]) - x) < 0.0101 * x).length > 1; }
 const share = (l, k) => (stats[l].kinds[k] || 0) / stats[l].n;
 ok(['res', 'W', 'F'].every(k => share('bronze', k) > 0.2), `bronze: mix (${JSON.stringify(stats.bronze.kinds)})`);
 ok(['a', 'aF', 'mF', 'net', 'vg', 'vd'].every(k => share('silver', k) > 0.03), `silver: mix (${JSON.stringify(stats.silver.kinds)})`);

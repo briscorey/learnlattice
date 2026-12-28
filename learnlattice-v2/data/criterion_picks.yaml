@@ -24,6 +24,7 @@ math-b:
 math-c:
   print: the-fish-tank-criterion-c
   picks:
+    - {grade: 6, slug: the-party-drink-criterion-c}
     - {grade: 7, slug: the-fish-tank-criterion-c}
     - {grade: 8, slug: grade-8-scatter-graphs-investigation}
     - {grade: 9, slug: the-short-cut-criterion-c}

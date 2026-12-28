@@ -450,6 +450,7 @@ pages:
 - {page: "resources/the-number-line-walk", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/the-number-that-broke-mathematics", type: task, score: 50, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-paper-bridge-challenge", type: task, score: 87, missing: [samples, words, lab]}
+- {page: "resources/the-party-drink-criterion-c", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/the-pendulum-clock-challenge", type: task, score: 100, missing: []}
 - {page: "resources/the-pendulum-question", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/the-pizza-problem", type: thinking, score: 100, missing: []}

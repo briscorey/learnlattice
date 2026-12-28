@@ -1,0 +1,21 @@
+# The Grade 6 maths Criterion C task, The Party Drink (/assessment/grade-6-maths/).
+- page: resources/the-party-drink-criterion-c
+  what: "Q4 the totals for 2, 3 and 4 batches; Q5 6 + 9 = 15"
+  compute: "', '.join(str(2 * n + 3 * n) for n in (2, 3, 4)) if 2 * 3 == 6 and 3 * 3 == 9 else 'x'"
+  expect: "10, 15, 20"
+  contains: ["orange juice 4, 6, 8 and water 6, 9, 12"]
+- page: resources/the-party-drink-criterion-c
+  what: "Q7 and Q9: 2/5 is 40%"
+  compute: "'%d%%' % (100 * 2 / 5)"
+  expect: "40%"
+  contains: ["2/5"]
+- page: resources/the-party-drink-criterion-c
+  what: "Q10 30 cups; Q11 and Q12 20 cups"
+  compute: "'needs %d cups of orange juice' % (30 / 5 * 2) if 20 / 5 * 2 == 8 and 4 * 3 + 8 == 20 and 8 / 20 == 2 / 5 else 'x'"
+  expect: "needs 12 cups of orange juice"
+  contains: ["20 ÷ 5 = 4, then 4 × 2 = 8", "8 + 12 = 20"]
+- page: resources/the-party-drink-criterion-c
+  what: "Q13 2/5 and 3/8 over 40, as percentages, and with 6 cups of juice each"
+  compute: "'2/5 = %d/40 and 3/8 = %d/40' % (40 * 2 / 5, 40 * 3 / 8) if 100 * 3 / 8 == 37.5 and 2 / 5 > 3 / 8 and 6 / 2 * 3 == 9 and 6 / 3 * 5 == 10 else 'x'"
+  expect: "2/5 = 16/40 and 3/8 = 15/40"
+  contains: ["40% and 37.5%", "9 cups of water in Mia's drink and 10 cups in Leo's"]

@@ -454,7 +454,22 @@ def short_cut_park():
     return svg(372, 262, b)
 
 
+def party_drink():
+    """One batch: 2 cups of orange juice and 3 cups of fizzy water, all the same size."""
+    b, w = "", 58
+    for i in range(5):
+        x = 26 + i * 76 + (22 if i > 1 else 0)
+        juice = i < 2
+        b += '<path d="M%g 62L%g 126H%gL%g 62Z" fill="%s" stroke="none"/>' % (x + 2.4, x + 9, x + w - 9, x + w - 2.4, "#F9A03F" if juice else "#CFE8F7")
+        if not juice:
+            b += "".join('<circle cx="%g" cy="%g" r="%g" fill="#fff" stroke="#1F6FB2" stroke-width="1.6"/>' % (x + a, c, r) for a, c, r in ((19, 80, 4), (37, 92, 5), (24, 108, 4), (38, 74, 3)))
+        b += '<path d="M%g 44L%g 126H%gL%g 44"/>' % (x, x + 9, x + w - 9, x + w) + '<path d="M%g 62H%g" stroke-width="1.8"/>' % (x + 2.4, x + w - 2.4)
+    b += text(93, 156, "orange juice", 18) + text(305, 156, "fizzy water", 18) + text(218, 26, "One batch", 18, weight=700)
+    return svg(440, 170, b)
+
+
 FIGS = {
+    "party-drink": party_drink,
     "short-cut-park": short_cut_park,
     "lines-graph": line_graph, "lines-hypotenuse": hypotenuse, "lines-pole": pole_cable,
     "chem-filter": filter_set, "chem-particles": particle_boxes, "chem-ph": ph_scale,
