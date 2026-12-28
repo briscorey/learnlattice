@@ -63,6 +63,10 @@ five-myp-science-investigations:
   icons: [beaker, microscope, magnet]
   subject: science
   tone: green
+free-printable-myp-assessments:
+  icons: [printer, checklist, ladder]
+  subject: assessment
+  tone: purple
 from-map-data-to-tomorrows-practice:
   icons: [chart, target, graph]
   subject: statistics
