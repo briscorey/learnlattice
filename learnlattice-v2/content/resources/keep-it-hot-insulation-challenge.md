@@ -1,6 +1,7 @@
 ---
 title: "Keep the Soup Hot: MYP Criterion B (Grades 6–7)"
 date: 2026-12-07
+lastmod: 2026-12-28
 description: "MYP Sciences Criterion B summative: students design a fair test of which wrapping keeps hot water hottest, for a community soup run. Year 1 rubric, annotated samples, virtual lab and Word pack."
 hook: "Volunteers carry hot soup 20 minutes across town with no way to reheat it. Newspaper, foil, bubble wrap or cotton wool: which wrapping keeps it hottest?"
 subjects:
@@ -32,8 +33,8 @@ global-contexts:
 statement_of_inquiry: "Choosing materials that slow down energy transfer lets communities keep food hot while using less fuel."
 difficulty: "meeting"
 duration: "2 lessons"
-seo_title: "Keep the Soup Hot: MYP Science Criterion B Task | LearnLattice"
-seo_description: "Free MYP Sciences Criterion B task (Grades 6–7): design a fair test of the best insulating wrap. Year 1 rubric, annotated samples at three bands, virtual lab, Word pack."
+seo_title: "Keep the Soup Hot: Grade 6 Science Criterion B PDF (MYP)"
+seo_description: "Free printable MYP Science Criterion B task, Grades 6–7: plan a fair test of insulation. Student and teacher PDFs, rubric, sample answers and Word file."
 task_bank: "science-bc"
 bank_criterion: "B"
 lab: "/labs/insulation/"
@@ -206,9 +207,11 @@ A community kitchen cooks soup every evening and carries it in pots to a shelter
 - bubble wrap
 - cotton wool
 
+![Four beakers of hot water. Each one has a different wrapping: newspaper, aluminium foil, bubble wrap and cotton wool.](/img/papers/soup-wraps.svg)
+
 They can also put a lid on the pot. Your job is to design an investigation to find out which wrapping keeps hot water hottest. In the lab, a beaker of hot water stands in for the pot of soup.
 
-**Key words:** insulator (a material that does not let heat or electricity pass easily), energy transfer (energy moving from one store to another), temperature, thermometer, independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), control (a test without the change, to compare with), fair test (a test where only one thing changes), prediction (what you think will happen).
+**Key words:** insulator (a material that does not let heat or electricity pass easily), energy transfer (energy moving from one store to another), temperature (how hot or cold something is), thermometer (a tool that measures temperature), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), control (a test without the change, to compare with), fair test (a test where only one thing changes), prediction (what you think will happen).
 
 ### The Virtual Lab
 
@@ -233,7 +236,7 @@ It measures the **temperature of the water** every minute for 20 minutes. The wa
 
 ### Part C: Your Variables
 
-5. Copy and complete the table.
+5. Complete the table.
 
 | Variable | What it is in my investigation | How I will change, measure or keep it the same |
 |---|---|---|

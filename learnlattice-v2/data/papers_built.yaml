@@ -101,6 +101,12 @@ instant-cold-pack-challenge:
   student_pages: 6
   teacher_kb: 122
   teacher_pages: 3
+keep-it-hot-insulation-challenge:
+  source: 161e6c88f58e3862
+  student_kb: 200
+  student_pages: 6
+  teacher_kb: 111
+  teacher_pages: 3
 light-test-criterion-a:
   source: f8e0d4203af8f76d
   student_kb: 206
