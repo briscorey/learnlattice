@@ -20,7 +20,7 @@ steps:
 grade10: "For Tt × Tt, work out how many tall plants you expect in 100. Find the percentage difference between your count and the expected number at 20, 100 and 200 plants. What does this say about sample size?"
 safety: "In a real garden or greenhouse, wash your hands after handling soil and wear gloves if you have cuts."
 lessons: ["/resources/adaptation-and-natural-selection-case-study"]
-assessments: ["/resources/why-do-we-look-like-our-parents"]
+assessments: ["/resources/pea-plant-ratios-criterion-c", "/resources/genetics-test-criterion-a", "/resources/why-do-we-look-like-our-parents"]
 worksheet:
   table: ["Cross", "Plants grown", "Tall", "Short", "Tall : short", "Tall (%)"]
   xaxis: "Offspring"

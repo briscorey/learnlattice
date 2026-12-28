@@ -595,7 +595,64 @@ def scaling_boxes():
     return svg(630, 154, b)
 
 
+def cell_to_gene():
+    """A cell, its nucleus, one chromosome, the DNA and one gene, each drawn bigger than the last."""
+    b = '<ellipse cx="96" cy="110" rx="82" ry="76" fill="#FBEFF5"/><circle cx="90" cy="112" r="30" fill="#E3D6F5"/>'
+    b += '<path d="M120 98L196 60M118 124L196 168" stroke-width="1.4" stroke-dasharray="5 5"/>'
+    b += '<g stroke-width="2.2" fill="#CBB5EC"><path d="M212 62c10-6 20 0 22 10c2 14 6 24 10 34c4-10 8-20 10-34c2-10 12-16 22-10c8 6 6 16 2 24c-6 12-14 20-20 28c6 8 14 16 20 28c4 8 6 18-2 24c-10 6-20 0-22-10c-2-14-6-24-10-34c-4 10-8 20-10 34c-2 10-12 16-22 10c-8-6-6-16-2-24c6-12 14-20 20-28c-6-8-14-16-20-28c-4-8-6-18 2-24z"/></g>'
+    b += '<path d="M276 90L322 74M276 138L322 146" stroke-width="1.4" stroke-dasharray="5 5"/>'
+    x0, x1, y, amp, per = 328, 610, 110, 30, 94
+    b += '<rect x="%g" y="70" width="%g" height="80" fill="#FFE3B8" stroke="none"/>' % (x0 + per, per)
+    n = 6
+    rungs = "".join('<path d="M%.1f %.1fV%.1f" stroke-width="1.8"/>' % (x, y - amp * math.sin((x - x0) / per * 2 * math.pi), y + amp * math.sin((x - x0) / per * 2 * math.pi))
+                    for x in [x0 + i * per / 8 for i in range(1, 24)] if abs(math.sin((x - x0) / per * 2 * math.pi)) > .2)
+    for sg in (1, -1):
+        pts = " ".join("%.1f,%.1f" % (x0 + i * 3, y - sg * amp * math.sin(i * 3 / per * 2 * math.pi)) for i in range(int((x1 - x0) / 3) + 1))
+        rungs += '<polyline points="%s" stroke-width="3"/>' % pts
+    b += rungs + '<path d="M%g 158V166H%gV158" stroke-width="1.8"/>' % (x0 + per, x0 + 2 * per)
+    b += label(90, 112, 40, 214, "P") + label(244, 92, 244, 24, "Q") + label(560, 84, 580, 30, "R") + label(x0 + 1.5 * per, 166, x0 + 1.5 * per, 206, "S")
+    return svg(640, 236, b)
+
+
+def family_tree():
+    """Squares are male, circles are female; the shaded person has the condition."""
+    b = '<path d="M225 52H335M280 52V104M130 104H430M130 104V130M280 104V130M430 104V130"/>'
+    b += rect(181, 30, 44, 44, "#fff") + '<circle cx="357" cy="52" r="22" fill="#fff"/><circle cx="130" cy="152" r="22" fill="#fff"/>'
+    b += rect(258, 130, 44, 44, INK) + rect(408, 130, 44, 44, "#fff")
+    for x, y, n in ((203, 52, 1), (357, 52, 2), (130, 152, 3), (430, 152, 5)):
+        b += text(x, y + 7, str(n), 20, weight=700)
+    b += text(280, 159, "4", 20, weight=700, fill="#fff")
+    b += rect(500, 24, 22, 22, "#fff") + text(532, 42, "male", 17, "start") + '<circle cx="511" cy="70" r="11" fill="#fff"/>' + text(532, 76, "female", 17, "start")
+    b += rect(500, 94, 22, 22, INK) + text(532, 112, "has the condition", 17, "start")
+    return svg(680, 190, b)
+
+
+def mint(x, y, h, tint, leaves):
+    b = '<path d="M%g %gV%g" stroke-width="3"/>' % (x, y, y - h)
+    for i in range(leaves):
+        ly = y - h + 8 + i * (h - 16) / max(1, leaves - 1); w = 17 + 5 * (i > 0)
+        for sg in (1, -1):
+            b += '<path d="M%g %gq%g -14 %g -4q-%g 12 -%g 4z" fill="%s" stroke-width="1.8"/>' % (x, ly, sg * w * .6, sg * w, sg * w * .4, sg * w, tint) if sg == 1 else \
+                 '<path d="M%g %gq-%g -14 -%g -4q%g 12 %g 4z" fill="%s" stroke-width="1.8"/>' % (x, ly, w * .6, w, w * .4, w, tint)
+    return b
+
+
+def pot(x, y, w=54, h=40):
+    return '<path d="M%g %gh%gl-7 %gh-%gz" fill="#E9B48A"/>' % (x - w / 2, y, w, h, w - 14)
+
+
+def clones():
+    """One parent plant, cuttings, and three clones that look different."""
+    b = mint(90, 150, 112, "#8CC47A", 5) + pot(90, 150, 64, 44) + text(90, 220, "parent plant", 18, weight=600)
+    b += '<path d="M150 110H232M222 104l10 6l-10 6" stroke-width="2"/>' + text(192, 96, "cuttings", 18)
+    for x, h, c, n in ((300, 106, "#5FA651", 5), (400, 74, "#A9CF8E", 3), (500, 46, "#E6EDB4", 2)):
+        b += mint(x, 150, h, c, n) + pot(x, 150)
+    b += text(400, 220, "clones: the same genes", 18, weight=600)
+    return svg(570, 234, b)
+
+
 FIGS = {
+    "gen-cell-to-gene": cell_to_gene, "gen-family-tree": family_tree, "gen-clones": clones,
     "circle-parts": circle_parts, "cylinder-tin": cylinder_tin, "garden-semicircle": garden_semicircle,
     "tennis-tube": tennis_tube, "paper-tubes": paper_tubes, "scaling-boxes": scaling_boxes,
     "eco-worn-field": worn_field,

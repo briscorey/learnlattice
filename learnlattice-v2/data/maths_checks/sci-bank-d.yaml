@@ -302,13 +302,13 @@
   compute: "100000 * Fraction(1, 25) ** 2 / 4 if Fraction(1, 25) ** 2 == Fraction(1, 625) and 100000 / 25 == 4000 else None"
   fmt: "about {} babies in 100,000"
   expect: "about 40 babies in 100,000"
-  contains: ["1/25 × 1/25 = 1/625", "1/625 × 1/4 = 1/2,500", '\div 2500 = 40 \\)', '\div 25 = 4000 \\)']
+  contains: ["1/25 × 1/25 = 1/625", "1/625 × 1/4 = 1/2,500", '100,000 ÷ 2,500 = 40', '100,000 ÷ 25 = 4,000']
 - page: resources/reading-every-babys-genome-criterion-d
   what: "Survey: 700/1000 = 70%, 18% unsure, 12% decline"
   compute: "700 / 1000 * 100 if 180 / 1000 * 100 == 18 and 120 / 1000 * 100 == 12 else None"
   fmt: ".0f"
   expect: "70"
-  contains: ['= 70\% \\) accept, 18% unsure, 12% decline']
+  contains: ['700 ÷ 1,000 = 70% accept, 18% unsure, 12% decline']
 - page: resources/reading-every-babys-genome-criterion-d
   what: "Sample lab results 16/20 = 80%, 91/120 = 76%; expected Tt × Tt 75%, Tt × tt 50%"
   compute: "91 / 120 * 100 if 16 / 20 == 0.8 and 1 - 0.5 * 0.5 == 0.75 and 1 - 0.5 * 1 == 0.5 else None"

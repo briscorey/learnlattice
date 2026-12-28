@@ -1,6 +1,7 @@
 ---
 title: "Pea Plant Ratios: MYP Criterion C (Grades 8–9)"
 date: 2026-12-09
+lastmod: 2026-12-28
 description: "MYP Sciences Criterion C summative task: process class data from a virtual pea-plant cross, compare observed and expected ratios, decide how close is close enough without a statistics test, and evaluate a hypothesis about 3 : 1. Rubric, answer key, samples, Word pack."
 hook: "Priya says every batch of 20 seeds from a Tt × Tt cross should give exactly 15 tall and 5 short. Ten groups grew the seeds. Only four batches came out exactly right. Was the Punnett square wrong?"
 subjects:
@@ -35,8 +36,8 @@ task_bank: "science-bc"
 bank_criterion: "C"
 lab: "/labs/inheritance/"
 owner_review: true
-seo_title: "Pea Plant Ratios: MYP Sciences Criterion C Genetics Task (Grades 8–9) | LearnLattice"
-seo_description: "Free MYP Sciences Criterion C task on Mendelian ratios: class data from a virtual pea cross, sample size and a 3 : 1 hypothesis to evaluate."
+seo_title: "Pea Plant Ratios: MYP Science Criterion C PDF (Genetics)"
+seo_description: "Free printable MYP Science Criterion C task: ratios from pea plant crosses, sample size and a 3 : 1 hypothesis to judge. PDFs, answers and a Word file."
 warmup: "Give every pair a coin and ask them to toss it 10 times and count heads. Collect the results on the board. Ask: did anyone get exactly 5? Does that mean the coin is unfair? Then add up the whole class. Ask: how close to half is the total?"
 teacher_moves:
   - title: "Separate 'expected' from 'exact'"
