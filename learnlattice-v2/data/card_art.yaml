@@ -50,6 +50,7 @@ pages:
   criterion-d-exemplar-ecosystem-impact: ecology--bee-tree-bird
   criterion-d-exemplar-physics-application: physics--force-spring-weight
   currency-exchange-for-a-trip: maths--percent-calculator-ratio
+  daisies-by-the-path-criterion-c: ecology--footprint-histogram-leaf
   dead-or-alive-biology-investigation: biology--plant-cell-microscope-cell
   density-and-floating-investigation: physics--drop-scales-particles
   density-dash-game: science--drop-scales-cube
@@ -59,6 +60,7 @@ pages:
   earth-science-review-g6: earth--earthquake-globe-volcano
   ecosystem-architect-game: ecology--bee-tree-bird
   ecosystem-energy-and-biodiversity-study: ecology--thermometer-flame-bee
+  ecosystems-test-criterion-a: ecology--leaf-footprint-checklist
   electricity-and-circuits-investigation: physics--circuit-battery-bulb
   electricity-test-criterion-a: physics--circuit-magnet-checklist
   energy-transfer-investigation: physics--force-spring-weight
@@ -188,6 +190,7 @@ pages:
   superbugs-antibiotic-resistance-criterion-d: biology--bacterium-petri-checklist
   tectonic-puzzle-game: earth--earthquake-globe-puzzle
   the-aquarium-window-refraction-challenge: physics--ray-prism-lens
+  the-beaver-question-criterion-d: ecology--footprint-leaf-balance
   the-bike-pump-pressure-challenge: physics--particles-molecule-drop
   the-breathing-rate-mystery: biology--lungs-heart-organ-stopwatch
   the-bridges-of-konigsberg: geometry--histogram-chart-clipboard
@@ -262,6 +265,7 @@ pages:
   why-do-we-look-like-our-parents: biology--dna-footprint-dice-pair
   why-does-dividing-by-half-make-you-bigger: maths--fraction-pie-sigma
   why-does-earth-have-seasons: space--planet-star-telescope
+  worn-out-field-quadrat-challenge: ecology--footprint-leaf-pen
   yeast-respiration-criterion-c: biology--thermometer-flame-lungs
   zero-point-nine-repeating-decimals-investigation: maths--fraction-pie-abacus
 subjects:

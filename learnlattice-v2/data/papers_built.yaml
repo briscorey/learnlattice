@@ -47,12 +47,24 @@ clean-water-for-riverside-criterion-d:
   student_pages: 7
   teacher_kb: 117
   teacher_pages: 3
+daisies-by-the-path-criterion-c:
+  source: ee53dd349e424d09
+  student_kb: 198
+  student_pages: 7
+  teacher_kb: 152
+  teacher_pages: 3
 dissolving-sugar-criterion-c:
   source: 034665c3ea951b76
   student_kb: 204
   student_pages: 7
   teacher_kb: 194
   teacher_pages: 6
+ecosystems-test-criterion-a:
+  source: 4fb68bdb9b003053
+  student_kb: 209
+  student_pages: 5
+  teacher_kb: 164
+  teacher_pages: 3
 electricity-test-criterion-a:
   source: d5ef7e277c006fcb
   student_kb: 209
@@ -209,6 +221,12 @@ the-aquarium-window-refraction-challenge:
   student_pages: 6
   teacher_kb: 125
   teacher_pages: 3
+the-beaver-question-criterion-d:
+  source: 28173c317acbaf26
+  student_kb: 178
+  student_pages: 6
+  teacher_kb: 150
+  teacher_pages: 3
 the-cooling-cup-criterion-c:
   source: 0d11744e46bc5ed8
   student_kb: 200
@@ -281,3 +299,9 @@ which-fractions-terminate:
   student_pages: 7
   teacher_kb: 205
   teacher_pages: 4
+worn-out-field-quadrat-challenge:
+  source: b7bb1899bac0baf8
+  student_kb: 217
+  student_pages: 6
+  teacher_kb: 146
+  teacher_pages: 3

@@ -20,7 +20,7 @@ steps:
   - "Why do ecologists use random coordinates rather than choosing spots?"
 safety: "In the field, watch out for nettles, bees and uneven ground, and wash your hands afterwards."
 lessons: ["/resources/grade-6-schoolyard-ecosystem-investigation", "/resources/investigating-biodiversity-in-two-habitats"]
-assessments: ["/resources/investigating-biodiversity-in-two-habitats", "/resources/grade-6-schoolyard-ecosystem-investigation"]
+assessments: ["/resources/worn-out-field-quadrat-challenge", "/resources/daisies-by-the-path-criterion-c", "/resources/investigating-biodiversity-in-two-habitats"]
 worksheet:
   table: ["Method", "Quadrats", "Daisies in last quadrat", "Mean per quadrat", "Estimated population"]
   xaxis: "Number of quadrats"

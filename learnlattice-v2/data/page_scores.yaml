@@ -287,6 +287,7 @@ pages:
 - {page: "resources/criterion-d-exemplar-ecosystem-impact", type: exemplar, score: 61, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/criterion-d-exemplar-physics-application", type: exemplar, score: 61, missing: [criteria, visual, pack, summary, kit]}
 - {page: "resources/currency-exchange-for-a-trip", type: task, score: 100, missing: []}
+- {page: "resources/daisies-by-the-path-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/dead-or-alive-biology-investigation", type: task, score: 100, missing: []}
 - {page: "resources/density-and-floating-investigation", type: task, score: 100, missing: []}
 - {page: "resources/density-dash-game", type: game, score: 100, missing: []}
@@ -296,6 +297,7 @@ pages:
 - {page: "resources/earth-science-review-g6", type: game, score: 53, missing: [lesson, next, covers, myths, kitlite]}
 - {page: "resources/ecosystem-architect-game", type: game, score: 100, missing: []}
 - {page: "resources/ecosystem-energy-and-biodiversity-study", type: task, score: 12, missing: [kit, pack, rubric, samples, sheet]}
+- {page: "resources/ecosystems-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/electricity-and-circuits-investigation", type: task, score: 44, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/electricity-test-criterion-a", type: task, score: 84, missing: [samples, hook, pins, words]}
 - {page: "resources/energy-transfer-investigation", type: task, score: 40, missing: [pack, rubric, samples, summary, visual]}
@@ -424,6 +426,7 @@ pages:
 - {page: "resources/superbugs-antibiotic-resistance-criterion-d", type: task, score: 98, missing: [seo]}
 - {page: "resources/tectonic-puzzle-game", type: game, score: 76, missing: [next, myths, kitlite, words]}
 - {page: "resources/the-aquarium-window-refraction-challenge", type: task, score: 98, missing: [seo]}
+- {page: "resources/the-beaver-question-criterion-d", type: task, score: 85, missing: [samples, hook, lab, words]}
 - {page: "resources/the-bike-pump-pressure-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/the-breathing-rate-mystery", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-bridges-of-konigsberg", type: task, score: 48, missing: [pack, samples, summary, visual, marking]}
@@ -496,6 +499,7 @@ pages:
 - {page: "resources/why-do-we-look-like-our-parents", type: task, score: 100, missing: []}
 - {page: "resources/why-does-dividing-by-half-make-you-bigger", type: task, score: 84, missing: [samples, rubric, words, kit]}
 - {page: "resources/why-does-earth-have-seasons", type: task, score: 88, missing: [samples, lab, kit, words]}
+- {page: "resources/worn-out-field-quadrat-challenge", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/yeast-respiration-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/zero-point-nine-repeating-decimals-investigation", type: task, score: 98, missing: [words, kit]}
 - {page: "worksheets/algebra/equations-with-brackets", type: generator, score: 100, missing: []}

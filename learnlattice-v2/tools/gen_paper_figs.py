@@ -8,6 +8,7 @@ Ink lines with light tints, so they stay clear on a black and white printer. Use
 PDF and Word papers (tools/gen_papers.py puts the SVG inline). Numbers in a diagram come from the question text.
 """
 import math
+import random
 import os
 import sys
 
@@ -480,7 +481,51 @@ def class_garden():
     return svg(508, 256, b)
 
 
+def pond_web():
+    """A pond food web: names in boxes, arrows from the food to the eater. Black outlines, so it photocopies well."""
+    pos = {"heron": (330, 34), "duck": (560, 124), "small fish": (210, 124), "water flea": (110, 226), "tadpole": (330, 226),
+           "snail": (560, 226), "algae": (190, 326), "pondweed": (470, 326)}
+    wide = {"heron": 96, "duck": 84, "small fish": 128, "water flea": 128, "tadpole": 112, "snail": 84, "algae": 88, "pondweed": 132}
+    tint = {"algae": "#E3F2DC", "pondweed": "#E3F2DC"}
+    links = [("algae", "water flea"), ("algae", "tadpole"), ("pondweed", "tadpole"), ("pondweed", "snail"), ("pondweed", "duck", 40, 30),
+             ("water flea", "small fish"), ("tadpole", "small fish"), ("snail", "duck", 0, 0), ("tadpole", "heron"), ("small fish", "heron")]
+    b = ""
+    for l in links:
+        (x1, y1), (x2, y2) = pos[l[0]], pos[l[1]]
+        if l[:2] == ("pondweed", "duck"):  # round the outside of the snail
+            b += '<path d="M%g %gH640V%gH%g"/>' % (x1 + 66, y1, y2, x2 + 42 + 14)
+            ax, ay, ux, uy = x2 + 42 + 3, y2, -1, 0
+        else:
+            sx, sy, ex, ey = x1 + (x2 - x1) * .12, y1 - 20, x2 - (x2 - x1) * .16, y2 + 20
+            d = math.hypot(ex - sx, ey - sy); ux, uy = (ex - sx) / d, (ey - sy) / d
+            ax, ay = ex, ey + 1
+            b += '<path d="M%.1f %.1fL%.1f %.1f"/>' % (sx, sy, ax - ux * 11, ay - uy * 11)
+        b += '<path d="M%.1f %.1fL%.1f %.1fL%.1f %.1fZ" fill="%s" stroke-width="1"/>' % (
+            ax, ay, ax - ux * 14 - uy * 6, ay - uy * 14 + ux * 6, ax - ux * 14 + uy * 6, ay - uy * 14 - ux * 6, INK)
+    for k, (x, y) in pos.items():
+        b += rect(x - wide[k] / 2, y - 20, wide[k], 40, tint.get(k, "#fff"), 20) + text(x, y + 7, k, 20, weight=600)
+    return svg(660, 358, b)
+
+
+def worn_field():
+    """The school field from above: bare path along the bottom, more daisies further away (example positions, not data)."""
+    rnd = random.Random(7)
+    b = rect(20, 12, 600, 172, "#E8F4E1") + rect(20, 152, 600, 32, "#E9DCC9", 0, 'stroke-dasharray="7 6"')
+    pts = []
+    while len(pts) < 62:
+        x, y = rnd.uniform(36, 604), rnd.uniform(26, 144)
+        if rnd.random() < min(1, (150 - y) / 85) ** 1.6 and all(math.hypot(x - a, y - c) > 17 for a, c in pts):
+            pts.append((x, y))
+    for x, y in pts:
+        b += '<circle cx="%.1f" cy="%.1f" r="5" fill="#fff" stroke-width="1.6"/><circle cx="%.1f" cy="%.1f" r="1.7" fill="%s" stroke="none"/>' % (x, y, x, y, INK)
+    b += text(320, 175, "path: hard, bare soil", 18, weight=600)
+    b += '<path d="M20 200H620M20 194V206M620 194V206" stroke-width="1.8"/>' + rect(284, 189, 72, 22, "#fff", 0, 'stroke="none"') + text(320, 207, "30 m", 18)
+    return svg(640, 218, b)
+
+
 FIGS = {
+    "eco-worn-field": worn_field,
+    "eco-pond-web": pond_web,
     "class-garden": class_garden,
     "party-drink": party_drink,
     "short-cut-park": short_cut_park,
