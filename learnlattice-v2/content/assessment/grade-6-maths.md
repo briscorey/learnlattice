@@ -16,10 +16,10 @@ You don't need all four. Choose the criterion you are reporting on and the topic
 
 | Paper | Students need to know | Time |
 |---|---|---|
-| A: The Class Garden | Fractions, decimals, percentages and ratio | 50 minutes |
-| B: The Party Tables | How to continue a pattern and write a rule | 50 minutes |
-| C: The Party Drink | Ratio, equivalent fractions and percentages | 50 minutes |
-| D: The Reading Corner | Area, perimeter, scale drawings and angles | 60 minutes |
+| A: The Class Garden | Fractions, decimals, percentages and ratio | 50 minutes |
+| B: The Party Tables | How to continue a pattern and write a rule | 50 minutes |
+| C: The Party Drink | Ratio, equivalent fractions and percentages | 50 minutes |
+| D: The Reading Corner | Area, perimeter, scale drawings and angles | 60 minutes |
 
 ## Questions teachers ask
 

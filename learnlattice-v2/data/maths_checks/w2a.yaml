@@ -79,8 +79,8 @@
 - page: resources/summative-criterion-d-school-market-percentages
   what: Q3 cost, revenue and profit of 50 fruit cups and 40 popcorn bags
   compute: "(50*6 + 40*3 + 80, 50*10 + 40*5, 50*10 + 40*5 - (50*6 + 40*3 + 80))"
-  fmt: "{0[1]} - {0[0]} = €{0[2]}"
-  expect: "700 - 500 = €200"
+  fmt: "{0[1]} − {0[0]} = €{0[2]}"
+  expect: "700 − 500 = €200"
   contains: ["Total cost = 420 + 80 = €500", "500 + 200 = €700"]
 - page: resources/summative-criterion-d-school-market-percentages
   what: Q4b percentage profit on a €12 cup costing €6, and 66.7% at €10
@@ -104,7 +104,7 @@
   compute: "(50*12 + 40*6, round(0.8*50)*12 + round(0.8*40)*6 - 500)"
   fmt: "Revenue 600 + 240 = €{0[0]}"
   expect: "Revenue 600 + 240 = €840"
-  contains: ["672 - 500 = €172", "profit €340"]
+  contains: ["672 − 500 = €172", "profit €340"]
 - page: resources/summative-criterion-d-school-market-percentages
   what: 5/3 insight, every full-budget plan at last year's prices makes €200
   compute: "420*Fraction(10, 6)"
@@ -145,7 +145,7 @@
   compute: "(480*0.75, 480*0.75*1.1, 480*0.85, round((1 - 0.75*1.1)*100, 1))"
   fmt: "Mia actually paid £{0[1]:.0f}"
   expect: "Mia actually paid £396"
-  contains: ["Mia pays 480 - 120 = £360", "Total = 360 + 36 = £396", "480 - 72 = £408", "a 17.5% discount"]
+  contains: ["Mia pays 480 − 120 = £360", "Total = 360 + 36 = £396", "480 − 72 = £408", "a 17.5% discount"]
 - page: resources/summative-criterion-a-fractions-decimals-percentages
   what: Version B Q6 discount then surcharge on £600, vs a 10% discount, and the true 12%
   compute: "(600*0.8, round(600*0.8*1.1), 600*0.9, round((1 - 0.8*1.1)*100))"

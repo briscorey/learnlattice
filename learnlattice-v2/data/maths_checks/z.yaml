@@ -4,11 +4,11 @@
 
 # --- summative mark totals (also enforced generally by the content_lint rule mark-total)
 - page: resources/summative-criterion-c-screen-time-data
-  what: Criterion C question marks (Q1, Q2, Q3-4, Q5, Q6a, Q6b, Q7, Organisation) add up to the stated total
+  what: Criterion C question marks (Q1, Q2, Q3, Q4, Q5, Q6, Q7, Organisation) add up to the stated total
   compute: "sum([2, 4, 6, 2, 2, 3, 4, 2])"
   fmt: "**Total: {} marks**"
   expect: "**Total: 25 marks**"
-  contains: ["**Q3-4** (6 marks, 3 per graph)", "**Organisation** (2 marks)"]
+  contains: ["**Q3** (2 marks)", "**Q4** (4 marks)", "**Organisation** (2 marks)"]
 
 # --- quick-check answers written to replace template placeholders
 - page: resources/how-many-grains-of-rice

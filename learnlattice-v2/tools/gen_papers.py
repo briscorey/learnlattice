@@ -298,6 +298,10 @@ class Paper:
         g = sorted(int(re.search(r"\d+", y).group()) for y in self.fm["year_levels"] if str(y).startswith("Grade"))
         self.grades = "Grade %d" % g[0] if len(g) == 1 else "Grades %d–%d" % (g[0], g[-1])
 
+    def total(self):
+        """All the marks: the questions, and marks for the whole task (`extra`, such as {"Order": 2})."""
+        return sum(self.marks.values()) + sum((self.cfg.get("extra") or {}).values())
+
     def hash(self):
         h = hashlib.sha256()
         for part in (self.body, self.level_body, yaml.safe_dump({k: self.fm.get(k) for k in ("title", "duration", "year_levels", "misconceptions", "teacher_moves")}, sort_keys=True),
@@ -311,7 +315,7 @@ class Paper:
         return h.hexdigest()[:16]
 
     def head(self, teacher=False):
-        total = sum(self.marks.values()) if self.cfg["score"] != "strands" else 0
+        total = self.total() if self.cfg["score"] != "strands" else 0
         chips = [self.grades, str(self.fm.get("duration", ""))] + (["%d marks" % total] if total else [])
         return ('<div class="hd-t"><div class="brand"><b>LearnLattice</b><span>%s</span></div><h1>%s</h1><p class="sub"><b>MYP %s · Criterion %s</b> · %s</p><div class="chips">%s</div></div>' % (
             "Teacher copy: not for students" if teacher else "learnlattice.org", esc(self.name), "Mathematics" if self.subject == "math" else "Sciences",
@@ -325,7 +329,7 @@ class Paper:
             num = ["i", "ii", "iii", "iv", "v"]
             cells = "".join("<div>%s<br>(%s)<em>/ 8</em></div>" % (esc(s), num[i]) for i, s in enumerate(c["strands"]))
         else:
-            total = sum(self.marks.values())
+            total = self.total()
             secs = c.get("sections") or {}       # marks for each part, when the level depends on them
             if secs and sum(secs.values()) != total:
                 raise ValueError("%s: the sections add up to %d, not %d" % (self.slug, sum(secs.values()), total))

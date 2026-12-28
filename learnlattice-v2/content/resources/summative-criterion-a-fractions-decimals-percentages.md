@@ -199,7 +199,7 @@ MYP Criterion A levels climb by the kind of problem, not by the number of marks:
 
 **MYP Criterion A: Knowing and understanding. Version A.** Time: 50 minutes. Total: 36 marks. Answer every question and show your working: marks are given for method. **No calculator in Parts A, B and D. You may use a calculator in Part C.**
 
-### Part A: Converting (simple problems in familiar situations)
+### Part A: Converting
 
 1. Convert each of the following. (4 marks)
 
@@ -217,11 +217,11 @@ MYP Criterion A levels climb by the kind of problem, not by the number of marks:
 | 5/8 | | |
 | | 0.125 | |
 
-### Part B: Comparing and ordering (more complex problems in familiar situations)
+### Part B: Comparing and ordering
 
 3. Place these numbers in order from smallest to largest. Show your method. (3 marks)
 
-$$0.35, \quad \frac{1}{3}, \quad 30\%, \quad \frac{3}{8}$$
+   0.35, 1/3, 30%, 3/8
 
 4. A student says: "1/3 is the same as 0.3 because you just remove the fraction bar." Is this correct? Explain your reasoning using a calculation. (2 marks)
 5. Write <, > or = between each pair. Show how you decided. (3 marks)
@@ -232,7 +232,7 @@ $$0.35, \quad \frac{1}{3}, \quad 30\%, \quad \frac{3}{8}$$
 
    c) 5/6 and 83%
 
-### Part C: Percentages in context (challenging problems in familiar situations)
+### Part C: Percentages in context
 
 6. A shop offers 25% off all items. Mia buys a jacket originally priced at £480. (6 marks)
 
@@ -244,7 +244,7 @@ $$0.35, \quad \frac{1}{3}, \quad 30\%, \quad \frac{3}{8}$$
 7. Sam scores 26 out of 40 in a science quiz. Write this score as a fraction in simplest form, as a decimal and as a percentage. (3 marks)
 8. Sam scored 65% on a first maths test and 34 out of 50 on a second test. Find which test Sam did better on, and by how many percentage points. (3 marks)
 
-### Part D: Unfamiliar problems (challenging problems in unfamiliar situations)
+### Part D: Unfamiliar problems
 
 9. A bacteria population doubles every hour. After 1 hour, the population has increased by 100%. (4 marks)
 
@@ -253,7 +253,7 @@ $$0.35, \quad \frac{1}{3}, \quad 30\%, \quad \frac{3}{8}$$
    b) Write an expression for the percentage increase after n hours. Explain your reasoning.
 10. Some fractions give decimals that stop (terminating decimals) and some give decimals that go on repeating for ever (recurring decimals). Without a calculator, decide whether each fraction below terminates or recurs, and give its decimal. Then explain how you can tell from the denominator. (4 marks)
 
-$$\frac{7}{40}, \quad \frac{5}{12}, \quad \frac{9}{25}$$
+   7/40, 5/12, 9/25
 
 ## Student Sheet: Version B
 
@@ -281,7 +281,7 @@ $$\frac{7}{40}, \quad \frac{5}{12}, \quad \frac{9}{25}$$
 
 3. Place these numbers in order from smallest to largest. Show your method. (3 marks)
 
-$$0.6, \quad \frac{2}{3}, \quad 65\%, \quad \frac{5}{8}$$
+   0.6, 2/3, 65%, 5/8
 
 4. A student says: "1/4 is the same as 0.4 because the 4 just moves to after the decimal point." Is this correct? Explain your reasoning using a calculation. (2 marks)
 5. Write <, > or = between each pair. Show how you decided. (3 marks)
@@ -313,7 +313,7 @@ $$0.6, \quad \frac{2}{3}, \quad 65\%, \quad \frac{5}{8}$$
    b) Write an expression for the percentage increase after n hours. Explain your reasoning.
 10. Without a calculator, decide whether each fraction below gives a terminating or a recurring decimal, and give its decimal. Then explain how you can tell from the denominator. (4 marks)
 
-$$\frac{3}{16}, \quad \frac{7}{30}, \quad \frac{11}{20}$$
+   3/16, 7/30, 11/20
 
 ## Task-Specific Rubric
 
@@ -347,7 +347,7 @@ Mark each question with the scheme below and record the four section totals. The
 
 ### Version A: Part C, out of 12
 
-**Q6** (6 marks): (a) 25% of 480 = 120. Mia pays 480 - 120 = £360 (2 marks). (b) 10% of 360 = 36. Total = 360 + 36 = £396 (2 marks). (c) 15% of 480 = 72, so a 15% discount would give 480 - 72 = £408. Mia actually paid £396, so the friend is incorrect: the 10% is of the discounted price, not the original (1 mark for the calculation, 1 for the reason). Strong answers find the true combined effect: 0.75 × 1.10 = 0.825, a 17.5% discount.
+**Q6** (6 marks): (a) 25% of 480 = 120. Mia pays 480 − 120 = £360 (2 marks). (b) 10% of 360 = 36. Total = 360 + 36 = £396 (2 marks). (c) 15% of 480 = 72, so a 15% discount would give 480 − 72 = £408. Mia actually paid £396, so the friend is incorrect: the 10% is of the discounted price, not the original (1 mark for the calculation, 1 for the reason). Strong answers find the true combined effect: 0.75 × 1.10 = 0.825, a 17.5% discount.
 
 **Q7** (3 marks): 26/40 = 13/20 = 0.65 = 65% (1 mark each).
 

@@ -16,10 +16,10 @@ You don't need all four. Choose the criterion you are reporting on and the topic
 
 | Paper | Students need to know | Time |
 |---|---|---|
-| A: The Lines and Triangles Test | Straight-line graphs, simultaneous equations and Pythagoras | 50 minutes |
-| B: Recurring Decimal Cycles | Long division and prime factors | 60 minutes |
-| C: The Short Cut | Pythagoras and straight-line graphs | 50 minutes |
-| D: Modelling Taxi Fares | Finding a formula for a straight line, and average speed | 2 lessons |
+| A: The Lines and Triangles Test | Straight-line graphs, simultaneous equations and Pythagoras | 50 minutes |
+| B: Recurring Decimal Cycles | Long division and prime factors | 60 minutes |
+| C: The Short Cut | Pythagoras and straight-line graphs | 50 minutes |
+| D: Modelling Taxi Fares | Finding a formula for a straight line, and average speed | 2 lessons |
 
 Would you like your class to practise Criterion C first? Try [Is It Always Proportional?](/resources/is-it-always-proportional/)
 

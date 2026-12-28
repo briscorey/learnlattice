@@ -59,7 +59,7 @@
   {{- $slug := .slug }}{{ $c := .criterion }}{{ $id := cond (ne (.topic | default "") "") (urlize (.topic | default "")) (printf "criterion-%s" (lower .criterion)) }}{{ if $set.groups }}{{ $id = printf "%s-%s" $id (lower .criterion) }}{{ end }}{{ $topic := .topic }}{{ $p := site.GetPage (printf "/resources/%s" $slug) }}{{ $b := index site.Data.papers_built $slug }}
   {{- if not $p }}{{ errorf "data/papers.yaml: no page %s" $slug }}{{ end }}
   {{- if (index site.Data.papers.pages $slug).b }}{{ $vb = $vb | append $slug }}{{ end }}
-  {{- $name := index (split $p.Title ": MYP") 0 }}
+  {{- $name := index (split (index (split $p.Title ": MYP") 0) " (Grade") 0 }}
   <section class="pst-card" id="{{ $id }}" data-c="{{ $c }}" aria-labelledby="pst-{{ $id }}">
     <a class="pst-pages" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ range slice 3 2 1 }}<img src="/img/papers/pages/{{ $slug }}-{{ . }}.webp" width="196" height="277" alt="" {{ if ne $c "A" }}loading="lazy" {{ end }}decoding="async">{{ end }}</a>
     <div>
