@@ -202,9 +202,13 @@ MYP Criterion A levels rise with the kind of problem: simple problems in familia
 
 **MYP Criterion A: Knowing and understanding. Version A.** Time: 50 minutes. Total: 35 marks. Answer every question and show your working: marks are given for method. **No calculator in Parts A, B and D. You may use a calculator in Part C.**
 
-**The class garden.** Your class looks after a garden of 20 equal beds, in 4 rows of 5. This year there are 8 beds of tomatoes, 5 beds of carrots, 4 beds of herbs and 3 beds of flowers.
+### The Class Garden
 
-### Part A: Parts of the garden (simple problems in familiar situations)
+Your class looks after a garden of 20 equal beds, in 4 rows of 5. This year there are 8 beds of tomatoes, 5 beds of carrots, 4 beds of herbs and 3 beds of flowers.
+
+![A picture of the class garden: 20 equal beds in 4 rows of 5. There are 8 beds marked T for tomatoes, 5 marked C for carrots, 4 marked H for herbs and 3 marked F for flowers.](/img/papers/class-garden.svg)
+
+### Part A: Parts of the garden
 
 1. Answer each question about the garden. (4 marks)
 
@@ -222,7 +226,7 @@ MYP Criterion A levels rise with the kind of problem: simple problems in familia
 | 3/4 | | |
 | | 0.85 | |
 
-### Part B: Comparing and sharing (more complex problems in familiar situations)
+### Part B: Comparing and sharing
 
 3. Four students estimate how full the compost bin is. Put their estimates in order from smallest to largest. Show your method. (3 marks)
 
@@ -242,7 +246,7 @@ MYP Criterion A levels rise with the kind of problem: simple problems in familia
 
    c) What percentage of all the herb plants are basil?
 
-### Part C: Ratio and percentages in the garden (challenging problems in familiar situations)
+### Part C: Ratio and percentages in the garden
 
 6. The class makes compost by mixing green waste and brown waste in the ratio green : brown = 2 : 3 by mass. (4 marks)
 
@@ -256,7 +260,7 @@ MYP Criterion A levels rise with the kind of problem: simple problems in familia
    b) What percentage of the 40 seeds became plants that survived?
 8. Last year the garden grew 25 kg of potatoes. This year it grew 30 kg. Mia says: "The harvest went up by 5%, because 30 − 25 = 5." Is Mia right? Explain with a calculation. (3 marks)
 
-### Part D: New problems (challenging problems in unfamiliar situations)
+### Part D: New problems
 
 9. Next year the class will keep 2 beds of flowers and replant the other 18 beds with tomatoes, carrots and herbs in the ratio 3 : 2 : 1. (4 marks)
 
@@ -475,10 +479,10 @@ If a student's total reaches a band but the condition is not met, give the highe
 
 **Where it fits.** Use the test at the end of a Grade 6 unit on fractions, decimals, percentages and ratio. Revise with the [fractions, decimals and percentages explainer](/resources/understand-fractions-decimals-and-percentages/) and the [fractions](/worksheets/number/fractions/), [decimals](/worksheets/number/decimals/), [percentages](/worksheets/number/percentages/) and [ratio](/worksheets/number/ratio/) generators. In Grade 7, the [Fractions, Decimals and Percentages Criterion A test](/resources/summative-criterion-a-fractions-decimals-percentages/) takes the same skills further, and [Which Fractions Terminate?](/resources/which-fractions-terminate/) makes a good follow-up investigation.
 
-**Running the test.** Print Versions A and B on different coloured paper and hand them out alternately. Collect calculators at 35 minutes. Students who need extra time or a reader follow your school's access arrangements.
+**Running the test.** Print Versions A and B on different coloured paper and hand them out alternately. Collect calculators at 35 minutes.
 
-**Marking.** Record the four section totals on the front of the paper. Most marking discussions are about Q9c and Q10: give the reason mark in Q9c for any clear statement that 20 is not a multiple of 6 (or that one part would not be a whole number of beds), and follow through in Q10b from a wrong full tank.
+**Marking.** Record the four section totals on the front of the paper. Most marking discussions are about Q9c and Q10: give the reason mark in Q9c for any clear statement that 20 is not a multiple of 6, and follow through in Q10b from a wrong full tank.
 
-**After the test.** Return papers with section totals and one next step. Part A or B weak: bronze then silver on the fractions and percentages generators. Part C weak: the ratio generator, sharing in a ratio. Part D weak: a short set of "part to whole" questions (3/4 of it is 90, what is the whole?) drawn as bar models. Version B makes a fair re-test after that practice.
+**After the test.** Return papers with section totals and one next step. Part A or B weak: bronze then silver on the fractions and percentages generators. Part C weak: the ratio generator, sharing in a ratio. Part D weak: a short set of "part to whole" questions (3/4 of it is 90, what is the whole?) drawn as bar models.
 
-**EAL key words:** bed, crop, fraction, decimal, percentage, simplest form, ratio, share, increase, tank, full, litres. Allow a word-only glossary card.
+**EAL key words:** bed, crop, fraction, decimal, percentage, simplest form, ratio, share, increase, tank, full, litres.
