@@ -27,6 +27,7 @@ pages:
   cells-test-criterion-a: biology--plant-cell-microscope-checklist
   change-classifier-game: science--testtube-pipette-flame
   chemical-reactions-test-criterion-a: chemistry--flask-balance-checklist
+  circles-and-cylinders-test-criterion-a: geometry--circle-pi-compass-draw-checklist
   circuit-challenge-game: physics--circuit-battery-bulb
   clean-water-for-riverside-criterion-d: chemistry--funnel-filter-drop
   copper-plating-electrolysis-criterion-c: chemistry--flame-flask-circuit
@@ -208,6 +209,7 @@ pages:
   the-growing-squares: algebra--sequence-dots-brackets
   the-hand-bacteria-experiment: biology--bacterium-petri-microscope
   the-heat-island-effect: science--thermometer-flame-cloud
+  the-hot-chocolate-stall-criterion-c: statistics--cup-scatter-thermometer
   the-invisible-thread-ecology-investigation: ecology--bee-tree-bird
   the-mathematics-of-gerrymandering: statistics--histogram-chart-clipboard
   the-million-dollar-question-number-sense: maths--abacus-number-line-graph
@@ -228,7 +230,7 @@ pages:
   the-robot-race-forces-challenge: physics--force-spring-weight
   the-rusting-race: chemistry--flame-flask-stopwatch
   the-savings-goal-calculator: maths--histogram-sigma-percent
-  the-scaling-investigation: geometry--ratio-map-sigma
+  the-scaling-investigation: geometry--layers-ruler-graph
   the-scrapyard-electromagnet: physics--magnet-magnet-field-checklist
   the-shadow-stick: geometry--angle-protractor-ray
   the-short-cut-criterion-c: geometry--triangle-right-tree-chat

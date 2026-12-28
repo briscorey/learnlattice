@@ -1,19 +1,23 @@
 ---
 title: "The Scaling Investigation: MYP Criterion B (Grades 7–8)"
 date: 2025-10-06
-description: "Students investigate what happens to area and volume when linear dimensions are scaled by different factors, discovering the square-cube relationship through systematic experimentation."
+lastmod: 2026-12-28
+description: "A print-ready MYP Criterion B investigation for Grades 7–8. Students enlarge a rectangle and a box, find rules for the perimeter, area and volume, test them and explain why they work. Student paper, teacher copy, rubric and an editable Word version."
+hook: "If you double every length of a box, does the volume double too? Most people say yes."
 subjects:
   - "Mathematics"
+math_topic: "Geometry"
 year_levels:
   - "Grade 7"
   - "Grade 8"
   - "MYP Year 2"
   - "MYP Year 3"
-math_topic: "Geometry"
 resource_types:
   - "Investigation"
+  - "Summative Task"
 tags:
   - "Criterion B"
+  - "Assessment"
   - "Geometry"
   - "Scale Factor"
   - "Area"
@@ -23,126 +27,242 @@ tags:
 reasoning_branch: "Spatial reasoning"
 key-concepts:
   - "Relationships"
+related_concepts:
+  - "Generalisation"
+  - "Pattern"
 global-contexts:
   - "Scientific and Technical Innovation"
-statement_of_inquiry: "When dimensions change proportionally, related quantities change by predictable, but different, factors."
+statement_of_inquiry: "When every length changes by the same factor, other quantities change by predictable but different factors."
 difficulty: "meeting"
 duration: "1–2 lessons"
-hook: "If you double every length of a box, does the volume double too? Your prediction is probably wrong."
-seo_title: "The Scaling Investigation: MYP Criterion B (Grades 7–8) | LearnLattice"
-seo_description: "What happens to area and volume when lengths are scaled? Students experiment systematically to discover the square-cube relationship."
+seo_title: "The Scaling Investigation: Area and Volume PDF (MYP B)"
+seo_description: "Free printable MYP Criterion B investigation for Grades 7–8: how scale factor changes area and volume. Student and teacher PDFs, rubric and Word file."
+owner_review: true
+review_notes:
+  - "Rebuilt in December 2026 with a full student paper, rubric and answers. Not yet used in a class in this form. Please check the wording."
+warmup: "Hold up a small box and ask: if I make every side twice as long, how many small boxes fit inside the big one? Take a vote: 2, 4, 6 or 8. Keep the result on the board and do not say who is right."
 teacher_moves:
-  - title: "Let them measure before you explain"
-    description: "Students should collect data first. The formula or concept should emerge from their measurements, not precede them. Resist the urge to front-load the theory."
-  - title: "Think-pair-share the key question"
-    description: "30 seconds silent thinking, then pair discussion, then whole-class share. This ensures every student engages with the central question, not just the confident ones."
-  - title: "Vertical non-permanent surfaces"
-    description: "Get students working on whiteboards or windows. Standing work is more collaborative than seated work, and erasable surfaces lower the stakes of being wrong."
-timeline: '0-5 min: Present the hook, let students wonder before you explain anything. | 5-10 min: Warmup activity in pairs. | 10-30 min: Main investigation, students work in groups on vertical surfaces or at tables. | 30-40 min: Gallery walk or whole-class discussion, compare approaches. | 40-48 min: Exit ticket and reflection.'
-warmup: "Put a related but simpler version of the problem on the board. Give students 2 minutes to discuss in pairs: What do you notice? What do you wonder?"
+  - title: "Have cubes ready"
+    description: "Six small cubes make the first box. Eight boxes make the one that is twice as big. Students who can build it do not need to be told the rule."
+  - title: "Keep the drawing small"
+    description: "Drawing helps for scale factors 1, 2 and 3. After that, ask students to use the numbers in the table. The pattern is the point."
+  - title: "Ask 'why?' when the rule appears"
+    description: "A student who writes k² early may think the work is finished. Send them to Part D: a rule needs a reason before it reaches the top levels."
 misconceptions:
-- myth: "Double the sides and you double the area"
-  why: "Doubling the lengths feels like doubling everything"
-  truth: "Both the length and the width double, so the area becomes four times as big. A 2 by 3 rectangle has area 6; a 4 by 6 rectangle has area 24."
-- myth: "If one quantity doubles, the other always doubles"
-  why: "Students overgeneralise proportional reasoning"
-  truth: "This is only true for directly proportional relationships. Many real-world relationships are not proportional."
-self_check:
-- level: Getting started
-  items:
-  - I understand what the investigation is asking
-  - I have started collecting data or working through the problem
-- level: Building understanding
-  items:
-  - I can describe the pattern or relationship I found
-  - I used a systematic approach to organise my work
-- level: Going deeper
-  items:
-  - I can explain WHY the pattern works, not just describe it
-  - I verified my findings with additional cases or evidence
-- level: Pushing further
-  items:
-  - I can generalise my findings or connect them to other contexts
-  - I can evaluate limitations of my approach
-sentence_starters:
-  describing:
-  - "I noticed that..."
-  - "The pattern shows..."
-  - "When I changed ___, the result..."
-  explaining:
-  - "This works because..."
-  - "The relationship between ___ and ___ is..."
-  - "I can generalise this as..."
-  justifying:
-  - "I know my formula is correct because..."
-  - "This must always be true because..."
-  - "My evidence for this claim is..."
+  - myth: "Double the sides and you double the area"
+    why: "Doubling the lengths feels like doubling everything"
+    truth: "Both the length and the width double, so the area becomes four times as big. A 2 by 3 rectangle has an area of 6. A 4 by 6 rectangle has an area of 24."
+  - myth: "The surface area of a solid grows like its volume"
+    why: "Both belong to a solid shape"
+    truth: "Surface area is still an area. It is multiplied by k², and the volume by k³."
+  - myth: "A scale factor always makes a shape bigger"
+    why: "The word 'enlargement' sounds like bigger"
+    truth: "A scale factor between 0 and 1 makes the shape smaller. The same rules still work."
 listen_for:
-- level: "3-4"
-  phrase: "Describes what they see in the numbers or shapes but cannot explain the pattern"
-- level: "5-6"
-  phrase: "Identifies the pattern and can predict the next case but cannot write a general formula"
-- level: "7-8"
-  phrase: "States a general rule using algebra and can explain WHY it works, not just that it works"
+  - level: "3-4"
+    phrase: "The area goes 6, 24, 54. It is not doubling."
+  - level: "5-6"
+    phrase: "The area is multiplied by the scale factor squared, and my new box agrees."
+  - level: "7-8"
+    phrase: "Each of the three lengths has its own k, so the volume gets k × k × k."
+self_check:
+  - level: "Before you hand it in"
+    items:
+      - "My tables are complete, and I checked each row"
+      - "I wrote my rules with letters and in words"
+      - "I tested my rules with a box that was not in the table"
+      - "I explained why the rules work, and not only that they work"
+sentence_starters:
+  approaching:
+    - "When the scale factor is 2, the area is ___ times as big."
+  meeting:
+    - "My rule for the volume is ___ because..."
+  exceeding:
+    - "This works for every box, because..."
 exit_ticket:
-- "What is the key pattern or formula you discovered today?"
-- "Give one example that shows your formula works and explain why."
-- "Rate your confidence: 1 (not sure) to 5 (totally got it)."
+  - "A shape is enlarged by scale factor 5. How many times bigger is its area?"
+  - "Why is the volume not multiplied by the same number as the area?"
 quick_check:
-- type: recall
-  q: "A square is enlarged by scale factor 3. What happens to its area?"
-  a: "It is multiplied by 3² = 9"
-- type: apply
-  q: "A cube is enlarged by scale factor 4. By what factor does its volume increase?"
-  a: "4³ = 64"
-- type: extend
-  q: "A model car is 1:18 scale. The real car has 10 m² of paint. How much paint does the model need?"
-  a: "10 ÷ 18² = 10 ÷ 324 ≈ 0.031 m², about 309 cm²"
+  - type: recall
+    q: "A square is enlarged by scale factor 3. What happens to its area?"
+    a: "It is multiplied by 3² = 9."
+  - type: apply
+    q: "A cube is enlarged by scale factor 4. What happens to its volume?"
+    a: "It is multiplied by 4³ = 64."
+  - type: extend
+    q: "The volume of a box becomes 125 times as big. What was the scale factor?"
+    a: "5, because 5 × 5 × 5 = 125"
 differentiated:
-  approaching: "Work through the guided version with scaffolded tables and sentence starters. Focus on describing the pattern you see."
-  meeting: "Complete the investigation independently. Find the pattern, write a general formula, and verify it with new cases."
-  exceeding: "Extend the investigation with your own question. Can you prove why your formula must work? Connect it to another area of mathematics."
+  approaching: "Give the first two rows of each table and a set of cubes. Offer the sentence starters."
+  meeting: "Students do Parts A to D as written."
+  exceeding: "Add Part E, and ask for a rule for the total length of all the edges of the box."
+timeline: "0–10 min: Read the problem and vote. | 10–25 min: Part A. | 25–40 min: Part B. | 40–60 min (lesson 2): Part C. | 60–75 min: Part D. | 75–90 min: Part E and the checklist."
+parent_summary: "Your child is finding out what happens to the area and the volume of a box when all its sides grow. Ask them: if a box is twice as tall, wide and long, how much more does it hold?"
 journal_prompts:
-- "What was the most surprising thing you discovered today?"
-- "What strategy did you use, and would you change it next time?"
-- "How does this investigation connect to something you already knew?"
-- "If you had more time, what would you investigate next?"
-parent_summary: 'Your child is working on "The Scaling Investigation", a mathematics investigation designed for Grade 7 students. They are learning to find patterns, test ideas, and explain their reasoning. Ask them: what did you discover, and how do you know it works?'
+  - "What was the most surprising number in your tables?"
+  - "Where in real life would someone make this mistake?"
+summary_card:
+  visual: the-scaling-investigation
+  steps:
+    - "Enlarge a rectangle and a box, and record what changes"
+    - "Write rules for the perimeter, the area and the volume"
+    - "Test the rules, then explain why they work"
+  level_top: "Finds correct rules with k² and k³, tests them on a new box and proves them for a box of any size"
+card_art:
+  subject: geometry
+  icons: [layers, ruler, graph]
+pack_docx: /downloads/packs/the-scaling-investigation.docx
 ---
 
-## Overview
+## Why This Task Works
 
-Students build or draw scaled versions of shapes and solids, measure area and volume, and discover the square-cube law through their own data.
+Almost everyone expects a box that is twice as long, wide and tall to hold twice as much. The table shows eight times as much. That surprise gives students a reason to look for a rule.
 
-## The Investigation
+The task has three patterns that grow at different speeds: k, k² and k³. Students find them one at a time, test them on a new box and then explain them with letters. So there is a place to stop for every student, and a real proof at the top.
 
-### Phase 1: 2D Scaling
-Draw a 1cm × 1cm square. Scale by factors of 2, 3, 4, 5.
-Record: scale factor, side length, perimeter, area.
+## Student Task Sheet
 
-| Scale Factor | Side | Perimeter | Area |
-|-------------|------|-----------|------|
-| 1 | 1 | 4 | 1 |
-| 2 | 2 | 8 | 4 |
-| 3 | 3 | 12 | 9 |
+**MYP Criterion B: Investigating patterns.** You will look for patterns, write them as rules, test them and explain why they work. Show all your working. You may use a calculator.
 
-"What pattern connects the scale factor to the area?"
+**Key words:** scale factor (the number that you multiply every length by), enlarge (change the size with a scale factor), perimeter (the distance round a flat shape), surface area (the total area of all the faces of a solid), volume (the space inside a solid), general rule (a rule that works for every case), verify (test that a rule works).
 
-### Phase 2: 3D Scaling
-Build cubes from unit cubes: 1×1×1, 2×2×2, 3×3×3.
-Record: scale factor, edge, surface area, volume.
+### The Problem
 
-"Volume grows as the CUBE of the scale factor. Why?"
+![Two boxes. The small box is 3 centimetres long, 2 centimetres wide and 1 centimetre tall. In the big box, every length is multiplied by 2.](/img/papers/scaling-boxes.svg)
 
-### Phase 3: Real-World Connections
-- "A model car is 1:18 scale. If the real car's paint area is 10 m², what's the model's?"
-- "An ant scaled up to human size: would its legs support it?"
-- Connect to biology: why can't insects grow to monster size?
+A toy company makes wooden blocks. The owner says, "Make every length **twice** as long. Then we need twice as much paint and twice as much wood." Is that true? Start with a flat shape, then find out about the block.
 
-## Criterion B Alignment
+### Part A: Flat Shapes (strand i)
 
-| Strand | Evidence |
-|--------|----------|
-| Select and apply problem-solving techniques to discover patterns | Systematic variation of scale factor; build, measure and tabulate |
-| Describe patterns as general rules | Area scale factor = k², volume scale factor = k³ |
-| Verify (and justify) the general rules | Test predictions with new scale factors and shapes, and explain why the square and cube appear |
+1. Draw a rectangle that is 2 cm by 3 cm. Then draw its enlargement with scale factor 2.
+2. Complete the table for the 2 cm by 3 cm rectangle.
+
+| Scale factor, k | Width (cm) | Length (cm) | Perimeter (cm) | Area (cm²) |
+|---|---|---|---|---|
+| 1 | 2 | 3 | 10 | 6 |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+
+3. Describe the pattern in the perimeters. Then describe the pattern in the areas. How are they different?
+
+### Part B: Solid Shapes (strands i and ii)
+
+4. The small block is 1 cm by 2 cm by 3 cm. Complete the table. The surface area is the area of all six faces.
+
+| Scale factor, k | Height, width, length (cm) | Surface area (cm²) | Volume (cm³) |
+|---|---|---|---|
+| 1 | 1, 2, 3 | 22 | 6 |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+
+5. How many times bigger than the small block is each surface area? How many times bigger is each volume? Complete the table.
+
+| Scale factor, k | Surface area ÷ 22 | Volume ÷ 6 |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+
+6. Write three general rules with letters: the perimeter P of the rectangle, the surface area S of the block and the volume V of the block, for scale factor k.
+
+### Part C: Test Your Rules (strand iii)
+
+7. Choose a block that is **not** 1 cm by 2 cm by 3 cm. Use your patterns to predict its surface area and volume after an enlargement with scale factor 3. Then calculate them from the new lengths. Do they match?
+8. Do the rules from question 6 still work for k = 0.5? Predict first, then check.
+
+### Part D: Explain Why (strand iii)
+
+9. A block is a cm by b cm by c cm. Every length is multiplied by k. Use letters to show why the volume is multiplied by k³ and the surface area by k².
+10. Answer the owner of the toy company. How much more paint and wood does the block with double lengths need? Use your rules.
+
+### Part E: Go Further
+
+11. For the small block, find surface area ÷ volume when k = 1, 2, 3 and 4. What happens as the block gets bigger? Write a rule with k.
+12. Animals lose heat through their skin, and their whole body makes heat. Use question 11 to explain why a mouse must eat much more than an elephant **for its size**.
+
+## Task-Specific Rubric
+
+This task is assessed with MYP Criterion B, Investigating patterns. The criterion has three strands: (i) choose and use problem-solving methods to find patterns; (ii) describe patterns as general rules that fit the results; (iii) verify the rules and justify them. The descriptions below are written for this task, so use them next to your school's published criteria.
+
+| Level | Find patterns (i) | Write a rule (ii) | Verify and justify (iii) |
+|---|---|---|---|
+| 0 | No relevant work | No relevant work | No relevant work |
+| 1–2 | Completes some rows, with help | Says that the area and the volume get bigger | Gives one more example from the table |
+| 3–4 | Completes most of both tables | Says that the numbers grow faster and faster, or finds one correct rule | Tests one prediction, with a small mistake |
+| 5–6 | Completes all the tables correctly and compares the patterns | Writes correct rules for the perimeter, the surface area and the volume | Tests the rules on a new block and says if they match |
+| 7–8 | Chooses good examples without help, including a scale factor less than 1 | Writes the rules with k² and k³ and uses them to answer the owner | Tests the rules, then proves them with letters for a block of any size |
+
+## Marking Guide
+
+Give a level from 0 to 8 for each strand, then use best fit for the final level. A correct rule with no test cannot reach 5–6 in strand (iii).
+
+### Part A (strand i)
+
+**Q1:** a rectangle that is 4 cm by 6 cm. Check that both sides are doubled.
+
+**Q2:** the completed table.
+
+| k | Width | Length | Perimeter | Area |
+|---|---|---|---|---|
+| 1 | 2 | 3 | 10 | 6 |
+| 2 | 4 | 6 | 20 | 24 |
+| 3 | 6 | 9 | 30 | 54 |
+| 4 | 8 | 12 | 40 | 96 |
+| 5 | 10 | 15 | 50 | 150 |
+
+**Q3:** the perimeters go up by 10 each time, so they are multiplied by k. The areas go up by 18, 30, 42 and 54, so they do not go up in equal steps. They are 1, 4, 9, 16 and 25 times the first area.
+
+### Part B (strands i and ii)
+
+**Q4 and Q5:** the completed tables together.
+
+| k | Lengths | Surface area | Volume | Surface area ÷ 22 | Volume ÷ 6 |
+|---|---|---|---|---|---|
+| 1 | 1, 2, 3 | 22 | 6 | 1 | 1 |
+| 2 | 2, 4, 6 | 88 | 48 | 4 | 8 |
+| 3 | 3, 6, 9 | 198 | 162 | 9 | 27 |
+| 4 | 4, 8, 12 | 352 | 384 | 16 | 64 |
+| 5 | 5, 10, 15 | 550 | 750 | 25 | 125 |
+
+**Q6:** P = 10k, S = 22k² and V = 6k³.
+
+### Part C (strand iii)
+
+**Q7:** the predictions use 9 times and 27 times. For example, a 2 cm by 2 cm by 5 cm block has a surface area of 48 cm² and a volume of 20 cm³. The predictions are 432 cm² and 540 cm³. The new block is 6 cm by 6 cm by 15 cm: 2 × (36 + 90 + 90) = 432 cm² and 6 × 6 × 15 = 540 cm³. They match.
+
+**Q8:** the prediction is 22 × 0.25 = 5.5 cm² and 6 × 0.125 = 0.75 cm³. The block is 0.5 cm by 1 cm by 1.5 cm: 2 × (0.5 + 0.75 + 1.5) = 5.5 cm² and 0.5 × 1 × 1.5 = 0.75 cm³. The rules still work, and the block is smaller.
+
+### Part D (strand iii)
+
+**Q9:** the new volume is ka × kb × kc = k³ × abc, because there are three lengths and each one brings a k. One face changes from ab to ka × kb = k² × ab. Every face changes in the same way, so the whole surface area is multiplied by k².
+
+**Q10:** the owner is wrong. With k = 2 the block needs 4 times as much paint (2²) and 8 times as much wood (2³).
+
+### Part E
+
+**Q11:** 22 ÷ 6 = 3.67, 88 ÷ 48 = 1.83, 198 ÷ 162 = 1.22 and 352 ÷ 384 = 0.92. The number gets smaller as the block gets bigger. The rule is 22 ÷ (6k), or 11 ÷ (3k).
+
+**Q12:** a small body has a lot of skin for its volume, so a mouse loses heat quickly for its size. It must eat a lot of food for its size to stay warm. An elephant has much less skin for its volume.
+
+### Finding the level
+
+- **Levels 1–2:** some rows of the tables, and "it gets bigger".
+- **Levels 3–4:** most of the tables, with one pattern described.
+- **Levels 5–6:** three correct rules and a test on a new block.
+- **Levels 7–8:** the rules tested in more than one way and proved with letters.
+
+## Teaching Notes
+
+**Where it fits.** Use it after area, surface area and volume. Students do not need to have met the words "scale factor", because the paper explains them.
+
+**Short of time?** Parts A to D are the assessment. Part E is extra.
+
+**Group work.** Students can build the blocks and complete the tables together. For an individual grade, collect Parts C and D separately.
+
+**Next:** [The Pizza Problem](/resources/the-pizza-problem/) uses the same idea with circles, and the [area and perimeter generator](/worksheets/geometry/area-and-perimeter/) gives practice first.

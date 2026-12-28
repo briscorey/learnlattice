@@ -1,7 +1,7 @@
 ---
 title: "The Mural Paint Order: MYP Criterion D (Grade 8)"
 date: 2026-12-15
-lastmod: 2026-12-15
+lastmod: 2026-12-28
 description: "A ready-to-use MYP Criterion D summative for Grade 8: students plan the paint order for a school mural, using area, proportion and a mixing ratio, best buys, percentage change and a school discount, then judge how safe the order is. Rubric, mark scheme, samples, Word pack."
 hook: "The cheapest tin per litre is not always the cheapest order. Your class has £75 to paint a mural. Which tins do you buy?"
 subjects:
@@ -34,8 +34,8 @@ global-contexts:
 statement_of_inquiry: "Proportional relationships let us turn a creative plan into quantities and costs, but every model rests on estimates that we must question."
 difficulty: "meeting"
 duration: "60 minutes"
-seo_title: "The Mural Paint Order: MYP Criterion D (Grade 8) | LearnLattice"
-seo_description: "The Mural Paint Order: MYP Criterion D for Grade 8. Students plan paint for a school mural with proportion, best buys and percentage change. Rubric, mark scheme, samples."
+seo_title: "The Mural Paint Order: MYP Criterion D PDF (Grade 8)"
+seo_description: "Free printable MYP Criterion D task for Grade 8: plan paint for a mural with area, ratio, best buys and percentages. PDFs, answers, rubric and Word file."
 owner_review: true
 review_notes:
   - "New Grade 8 Criterion D summative (34 marks, Parts A to E, one per strand); every figure checked by code and pinned in data/maths_checks."
@@ -331,15 +331,11 @@ This leaves £75.00 − £67.45 = £7.55. Teacher note: adding a 1 L tin of whit
 
 ### Part D (strand iv)
 
-**Q10a** (2 marks): white for the undercoat 15 ÷ 9 = 1.67 L and white for the sky 0.9 × 10 ÷ 9 = 1.0 L, so about 2.67 L of white, more than the 2.5 L tin (1 mark). Green: 7.5 ÷ 9 = 0.83 L, more than the 0.75 L tin (1 mark). (Blue: 0.33 L, still inside two sample pots.)
-
-**Q10b** (2 marks): gives the white paint to a sensible accuracy, such as "about 2.4 L" or "between 2 and 2.7 L", not 2.6666 L (1 mark). Explains with the context: the coverage is an estimate between about 9 and 12 m² per litre (12 gives 2.0 L of white, 9 gives 2.67 L), paint is sold only in whole tins, and some paint stays in the tray and on the rollers, so a second decimal place means nothing and the amount should be rounded up to a tin (1 mark).
+**Q10** (4 marks): (a, 2 marks) white for the undercoat 15 ÷ 9 = 1.67 L and white for the sky 0.9 × 10 ÷ 9 = 1.0 L, so about 2.67 L of white, more than the 2.5 L tin (1 mark). Green: 7.5 ÷ 9 = 0.83 L, more than the 0.75 L tin (1 mark). (Blue: 0.33 L, still inside two sample pots.) (b, 2 marks) Gives the white paint to a sensible accuracy, such as "about 2.4 L" or "between 2 and 2.7 L", not 2.6666 L (1 mark). Explains with the context: the coverage is an estimate between about 9 and 12 m² per litre (12 gives 2.0 L of white, 9 gives 2.67 L), paint is sold only in whole tins, and some paint stays in the tray and on the rollers, so a second decimal place means nothing and the amount should be rounded up to a tin (1 mark).
 
 ### Part E (strand v)
 
-**Q11a** (2 marks): says whether the order still works (1 mark) and discusses a trade-off with reasons, for example "a 1 L tin of white makes the order safe but puts us £1.95 over, so I would buy four sample pots instead of five and mix the fifth colour from two others", or "I would keep the 2.5 L tin and do the undercoat first, then buy more white if we run short, because the shop is local" (1 mark).
-
-**Q11b** (2 marks): one pot (0.25 L) paints 0.25 × 10 = 2.5 m² of coats, which is 1.25 m² of wall with two coats; five pots cover 6.25 m², and the figures are 5.25 m², about 1.05 m² per colour on average (1 mark). It makes sense only if the colours are used about equally: a big red bicycle or a large tree in one colour could need more than 1.25 m², and dark colours over a white undercoat may need a third coat (1 mark for a real reason).
+**Q11** (4 marks): (a, 2 marks) says whether the order still works (1 mark) and discusses a trade-off with reasons, for example "a 1 L tin of white makes the order safe but puts us £1.95 over, so I would buy four sample pots instead of five and mix the fifth colour from two others", or "I would keep the 2.5 L tin and do the undercoat first, then buy more white if we run short, because the shop is local" (1 mark). (b, 2 marks) One pot (0.25 L) paints 0.25 × 10 = 2.5 m² of coats, which is 1.25 m² of wall with two coats; five pots cover 6.25 m², and the figures are 5.25 m², about 1.05 m² per colour on average (1 mark). It makes sense only if the colours are used about equally: a big red bicycle or a large tree in one colour could need more than 1.25 m², and dark colours over a white undercoat may need a third coat (1 mark for a real reason).
 
 **Total: 34 marks**
 

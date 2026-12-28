@@ -474,11 +474,6 @@
   expect: "5"
   fmt: "d"
   contains: ["serves at most 5 people"]
-- page: resources/the-scaling-investigation
-  what: Paint for a 1:18 model of a car with 10 m² of paint, in cm²
-  compute: "10 / 18**2 * 10000"
-  expect: "309"
-  fmt: ".0f"
 
 # --- zero-point-nine-repeating-decimals-investigation ---
 - page: resources/zero-point-nine-repeating-decimals-investigation
