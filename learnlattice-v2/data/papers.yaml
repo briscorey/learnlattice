@@ -11,7 +11,7 @@
 #   b        an unseen version B for newsletter readers: papers/<slug>-b.md
 sets:
   algebra:
-    order: 3
+    order: 4
     title: "Algebra"
     subject: math
     grades: "Grades 7–8"
@@ -114,8 +114,19 @@ sets:
       - {criterion: B, slug: which-fractions-terminate, topic: "Terminating decimals"}
       - {criterion: C, slug: summative-criterion-c-screen-time-data, topic: "Statistics"}
       - {criterion: D, slug: summative-criterion-d-school-market-percentages, topic: "Profit"}
+  grade-8-maths:
+    order: 3
+    title: "Grade 8 maths"
+    subject: math
+    grades: "Grade 8"
+    url: /assessment/grade-8-maths/
+    papers:
+      - {criterion: A, slug: circles-and-cylinders-test-criterion-a, topic: "Circles and volume"}
+      - {criterion: B, slug: the-scaling-investigation, topic: "Scale factor"}
+      - {criterion: C, slug: the-hot-chocolate-stall-criterion-c, topic: "Scatter graphs"}
+      - {criterion: D, slug: summative-criterion-d-mural-paint-order, topic: "Proportion"}
   grade-9-maths:
-    order: 4
+    order: 5
     title: "Grade 9 maths"
     subject: math
     grades: "Grade 9"
@@ -126,7 +137,7 @@ sets:
       - {criterion: C, slug: the-short-cut-criterion-c, topic: "Pythagoras"}
       - {criterion: D, slug: modelling-taxi-fares, topic: "Linear models"}
   grade-10-maths:
-    order: 5
+    order: 6
     title: "Grade 10 maths"
     subject: math
     grades: "Grade 10"
@@ -478,3 +489,29 @@ pages:
     need: "Pen."
     space: {1: "lines 6", 2: "lines 7", 3: "lines 7", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
     break: ["Part A", "Part B", "Part C", "Part D"]
+  circles-and-cylinders-test-criterion-a:
+    set: grade-8-maths
+    score: parts
+    need: "Pen, pencil, ruler and calculator."
+    beside: [cylinder-tin, tennis-tube]
+    space: {1: "letters P Q R S", 2: line, 3: none, 4: "work 0.6", 5: line, 6: line, 7: none, 8: "work 1.6", 9: "work 2.2", 10: "work 2.2", 11: "work 1.2", 12: "work 2.2", 13: "work 2.4", 14: "work 4", 15: "work 3.6", 16: "lines 6", 17: "blank 7.4"}
+  the-scaling-investigation:
+    set: grade-8-maths
+    score: strands
+    strands: ["Find patterns", "Write a rule", "Verify and justify"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "grid1 5", 2: none, 3: "lines 4", 4: none, 5: none, 6: "lines 3", 7: "blank 9", 8: "blank 7", 9: "blank 10", 10: "lines 6", 11: "blank 7 + lines 3", 12: "lines 7"}
+    break: ["The Problem", "Part B", "Part C", "Part D", "Part E"]
+  the-hot-chocolate-stall-criterion-c:
+    set: grade-8-maths
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    space: {1: none, 2: line, 3: "lines 1", 4: line, 5: "lines 3", 6: line, 7: axes, 8: none, 9: line, 10: "blank 7.2", 11: "blank 6", 12: "lines 2", 13: "solution"}
+  summative-criterion-d-mural-paint-order:
+    set: grade-8-maths
+    score: marks
+    sections: {"Part A": 3, "Part B": 8, "Part C": 15, "Part D": 4, "Part E": 4}
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: ["lines 5", "lines 3", "lines 4"], 2: "work 2.4", 3: "work 5", 4: "work 7", 5: ["work 1.8", "blank 3.4"], 6: "work 2.6", 7: "work 1.8", 8: ["work 1.4", "blank 3", "blank 2"], 9: "blank 7 + lines 4", 10: ["work 3.4", "lines 4"], 11: ["lines 4", "blank 2 + lines 3"]}
+    break: ["The Scenario", "Part A", "Part B", "Part C", "Part D"]
+    teacher_break: ["Part E (strand v)"]

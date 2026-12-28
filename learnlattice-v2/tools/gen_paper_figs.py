@@ -523,7 +523,81 @@ def worn_field():
     return svg(640, 218, b)
 
 
+def circle_parts():
+    b = '<circle cx="180" cy="130" r="96" fill="#E3EEF8"/><circle cx="180" cy="130" r="4" fill="%s" stroke="none"/>' % INK
+    q = math.radians(18); dx, dy = 96 * math.cos(q), 96 * math.sin(q)
+    b += '<path d="M%.1f %.1fL%.1f %.1f"/>' % (180 - dx, 130 + dy, 180 + dx, 130 - dy)            # Q, the diameter
+    p = math.radians(112); px, py = 96 * math.cos(p), 96 * math.sin(p)
+    b += '<path d="M180 130L%.1f %.1f"/>' % (180 + px, 130 - py)                                    # P, a radius
+    c = 96 * math.cos(math.radians(38)); sy = 130 + 96 * math.sin(math.radians(38))
+    b += '<path d="M%.1f %.1fH%.1f"/>' % (180 - c, sy, 180 + c)                                     # S, a chord
+    b += label(180 + px * .6, 130 - py * .6, 60, 40, "P") + label(180 + dx * .62, 130 - dy * .62, 318, 60, "Q")
+    e = math.radians(-12); b += label(180 + 96 * math.cos(e), 130 - 96 * math.sin(e), 330, 150, "R") + label(150, sy, 48, 226, "S")
+    return svg(370, 250, b)
+
+
+def can(x, y, rx, h, fill, ry=None, dash=True):
+    """A cylinder: top centre (x, y), half-width rx, height h."""
+    ry = ry or rx * .28
+    b = '<path d="M%g %gV%gA%g %g 0 0 0 %g %gV%g" fill="%s"/>' % (x - rx, y, y + h, rx, ry, x + rx, y + h, y, fill)
+    if dash:
+        b += '<path d="M%g %gA%g %g 0 0 1 %g %g" stroke-width="1.4" stroke-dasharray="5 5"/>' % (x - rx, y + h, rx, ry, x + rx, y + h)
+    return b + '<ellipse cx="%g" cy="%g" rx="%g" ry="%g" fill="#fff"/>' % (x, y, rx, ry)
+
+
+def arrow(x1, y1, x2, y2):
+    """A line with a small bar at each end, for a length."""
+    d = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / d * 6, (y2 - y1) / d * 6
+    return '<path d="M%g %gL%g %gM%g %gL%g %gM%g %gL%g %g" stroke-width="1.8"/>' % (
+        x1, y1, x2, y2, x1 - uy, y1 + ux, x1 + uy, y1 - ux, x2 - uy, y2 + ux, x2 + uy, y2 - ux)
+
+
+def cylinder_tin():
+    b = can(110, 62, 48, 160, "#FBEBDC") + '<circle cx="110" cy="62" r="3.4" fill="%s" stroke="none"/><path d="M110 62H158"/>' % INK
+    b += '<path d="M134 60V34" stroke-width="1.6"/>' + text(134, 26, "3 cm", 19) + arrow(182, 62, 182, 222) + text(194, 149, "10 cm", 19, "start")
+    return svg(260, 244, b)
+
+
+def garden_semicircle():
+    b = '<path d="M80 20H320A60 60 0 0 1 320 140H80Z" fill="#E8F4E1"/><path d="M320 20V140" stroke-width="1.8" stroke-dasharray="7 6"/>'
+    b += arrow(80, 162, 320, 162) + text(200, 186, "8 m", 19) + arrow(60, 20, 60, 140) + text(48, 87, "4 m", 19, "end")
+    return svg(400, 196, b)
+
+
+def tennis_tube():
+    b, r = '<rect x="60" y="20" width="84" height="252" rx="3" fill="#F4F7F9"/>', 42
+    for i in range(3):
+        y = 20 + r + i * 2 * r
+        b += '<circle cx="102" cy="%g" r="%g" fill="#E4F2A6" stroke-width="2"/>' % (y, r - 1.4)
+        b += '<path d="M%g %gA44 44 0 0 1 %g %g M%g %gA44 44 0 0 0 %g %g" stroke-width="1.6"/>' % (76, y - 32, 76, y + 32, 128, y - 32, 128, y + 32)
+    return svg(204, 290, b)
+
+
+def paper_tubes():
+    """A 30 by 20 sheet and its two tubes, all drawn to one scale (6 px = 1 cm)."""
+    k = 6; b = rect(20, 40, 30 * k, 20 * k, "#FFF6D9") + text(110, 32, "30 cm", 18) + text(212, 106, "20 cm", 18, "start")
+    ra, rb = 30 * k / (2 * math.pi), 20 * k / (2 * math.pi)
+    b += can(350, 62, round(ra, 1), 20 * k, "#FFF6D9") + text(350, 220, "Tube A", 19, weight=700) + text(388, 126, "20 cm", 18, "start")
+    b += can(530, 20, round(rb, 1), 30 * k, "#FFF6D9") + text(530, 228, "Tube B", 19, weight=700) + text(558, 116, "30 cm", 18, "start")
+    return svg(630, 240, b)
+
+
+def scaling_boxes():
+    """The 3 by 2 by 1 block and the same block with every length doubled, to scale."""
+    def box(x, y, k, names):
+        w, d, h = 30 * k * 1.5, 20 * k * .75, 10 * k * 1.5
+        b = '<path d="M%g %gh%gv%gh-%gz" fill="#F9D9B5"/>' % (x, y, w, h, w)
+        b += '<path d="M%g %gl%g -%gh%gl-%g %gz" fill="#FDEBD6"/>' % (x, y, d, d * .8, w, d, d * .8)
+        b += '<path d="M%g %gl%g -%gv%gl-%g %gz" fill="#EFC08D"/>' % (x + w, y, d, d * .8, h, d, d * .8)
+        b += text(x + w / 2, y + h + 24, names[0], 18) + text(x + w + d + 8, y - d * .8 + h / 2 + 7, names[2], 18, "start")
+        return b + text(x + w + d / 2 + 8, y + h - d * .4 + 20, names[1], 18, "start")
+    b = box(30, 90, 1.7, ("3 cm", "2 cm", "1 cm")) + box(300, 70, 3.4, ("3 cm × 2", "2 cm × 2", "1 cm × 2"))
+    return svg(630, 154, b)
+
+
 FIGS = {
+    "circle-parts": circle_parts, "cylinder-tin": cylinder_tin, "garden-semicircle": garden_semicircle,
+    "tennis-tube": tennis_tube, "paper-tubes": paper_tubes, "scaling-boxes": scaling_boxes,
     "eco-worn-field": worn_field,
     "eco-pond-web": pond_web,
     "class-garden": class_garden,

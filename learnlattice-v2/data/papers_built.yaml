@@ -41,6 +41,12 @@ chemical-reactions-test-criterion-a:
   student_pages: 5
   teacher_kb: 168
   teacher_pages: 3
+circles-and-cylinders-test-criterion-a:
+  source: 2f0af4a03f274128
+  student_kb: 223
+  student_pages: 5
+  teacher_kb: 163
+  teacher_pages: 3
 clean-water-for-riverside-criterion-d:
   source: 9a982a610b07f81c
   student_kb: 230
@@ -203,6 +209,12 @@ summative-criterion-c-screen-time-data:
   student_pages: 5
   teacher_kb: 141
   teacher_pages: 3
+summative-criterion-d-mural-paint-order:
+  source: 96ab87832958f5b5
+  student_kb: 195
+  student_pages: 7
+  teacher_kb: 212
+  teacher_pages: 6
 summative-criterion-d-reading-corner-area:
   source: 37d092c37d5e0d7b
   student_kb: 206
@@ -245,6 +257,12 @@ the-fish-tank-criterion-c:
   student_pages: 5
   teacher_kb: 161
   teacher_pages: 3
+the-hot-chocolate-stall-criterion-c:
+  source: 8b70d43eb9382ee2
+  student_kb: 199
+  student_pages: 5
+  teacher_kb: 165
+  teacher_pages: 3
 the-mobile-phone-plan-problem:
   source: 780d29bcb29d3d85
   student_kb: 201
@@ -262,6 +280,12 @@ the-robot-race-forces-challenge:
   student_kb: 184
   student_pages: 6
   teacher_kb: 117
+  teacher_pages: 3
+the-scaling-investigation:
+  source: 8558eec4ce3aa14d
+  student_kb: 197
+  student_pages: 6
+  teacher_kb: 167
   teacher_pages: 3
 the-scrapyard-electromagnet:
   source: 27823f13b37b7c38

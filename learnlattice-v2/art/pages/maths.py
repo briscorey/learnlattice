@@ -501,13 +501,6 @@ def ruler_drop(a):                           # a ruler falling between a finger 
         arrow(a, x + 10, 40, x + 10, 74, None, "fine", 7)
 
 
-def scaling(a):                              # double every edge and eight small boxes fit inside
-    cube(a, 74, 196, 42, "yellow", "yellow", "yellow", "bold")
-    with a.move("from", s=.5, at=(212, 208), dl=1, du=1.1):
-        big_cube(a, 212, 208, 42, 2, "blue")
-    arrow(a, 112, 150, 138, 142, "red")
-
-
 def shadow_stick(a):                         # Eratosthenes: parallel rays, one stick with a shadow and one without
     R, cx, cy = 210, 150, 288
     a.wash(poly(pts(arc(cx, cy, R, -128, -52), 6) + [(262, 226), (38, 226)], closed=True), "blue", dx=0, dy=0, o=.7)
@@ -821,7 +814,7 @@ PAGES = {
     "pandemic-math-modeling-disease-transmission": spread, "the-bridges-of-konigsberg": bridges, "the-fairness-problem-fractions-inquiry": fair_pizza,
     "the-growing-squares": growing_squares, "the-heat-island-effect": heat_island, "the-mathematics-of-gerrymandering": districts,
     "the-number-line-walk": line_walk, "the-number-that-broke-mathematics": root_two, "the-plastic-audit": plastic_audit,
-    "the-reaction-time-experiment": ruler_drop, "the-scaling-investigation": scaling, "the-shadow-stick": shadow_stick, "the-sleep-investigation": sleep,
+    "the-reaction-time-experiment": ruler_drop, "the-shadow-stick": shadow_stick, "the-sleep-investigation": sleep,
     "three-act-the-leaning-tower": cup_tower, "three-act-the-shrinking-photo": stretched_photo, "three-act-the-ticket-price": ticket_price,
     "three-act-the-water-tank": water_tank, "understand-compound-interest": money_plant, "understand-expanding-brackets": area_model,
     "understand-factorising-expressions": pack_brackets, "understand-fractions-decimals-and-percentages": hundred_grid, "understand-index-laws": index_blocks,

@@ -8,7 +8,7 @@ math-a:
   picks:
     - {grade: 6, slug: summative-criterion-a-class-garden-fractions}
     - {grade: 7, slug: summative-criterion-a-fractions-decimals-percentages}
-    - {grade: 8, slug: algebra-test-criterion-a}
+    - {grade: 8, slug: circles-and-cylinders-test-criterion-a}
     - {grade: 9, slug: lines-and-triangles-test-criterion-a}
     - {grade: 10, slug: quadratics-test-criterion-a}
   more: {url: /worksheets/, text: "Practise any skill with a worksheet generator"}
@@ -17,7 +17,7 @@ math-b:
   picks:
     - {grade: 6, slug: summative-criterion-b-party-tables-patterns}
     - {grade: 7, slug: summative-criterion-b-growing-garden-sequences}
-    - {grade: 8, slug: the-power-of-doubling}
+    - {grade: 8, slug: the-scaling-investigation}
     - {grade: 9, slug: summative-criterion-b-recurring-decimal-cycles}
     - {grade: 10, slug: matchstick-grids-criterion-b}
   more: {url: /assessment/, text: "All assessment tasks"}
@@ -26,7 +26,7 @@ math-c:
   picks:
     - {grade: 6, slug: the-party-drink-criterion-c}
     - {grade: 7, slug: the-fish-tank-criterion-c}
-    - {grade: 8, slug: grade-8-scatter-graphs-investigation}
+    - {grade: 8, slug: the-hot-chocolate-stall-criterion-c}
     - {grade: 9, slug: the-short-cut-criterion-c}
     - {grade: 10, slug: the-cooling-cup-criterion-c}
   more: {url: /assessment/, text: "All assessment tasks"}

@@ -20,6 +20,3 @@
 - page: resources/the-number-line-walk
   rule: shell-thin
   reason: "248 words of real task text, just under the threshold; review in Phase 2 de-templating"
-- page: resources/the-scaling-investigation
-  rule: shell-thin
-  reason: "short but real task; review in Phase 2 (area/volume scaling, pairs with designing-a-tiny-house rebuild)"
