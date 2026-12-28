@@ -50,6 +50,7 @@ jobs:
           python3 tests/check_lab_assess.test.py
           python3 tests/review_status.test.py
           python3 tests/page_score.test.py
+          python3 tests/criteria_examples.test.py
           python3 tests/us_standards.test.py
           python3 tests/eal_pages.test.py
           python3 tests/eal_tooltips.test.py

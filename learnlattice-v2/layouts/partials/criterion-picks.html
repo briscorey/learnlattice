@@ -50,6 +50,6 @@
     {{- end }}
     {{- end }}
   </ul>
-  {{ with .more }}<p class="cpk-more"><a href="{{ .url }}">{{ .text }}</a></p>{{ end }}
+  <p class="cpk-more"><a href="/assessment/examples/?subject={{ cond (eq $.subject "math") "maths" "science" }}&amp;criterion={{ $cr }}">See a 3–4, a 5–6 and a 7–8 for Criterion {{ $cr }}</a>{{ with .more }} · <a href="{{ .url }}">{{ .text }}</a>{{ end }}</p>
 </section>
 {{- end -}}

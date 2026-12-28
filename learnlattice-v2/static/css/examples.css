@@ -1,0 +1,32 @@
+/* /assessment/examples/ (layouts/assessment/examples.html). Prefix xm-. Colours for A to D are the paper picker's. */
+.xm { --y: #8A5A00; --yw: #FFF3CF; --b: #1F5FA8; --bw: #E3EEF8; --g: #1E6B3C; --gw: #DFF3E6; }
+html.dark .xm { --y: #F5C26B; --yw: rgba(245,194,107,.13); --b: #8EC1EC; --bw: rgba(142,193,236,.13); --g: #8ED9A8; --gw: rgba(142,217,168,.13); }
+.xm-a, .xm-p { --c: #1F6FB2; } .xm-b { --c: #2E7A4C; } .xm-c { --c: #B4570C; } .xm-d { --c: #A6155B; }
+.xm-pick { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 18px 0 0; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); box-shadow: 5px 5px 0 #D8C3F4; }
+.xm-pick[hidden] { display: none; } .xm-g { display: flex; gap: 8px; }
+.xm button { min-height: 46px; min-width: 50px; padding: 6px 16px; border: 2px solid var(--ink); border-radius: 10px; background: transparent; color: var(--ink); font: 700 17px/1.2 'Atkinson Hyperlegible', sans-serif; cursor: pointer; }
+.xm-g button[data-c] { border-color: var(--c); } .xm-g button[aria-pressed="true"] { background: #FBE896; color: #1b2338; box-shadow: 2px 2px 0 var(--ink); } .xm-g button[data-c][aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: none; }
+.xm button.xm-hide { margin-left: auto; border-style: dashed; font-size: 16px; } .xm-hide[aria-pressed="true"] { background: #EFE6FB; color: #1b2338; }
+.xm button:focus-visible, .xm summary:focus-visible { outline: 3px solid var(--copper, #A0550C); outline-offset: 2px; }
+.xm-p { margin: 34px 0 0; scroll-margin-top: 140px; } .xm-p[hidden] { display: none; }
+.xm-p > h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.15; } .xm-p > h2 i { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--c); color: #fff; font: 700 24px/1 'Atkinson Hyperlegible', sans-serif; }
+.xm-looks { margin: 8px 0 14px; font-size: 1.08rem; color: var(--muted); }
+.xm-ask { padding: 14px 18px; border-left: 7px solid var(--c); border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); } .xm-ask b { font-size: 1.05rem; } .xm-ask span { margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: var(--c); color: #fff; font-size: 14px; font-weight: 700; } .xm-ask p { max-width: 74ch; margin: 6px 0 0; font-size: 1.1rem; }
+.xm-as { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.xm-an { --k: var(--y); --kw: var(--yw); display: flex; flex-direction: column; margin: 0; padding: 0 16px 14px; border: 2px solid var(--k); border-radius: 18px; background: var(--card); overflow: hidden; } .xm-l1 { --k: var(--b); --kw: var(--bw); } .xm-l2 { --k: var(--g); --kw: var(--gw); }
+.xm-an::before, .xm .xm-list li::before, .xm-note li::before { content: none; }
+.xm-an h3 { display: flex; align-items: center; min-height: 52px; margin: 0 -16px 12px; padding: 4px 16px; background: var(--kw); color: var(--k); font: 700 1.25rem/1.2 'Fraunces', 'Fraunces Fallback', serif; }
+.xm-an blockquote { margin: 0 0 12px; padding: 0; border: 0; background: none; font-style: normal; font-size: 1.05rem; line-height: 1.5; color: var(--ink); } .xm-an blockquote p { margin: 0 0 8px; } .xm-an blockquote::before { content: none; }
+.xm-why { margin: auto 0 0; padding-top: 10px; border-top: 1.5px dashed var(--line); font-size: 1rem; line-height: 1.45; } .xm-why b, .xm-climb b { color: var(--k); }
+.xm-climb { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--kw); font-size: 1rem; line-height: 1.4; }
+.xm-guess .xm-an:not(.is-open) { --k: #6B5A8E; --kw: #EFE6FB; } html.dark .xm-guess .xm-an:not(.is-open) { --k: #C9B6EE; --kw: rgba(201,182,238,.14); } .xm-guess .xm-an:not(.is-open) .xm-lv, .xm-guess .xm-an:not(.is-open) .xm-why, .xm-guess .xm-an:not(.is-open) .xm-climb { display: none; }
+.xm button.xm-show { min-height: 44px; border-color: var(--k); color: var(--k); font-size: 16px; } .xm-show[hidden] { display: none; }
+.xm-from { margin: 14px 0 0; } .sp .xm .xm-from a, .sp.xm .xm-from a { text-decoration: underline; text-underline-offset: 3px; }
+.xm-more { margin: 24px 0 10px; font-size: 1.25rem; }
+.xm-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; } .xm-list li { margin: 0; padding: 0; }
+.xm-list a { display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 100%; min-height: 60px; padding: 8px 14px; border: 1.5px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; } .xm-list a:hover { border-color: var(--c); } .xm-list b { font-size: 16.5px; line-height: 1.25; } .xm-list small { font-size: 14.5px; color: var(--muted); }
+.xm-rest { margin-top: 10px; } .xm-rest summary { display: inline-flex; align-items: center; min-height: 46px; padding: 6px 18px; border-radius: 10px; background: #EFE6FB; color: #1b2338; font-weight: 700; cursor: pointer; list-style: none; } .xm-rest summary::-webkit-details-marker { display: none; } .xm-rest[open] summary { margin-bottom: 10px; }
+.xm-note { margin: 44px 0 0; padding: 18px 22px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--line); } .xm-note h2 { margin: 0 0 8px; font-size: 1.5rem; } .xm-note ul { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; } .xm-note li { margin: 0; padding: 0; } .xm-note p { margin: 0; color: var(--muted); }
+@media (max-width: 860px) { .xm-as { grid-template-columns: minmax(0, 1fr); } .xm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .xm-pick { top: 58px; gap: 8px; padding: 8px; } .xm-pick .xm-g { flex: 1 1 100%; } .xm-g button { flex: 1 1 0; padding: 6px 8px; } .xm button.xm-hide { flex: 1 1 100%; margin: 0; } .xm-list { grid-template-columns: minmax(0, 1fr); } .xm-pick { position: static; } }
+@media print { .xm-pick, .xm-list, .xm-more, .xm-rest { display: none; } }
