@@ -76,8 +76,19 @@ sets:
       - {criterion: B, slug: the-robot-race-forces-challenge}
       - {criterion: C, slug: stretching-a-spring-criterion-c}
       - {criterion: D, slug: slower-streets-speed-limit-criterion-d}
-  electricity:
+  energy:
     order: 7
+    title: "Energy and waves"
+    subject: science
+    grades: "Grades 8–10"
+    url: /assessment/energy-and-waves/
+    papers:
+      - {criterion: A, slug: energy-and-waves-test-criterion-a}
+      - {criterion: B, slug: the-little-wind-turbine-criterion-b}
+      - {criterion: C, slug: ripples-in-a-tank-criterion-c}
+      - {criterion: D, slug: the-wind-farm-on-the-hill-criterion-d}
+  electricity:
+    order: 8
     title: "Electricity and magnets"
     subject: science
     grades: "Grades 7–10"
@@ -552,3 +563,29 @@ pages:
     need: "Pen and calculator. A device for the virtual lab."
     space: {1: "blank 3.6", 2: "lines 4", 3: "lines 3", 4: "blank 3.6 + lines 5", 5: "lines 8", 6: "blank 9 + lines 6", 7: line, 8: "lines 16", 9: "lines 7", 10: "lines 23", 11: "lines 12"}
     break: ["Source A", "Source C", "Part A", "Part B", "Part C", "Part D"]
+  energy-and-waves-test-criterion-a:
+    set: energy
+    score: parts
+    need: "Pen and calculator."
+    space: {1: "letters P Q R S", 2: none, 3: line, 4: line, 5: line, 6: none, 7: none, 8: "lines 3", 9: "lines 3", 10: "work 2", 11: "lines 2", 12: "lines 3", 13: "blank 2.2", 14: "lines 1", 15: "work 2.2", 16: "work 1.3", 17: "lines 8", 18: "lines 8"}
+  the-little-wind-turbine-criterion-b:
+    set: energy
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 4", 2: "lines 3", 3: "lines 4", 4: "lines 9", 5: "table 2.6", 6: "lines 6", 7: "lines 5", 8: "lines 3", 9: "lines 14", 10: "blank 5.5", 11: "table 1.9 4"}
+    break: ["Part B", "Part C", "Part D"]
+  ripples-in-a-tank-criterion-c:
+    set: energy
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "table5 5;10;15;20;25;30|Frequency (Hz);Mean length of five waves (cm);Wavelength (cm);Speed (cm/s) + blank 3 + lines 2", 3: "grid 14", 4: line, 5: "lines 6", 6: "lines 8", 7: "lines 4", 8: "lines 10", 9: "lines 9", 10: "lines 9"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  the-wind-farm-on-the-hill-criterion-d:
+    set: energy
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 5", 2: "lines 7", 3: "work 1.8 + lines 4", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
+    break: ["Part A", "Part B", "Part C", "Part D"]
