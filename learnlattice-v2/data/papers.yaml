@@ -80,13 +80,14 @@ sets:
     order: 7
     title: "Energy and waves"
     subject: science
-    grades: "Grades 8–10"
+    grades: "Grades 6–10"
     url: /assessment/energy-and-waves/
-    papers:
-      - {criterion: A, slug: energy-and-waves-test-criterion-a}
-      - {criterion: B, slug: the-little-wind-turbine-criterion-b}
-      - {criterion: C, slug: ripples-in-a-tank-criterion-c}
-      - {criterion: D, slug: the-wind-farm-on-the-hill-criterion-d}
+    papers:       # two Criterion B papers, so each paper has a topic of its own
+      - {criterion: A, slug: energy-and-waves-test-criterion-a, topic: "Energy and waves"}
+      - {criterion: B, slug: keep-it-hot-insulation-challenge, topic: "Insulation"}
+      - {criterion: B, slug: the-little-wind-turbine-criterion-b, topic: "Wind turbines"}
+      - {criterion: C, slug: ripples-in-a-tank-criterion-c, topic: "Water waves"}
+      - {criterion: D, slug: the-wind-farm-on-the-hill-criterion-d, topic: "Wind power"}
   electricity:
     order: 8
     title: "Electricity and magnets"
@@ -589,3 +590,10 @@ pages:
     need: "Pen and calculator."
     space: {1: "lines 5", 2: "lines 7", 3: "work 1.8 + lines 4", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 7", 8: "lines 8"}
     break: ["Part A", "Part B", "Part C", "Part D"]
+  keep-it-hot-insulation-challenge:
+    set: energy
+    score: strands
+    strands: ["Question", "Prediction", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 4", 2: "lines 3", 3: "lines 3", 4: "lines 8", 5: "table 2.6", 6: "lines 6", 7: "lines 4", 8: "lines 14", 9: "blank 5", 10: "table 1.9 3", 11: "lines 4"}
+    break: ["Part A", "Part C", "Part D"]

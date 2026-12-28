@@ -1,25 +1,26 @@
 ---
 title: "MYP Energy and Waves: Criteria A, B, C and D"
-description: "Four free assessments on energy and waves for MYP Sciences, one for each criterion. Print the student paper, mark with the teacher copy, or edit the Word version. Grades 8–10."
-lede: "Four assessments on one topic, one for each criterion. Print the student paper, mark with the teacher copy, or change it in Word. Everything is free."
+description: "Five free assessments on energy and waves for MYP Sciences, Criteria A to D. Print the student paper, mark with the teacher copy, or edit the Word version. Grades 6–10."
+lede: "Five assessments on one topic, for Criteria A to D. Print the student paper, mark with the teacher copy, or change it in Word. Everything is free."
 url: "/assessment/energy-and-waves/"
 layout: "paper-set"
 set: "energy"
 seo_title: "MYP Energy and Waves Assessments PDF: Science A to D"
-seo_description: "Free printable MYP Science assessments on energy and waves for Criteria A, B, C and D, Grades 8–10. Student papers, answers and rubrics as PDFs, plus Word."
+seo_description: "Free printable MYP Science assessments on energy and waves for Criteria A, B, C and D, Grades 6–10. Student papers, answers and rubrics as PDFs, plus Word."
 date: 2026-12-28
 ---
 
 ## How to use the set
 
-You don't need all four. Choose the criterion you are reporting on, print one student paper and keep the teacher copy for marking.
+You don't need all five. Choose the criterion you are reporting on, print one student paper and keep the teacher copy for marking.
 
 | Paper | Grades | Good time to use it |
 |---|---|---|
 | A: The Energy and Waves Test | 9–10 | At the end of a unit on energy and waves |
+| B: Keep the Soup Hot | 6–7 | After heat and insulators, as a first full plan |
 | B: The Little Wind Turbine | 8–9 | When students have met energy transfers |
 | C: Ripples in a Tank | 9–10 | When students know frequency and wavelength |
-| D: The Wind Farm on the Hill | 8–10 | After B, or as a stand-alone debate |
+| D: The Wind Farm on the Hill | 8–10 | After the wind turbine task, or as a stand-alone debate |
 
 ## Questions teachers ask
 
@@ -29,11 +30,11 @@ Yes. In the Word version, take out the wave questions: 1 to 3, 8, 9, 15, 16 and 
 
 ### How do I turn marks into a level?
 
-The Energy and Waves Test has four parts of 8 marks. Each part matches a pair of levels, so the pattern of scores points to the level. The teacher copy shows how. The other three papers use a rubric, with one level for each strand. These guides are suggestions, not official IB conversions, so your judgement comes last.
+The Energy and Waves Test has four parts of 8 marks. Each part matches a pair of levels, so the pattern of scores points to the level. The teacher copy shows how. The other papers use a rubric, with one level for each strand. These guides are suggestions, not official IB conversions, so your judgement comes last.
 
 ### Do I need a ripple tank or a wind turbine?
 
-No. Ripples in a Tank gives students the measurements, and The Little Wind Turbine asks for a plan. If you have a desk fan and a small motor, your class can carry it out.
+No. Ripples in a Tank gives students the measurements, and The Little Wind Turbine asks for a plan. If you have a desk fan and a small motor, your class can carry it out. For Keep the Soup Hot, students can test their plan in the free [insulation lab](/labs/insulation/).
 
 ### Is the wind farm evidence real?
 

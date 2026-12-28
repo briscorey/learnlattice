@@ -716,7 +716,31 @@ def wind_farm():
     return svg(640, 214, b)
 
 
+def soup_wraps():
+    """Four beakers of hot water in the four wrappings, each with its own texture so that it copies well in black and white."""
+    b, w, h, y = "", 92, 92, 62
+    names = ("newspaper", "foil", "bubble wrap", "cotton wool"); fills = ("#F1EFE6", "#DCE3E8", "#DDF0F7", "#FFFFFF")
+    for i, name in enumerate(names):
+        x = 24 + i * 150
+        b += "".join('<path d="M%g %gq-7 -9 0 -18t0 -18" stroke-width="1.8"/>' % (x + 26 + 20 * k, 44) for k in range(3))
+        if i == 3:                                    # a cloud-shaped edge
+            pts = [(x + 6 + 20 * k, y - 1) for k in range(5)] + [(x + w, y + 8 + 19 * k) for k in range(5)] + [(x + w - 6 - 20 * k, y + h + 1) for k in range(5)] + [(x, y + h - 8 - 19 * k) for k in range(5)]
+            b += "".join('<circle cx="%g" cy="%g" r="13" fill="#fff" stroke-width="2"/>' % p for p in pts) + rect(x + 2, y + 2, w - 4, h - 4, "#fff", 8, 'stroke="none"')
+            b += "".join('<path d="M%g %gq9 -9 17 0" stroke-width="1.5"/>' % (x + 14 + 26 * (k % 3) + 6 * (k // 3 % 2), y + 24 + 24 * (k // 3)) for k in range(9))
+        else:
+            b += rect(x, y, w, h, fills[i], 6)
+        if i == 0:
+            b += "".join('<path d="M%g %gh%g" stroke-width="%g"/>' % (x + 10, y + 16 + 9 * k, w - 20 - (k % 3) * 9, 3.4 if k == 0 else 1.4) for k in range(8))
+        if i == 1:
+            b += "".join('<path d="M%g %gl22 -%g l14 %g l20 -%g" stroke-width="1.4"/>' % (x + 12, y + 26 + 18 * k, 8 + k % 2 * 5, 11, 7) for k in range(4))
+        if i == 2:
+            b += "".join('<circle cx="%g" cy="%g" r="6.4" fill="#fff" stroke-width="1.5"/>' % (x + 13 + 16.6 * c + (8 if r % 2 else 0), y + 14 + 16 * r) for r in range(5) for c in range(5 if r % 2 == 0 else 4))
+        b += '<ellipse cx="%g" cy="%g" rx="%g" ry="8" fill="#F9D9B5"/>' % (x + w / 2, y, w / 2 - 4) + text(x + w / 2, y + h + 34, name, 18)
+    return svg(590, 204, b)
+
+
 FIGS = {
+    "soup-wraps": soup_wraps,
     "wave-parts": wave_parts, "ship-echo": ship_echo, "model-turbine": model_turbine, "ripple-tank": ripple_tank, "wind-farm": wind_farm,
     "gen-cell-to-gene": cell_to_gene, "gen-family-tree": family_tree, "gen-clones": clones,
     "circle-parts": circle_parts, "cylinder-tin": cylinder_tin, "garden-semicircle": garden_semicircle,
