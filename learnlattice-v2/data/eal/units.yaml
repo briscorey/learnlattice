@@ -84,6 +84,8 @@
     - { label: "Electromagnet lab", url: "/labs/electromagnet/" }
     - { label: "Electromagnetism and circuits companion lab (Grade 7)", url: "/resources/grade-7-electromagnetism-and-circuits-companion-lab/" }
     - { label: "The Scrapyard Electromagnet", url: "/resources/the-scrapyard-electromagnet/" }
+    - { label: "What lets a current through? (conductors and insulators)", url: "/resources/conductors-and-insulators-investigation/" }
+    - { label: "Too Many Plugs (electricity at home)", url: "/resources/too-many-plugs-electricity-safety-cost/" }
 - id: equations-and-inequalities
   title: Equations and Inequalities
   subject: Mathematics

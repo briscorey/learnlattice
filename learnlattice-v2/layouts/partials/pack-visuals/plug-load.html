@@ -1,0 +1,24 @@
+{{- /* Plug load: an extension lead with four plugs; a bar of the total current against the 10 A limit for Mia's plan (12.5 A) and for a safer plan (2.6 A).
+     Scale: 24 px per amp from x = 30, so 10 A is x = 270.
+     pack-check: "8 + 4 + 0.3 + 0.2 = 12.5 A" "2 + 0.3 + 0.2 + 0.1 = 2.6 A" "**Maximum 10 A**" */ -}}
+<style>
+.pk--plug-load{--pk-c:#B91C1C;--pk-c2:#0E7490;--pk-w:#FEE2E2}
+html.dark .pk--plug-load{--pk-c:#FCA5A5;--pk-c2:#67E8F9;--pk-w:rgba(252,165,165,.14)}
+</style>
+<div class="pv pv-pl" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pl-t pv-pl-d">
+    <title id="pv-pl-t">Four sockets, four plugs. Is it safe?</title>
+    <desc id="pv-pl-d">An extension lead with four plugs and the label maximum 10 amps. The first bar shows Mia's plan: urn 8 amps, waffle maker 4 amps, laptop and speaker, 12.5 amps in total, which goes past the 10 amp limit. The second bar shows a safer plan with 2.6 amps on the lead.</desc>
+    <path d="M4 46H84" stroke="var(--pv-ink)" stroke-width="6" stroke-linecap="round"/><rect x="80" y="14" width="248" height="64" rx="14" fill="#FDE68A" stroke="var(--pv-ink)" stroke-width="2.5"/>
+    <rect x="96" y="26" width="44" height="40" rx="8" fill="var(--pv-paper)" stroke="var(--pv-ink)" stroke-width="2.5"/><circle class="pv-a" style="--d:0.3s;fill:#DC2626" cx="118" cy="46" r="13"/><rect x="154" y="26" width="44" height="40" rx="8" fill="var(--pv-paper)" stroke="var(--pv-ink)" stroke-width="2.5"/><circle class="pv-a" style="--d:0.4s;fill:#EA580C" cx="176" cy="46" r="13"/><rect x="212" y="26" width="44" height="40" rx="8" fill="var(--pv-paper)" stroke="var(--pv-ink)" stroke-width="2.5"/><circle class="pv-a" style="--d:0.6s;fill:#7C3AED" cx="234" cy="46" r="13"/><rect x="270" y="26" width="44" height="40" rx="8" fill="var(--pv-paper)" stroke="var(--pv-ink)" stroke-width="2.5"/><circle class="pv-a" style="--d:0.8s;fill:#0E7490" cx="292" cy="46" r="13"/>
+    <text class="pv-small pv-strong" x="364" y="42" text-anchor="middle" style="font-size:13px">max.</text><text class="pv-small pv-strong" x="364" y="60" text-anchor="middle" style="font-size:15px">10 A</text>
+    <text class="pv-small pv-strong" x="30" y="116" style="font-size:14px">Mia’s plan</text>
+    <rect class="pv-a" style="--d:0.8s;fill:#DC2626" x="30.0" y="126" width="192.0" height="34"/><text class="pv-a" style="--d:1.0s;font-size:14px;font-weight:700;fill:#fff" x="126.0" y="148" text-anchor="middle">Urn 8 A</text><rect class="pv-a" style="--d:1.3s;fill:#EA580C" x="222.0" y="126" width="96.0" height="34"/><text class="pv-a" style="--d:1.5s;font-size:14px;font-weight:700;fill:#fff" x="270.0" y="148" text-anchor="middle">Waffle 4 A</text><rect class="pv-a" style="--d:1.8s;fill:#7C3AED" x="318.0" y="126" width="7.2" height="34"/><rect class="pv-a" style="--d:2.3s;fill:#0E7490" x="325.2" y="126" width="4.8" height="34"/>
+    <text class="pv-small pv-strong pv-a" style="--d:3s;font-size:15px;fill:var(--pk-c)" x="338" y="148">12.5 A</text>
+    <text class="pv-small pv-strong" x="30" y="216" style="font-size:14px">Heaters in the wall</text>
+    <rect class="pv-a" style="--d:3.4s;fill:#15803D" x="30.0" y="226" width="48.0" height="34"/><rect class="pv-a" style="--d:3.6s;fill:#7C3AED" x="78.0" y="226" width="7.2" height="34"/><rect class="pv-a" style="--d:3.8s;fill:#0E7490" x="85.2" y="226" width="4.8" height="34"/><rect class="pv-a" style="--d:4.0s;fill:#B45309" x="90.0" y="226" width="2.4" height="34"/>
+    <text class="pv-small pv-strong pv-a" style="--d:4.2s;font-size:15px;fill:var(--pk-c2)" x="102" y="248">2.6 A</text>
+    <path d="M270 98V276" stroke="var(--pv-ink)" stroke-width="3" stroke-dasharray="7 6"/><text class="pv-small pv-strong" x="270" y="293" text-anchor="middle" style="font-size:13px">limit 10 A</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>
