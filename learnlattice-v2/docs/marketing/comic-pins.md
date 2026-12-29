@@ -122,3 +122,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/do-lamps-use-up-current/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-lamps-use-up-current
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The first lamp uses up some of the current.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Do Big Animals Have Big Cells? A Comic About Cell Size (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Big animals are made of big cells.](../../static/img/pins/comics/do-big-animals-have-big-cells.jpg)
+
+- **Title** (71/100): Do Big Animals Have Big Cells? A Comic About Cell Size (Free Printable)
+- **Description** (282/500): An elephant is huge and a mouse is tiny. Are the elephant's cells bigger too? A short science comic about cell size for Grades 6 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Big animals are made of big cells.”
+- **Link:** https://learnlattice.org/comics/do-big-animals-have-big-cells/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-big-animals-have-big-cells
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Big animals are made of big cells.
+- **Boards:** Free science and maths comics for middle school; Middle school science

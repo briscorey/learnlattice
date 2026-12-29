@@ -1,0 +1,38 @@
+# Why Are Cells So Small; From Cell to Body (December 2026)
+- page: resources/why-are-cells-so-small-cube-investigation
+  what: Surface area, volume and ratio of the 20 mm and 40 mm cubes
+  compute: "[x for s in (20, 40) for x in (6*s*s, s**3, 6*s*s/s**3)]"
+  fmt: "surface area 6 × 20 × 20 = {0[0]} mm², volume {0[1]} mm³, ratio {0[2]:g}"
+  expect: "surface area 6 × 20 × 20 = 2400 mm², volume 8000 mm³, ratio 0.3"
+  contains: ["surface area 6 × 40 × 40 = 9600 mm², volume 64 000 mm³, ratio 0.15", "6 × 10 × 10 = 600 | 10 × 10 × 10 = 1000 | 0.6"]
+- page: resources/why-are-cells-so-small-cube-investigation
+  what: The 40 mm ratio
+  compute: "9600/64000"
+  fmt: "ratio {:g}"
+  expect: "ratio 0.15"
+- page: resources/why-are-cells-so-small-cube-investigation
+  what: Percentage of the 20 mm cube that turned pink (5 mm from every side)
+  compute: "(8000 - 10**3, 100*(8000 - 10**3)/8000)"
+  fmt: "{0[0]} ÷ 8000 = {0[1]:.1f}%"
+  expect: "7000 ÷ 8000 = 87.5%"
+- page: resources/why-are-cells-so-small-cube-investigation
+  what: Percentage of the 40 mm cube that turned pink
+  compute: "100*(64000 - 30**3)/64000"
+  fmt: "37 000 ÷ 64 000 = {:.1f}%"
+  expect: "37 000 ÷ 64 000 = 57.8%"
+  contains: ["30 × 30 × 30 = 27 000 mm³"]
+- page: resources/why-are-cells-so-small-cube-investigation
+  what: Three shapes of 8000 cubic mm
+  compute: "(2*10*10 + 4*10*80, 2*40*40 + 4*5*40, 20**3, 10*10*80, 5*40*40)"
+  fmt: "2 × 100 + 4 × 800 = {0[0]} mm². **Flat slab:** 2 × 1600 + 4 × 200 = {0[1]} mm²"
+  expect: "2 × 100 + 4 × 800 = 3400 mm². **Flat slab:** 2 × 1600 + 4 × 200 = 4000 mm²"
+- page: resources/why-are-cells-so-small-cube-investigation
+  what: The 40 mm cube against the 10 mm cube
+  compute: "(9600/600, 64000/1000)"
+  fmt: "has {0[0]:g} times more surface than the 10 mm cube. But it has {0[1]:g} times more volume"
+  expect: "has 16 times more surface than the 10 mm cube. But it has 64 times more volume"
+- page: resources/why-are-cells-so-small-cube-investigation
+  what: Quick check, 30 mm cube
+  compute: "6*30*30/30**3"
+  fmt: "5400 ÷ 27 000 = {:g} mm²"
+  expect: "5400 ÷ 27 000 = 0.2 mm²"

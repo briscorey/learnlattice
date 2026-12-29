@@ -315,6 +315,7 @@ pages:
 - {page: "resources/forces-motion-review-g7", type: game, score: 54, missing: [lesson, next, covers, myths, kitlite]}
 - {page: "resources/forces-test-criterion-a", type: task, score: 85, missing: [samples, hook, pins, words]}
 - {page: "resources/fraction-fighter-game", type: game, score: 100, missing: []}
+- {page: "resources/from-cell-to-body-levels-of-organisation", type: task, score: 98, missing: [lab, words]}
 - {page: "resources/genetics-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/grade-6-body-systems-inquiry-companion-investigation-pack", type: task, score: 20, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/grade-6-force-and-motion-companion-lab", type: task, score: 100, missing: []}
@@ -512,6 +513,7 @@ pages:
 - {page: "resources/what-keeps-satellites-in-orbit", type: task, score: 37, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/which-fractions-terminate", type: task, score: 100, missing: []}
 - {page: "resources/who-wrote-the-note-chromatography-criterion-c", type: task, score: 100, missing: []}
+- {page: "resources/why-are-cells-so-small-cube-investigation", type: task, score: 98, missing: [lab]}
 - {page: "resources/why-do-craters-look-like-that", type: task, score: 98, missing: [lab]}
 - {page: "resources/why-do-we-look-like-our-parents", type: task, score: 100, missing: []}
 - {page: "resources/why-does-dividing-by-half-make-you-bigger", type: task, score: 84, missing: [samples, rubric, words, kit]}
