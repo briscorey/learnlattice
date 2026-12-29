@@ -115,6 +115,8 @@ const teacher = [
   ['particles explainer', '/understand/particles-and-states/', 1],
   // words the pages do not use (WORDS in search.js), and small spelling mistakes
   ['slope', '/worksheets/algebra/straight-line-graphs/', 1],
+  ['surds', '/resources/the-number-that-broke-mathematics/', 1],
+  ['bonding', '/worksheets/science/chemistry/atomic-structure/', 3],
   ['ESL', '/eal/', 1],
   ['integers', '/worksheets/number/negative-numbers/', 2],
   ['distributive property', '/worksheets/algebra/expanding-brackets/', 1],

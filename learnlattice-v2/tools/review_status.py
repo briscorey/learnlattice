@@ -148,7 +148,9 @@ def queue(with_git=True):
 
 
 def approve(path, day):
-    """Flip owner_review to false and set reviewed: day in one file. Returns a message; raises ValueError."""
+    """Flip owner_review to false and set reviewed: day in one file. A page that was never in the queue only gets the date.
+    The page then shows "Checked by Corey" with that date (layouts/partials/checked-by.html).
+    Returns a message; raises ValueError."""
     full = path if os.path.isabs(path) else os.path.join(os.getcwd(), path)
     if not os.path.exists(full):
         full = os.path.join(ROOT, path)
@@ -160,6 +162,13 @@ def approve(path, day):
     if lines is None:
         raise ValueError("%s: no YAML front matter (--- ... ---)" % path)
     before = load("\n".join(lines[1:end])) or {}
+    if "owner_review" not in before and not before.get("reviewed"):
+        # a page that was never in the queue (a blog post, say): he read it, so it gets the date alone
+        lines.insert(end, "reviewed: %s%s" % (day, "\r" if lines[0].endswith("\r") else ""))
+        after = load("\n".join(lines[1:end + 1])) or {}
+        if after != dict(before, reviewed=datetime.date.fromisoformat(day)):
+            raise ValueError("%s: the edit would change more than reviewed; file left as it was" % path)
+        return save(full, lines, day)
     if before.get("owner_review") is not True:
         raise ValueError("%s: not waiting for review (owner_review is %r)" % (path, before.get("owner_review")))
     flag = [i for i in range(1, end) if FLAG.match(lines[i].rstrip("\r"))]
@@ -178,6 +187,10 @@ def approve(path, day):
     want = dict(before, owner_review=False, reviewed=datetime.date.fromisoformat(day))
     if after != want:
         raise ValueError("%s: the edit would change more than owner_review and reviewed; file left as it was" % path)
+    return save(full, lines, day)
+
+
+def save(full, lines, day):
     tmp = full + ".tmp-review"
     with open(tmp, "wb") as fh:
         fh.write("\n".join(lines).encode("utf-8"))

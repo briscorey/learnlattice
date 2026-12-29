@@ -8,11 +8,6 @@
   contains: ['difficulty: "meeting"']
   forbid: ['difficulty: "standard"', "Investigation Pack"]
 
-- page: resources/criterion-b-exemplar-geometry
-  what: Singular key_concept/global_context moved to the plural taxonomy keys
-  contains: ["key-concepts:", "global-contexts:"]
-  forbid: ["key_concept:", "global_context:"]
-
 - page: resources/criterion-b-assessment-data-investigation
   what: Retitled away from "Criterion B Assessment" (title regex in single.html); tag keeps the three-answers visual
   contains: ['- "Annotated Student Work"']

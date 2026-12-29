@@ -1010,7 +1010,12 @@ def check_review(pub, locs, idx_urls, feeds, root=None):
     srcs = [b[0] for b in built]
     for s_ in sorted({x for x in srcs if srcs.count(x) > 1}):
         out.append("review queue: %s is listed more than once" % s_)
-    pending, _ = review_status.queue(with_git=False)
+    pending, approved = review_status.queue(with_git=False)
+    # "Checked by Corey" (partials/checked-by.html) is a promise: on every approved page, and on no other page.
+    label = sum("data-checked-by" in open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(pub, "**", "*.html"), recursive=True))
+    if label != len(approved):
+        out.append("review queue: %d page(s) approved, but %d show the Checked by Corey line (add partials/checked-by.html to "
+                   "that page's layout; it must never show on a page that is not approved)" % (len(approved), label))
     want = {p["path"]: p["group"] for p in pending}
     got = dict(built)
     for pth in sorted(set(want) - set(got)):

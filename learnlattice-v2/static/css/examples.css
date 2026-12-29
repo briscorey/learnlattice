@@ -3,7 +3,7 @@
 html.dark .xm { --y: #F5C26B; --yw: rgba(245,194,107,.13); --b: #8EC1EC; --bw: rgba(142,193,236,.13); --g: #8ED9A8; --gw: rgba(142,217,168,.13); }
 .xm-a, .xm-p { --c: #1F6FB2; } .xm-b { --c: #2E7A4C; } .xm-c { --c: #B4570C; } .xm-d { --c: #A6155B; }
 .xm-pick { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 18px 0 0; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 16px; background: var(--card); box-shadow: 5px 5px 0 #D8C3F4; }
-.xm-pick[hidden] { display: none; } .xm-g { display: flex; gap: 8px; }
+.xm-pick[hidden] { display: none; } .xm-wait .xm-pick[hidden] { display: flex; } .xm-wait .xm-p:not(#math-b) { display: none; } .xm-g { display: flex; gap: 8px; }
 .xm button { min-height: 46px; min-width: 50px; padding: 6px 16px; border: 2px solid var(--ink); border-radius: 10px; background: transparent; color: var(--ink); font: 700 17px/1.2 'Atkinson Hyperlegible', sans-serif; cursor: pointer; }
 .xm-g button[data-c] { border-color: var(--c); } .xm-g button[aria-pressed="true"] { background: #FBE896; color: #1b2338; box-shadow: 2px 2px 0 var(--ink); } .xm-g button[data-c][aria-pressed="true"] { background: var(--c); color: #fff; box-shadow: none; }
 .xm button.xm-hide { margin-left: auto; border-style: dashed; font-size: 16px; } .xm-hide[aria-pressed="true"] { background: #EFE6FB; color: #1b2338; }

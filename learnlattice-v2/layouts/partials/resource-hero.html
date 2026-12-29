@@ -60,6 +60,7 @@
       </ul>
       <h1 class="pk-title" id="pk-title">{{ $name }}{{ with $rest }}<span class="pk-title-rest"><span class="pk-sr">: </span>{{ . }}</span>{{ end }}</h1>
       {{ with .Params.hook }}<p class="pk-lede">{{ . }}</p>{{ else }}{{ with .Description }}<p class="pk-lede">{{ . }}</p>{{ end }}{{ end }}
+      {{ partial "checked-by.html" . }}
     </div>
     <div class="pk-body">
       <div class="pk-actions">

@@ -112,6 +112,7 @@
     <p class="mh-kicker">Free MYP unit · {{ .Params.grades }} · {{ .Params.length | lower }}</p>
     <h1 id="mh-h">{{ .Params.card_title | default .Title }} <span class="mh-h-sub">{{ $ui.sub }}</span></h1>
     <p class="mh-lead">{{ $ui.lead | safeHTML }}</p>
+    {{ partial "checked-by.html" . }}
     <div class="mh-stats">
       <div class="mh-stat s1"><b>{{ len $weeks }}</b><span>weeks</span></div>
       <div class="mh-stat s2"><b>{{ $nLessons }}</b><span>lessons</span></div>

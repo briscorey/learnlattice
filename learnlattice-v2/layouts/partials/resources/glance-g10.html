@@ -26,5 +26,5 @@
 {{- end -}}
 {{- with .Params.checked -}}
 {{- $t := time.AsTime . -}}
-<div class="rs-glance-row" data-g10="checked"><dt>Checked</dt><dd style="color:var(--ink-muted);font-weight:400"><time datetime="{{ $t.Format "2006-01-02" }}">{{ $t.Format "2 Jan 2006" }}</time></dd></div>
+<div class="rs-glance-row" data-g10="checked"><dt>Answers tested</dt><dd style="color:var(--ink-muted);font-weight:400"><time datetime="{{ $t.Format "2006-01-02" }}">{{ $t.Format "2 Jan 2006" }}</time></dd></div>
 {{- end -}}

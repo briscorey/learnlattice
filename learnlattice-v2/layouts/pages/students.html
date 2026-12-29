@@ -30,7 +30,8 @@
   </ul></div>
   {{- end }}
 </div>
-<script>document.querySelector('[data-st-home]').classList.add('st-js')</script>
+<script>/* before the first paint, so nothing jumps: the subject switch and one subject's tiles (static/js/student-home.js does the rest) */
+(function(h){var k='science';try{k=localStorage.getItem('ll-st-subject')||k}catch(e){}h.classList.add('st-js');h.querySelector('[data-st-subs]').hidden=false;h.querySelectorAll('[data-st-group]').forEach(function(g){g.hidden=g.dataset.stGroup!==k})}(document.querySelector('[data-st-home]')))</script>
 
 <div class="st-paths">{{ range $subs }}{{ $k := .k }}{{ range index site.Data.student_topics $k }}{{ partial "students/topic.html" (dict "t" . "n" $k) }}{{ end }}{{ end }}</div>
 

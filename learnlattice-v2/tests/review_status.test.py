@@ -81,6 +81,15 @@ class ReviewStatusTest(unittest.TestCase):
                 rs.approve(path, "2026-12-09")
             self.assertEqual(self.read(path), before, name)
 
+    def test_a_page_outside_the_queue_gets_the_date_only(self):
+        text = PAGE.replace("owner_review: true\n", "", 1)
+        path = self.write("post.md", text)
+        rs.approve(path, "2026-12-09")
+        want = text.replace("\n---\n\nBody", "\nreviewed: 2026-12-09\n---\n\nBody", 1)
+        self.assertEqual(self.read(path), want)
+        with self.assertRaises(ValueError):  # already approved
+            rs.approve(path, "2026-12-10")
+
     def test_approving_keeps_the_word_pack_current(self):
         import gen_packs
         src = os.path.join(ROOT, "content", "resources", "the-hand-bacteria-experiment.md")

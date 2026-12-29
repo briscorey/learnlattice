@@ -3,7 +3,7 @@
 {{ $labs := len (where .Site.RegularPages "Section" "labs") }}
 {{ $resPages := partialCached "resources-live.html" site "live" }}
 {{ $res := len $resPages }}
-{{ $games := len (where $resPages "Params.resource_types" "intersect" (slice "Game" "Interactive Game")) }}
+{{ $games := len (where (where .Site.RegularPages "Section" "games") "Params.game" "ne" nil) }}
 {{ $goal := .Site.Params.labs_goal | default 44 }}
 {{ $pct := math.Min 100 (div (mul $labs 100) $goal) }}
 {{ $url := .Site.Params.support_url }}

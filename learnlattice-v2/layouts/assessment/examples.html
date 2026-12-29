@@ -13,6 +13,7 @@
     <h1>What does a 3–4, a 5–6 and a 7–8 look like?</h1>
     <p class="sp-lead">One question, three answers, and the reason for each level.</p></div>
   <span class="sp-hero-art">{{ partial "art-use.html" (dict "name" "assessment" "page" .) }}</span></div>
+<script>/* before the first paint: only the chosen panel, so nothing jumps (static/js/examples.js takes over) */document.querySelector('.xm').classList.add('xm-wait')</script>
 <div class="xm-pick" data-xm-pick hidden>
   <div class="xm-g" role="group" aria-label="Subject">{{ range slice (slice "math" "Maths") (slice "science" "Science") }}<button type="button" data-s="{{ index . 0 }}" aria-pressed="false">{{ index . 1 }}</button>{{ end }}</div>
   <div class="xm-g" role="group" aria-label="Criterion">{{ range slice "A" "B" "C" "D" }}<button type="button" class="xm-{{ lower . }}" data-c="{{ lower . }}" aria-pressed="false" aria-label="Criterion {{ . }}">{{ . }}</button>{{ end }}</div>

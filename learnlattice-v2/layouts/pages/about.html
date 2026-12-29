@@ -52,6 +52,7 @@
     <h2 id="how-pages-are-made" style="margin-top:34px">How the pages are made</h2>
     <p>I choose what to build and how it should be taught. AI helps me draft many of the pages and build the labs, the games and the worksheet generators.</p>
     <p>Code then works out the answers again. {{ $n := 0 }}{{ range site.Data.maths_checks }}{{ $n = add $n (len .) }}{{ end }}{{ if gt $n 100 }}More than {{ mul (div $n 100) 100 }} answers on this site are recalculated every time I change it, and a wrong one is flagged before it goes live.{{ end }}</p>
+    <p>When I have read a page from top to bottom and I am happy with it, it gets a <b>Checked by Corey</b> line with the date. A page without that line is still waiting for me.</p>
     <p>I have not taught every page yet, and newer ones may still have rough edges. If you find a mistake, <a href="mailto:corey@learnlattice.org">tell me</a> and I'll fix it.</p>
     {{ partial "art.html" (dict "name" "about" "class" "art-md k-about-art" "page" .) }}
   </div>
