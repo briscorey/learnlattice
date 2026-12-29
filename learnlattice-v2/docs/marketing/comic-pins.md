@@ -112,3 +112,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/longer-is-not-bigger/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=longer-is-not-bigger
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: 0.35 is bigger than 0.4.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Do Lamps Use Up Current? A Comic About Circuits (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The first lamp uses up some of the current.](../../static/img/pins/comics/do-lamps-use-up-current.jpg)
+
+- **Title** (64/100): Do Lamps Use Up Current? A Comic About Circuits (Free Printable)
+- **Description** (287/500): Two lamps share one loop. Does the second lamp get less current? A short science comic about current and energy for Grades 6 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “The first lamp uses up some of the current.”
+- **Link:** https://learnlattice.org/comics/do-lamps-use-up-current/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-lamps-use-up-current
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The first lamp uses up some of the current.
+- **Boards:** Free science and maths comics for middle school; Middle school science

@@ -63,7 +63,7 @@ sequences:
       - { page: "/resources/three-act-the-basketball-court", why: "Apply it in a 3-Act task (Criteria C and D)." }
 ---
 
-**Three science units.** [Electricity and magnets](/sequences/electricity-unit/) takes six weeks. [Forces and motion](/sequences/forces-unit/) and [Light and the electromagnetic spectrum](/sequences/light-unit/) take eight. All three are for Grades 7–9, with virtual labs, worksheets, a word mat and printable assessments for all four criteria.
+**Three science units.** [Electricity and magnets](/sequences/electricity-unit/) takes seven weeks. [Forces and motion](/sequences/forces-unit/) and [Light and the electromagnetic spectrum](/sequences/light-unit/) take eight. All three are for Grades 7–9, with virtual labs, worksheets, a word mat and printable assessments for all four criteria.
 
 **A whole maths unit.** [Expressions, equations and sequences](/sequences/algebra-unit/) strings the algebra explainers, worksheet generators, investigations and assessment tasks into a seven-week Grades 7–8 unit, lesson by lesson, with the MYP framing done for you.
 

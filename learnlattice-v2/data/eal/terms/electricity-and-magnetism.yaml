@@ -125,6 +125,51 @@
   note: "Korean formal term 단락; Japanese also 短絡 or ショート."
   review: true
 
+- id: electrical-conductor
+  term: conductor
+  pos: noun
+  tier: 3
+  def: "A material that lets an electric current through."
+  example: "Copper is a good conductor, so it is used inside wires."
+  family: [conductors, conduct, conducts]
+  confusion: "In everyday English, a conductor leads an orchestra or checks tickets on a train."
+  picture: em-conductor
+  zh_hans: "导体"
+  zh_hant: "導體"
+  ko: "도체"
+  ja: "導体"
+  review: true
+
+- id: electrical-insulator
+  term: insulator
+  pos: noun
+  tier: 3
+  def: "A material that lets almost no electric current through."
+  example: "Plastic is an insulator, so it covers the copper in a cable."
+  family: [insulators]
+  confusion: "A material that keeps heat in is also called an insulator."
+  picture: em-insulator
+  zh_hans: "绝缘体"
+  zh_hant: "絕緣體"
+  ko: "부도체"
+  ja: "不導体"
+  note: "Korean also says 절연체; Japanese also says 絶縁体."
+  review: true
+
+- id: fuse
+  term: fuse
+  pos: noun
+  tier: 3
+  def: "A thin wire that melts and breaks the circuit when the current is too big."
+  example: "The fuse melted because the lead carried too much current."
+  family: [fuses]
+  picture: em-fuse
+  zh_hans: "保险丝"
+  zh_hant: "保險絲"
+  ko: "퓨즈"
+  ja: "ヒューズ"
+  review: true
+
 - id: electron-current
   term: electron
   pos: noun

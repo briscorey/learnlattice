@@ -134,6 +134,7 @@ const teacher = [
   ['light unit', '/sequences/light-unit/', 1],
   ['forces unit', '/sequences/forces-unit/', 1],
   ['electricity unit', '/sequences/electricity-unit/', 1],
+  ['conductors and insulators', '/resources/conductors-and-insulators-investigation/', 2],
   ['pythagarus', '/worksheets/geometry/pythagoras/', 1],
   ['fotosynthesis', '/labs/photosynthesis/', 1],
   ['photosythesis', '/labs/photosynthesis/', 1],

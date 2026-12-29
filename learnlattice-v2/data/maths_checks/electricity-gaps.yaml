@@ -1,0 +1,49 @@
+# Conductors and Insulators; Too Many Plugs (December 2026)
+# ---- conductors-and-insulators-investigation ----
+- page: resources/conductors-and-insulators-investigation
+  what: Pencil lead currents from the model (3 V, 12 ohm lamp, 0.9 ohm per cm)
+  compute: "[3/(12 + 0.9*L) for L in (5, 10, 15)]"
+  fmt: "The current gets smaller: {0[0]:.2f}, {0[1]:.2f}, {0[2]:.2f} A"
+  expect: "The current gets smaller: 0.18, 0.14, 0.12 A"
+  contains: ["| 5 | 0.18 |", "| 10 | 0.14 |", "| 15 | 0.12 |", "| Pencil lead, 10 cm | graphite | dim | 0.14 |"]
+- page: resources/conductors-and-insulators-investigation
+  what: Bare metal, 3 V and a 12 ohm lamp
+  compute: "3/12"
+  fmt: "| Key | brass | bright | {:.2f} |"
+  expect: "| Key | brass | bright | 0.25 |"
+- page: resources/conductors-and-insulators-investigation
+  what: 20 cm of lead by the model (0.10 A) sits inside the accepted range
+  compute: "(round(3/(12 + 0.9*20), 2) - 0.01, round(3/(12 + 0.9*20), 2) + 0.01)"
+  fmt: "For 20 cm accept {0[0]:.2f} to {0[1]:.2f} A"
+  expect: "For 20 cm accept 0.09 to 0.11 A"
+# ---- too-many-plugs-electricity-safety-cost ----
+- page: resources/too-many-plugs-electricity-safety-cost
+  what: Currents at 230 V
+  compute: "[p/230 for p in (1840, 920, 460, 69, 46, 23)]"
+  fmt: "Urn 1840 ÷ 230 = {0[0]:g} A; waffle maker 920 ÷ 230 = {0[1]:g} A; blender 460 ÷ 230 = {0[2]:g} A; laptop 69 ÷ 230 = {0[3]:g} A; speaker 46 ÷ 230 = {0[4]:g} A; lights 23 ÷ 230 = {0[5]:g} A"
+  expect: "Urn 1840 ÷ 230 = 8 A; waffle maker 920 ÷ 230 = 4 A; blender 460 ÷ 230 = 2 A; laptop 69 ÷ 230 = 0.3 A; speaker 46 ÷ 230 = 0.2 A; lights 23 ÷ 230 = 0.1 A"
+- page: resources/too-many-plugs-electricity-safety-cost
+  what: Mia's plan
+  compute: "(8 + 4 + 0.3 + 0.2, 8 + 4 + 0.3 + 0.2 - 10)"
+  fmt: "8 + 4 + 0.3 + 0.2 = {0[0]:g} A. Not safe: it is {0[1]:g} A over the limit"
+  expect: "8 + 4 + 0.3 + 0.2 = 12.5 A. Not safe: it is 2.5 A over the limit"
+- page: resources/too-many-plugs-electricity-safety-cost
+  what: The safer plan
+  compute: "(2 + 0.3 + 0.2 + 0.1, 10 - 2.6)"
+  fmt: "2 + 0.3 + 0.2 + 0.1 = {0[0]:g} A, which is {0[1]:g} A below the limit"
+  expect: "2 + 0.3 + 0.2 + 0.1 = 2.6 A, which is 7.4 A below the limit"
+- page: resources/too-many-plugs-electricity-safety-cost
+  what: Energy and cost, 25 cents per kWh
+  compute: "[x for k, h in ((1.84, 4), (0.92, 4), (0.46, 0.25), (0.069, 4), (0.046, 4), (0.023, 4)) for x in (k*h, k*h*25)]"
+  fmt: "urn 1.84 × 4 = {0[0]:.2f} kWh, {0[1]:.0f} cents; waffle maker 0.92 × 4 = {0[2]:.2f} kWh, {0[3]:.0f} cents; blender 0.46 × 0.25 = {0[4]:.3f} kWh, {0[5]:.1f} cents; laptop 0.069 × 4 = {0[6]:.3f} kWh, {0[7]:.1f} cents; speaker 0.046 × 4 = {0[8]:.3f} kWh, {0[9]:.1f} cents; lights 0.023 × 4 = {0[10]:.3f} kWh, {0[11]:.1f} cents"
+  expect: "urn 1.84 × 4 = 7.36 kWh, 184 cents; waffle maker 0.92 × 4 = 3.68 kWh, 92 cents; blender 0.46 × 0.25 = 0.115 kWh, 2.9 cents; laptop 0.069 × 4 = 0.276 kWh, 6.9 cents; speaker 0.046 × 4 = 0.184 kWh, 4.6 cents; lights 0.023 × 4 = 0.092 kWh, 2.3 cents"
+- page: resources/too-many-plugs-electricity-safety-cost
+  what: Share of the total for the two heaters
+  compute: "(184 + 92, 184 + 92 + 2.875 + 6.9 + 4.6 + 2.3, 100*276/292.675)"
+  fmt: "184 + 92 = {0[0]} cents of about {0[1]:.0f} cents, which is about {0[2]:.0f}%"
+  expect: "184 + 92 = 276 cents of about 293 cents, which is about 94%"
+- page: resources/too-many-plugs-electricity-safety-cost
+  what: The urn at 115 V
+  compute: "1840/115"
+  fmt: "1840 ÷ 115 = {:g} A"
+  expect: "1840 ÷ 115 = 16 A"

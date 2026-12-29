@@ -27,7 +27,7 @@ curriculum:
 related:
   - title: "Electricity and magnets unit"
     url: "/sequences/electricity-unit/"
-    note: "Six weeks in teaching order, Grades 7–9"
+    note: "Seven weeks in teaching order, Grades 7–9"
   - title: "Series and Parallel Circuits lab"
     url: "/labs/circuits/"
     note: "Virtual lab: build circuits, read the meters"
