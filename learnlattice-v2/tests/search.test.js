@@ -137,6 +137,8 @@ const teacher = [
   ['cells unit', '/sequences/cells-unit/', 1],
   ['genetics unit', '/sequences/genetics-unit/', 1],
   ['strawberry dna', '/resources/what-is-dna-strawberry-extraction/', 1],
+  ['reactions unit', '/sequences/reactions-unit/', 1],
+  ['balancing equations bricks', '/resources/balancing-equations-with-bricks/', 1],
   ['why are cells small', '/comics/do-big-animals-have-big-cells/', 1],
   ['conductors and insulators', '/resources/conductors-and-insulators-investigation/', 2],
   ['pythagarus', '/worksheets/geometry/pythagoras/', 1],

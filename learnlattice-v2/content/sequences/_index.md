@@ -63,7 +63,7 @@ sequences:
       - { page: "/resources/three-act-the-basketball-court", why: "Apply it in a 3-Act task (Criteria C and D)." }
 ---
 
-**Five science units.** [Cells](/sequences/cells-unit/), [Electricity and magnets](/sequences/electricity-unit/) and [Genetics](/sequences/genetics-unit/) take seven weeks. [Forces and motion](/sequences/forces-unit/) and [Light and the electromagnetic spectrum](/sequences/light-unit/) take eight. Genetics is for Grades 8–10 and the others are for Grades 7–9. All five have virtual labs, worksheets, a word mat and printable assessments for all four criteria.
+**Six science units.** [Cells](/sequences/cells-unit/), [Electricity and magnets](/sequences/electricity-unit/) and [Genetics](/sequences/genetics-unit/) take seven weeks. [Forces and motion](/sequences/forces-unit/), [Light and the electromagnetic spectrum](/sequences/light-unit/) and [Chemical reactions](/sequences/reactions-unit/) take eight. Genetics is for Grades 8–10 and the others are for Grades 7–9. All six have virtual labs, worksheets, a word mat and printable assessments for all four criteria.
 
 **A whole maths unit.** [Expressions, equations and sequences](/sequences/algebra-unit/) strings the algebra explainers, worksheet generators, investigations and assessment tasks into a seven-week Grades 7–8 unit, lesson by lesson, with the MYP framing done for you.
 

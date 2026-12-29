@@ -1,0 +1,42 @@
+# Balancing Equations With Bricks (December 2026). Each side is counted as big number × small number for each kind of atom
+- page: resources/balancing-equations-with-bricks
+  what: Table 1, atoms in 2CO2, 4NH3 and 3CH4
+  compute: "(2*1, 2*2, 4*1, 4*3, 3*1, 3*4)"
+  fmt: "2 molecules; C: {0[0]}, O: {0[1]}."
+  expect: "2 molecules; C: 2, O: 4."
+  contains: ["4 molecules; N: 4, H: 12.", "3 molecules; C: 3, H: 12."]
+- page: resources/balancing-equations-with-bricks
+  what: Ammonia, N and H on both sides
+  compute: "(1*2, 2*1, 3*2, 2*3)"
+  fmt: "N₂ + 3H₂ → 2NH₃. N {0[0]} = {0[1]}, H {0[2]} = {0[3]}."
+  expect: "N₂ + 3H₂ → 2NH₃. N 2 = 2, H 6 = 6."
+- page: resources/balancing-equations-with-bricks
+  what: Natural gas, C, H and O on both sides
+  compute: "(1, 1, 1*4, 2*2, 2*2, 1*2 + 2*1)"
+  fmt: "CH₄ + 2O₂ → CO₂ + 2H₂O. C {0[0]} = {0[1]}, H {0[2]} = {0[3]}, O {0[4]} = {0[5]}."
+  expect: "CH₄ + 2O₂ → CO₂ + 2H₂O. C 1 = 1, H 4 = 4, O 4 = 4."
+- page: resources/balancing-equations-with-bricks
+  what: Iron chloride, Fe and Cl on both sides
+  compute: "(2, 2, 3*2, 2*3)"
+  fmt: "2Fe + 3Cl₂ → 2FeCl₃. Fe {0[0]} = {0[1]}, Cl {0[2]} = {0[3]}."
+  expect: "2Fe + 3Cl₂ → 2FeCl₃. Fe 2 = 2, Cl 6 = 6."
+- page: resources/balancing-equations-with-bricks
+  what: Propane, C, H and O on both sides
+  compute: "(3, 3*1, 8, 4*2, 5*2, 3*2 + 4*1)"
+  fmt: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. C {0[0]} = {0[1]}, H {0[2]} = {0[3]}, O {0[4]} = {0[5]}."
+  expect: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. C 3 = 3, H 8 = 8, O 10 = 10."
+- page: resources/balancing-equations-with-bricks
+  what: Iron from its ore, Fe, O and C on both sides
+  compute: "(2, 2, 3 + 3*1, 3*2, 3, 3)"
+  fmt: "Fe₂O₃ + 3CO → 2Fe + 3CO₂. Fe {0[0]} = {0[1]}, O {0[2]} = {0[3]}, C {0[4]} = {0[5]}."
+  expect: "Fe₂O₃ + 3CO → 2Fe + 3CO₂. Fe 2 = 2, O 6 = 6, C 3 = 3."
+- page: resources/balancing-equations-with-bricks
+  what: Mass check for water
+  compute: "(2*2 + 2*16, 2*(1 + 1 + 16))"
+  fmt: "Left: 2 × 2 + 32 = {0[0]}. Right: 2 × 18 = {0[1]}."
+  expect: "Left: 2 × 2 + 32 = 36. Right: 2 × 18 = 36."
+- page: resources/balancing-equations-with-bricks
+  what: Mass check for natural gas
+  compute: "(12 + 4 + 2*32, 12 + 32 + 2*18)"
+  fmt: "Left: 16 + 2 × 32 = {0[0]}. Right: 44 + 2 × 18 = {0[1]}."
+  expect: "Left: 16 + 2 × 32 = 80. Right: 44 + 2 × 18 = 80."

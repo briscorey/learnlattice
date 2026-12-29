@@ -244,6 +244,7 @@ pages:
 - {page: "resources/acids-bases-and-neutralisation-investigation", type: task, score: 100, missing: []}
 - {page: "resources/adaptation-and-natural-selection-case-study", type: task, score: 15, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/algebra-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
+- {page: "resources/balancing-equations-with-bricks", type: task, score: 98, missing: [lab, words]}
 - {page: "resources/btc-always-sometimes-never", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-area-vs-perimeter", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-crossing-the-river", type: thinking, score: 100, missing: []}

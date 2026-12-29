@@ -657,6 +657,30 @@ def cat_tree(parents, kits, key, second=None):
     return svg(680, h, '<path d="%s"/>' % d + b)
 
 
+def molecule(x, y, kind, s=1.0):
+    """A molecule of touching circles with letters: h2, o2, h2o, o (one spare atom)."""
+    def at(dx, dy, e):
+        r, c = {"O": (21, "#F8C4C7"), "H": (15, "#fff")}[e]
+        return '<circle cx="%g" cy="%g" r="%g" fill="%s"/>' % (x + dx * s, y + dy * s, r * s, c) + text(x + dx * s, y + dy * s + r * s * .4, e, r * s * 1.15, weight=700)
+    return "".join(at(*a) for a in {"h2": [(-15, 0, "H"), (15, 0, "H")], "o2": [(-21, 0, "O"), (21, 0, "O")], "o": [(0, 0, "O")],
+                                    "h2o": [(-24, 20, "H"), (24, 20, "H"), (0, 0, "O")]}[kind])
+
+
+def big_small():
+    b = text(74, 104, "3", 84, weight=700, fill="#A3195B") + text(130, 104, "H", 84, weight=700) + text(176, 122, "2", 46, weight=700, fill="#1A5E98") + text(222, 104, "O", 84, weight=700)
+    b += '<path d="M74 34V24H112" stroke-width="2"/>' + text(120, 30, "3 molecules", 20, "start", 700, fill="#A3195B")
+    b += '<path d="M176 132V152H188" stroke-width="2"/>' + text(196, 158, "2 hydrogen atoms", 20, "start", 700, fill="#1A5E98") + text(196, 182, "in each molecule", 20, "start", 700, fill="#1A5E98")
+    b += '<path d="M392 20V186" stroke-width="1.6" stroke-dasharray="5 7"/>' + molecule(462, 62, "h2o", 1.15) + molecule(582, 62, "h2o", 1.15) + molecule(522, 140, "h2o", 1.15)
+    return svg(650, 200, b)
+
+
+def spare_oxygen():
+    b = molecule(66, 62, "h2", 1.15) + text(66, 116, "hydrogen", 18) + text(130, 70, "+", 34) + molecule(206, 62, "o2", 1.15) + text(206, 116, "oxygen", 18)
+    b += '<path d="M282 62h62m-13-9l13 9-13 9" stroke-width="3.4"/>' + molecule(418, 54, "h2o", 1.15) + text(418, 116, "water", 18)
+    b += rect(498, 18, 112, 78, "#FFF7D6", 10, 'stroke-dasharray="6 6"') + molecule(536, 57, "o", 1.15) + text(584, 69, "?", 36, weight=700) + text(554, 116, "one left over", 18)
+    return svg(630, 130, b)
+
+
 def mint(x, y, h, tint, leaves):
     b = '<path d="M%g %gV%g" stroke-width="3"/>' % (x, y, y - h)
     for i in range(leaves):
@@ -946,6 +970,7 @@ FIGS = {
     "algebra-pyramid": lambda: pyramid(5, 8, 37), "algebra-pyramid-b": lambda: pyramid(6, 9, 43),
     "fish-tank": tank, "leaf-cell": leaf_cell, "animal-cell": animal_cell, "root-hair-cell": root_hair, "nerve-cell": nerve_cell,
     "light-mirror": mirror_rays, "light-glass": glass_ray, "forces-box": box_forces, "forces-journey": journey, "electric-circuit": circuit,
+    "balance-numbers": big_small, "balance-spare": spare_oxygen,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),
 }
 

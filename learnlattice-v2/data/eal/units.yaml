@@ -169,6 +169,7 @@
     - { label: "Energy from fuels lab", url: "/labs/fuels/" }
     - { label: "Electrolysis of copper sulfate lab", url: "/labs/electrolysis/" }
     - { label: "Flame tests lab", url: "/labs/flame-tests/" }
+    - { label: "Balancing equations with bricks", url: "/resources/balancing-equations-with-bricks/" }
 - id: ecosystems
   title: Ecosystems
   subject: Science
