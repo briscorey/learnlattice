@@ -211,6 +211,8 @@
   summary: "Words for genes, alleles and Punnett squares, and how natural selection changes a population over generations."
   big_idea: "Parents pass on alleles by chance, and the environment decides which variations survive to be passed on again."
   links:
+    - { label: "What is DNA? (strawberry DNA)", url: "/resources/what-is-dna-strawberry-extraction/" }
+    - { label: "Cat family trees", url: "/resources/cat-family-trees-dominant-recessive/" }
     - { label: "Inheritance lab", url: "/labs/inheritance/" }
     - { label: "Natural selection lab", url: "/labs/natural-selection/" }
     - { label: "The Genetics Test (print)", url: "/resources/genetics-test-criterion-a/" }

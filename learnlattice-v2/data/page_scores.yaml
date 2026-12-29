@@ -261,6 +261,7 @@ pages:
 - {page: "resources/bus-or-tram-criterion-d", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/camping-stove-fuels-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/can-you-find-a-planet", type: task, score: 29, missing: [pack, rubric, samples, sheet, summary]}
+- {page: "resources/cat-family-trees-dominant-recessive", type: task, score: 96, missing: [pins, lab]}
 - {page: "resources/catalase-and-temperature-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/catching-the-picture-criterion-c", type: task, score: 96, missing: [hook, words]}
 - {page: "resources/cell-explorer-game", type: game, score: 100, missing: []}
@@ -510,6 +511,7 @@ pages:
 - {page: "resources/up-50-down-50-percentage-change", type: thinking, score: 100, missing: []}
 - {page: "resources/warm-homes-for-winter-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/waves-and-sound-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/what-is-dna-strawberry-extraction", type: task, score: 98, missing: [lab]}
 - {page: "resources/what-keeps-satellites-in-orbit", type: task, score: 37, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/which-fractions-terminate", type: task, score: 100, missing: []}
 - {page: "resources/who-wrote-the-note-chromatography-criterion-c", type: task, score: 100, missing: []}

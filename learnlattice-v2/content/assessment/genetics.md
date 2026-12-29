@@ -35,6 +35,10 @@ Look at the papers first. Questions 15 and 16 of the test show a family with an 
 
 No. Paper C gives students the results, and they can grow more in the free [inheritance lab](/labs/inheritance/). Paper B asks for a plan. If you have a mint plant, your class can carry it out.
 
+### Is there a unit to go with them?
+
+Yes. All four sit in the [genetics unit](/sequences/genetics-unit/), in teaching order.
+
 ### Can students find these online?
 
 Yes, because the pages are public. For a test that must be unseen, change the numbers in the Word version.

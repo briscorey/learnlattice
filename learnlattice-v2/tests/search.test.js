@@ -135,6 +135,8 @@ const teacher = [
   ['forces unit', '/sequences/forces-unit/', 1],
   ['electricity unit', '/sequences/electricity-unit/', 1],
   ['cells unit', '/sequences/cells-unit/', 1],
+  ['genetics unit', '/sequences/genetics-unit/', 1],
+  ['strawberry dna', '/resources/what-is-dna-strawberry-extraction/', 1],
   ['why are cells small', '/comics/do-big-animals-have-big-cells/', 1],
   ['conductors and insulators', '/resources/conductors-and-insulators-investigation/', 2],
   ['pythagarus', '/worksheets/geometry/pythagoras/', 1],

@@ -1,0 +1,32 @@
+# What Is DNA; Cat Family Trees (December 2026)
+- page: resources/what-is-dna-strawberry-extraction
+  what: Nucleus in the 10 000 times model
+  compute: "(0.01*10000, 0.01*10000/10)"
+  fmt: "0.01 mm × 10 000 = {0[0]:g} mm = {0[1]:g} cm"
+  expect: "0.01 mm × 10 000 = 100 mm = 10 cm"
+- page: resources/what-is-dna-strawberry-extraction
+  what: DNA in the 10 000 times model
+  compute: "2*10000/1000"
+  fmt: "2 m × 10 000 = 20 000 m = {:g} km"
+  expect: "2 m × 10 000 = 20 000 m = 20 km"
+- page: resources/what-is-dna-strawberry-extraction
+  what: Mean length of DNA in one chromosome
+  compute: "200/46"
+  fmt: "200 cm ÷ 46 = {:.1f} cm"
+  expect: "200 cm ÷ 46 = 4.3 cm"
+- page: resources/what-is-dna-strawberry-extraction
+  what: The other side of the DNA, before and after the change
+  compute: "[' '.join({'A':'T','T':'A','C':'G','G':'C'}[b] for b in s) for s in ('TACGGATTC', 'TACGAATTC')]"
+  fmt: "The other side is {0[0]}."
+  expect: "The other side is A T G C C T A A G."
+  contains: ["Other side: A T G C **T** T A A G."]
+- page: resources/cat-family-trees-dominant-recessive
+  what: Three short-haired kittens in a row
+  compute: "(27, 64, 100*(3/4)**3)"
+  fmt: "¾ × ¾ × ¾ = {0[0]}/{0[1]}, which is about {0[2]:.0f}%"
+  expect: "¾ × ¾ × ¾ = 27/64, which is about 42%"
+- page: resources/cat-family-trees-dominant-recessive
+  what: Five short-haired kittens if Milo is Ll
+  compute: "(2**5, 100/2**5)"
+  fmt: "= 1/{0[0]}, which is about {0[1]:.0f}%"
+  expect: "= 1/32, which is about 3%"

@@ -20,6 +20,35 @@
   note: "All four languages usually just write the Latin letters DNA; the full name is given here because this list has no Latin letters."
   review: true
 
+- id: dna-base
+  term: base
+  pos: noun
+  tier: 3
+  def: "One of the four letters of the DNA code: A, T, C or G."
+  example: "In DNA, the base A always pairs with the base T."
+  family: [bases, base pair]
+  confusion: "In everyday English, the base is the bottom of something. In chemistry, a base is the opposite of an acid."
+  picture: dna-base
+  zh_hans: "碱基"
+  zh_hant: "鹼基"
+  ko: "염기"
+  ja: "塩基"
+  review: true
+
+- id: family-tree
+  term: family tree
+  pos: noun
+  tier: 2
+  def: "A diagram that shows parents and their young."
+  example: "The family tree shows that both parents carry the allele."
+  family: [family trees, pedigree]
+  picture: family-tree
+  zh_hans: "系谱图"
+  zh_hant: "譜系圖"
+  ko: "가계도"
+  ja: "家系図"
+  review: true
+
 - id: chromosome
   term: chromosome
   pos: noun
@@ -391,7 +420,7 @@
   term: carrier
   pos: noun
   tier: 2
-  def: "A person with one faulty recessive allele who does not have the condition."
+  def: "A living thing with one recessive allele that does not show, such as Tt."
   example: "The faulty CF gene is carried by 1 in 25 people, who are carriers."
   confusion: "In everyday English, a carrier is a bag or a delivery company."
   picture: carrier

@@ -132,3 +132,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/do-big-animals-have-big-cells/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-big-animals-have-big-cells
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Big animals are made of big cells.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Is the Dominant Gene the Most Common One? A Comic About Alleles (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Dominant means that most of the group have it.](../../static/img/pins/comics/is-the-dominant-gene-the-most-common.jpg)
+
+- **Title** (80/100): Is the Dominant Gene the Most Common One? A Comic About Alleles (Free Printable)
+- **Description** (292/500): In cats, all-white fur is dominant. So why are most cats not white? A short science comic about dominant alleles for Grades 8 to 10. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Dominant means that most of the group have it.”
+- **Link:** https://learnlattice.org/comics/is-the-dominant-gene-the-most-common/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-the-dominant-gene-the-most-common
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Dominant means that most of the group have it.
+- **Boards:** Free science and maths comics for middle school; Middle school science

@@ -20,6 +20,7 @@ pages:
   bus-or-tram-criterion-d: statistics--histogram-clock-scales
   camping-stove-fuels-criterion-c: chemistry--flame-flask-thermometer
   can-you-find-a-planet: space--planet-star-telescope
+  cat-family-trees-dominant-recessive: biology--dna-footprint-dice-pair
   catalase-and-temperature-criterion-c: biology--thermometer-flame-graph
   catching-the-picture-criterion-c: physics--lens-graph-ruler
   cell-explorer-game: biology--plant-cell-microscope-cell
@@ -269,6 +270,7 @@ pages:
   up-50-down-50-percentage-change: maths--percent-calculator-graph
   warm-homes-for-winter-criterion-d: physics--thermometer-flame-checklist
   waves-and-sound-investigation: physics--sound-wave-ratio
+  what-is-dna-strawberry-extraction: biology--plant-cell-microscope-cell
   what-keeps-satellites-in-orbit: space--orbit-planet-force
   which-fractions-terminate: algebra--fraction-pie-sigma
   who-wrote-the-note-chromatography-criterion-c: chemistry--funnel-filter-histogram
