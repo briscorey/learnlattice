@@ -28,5 +28,5 @@
     var b = e.target.closest('.xm-show'); if (!b) return;
     var li = b.closest('.xm-an'), lv = li.querySelector('.xm-lv'); li.classList.add('is-open'); b.hidden = true; lv.tabIndex = -1; lv.focus({ preventScroll: true });
   });
-  bar.hidden = false; draw(false);
+  bar.hidden = false; draw(false); root.classList.remove('xm-wait');
 }());

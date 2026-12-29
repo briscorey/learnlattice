@@ -102,7 +102,7 @@ no page uses that type now, so its file is kept but not refreshed.
 - Copy the data in `compute` from the page itself, so the check really tests the page.
 - Matching ignores runs of whitespace. Numbers match only at number boundaries (`92` does not match `1925` or `3.92`).
   A search string containing a newline is matched exactly against the raw file.
-- One file per author: `b.yaml`, `c.yaml`... `_infra.yaml` pins the hidden shells.
+- One file per author: `b.yaml`, `c.yaml`...
 
 ## Content lint (`tools/content_lint.py`)
 
@@ -493,7 +493,7 @@ no two labels overlapping.
 
 | Key | Effect |
 |---|---|
-| `shell: true` | Empty placeholder page. Always together with `noindex: true` and `build: {list: never, render: always}`: the URL still resolves, but the page is out of every list, count, hub, related strip, `index.json`, Pagefind, sitemap and RSS, and carries `robots: noindex`. Remove all four lines when the page is rebuilt (and its `_infra.yaml` entry). |
+| `shell: true` | Empty placeholder page. Always together with `noindex: true` and `build: {list: never, render: always}`: the URL still resolves, but the page is out of every list, count, hub, related strip, `index.json`, Pagefind, sitemap and RSS, and carries `robots: noindex`. Remove all four lines when the page is rebuilt. |
 | `noindex: true` | `robots: noindex` meta, and out of `sitemap.xml`, `index.json` and Pagefind. |
 | `interactive: false` | No topic-matched automatic widget and no "Stuck? Try the interactive" / Visual Explainer links. Applied automatically to `resource_types: Summative Task`, pages tagged `Assessment`, shells, and slugs in `hugo.toml` `params.no_auto_interactive` (see `layouts/partials/auto-interactive-allowed.html`). |
 | `owner_review: true` | The page waits for the site owner's review: it is listed on the private `/review/` queue. Approve it with `owner_review: false` (or delete the line) plus `reviewed: YYYY-MM-DD`, or `python3 tools/review_status.py --approve content/...md`. |

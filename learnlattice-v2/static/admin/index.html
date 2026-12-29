@@ -7,9 +7,10 @@
   <title>LearnLattice Admin</title>
   <!-- Sveltia CMS. faster, actively maintained Decap CMS fork -->
   <!-- Uses same config.yml format, drop-in compatible -->
-  <link rel="stylesheet" href="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.css" />
+  <!-- One fixed version with its fingerprint: if the file on unpkg ever changes, the browser refuses to run it.
+       To update: change the version, then the integrity value (openssl dgst -sha384 -binary sveltia-cms.js | base64). -->
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script src="https://unpkg.com/@sveltia/cms@5.17.1/dist/sveltia-cms.js" integrity="sha384-4D3z+YQHVxH5Fh5J9cqkqA+AHI2opqwFkfvLv10c9yozDDCtFSoiUSYJ2kMBgl8d" crossorigin="anonymous"></script>
 </body>
 </html>

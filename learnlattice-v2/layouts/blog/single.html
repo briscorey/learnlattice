@@ -21,6 +21,7 @@
     <h1 class="blog-single-title">{{ .Title }}</h1>
     {{ with .Description }}<p class="blog-single-desc">{{ . }}</p>{{ end }}
     <p class="blog-byline"><span class="blog-mono" aria-hidden="true">C</span><span><b>Corey</b> · teaches MYP Science and Maths</span></p>
+    {{ partial "checked-by.html" . }}
     {{- with $guide }}
     <div class="blog-jump" role="navigation" aria-label="Go straight to">
       <a class="bj bj--t" href="#ready">{{ partial "icon.html" "clipboard" }}Get a task</a>

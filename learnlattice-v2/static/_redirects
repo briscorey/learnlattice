@@ -150,6 +150,20 @@
 /downloads/packs/ecosystem-architect-game.docx /resources/ecosystem-architect-game/ 301
 /downloads/packs/fraction-fighter-game.docx /resources/fraction-fighter-game/ 301
 
+# Six unfinished task pages (hidden since December 2026), each sent to the finished page nearest to it.
+/resources/criterion-b-exemplar-geometry /resources/criterion-b-assessment-geometric-investigation/ 301
+/resources/criterion-b-exemplar-geometry/ /resources/criterion-b-assessment-geometric-investigation/ 301
+/resources/criterion-b-exemplar-statistics /resources/criterion-b-assessment-statistical-claims/ 301
+/resources/criterion-b-exemplar-statistics/ /resources/criterion-b-assessment-statistical-claims/ 301
+/resources/criterion-c-exemplar-math-argument /assessment/examples/?subject=maths&criterion=C 301
+/resources/criterion-c-exemplar-math-argument/ /assessment/examples/?subject=maths&criterion=C 301
+/resources/the-plastic-audit /resources/is-your-streaming-habit-sustainable/ 301
+/resources/the-plastic-audit/ /resources/is-your-streaming-habit-sustainable/ 301
+/resources/the-sleep-investigation /resources/grade-6-survey-your-school-investigation/ 301
+/resources/the-sleep-investigation/ /resources/grade-6-survey-your-school-investigation/ 301
+/resources/mapping-our-school /resources/designing-a-tiny-house/ 301
+/resources/mapping-our-school/ /resources/designing-a-tiny-house/ 301
+
 # Working pages for the site owner: not on the public site. They are still built, for the checks and for a local
 # build (hugo server), where these rules do not run.
 /review / 302

@@ -79,6 +79,7 @@
       </ul>
       <h1 class="pk-title" id="pk-title">{{ $name }}{{ with $rest }}<span class="pk-title-rest"><span class="pk-sr">: </span>{{ . }}</span>{{ end }}</h1>
       {{ with $lede }}<p class="pk-lede">{{ . }}</p>{{ end }}
+      {{ partial "checked-by.html" . }}
     </div>
     <div class="pk-body">
       <h2 class="pk-label">What students do</h2>

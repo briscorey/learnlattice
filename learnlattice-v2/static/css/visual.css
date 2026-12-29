@@ -71,7 +71,7 @@
 .ll-fig--assess { --c: var(--ll-teal, #1F6FB2); }
 .ll-fig--engage { --c: var(--ll-violet, #C0186A); }
 .ll-fig-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .75rem; }
-.ll-fig-kind { font: 700 .7rem/1 var(--font-body, 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: .35em .7em; border-radius: 999px; }
+.ll-fig-kind { font: 700 .7rem/1 var(--font-body, 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 72%, var(--ink, #0f172a)); background: color-mix(in srgb, var(--c) 12%, transparent); padding: .35em .7em; border-radius: 999px; }
 .ll-fig-title { font: 700 1.15rem/1.3 var(--font-body, 'Atkinson Hyperlegible','Atkinson Fallback', sans-serif); margin: 0; color: var(--ink, #0f172a); }
 .ll-prompt { display: flex; gap: .6rem; align-items: flex-start; margin: .25rem 0 1rem; padding: .7rem .9rem; border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, var(--ll-fig-bg)); border-left: 4px solid var(--c); font-size: .95rem; }
 .ll-prompt b { color: var(--c); }
@@ -225,8 +225,8 @@ html.dark .ll-ex-work { background: #1f1d16; color: #f1ead1; border-color: #3a34
 .ll-story { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; position: relative; }
 .ll-story-sticky { position: sticky; top: 90px; align-self: start; height: min(70vh, 520px); display: grid; place-items: center; border-radius: 18px; background: color-mix(in srgb, var(--c) 6%, var(--surface-card, #fff)); border: 1.5px solid var(--ll-fig-line); overflow: hidden; }
 .ll-story-steps { display: grid; gap: 45vh; padding: 10vh 0 30vh; }
-.ll-story-step { padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--surface-card, #fff); border: 1.5px solid var(--ll-fig-line); box-shadow: var(--shadow-md, 0 8px 24px -12px rgba(0,0,0,.2)); opacity: .55; transition: opacity var(--dur-std), border-color var(--dur-std); }
-.ll-story-step.is-active { opacity: 1; border-color: var(--c); }
+.ll-story-step { padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--surface-card, #fff); border: 1.5px solid var(--ll-fig-line); box-shadow: var(--shadow-md, 0 8px 24px -12px rgba(0,0,0,.2)); transition: border-color var(--dur-std); }
+.ll-story-step.is-active { border-color: var(--c); }
 .ll-story-step h3 { margin-top: 0; }
 .ll-story-frame { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.25rem; opacity: 0; transform: scale(.97); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
 .ll-story-frame.is-active { opacity: 1; transform: none; }

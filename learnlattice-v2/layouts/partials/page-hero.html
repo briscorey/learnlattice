@@ -8,6 +8,7 @@
     {{ with .kicker }}<p class="ph-k">{{ . }}</p>{{ end }}
     <h1>{{ .title }}</h1>
     {{ with .lead }}<p class="ph-lead">{{ . }}</p>{{ end }}
+    {{ partial "checked-by.html" .page }}
     {{ with .more }}<div class="ph-more">{{ . | safeHTML }}</div>{{ end }}
   </div>
   {{ if .badge }}<span class="ph-badge" aria-hidden="true">{{ .badge }}</span>{{ else if .icon }}<span class="ph-icon" aria-hidden="true">{{ partial "icon.html" .icon }}</span>{{ else if .art }}<span class="ph-art" aria-hidden="true">{{ partial "art-use.html" (dict "name" .art "page" .page) }}</span>{{ end }}

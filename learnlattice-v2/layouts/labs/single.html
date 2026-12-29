@@ -13,6 +13,7 @@
   </div>
   <h1>{{ .Title }}</h1>
   <p class="lh-q">{{ .Params.question }}</p>
+  {{ partial "checked-by.html" . }}
   <div class="lh-go">
     <a class="lh-pill" href="#explore">{{ partial "icon.html" "pencil" }}Predict first</a>
     {{- if or .Params.eal_unit .Params.eal_units }}<a class="lh-pill" href="#eal-support">{{ partial "icon.html" "speech" }}Key words</a>{{ end }}

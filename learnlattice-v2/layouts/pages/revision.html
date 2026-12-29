@@ -1,394 +1,47 @@
+{{- /* /revision/ (content/pages/revision.md): short revision sessions from static/js/revision-data.json (words, questions, formulas).
+       Behaviour: static/js/revision.js. Styles: css/revision.css over shelf-hub.css and student.css. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/student.css") }}{{ partial "css.html" (dict "page" . "href" "/css/revision.css") }}{{ end }}
 {{ define "main" }}
-<div class="rev">
-  <!-- SETUP -->
-  <div class="rev-setup" id="revSetup">
-    <div>
-      <h1 class="rev-title">{{ partial "icon.html" "book" }} Revision Mode</h1>
-      <p class="rev-sub">Pick a topic. Choose how to study. Focus for 5 minutes.</p>
+{{- $topics := slice (dict "k" "all" "t" "Everything" "i" "sparkle") (dict "k" "Maths" "t" "Maths" "i" "shapes") (dict "k" "Biology" "t" "Biology" "i" "leaf") (dict "k" "Chemistry" "t" "Chemistry" "i" "flask") (dict "k" "Physics" "t" "Physics" "i" "magnet") (dict "k" "Earth" "t" "Earth" "i" "globe") }}
+<div class="sp st rvn" data-rvn data-src="{{ partialCached "asset.html" "/js/revision-data.json" "/js/revision-data.json" }}">
+  <header class="st-head" style="--c:var(--stat);--cw:var(--stat-w)">
+    <p class="st-crumb"><a href="/students/">Students</a></p>
+    <h1>{{ .Title }}</h1>
+    <p>Choose a topic, choose how, press start. Three minutes is enough.</p>
+  </header>
+  <noscript><p>Revision Mode needs JavaScript. The <a href="/vocabulary/">vocabulary list</a> works without it.</p></noscript>
 
-      <div class="rev-section">
-        <div class="rev-label">Topic</div>
-        <div class="rev-topics" id="revTopics"></div>
-      </div>
+  <form class="rvn-set" data-rvn-set>
+    <fieldset><legend>Topic</legend><div class="rvn-row">
+      {{- range $i, $t := $topics }}<label class="rvn-o"><input type="radio" name="topic" value="{{ .k }}"{{ if eq $i 0 }} checked{{ end }}><span>{{ partial "icon.html" .i }}{{ .t }}</span></label>{{ end }}
+    </div></fieldset>
+    <fieldset><legend>How</legend><div class="rvn-row">
+      <label class="rvn-o"><input type="radio" name="mode" value="words" checked><span>{{ partial "icon.html" "cards" }}Flashcards</span></label>
+      <label class="rvn-o"><input type="radio" name="mode" value="questions"><span>{{ partial "icon.html" "bolt" }}Quick quiz</span></label>
+      <label class="rvn-o"><input type="radio" name="mode" value="formulas"><span>{{ partial "icon.html" "sigma" }}Formulas</span></label>
+    </div></fieldset>
+    <fieldset><legend>Time</legend><div class="rvn-row">
+      <label class="rvn-o"><input type="radio" name="mins" value="3" checked><span>3 min</span></label>
+      <label class="rvn-o"><input type="radio" name="mins" value="5"><span>5 min</span></label>
+      <label class="rvn-o"><input type="radio" name="mins" value="10"><span>10 min</span></label>
+    </div></fieldset>
+    <button type="submit" class="rvn-go">Start</button>
+    <p class="rvn-none" role="status" data-rvn-none></p>
+  </form>
 
-      <div class="rev-section">
-        <div class="rev-label">Mode</div>
-        <div class="rev-modes">
-          <button class="rev-mode on" data-mode="flashcards" onclick="pickMode(this)">
-            <span class="rev-mode-icon">{{ partial "icon.html" "layers" }}</span>
-            <span class="rev-mode-label">Flashcards</span>
-          </button>
-          <button class="rev-mode" data-mode="quiz" onclick="pickMode(this)">
-            <span class="rev-mode-icon">{{ partial "icon.html" "bolt" }}</span>
-            <span class="rev-mode-label">Quick Quiz</span>
-          </button>
-          <button class="rev-mode" data-mode="formulas" onclick="pickMode(this)">
-            <span class="rev-mode-icon">{{ partial "icon.html" "protractor" }}</span>
-            <span class="rev-mode-label">Formulas</span>
-          </button>
-        </div>
-      </div>
+  <section class="rvn-play" data-rvn-play hidden aria-label="Revision session">
+    <div class="rvn-bar"><button type="button" data-rvn-stop>Stop</button><span data-rvn-n></span><b data-rvn-time></b></div>
+    <div class="rvn-line" aria-hidden="true"><i data-rvn-line></i></div>
+    <div class="rvn-card" data-rvn-card tabindex="-1"></div>
+    <p class="rvn-keys">On a keyboard: space to turn the card, then left arrow for "not yet" and right arrow for "I knew it". In the quiz, press 1 to 4.</p>
+  </section>
 
-      <div class="rev-section">
-        <div class="rev-label">Time</div>
-        <div class="rev-time">
-          <button class="rev-time-btn on" data-mins="3" onclick="pickTime(this)">3 min</button>
-          <button class="rev-time-btn" data-mins="5" onclick="pickTime(this)">5 min</button>
-          <button class="rev-time-btn" data-mins="10" onclick="pickTime(this)">10 min</button>
-        </div>
-      </div>
-
-      <button class="rev-start" id="revStartBtn" onclick="startSession()">Start Session</button>
-    </div>
-  </div>
-
-  <!-- SESSION -->
-  <div class="rev-session" id="revSession">
-    <div class="rev-topbar">
-      <div class="rev-topbar-left">
-        <button class="rev-quit" onclick="endSession()">{{ partial "icon.html" "cross" }} Quit</button>
-        <span class="rev-topic-badge" id="revBadge"></span>
-      </div>
-      <div class="rev-topbar-right">
-        <span class="rev-streak" id="revStreak"></span>
-        <span class="rev-card-count" id="revCardCount" style="font-size:.75rem;color:#6b5f80"></span>
-        <span class="rev-score">Score: <span id="revScoreNum">0</span></span>
-        <span class="rev-timer" id="revTimer">5:00</span>
-      </div>
-    </div>
-    <div class="rev-progress"><div class="rev-progress-fill" id="revProgressFill"></div></div>
-    <div class="rev-arena" id="revArena"></div>
-    <div class="rev-tap" id="revTap"></div>
-    <div class="rev-actions" id="revActions"></div>
-    <div class="rev-keys" id="revKeys">Press <kbd>Space</kbd> to flip · <kbd>←</kbd> didn't know · <kbd>→</kbd> knew it</div>
-  </div>
-
-  <!-- RESULTS -->
-  <div class="rev-results" id="revResults">
-    <h2>Session Complete</h2>
-    <div class="rev-results-score" id="revFinalScore">0</div>
-    <div class="rev-results-detail" id="revFinalDetail"></div>
-    <div class="rev-results-msg" id="revFinalMsg"></div>
-    <div class="rev-missed" id="revMissed" style="display:none">
-      <div class="rev-missed-title">Terms to review:</div>
-      <div class="rev-missed-list" id="revMissedList"></div>
-    </div>
-    <button class="rev-again" onclick="location.reload()">Study Again</button>
-    <button class="rev-home" onclick="location.href='/students/'">Back to Student Hub</button>
-  </div>
+  <section class="rvn-end" data-rvn-end hidden aria-labelledby="rvn-eh">
+    <h2 id="rvn-eh" tabindex="-1">Time to stop</h2>
+    <p class="rvn-score" data-rvn-score></p>
+    <div data-rvn-miss hidden><h3>Look at these again</h3><dl></dl></div>
+    <p class="rvn-next"><button type="button" class="rvn-go" data-rvn-again>Go again</button><a href="/students/">Back to student page</a></p>
+  </section>
 </div>
-
-<script>
-(function(){
-'use strict';
-
-var DATA = null;
-var selectedTopic = 'all';
-var selectedMode = 'flashcards';
-var selectedMins = 3;
-var sessionActive = false;
-var score = 0, total = 0, streak = 0, maxStreak = 0;
-var timerInterval = null;
-var timeLeft = 0;
-var deck = [];
-var deckIndex = 0;
-var missed = [];
-
-// Load data
-fetch('/js/revision-data.json').then(r=>r.json()).then(function(d){
-  DATA = d;
-  buildTopicButtons();
-}).catch(function(){
-  document.getElementById('revSetup').innerHTML = '<p style="color:#ef4444;padding:40px">Could not load revision data. Please try refreshing.</p>';
-});
-
-function buildTopicButtons(){
-  var topics = new Set();
-  DATA.vocab.forEach(function(v){ topics.add(v.subject === 'math' ? 'Mathematics' : 'Science'); });
-  DATA.questions.forEach(function(q){ topics.add(q.subject); });
-
-  var el = document.getElementById('revTopics');
-  el.innerHTML = '<button class="rev-topic on" data-topic="all" onclick="pickTopic(this)">All Topics</button>';
-  ['Mathematics','Biology','Chemistry','Physics','Earth Science','Ecology'].forEach(function(t){
-    el.innerHTML += '<button class="rev-topic" data-topic="'+t+'" onclick="pickTopic(this)">'+t+'</button>';
-  });
-}
-
-window.pickTopic = function(btn){
-  document.querySelectorAll('.rev-topic').forEach(function(b){b.classList.remove('on');});
-  btn.classList.add('on');
-  selectedTopic = btn.dataset.topic;
-};
-
-window.pickMode = function(btn){
-  document.querySelectorAll('.rev-mode').forEach(function(b){b.classList.remove('on');});
-  btn.classList.add('on');
-  selectedMode = btn.dataset.mode;
-};
-
-window.pickTime = function(btn){
-  document.querySelectorAll('.rev-time-btn').forEach(function(b){b.classList.remove('on');});
-  btn.classList.add('on');
-  selectedMins = parseInt(btn.dataset.mins);
-};
-
-function filterByTopic(arr, topicField){
-  if(selectedTopic === 'all') return arr.slice();
-  return arr.filter(function(item){
-    var subj = item[topicField] || '';
-    if(selectedTopic === 'Mathematics') return subj === 'math' || subj === 'Mathematics';
-    if(selectedTopic === 'Science') return subj !== 'math' && subj !== 'Mathematics';
-    return subj.toLowerCase().indexOf(selectedTopic.toLowerCase()) > -1;
-  });
-}
-
-function shuffle(arr){
-  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}
-  return arr;
-}
-
-window.startSession = function(){
-  if(!DATA) return;
-
-  // Build deck based on mode
-  if(selectedMode === 'flashcards'){
-    deck = shuffle(filterByTopic(DATA.vocab, 'subject'));
-    if(deck.length === 0) deck = shuffle(DATA.vocab.slice());
-  } else if(selectedMode === 'quiz'){
-    deck = shuffle(filterByTopic(DATA.questions, 'subject'));
-    if(deck.length === 0) deck = shuffle(DATA.questions.slice());
-  } else {
-    deck = shuffle(filterByTopic(DATA.formulas, 'subject'));
-    if(deck.length === 0) deck = shuffle(DATA.formulas.slice());
-  }
-
-  if(deck.length === 0){ alert('No content available for this topic.'); return; }
-
-  // Init session
-  score = 0; total = 0; streak = 0; maxStreak = 0; deckIndex = 0; missed = [];
-  timeLeft = selectedMins * 60;
-  sessionActive = true;
-
-  document.getElementById('revSetup').style.display = 'none';
-  document.getElementById('revSession').style.display = 'flex';
-  document.getElementById('revBadge').textContent = selectedTopic === 'all' ? 'All Topics' : selectedTopic;
-  updateUI();
-  showCard();
-  startTimer();
-};
-
-function startTimer(){
-  updateTimerDisplay();
-  timerInterval = setInterval(function(){
-    timeLeft--;
-    updateTimerDisplay();
-    if(timeLeft <= 0){ endSession(); }
-  }, 1000);
-}
-
-function updateTimerDisplay(){
-  var m = Math.floor(timeLeft/60);
-  var s = timeLeft%60;
-  var el = document.getElementById('revTimer');
-  el.textContent = m+':'+(s<10?'0':'')+s;
-  el.className = 'rev-timer' + (timeLeft <= 10 ? ' danger' : timeLeft <= 30 ? ' warn' : '');
-  var totalSecs = selectedMins * 60;
-  var pct = ((totalSecs - timeLeft) / totalSecs * 100);
-  document.getElementById('revProgressFill').style.width = pct + '%';
-}
-
-function updateUI(){
-  document.getElementById('revScoreNum').textContent = score;
-  var emoji = streak >= 5 ? '🔥' : streak >= 3 ? '⭐' : '';
-  document.getElementById('revStreak').textContent = streak > 0 ? streak + ' streak ' + emoji : '';
-}
-
-function showCard(){
-  if(deckIndex >= deck.length) deckIndex = 0; // loop
-  var item = deck[deckIndex];
-  var arena = document.getElementById('revArena');
-  var actions = document.getElementById('revActions');
-  var tap = document.getElementById('revTap');
-  document.getElementById('revCardCount').textContent = (deckIndex+1) + ' / ' + deck.length;
-
-  if(selectedMode === 'flashcards'){
-    arena.innerHTML = '<div class="rev-card" id="revCard" onclick="flipCard()">' +
-      '<div class="rev-card-face rev-card-front">' +
-        '<div class="rev-card-type">Vocabulary</div>' +
-        '<div class="rev-card-visual">' + (item.visual||'📝') + '</div>' +
-        '<div class="rev-card-term">' + item.term + '</div>' +
-        '<div class="rev-card-hint">Tap to reveal definition</div>' +
-      '</div>' +
-      '<div class="rev-card-face rev-card-back">' +
-        '<div class="rev-card-type">' + item.term + '</div>' +
-        '<div class="rev-card-def">' + item.definition + '</div>' +
-        (item.example ? '<div class="rev-card-example">' + item.example + '</div>' : '') +
-      '</div>' +
-    '</div>';
-    actions.innerHTML = '';
-    tap.textContent = 'Tap the card to flip it';
-    document.getElementById('revKeys').innerHTML = 'Press <kbd>Space</kbd> to flip · <kbd>←</kbd> didn\'t know · <kbd>→</kbd> knew it';
-  }
-  else if(selectedMode === 'quiz'){
-    var answers = [item.a];
-    var wrongs = item.wrong || [];
-    wrongs.forEach(function(w){ if(answers.length < 4) answers.push(w); });
-    while(answers.length < 4) answers.push('-');
-    shuffle(answers);
-
-    arena.innerHTML = '<div style="width:100%;max-width:520px">' +
-      '<div class="rev-card-type">' + (item.type||'question').toUpperCase() + '</div>' +
-      '<div class="rev-quiz-q">' + item.q + '</div>' +
-      '<div class="rev-quiz-answers" id="quizAnswers">' +
-        answers.map(function(a){ return '<button class="rev-quiz-btn" onclick="checkQuiz(this,\''+escape(String(a))+'\',\''+escape(String(item.a))+'\')">' + a + '</button>'; }).join('') +
-      '</div>' +
-      '<div class="rev-quiz-source">From: ' + (item.source||'') + '</div>' +
-    '</div>';
-    actions.innerHTML = '';
-    tap.textContent = 'Pick the correct answer';
-    document.getElementById('revKeys').innerHTML = 'Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> to answer · <kbd>Esc</kbd> to quit';
-  }
-  else { // formulas
-    arena.innerHTML = '<div class="rev-card" id="revCard" onclick="flipCard()">' +
-      '<div class="rev-card-face rev-card-front">' +
-        '<div class="rev-card-type">Formula</div>' +
-        '<div class="rev-formula-title">' + item.title + '</div>' +
-        '<div class="rev-card-hint">What is the formula?</div>' +
-      '</div>' +
-      '<div class="rev-card-face rev-card-back">' +
-        '<div class="rev-card-type">' + item.title + '</div>' +
-        '<div class="rev-formula-text">' + item.formula + '</div>' +
-        '<div class="rev-formula-subject">' + item.subject + '</div>' +
-      '</div>' +
-    '</div>';
-    actions.innerHTML = '';
-    tap.textContent = 'Tap to reveal the formula';
-    document.getElementById('revKeys').innerHTML = 'Press <kbd>Space</kbd> to flip · <kbd>←</kbd> didn\'t know · <kbd>→</kbd> knew it';
-  }
-}
-
-window.flipCard = function(){
-  var card = document.getElementById('revCard');
-  if(!card) return;
-  if(card.classList.contains('flipped')) return;
-  card.classList.add('flipped');
-  total++;
-
-  // Show action buttons after flip
-  var actions = document.getElementById('revActions');
-  actions.innerHTML = '<button class="rev-act rev-act-know" onclick="cardResult(true)">✓ I knew it</button>' +
-    '<button class="rev-act rev-act-skip" onclick="cardResult(false)">✕ Didn\'t know</button>';
-  document.getElementById('revTap').textContent = '';
-};
-
-window.cardResult = function(knew){
-  if(knew){ score += 10; streak++; if(streak > maxStreak) maxStreak = streak; }
-  else { streak = 0; var item = deck[deckIndex]; missed.push({term: item.term || item.title || '', def: item.definition || item.formula || ''}); }
-  updateUI();
-  deckIndex++;
-  showCard();
-};
-
-window.checkQuiz = function(btn, picked, correct){
-  var decoded_picked = unescape(picked);
-  var decoded_correct = unescape(correct);
-  var buttons = document.querySelectorAll('.rev-quiz-btn');
-  buttons.forEach(function(b){
-    b.onclick = null;
-    if(b.textContent === decoded_correct) b.classList.add('correct');
-  });
-  total++;
-
-  if(decoded_picked === decoded_correct){
-    btn.classList.add('correct');
-    score += 10;
-    streak++;
-    if(streak > maxStreak) maxStreak = streak;
-  } else {
-    btn.classList.add('wrong');
-    streak = 0;
-    var item = deck[deckIndex];
-    missed.push({term: item.q || '', def: 'Answer: ' + decoded_correct});
-  }
-  updateUI();
-
-  setTimeout(function(){
-    deckIndex++;
-    showCard();
-  }, 800);
-};
-
-window.endSession = function(){
-  sessionActive = false;
-  if(timerInterval) clearInterval(timerInterval);
-
-  document.getElementById('revSession').style.display = 'none';
-  document.getElementById('revResults').style.display = 'flex';
-
-  document.getElementById('revFinalScore').textContent = score;
-  document.getElementById('revFinalDetail').textContent = total + ' cards reviewed · ' + maxStreak + ' best streak';
-
-  var pct = total > 0 ? Math.round(score / (total * 10) * 100) : 0;
-  var msg = pct >= 80 ? 'Outstanding! You really know this material. 🔥' :
-            pct >= 60 ? 'Solid revision session. Keep it up! ⭐' :
-            pct >= 40 ? 'Good start. Try again to improve your score.' :
-            'This topic needs more practice. Review the investigations and try again.';
-  document.getElementById('revFinalMsg').textContent = msg;
-
-  // Show missed items
-  if(missed.length > 0){
-    document.getElementById('revMissed').style.display = '';
-    var list = document.getElementById('revMissedList');
-    list.innerHTML = '';
-    missed.forEach(function(m){
-      var div = document.createElement('div');
-      div.className = 'rev-missed-item';
-      div.innerHTML = '<strong>' + m.term + '</strong>' + m.def;
-      list.appendChild(div);
-    });
-  }
-};
-
-// Keyboard shortcuts
-document.addEventListener('keydown', function(e){
-  if(!sessionActive) return;
-  var card = document.getElementById('revCard');
-
-  if(selectedMode === 'flashcards' || selectedMode === 'formulas'){
-    // Space or Enter to flip
-    if(e.key === ' ' || e.key === 'Enter'){
-      e.preventDefault();
-      if(card && !card.classList.contains('flipped')){
-        flipCard();
-      }
-    }
-    // Right arrow = knew it (only after flip)
-    if(e.key === 'ArrowRight' && card && card.classList.contains('flipped')){
-      e.preventDefault();
-      cardResult(true);
-    }
-    // Left arrow = didn't know (only after flip)
-    if(e.key === 'ArrowLeft' && card && card.classList.contains('flipped')){
-      e.preventDefault();
-      cardResult(false);
-    }
-  }
-
-  if(selectedMode === 'quiz'){
-    // 1-4 keys for quiz answers
-    if(e.key >= '1' && e.key <= '4'){
-      var btns = document.querySelectorAll('.rev-quiz-btn');
-      var idx = parseInt(e.key) - 1;
-      if(btns[idx] && btns[idx].onclick) btns[idx].click();
-    }
-  }
-
-  // Escape to quit
-  if(e.key === 'Escape'){
-    endSession();
-  }
-});
-
-})();
-</script>
+<script src="{{ partialCached "asset.html" "/js/revision.js" "/js/revision.js" }}" defer></script>
 {{ end }}

@@ -70,7 +70,7 @@ html.dark .pk-card{background:
 .pk-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 13px;border-radius:999px;
   font:700 13.5px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.01em}
 .pk-chip--crit{background:var(--pk-c);color:var(--pk-on)}
-.pk-chip--grade{background:var(--pk-w);color:var(--pk-c)}
+.pk-chip--grade{background:var(--pk-w);color:color-mix(in srgb,var(--pk-c) 82%,var(--pk-ink))}
 .pk-chip--time{background:var(--pk-card);color:var(--pk-muted);border:1px solid var(--pk-line)}
 .pk-chip--time::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;
   background:linear-gradient(currentColor,currentColor) 50% 2px/2px 4px no-repeat,linear-gradient(currentColor,currentColor) 4px 50%/3px 2px no-repeat}
@@ -101,7 +101,7 @@ html.dark .pk-card{background:
   font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
 .pk-btn span{display:flex;flex-direction:column;gap:3px;line-height:1.1}
 .pk-btn b{font-size:16px;font-weight:700}
-.pk-btn small{font-size:12.5px;font-weight:400;opacity:.85}
+.pk-btn small{font-size:12.5px;font-weight:400}
 .pk-btn--dl{background:var(--pk-c);color:var(--pk-on);box-shadow:4px 4px 0 var(--wash-yellow,#FBE27D)}
 .pk-btn--dl:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wash-yellow,#FBE27D)}
 .pk-btn--open{background:var(--pk-card);color:var(--pk-ink)}

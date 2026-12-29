@@ -1,0 +1,33 @@
+/* /concept-map/ (layouts/pages/concept-map.html, static/js/concept-map.js). Prefix cm-; colours come from .sp in shelf-hub.css. */
+.cm [hidden]{display:none!important}
+.cm-hero .sp-hero-art .ink-icon{width:150px;height:150px}
+.cm-alt{margin:14px 0 0}.cm-alt a{font-weight:700;color:var(--acc);text-underline-offset:4px}
+.cm-pick{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 10px;min-height:48px}
+.cm-pick button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px/1.1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;cursor:pointer}
+.cm-pick button span{font-weight:400;color:var(--muted);margin-left:3px}
+.cm-pick button:hover{border-color:var(--stat)}
+.cm-pick button[aria-pressed="true"]{background:var(--stat);border-color:var(--stat);color:var(--card)}.cm-pick button[aria-pressed="true"] span{color:inherit}
+.cm a:focus-visible,.cm button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cm-say{margin:0 0 6px;font-size:17px;color:var(--muted)}
+.cm-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 14px;margin:0;padding:0;list-style:none}
+.cm-area{text-align:center}.cm-area.is-off .cm-dots{opacity:.45}
+.cm-dots{aspect-ratio:1}.cm-dots svg{display:block;width:100%;height:100%;overflow:visible!important}
+.cm-ground{fill:var(--cw)}
+.cm-dots a circle{fill:var(--c);transition:r .2s,fill .2s}
+.cm-dots a:hover circle{r:9px}
+.is-lit .cm-dots a circle{fill:color-mix(in srgb,var(--c) 26%,var(--card))}
+.is-lit .cm-dots a circle.is-on{fill:var(--stat);r:8.2px}
+.cm-area h2{margin:8px 0 0;font:700 18px/1.2 'Fraunces','Fraunces Fallback',serif}
+.cm-area h2 a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none}.cm-area h2 a:hover{color:var(--c);text-decoration:underline;text-underline-offset:4px}
+.cm-area h2 .ink-icon{flex:none;width:30px;height:30px;--icon-accent:var(--c)}
+.cm-area p{margin:0;font-size:15px;color:var(--muted)}
+.cm-list{margin:34px 0 0;padding:22px 24px 26px;border-radius:24px;background:var(--stat-w)}
+.cm-list h2{margin:0 0 4px;font:700 clamp(1.5rem,3vw,2rem)/1.15 'Fraunces','Fraunces Fallback',serif}.cm-more{margin:0 0 14px}.cm-more a{color:var(--stat);font-weight:700;text-underline-offset:4px}
+.cm-list ul{columns:3 260px;column-gap:26px;margin:0;padding:0;list-style:none}
+.cm-list li{break-inside:avoid;display:flex;align-items:center;min-height:40px;line-height:1.3}.cm-list li::before{content:"";flex:none;width:12px;height:12px;margin-right:10px;border-radius:50%;background:var(--c)}
+.cm-list li a{color:var(--ink);text-decoration:none}.cm-list li a:hover{text-decoration:underline;text-underline-offset:4px}
+.cm-tip{position:fixed;z-index:60;max-width:260px;margin:0;padding:7px 12px;border-radius:10px;background:var(--on);color:var(--on-t);font:700 14.5px/1.3 'Atkinson Hyperlegible',sans-serif;pointer-events:none}
+@media (max-width:900px){.cm-map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.cm-map{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-pick{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px 8px}.cm-pick button{flex:none}.cm-list{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){.cm *{transition:none!important}}
+@media print{.cm-pick,.cm-alt{display:none}}
