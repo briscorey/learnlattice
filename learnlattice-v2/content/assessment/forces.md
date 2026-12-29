@@ -35,6 +35,10 @@ No. The Robot Race asks students to plan, and they can try their plan in the fre
 
 Yes, because the pages are public. For a test that must be unseen, change the numbers in the Word version.
 
+### Is there a unit to go with them?
+
+Yes. All four sit in the [forces and motion unit](/sequences/forces-unit/), in teaching order.
+
 ### Where can students practise first?
 
 The [forces generator](/worksheets/science/physics/forces/) and the [speed, distance and time generator](/worksheets/science/physics/speed-distance-time/) make a new worksheet every click, with answers.

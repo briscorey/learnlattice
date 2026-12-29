@@ -132,6 +132,7 @@ const teacher = [
   ['seasons', '/comics/why-is-summer-hot/', 1],
   ['comparing decimals', '/comics/longer-is-not-bigger/', 1],
   ['light unit', '/sequences/light-unit/', 1],
+  ['forces unit', '/sequences/forces-unit/', 1],
   ['pythagarus', '/worksheets/geometry/pythagoras/', 1],
   ['fotosynthesis', '/labs/photosynthesis/', 1],
   ['photosythesis', '/labs/photosynthesis/', 1],

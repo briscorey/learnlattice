@@ -56,8 +56,8 @@ html.dark .au{
 .au-stage:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,18px 50%);border-radius:0 18px 18px 0}
 .au-stage .ink-icon{grid-area:i;width:30px;height:30px}
 .au-stage b{grid-area:b;font:700 17px/1.1 'Fraunces','Fraunces Fallback',serif}
-.au-stage small{grid-area:s;font-size:12.5px;line-height:1.3;opacity:.92}
-.au-stage em{grid-area:e;font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;opacity:.85;margin-top:4px}
+.au-stage small{grid-area:s;font-size:12.5px;line-height:1.3;}
+.au-stage em{grid-area:e;font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;margin-top:4px}
 .au-stage.st-explain{--sc:var(--k-explainer)}.au-stage.st-practise{--sc:var(--k-generator)}.au-stage.st-investigate{--sc:var(--k-investigation)}
 .au-stage.st-apply{--sc:var(--k-task)}.au-stage.st-assess{--sc:var(--k-summative)}
 html.dark .au-stage{color:#141c26}
@@ -70,7 +70,7 @@ html.dark .au-stage{color:#141c26}
 .au-stop a:hover,.au-stop a:focus-visible{transform:translateY(-4px)}
 .au-stop-n{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--wc);color:#fff;
   font:800 26px/1 'Fraunces','Fraunces Fallback',serif;border:2px solid var(--ink-pen,#1F2A2E);outline:4px solid var(--mh-card);box-shadow:4px 4px 0 color-mix(in srgb,var(--wc) 35%,transparent);position:relative;z-index:1}
-.au-stop-n small{display:block;font:700 9px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:-10px;opacity:.9}
+.au-stop-n small{display:block;font:700 9px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:-10px;}
 html.dark .au-stop-n{color:#141c26}
 .au-stop-i{color:var(--wc);margin-top:2px}.au-stop-i .ink-icon{width:28px;height:28px}
 .au-stop b{font:700 15px/1.2 'Fraunces','Fraunces Fallback',serif}
@@ -118,7 +118,7 @@ html.dark .au-crit-c>b{color:#141c26}
 html.dark .au-week-n{color:#141c26}
 .au-week-head>div{flex:1;min-width:0}
 .au-week-head h2{margin:0;font:700 clamp(24px,2.8vw,32px)/1.1 'Fraunces','Fraunces Fallback',serif;color:var(--mh-ink)}
-.au-week-q{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:16px;color:var(--wc);font-weight:700}
+.au-week-q{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:16px;color:color-mix(in srgb,var(--wc) 80%,var(--ink));font-weight:700}
 .au-week-q .ink-icon{width:22px;height:22px}
 .au-lessons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
 .au-lesson{display:flex;flex-direction:column;gap:10px}
@@ -139,7 +139,7 @@ html.dark .au-lesson-h b{color:#141c26}
 .au-card h3{margin:0;font:700 18px/1.2 'Fraunces','Fraunces Fallback',serif;color:var(--mh-ink)}
 .au-card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mh-muted)}
 .au-levels{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.au-lv{font:700 12px/1 'Atkinson Hyperlegible',sans-serif;padding:6px 10px;border-radius:999px;color:var(--lc);background:var(--lw);border:1.5px solid var(--lc)}
+.au-lv{font:700 12px/1 'Atkinson Hyperlegible',sans-serif;padding:6px 10px;border-radius:999px;color:color-mix(in srgb,var(--lc) 80%,var(--ink));background:var(--lw);border:1.5px solid var(--lc)}
 .au-lv.lv-bronze{--lc:var(--bronze);--lw:var(--bronze-w)}.au-lv.lv-silver{--lc:var(--silver);--lw:var(--silver-w)}.au-lv.lv-gold{--lc:var(--gold);--lw:var(--gold-w)}
 .au-lv-to{color:var(--mh-muted);font-weight:700}
 .au-lv-d{font-size:12.5px;line-height:1.4;color:var(--mh-muted);font-style:italic}
@@ -158,6 +158,7 @@ html.dark .au-go{color:#141c26}
 .au-card.k-interactive{--kc:var(--k-interactive);--kw:var(--k-interactive-w)}
 .au-card.k-checkpoint{--kc:var(--k-checkpoint);--kw:var(--k-checkpoint-w)}
 .au-card.k-lab{--kc:var(--k-interactive);--kw:var(--k-interactive-w)}.au-card.k-words{--kc:var(--k-worked);--kw:var(--k-worked-w)}
+.au-card.k-comic{--kc:var(--k-hook);--kw:var(--k-hook-w)}.au-card.k-game{--kc:var(--k-checkpoint);--kw:var(--k-checkpoint-w)}
 .au-card.k-investigation{--kc:var(--k-investigation);--kw:var(--k-investigation-w)}
 .au-card.k-exemplar{--kc:var(--k-exemplar);--kw:var(--k-exemplar-w)}
 .au-card.k-practice{--kc:var(--k-practice);--kw:var(--k-practice-w)}
