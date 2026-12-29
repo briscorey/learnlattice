@@ -11,6 +11,8 @@ refresher: {id: "ph-scale", label: "the pH scale"}
 
 ## Free MYP Chemistry Resources
 
+A [chemical reactions unit](/sequences/reactions-unit/) is ready in teaching order: eight weeks, with virtual labs and printable assessments for Criteria A to D.
+
 LearnLattice provides free MYP chemistry investigations that put practical work at the centre of learning. Students do not just read about reactions: they observe, measure and explain them.
 
 ### Topics Covered

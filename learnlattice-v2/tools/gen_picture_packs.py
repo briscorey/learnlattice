@@ -2,6 +2,7 @@
 """Word packs for lessons that have diagrams in the text (![...](/img/papers/x.svg)) and are not assessment papers.
 
     python3 tools/gen_picture_packs.py [SLUG...]    write the packs (normal and EAL) with the diagrams inside
+    python3 tools/gen_picture_packs.py --stale      rewrite every out-of-date pack on the site with the right builder
     python3 tools/gen_picture_packs.py --check      exit 1 if a pack has lost its diagrams, or a paper its writing lines
 
 tools/gen_packs.py writes the picture description as text, so use this file for these lessons. Assessment papers
@@ -82,9 +83,36 @@ def check():
     return 1 if bad or lines else 0
 
 
+def stale():
+    """Rewrite each out-of-date pack: papers with gen_papers, lessons with diagrams here, the others with gen_packs."""
+    papers, pics, n = pa.load()["pages"], lessons(), 0
+    for path, fm in gp.pages_with_pack():
+        slug = os.path.basename(path)[:-3]
+        main_f, eal_f = os.path.join(gp.PACK_DIR, slug + ".docx"), ge.eal_path(slug, gp.ROOT)
+        old_main = not os.path.exists(main_f) or gp.docx_source_hash(main_f) != gp.source_hash(path)
+        old_eal = ge.eligible(fm) and (not os.path.exists(eal_f) or ge.docx_source_hash(eal_f) != ge.source_hash(path, gp.ROOT))
+        if not (old_main or old_eal):
+            continue
+        n += 1
+        keep = None if old_main else open(main_f, "rb").read()   # an up-to-date normal pack stays byte for byte the same
+        if slug in papers:
+            pa.word([slug])
+        elif slug in pics:
+            main([slug])
+        else:
+            gp.main([slug])
+        if keep is not None:
+            with open(main_f, "wb") as f:
+                f.write(keep)
+    print("gen_picture_packs --stale: %d page(s) rewritten" % n)
+    return 0
+
+
 def main(argv):
     if "--check" in argv:
         return check()
+    if "--stale" in argv:
+        return stale()
     old = gp.DocxWriter, ge.EalWriter
     for slug in lessons():
         if argv and slug not in argv:

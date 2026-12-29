@@ -1,0 +1,21 @@
+{{- /* Balance the atoms: a level beam with 2H2 and O2 on the left pan and 2H2O on the right pan. Each side has 4 H and 2 O.
+     pack-check: "Two H₂, one O₂ and two H₂O." "There are 4 H atoms and 2 O atoms before and after" */ -}}
+<style>
+.pk--balance-atoms{--pk-c:#6D28D9;--pk-c2:#BE185D;--pk-w:#EDE9FE}
+html.dark .pk--balance-atoms{--pk-c:#C4B5FD;--pk-c2:#F9A8D4;--pk-w:rgba(196,181,253,.14)}
+</style>
+{{- $H := `<circle r="13" fill="#fff" stroke="#1F2A2E" stroke-width="2.4"/><text y="5" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1F2A2E">H</text>` -}}
+{{- $O := `<circle r="19" fill="#DC3545" stroke="#1F2A2E" stroke-width="2.4"/><text y="6" text-anchor="middle" style="font-size:18px;font-weight:700;fill:#fff">O</text>` -}}
+<div class="pv pv-ba" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ba-t pv-ba-d">
+    <title id="pv-ba-t">The atoms balance</title>
+    <desc id="pv-ba-d">A level balance. The left side holds two hydrogen molecules and one oxygen molecule. The right side holds two water molecules. Each side has four hydrogen atoms and two oxygen atoms.</desc>
+    <g class="pv-a" style="--d:.2s"><path d="M200 148l26 84h-52z" fill="#F2B53A" stroke="var(--pv-ink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 140H370" stroke="var(--pv-ink)" stroke-width="11" stroke-linecap="round"/><path d="M30 140H370" stroke="#8CC9F2" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#fff" stroke="var(--pv-ink)" stroke-width="2.6"/></g>
+    <g class="pv-a" style="--d:.8s">{{ range (slice "48 52" "74 52" "48 108" "74 108") }}<g transform="translate({{ . }})">{{ $H | safeHTML }}</g>{{ end }}</g>
+    <g class="pv-a" style="--d:1.4s">{{ range (slice "118 104" "155 104") }}<g transform="translate({{ . }})">{{ $O | safeHTML }}</g>{{ end }}</g>
+    <g class="pv-a" style="--d:2.1s">{{ range (slice "250 98" "334 98") }}<g transform="translate({{ . }})"><g transform="translate(-21 16)">{{ $H | safeHTML }}</g><g transform="translate(21 16)">{{ $H | safeHTML }}</g>{{ $O | safeHTML }}</g>{{ end }}</g>
+    <g class="pv-a" style="--d:2.7s" text-anchor="middle"><g class="pv-strong" style="font-size:22px"><text x="100" y="188">2H₂ + O₂</text><text x="292" y="188">2H₂O</text></g><g class="pv-small" style="font-size:15px"><text x="100" y="214">4 H and 2 O</text><text x="292" y="214">4 H and 2 O</text></g></g>
+    <text class="pv-small pv-muted" x="200" y="272" text-anchor="middle" style="font-size:14px">New molecules, the same atoms</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

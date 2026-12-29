@@ -32,6 +32,10 @@ No. The Criterion A tests and Criterion C papers need only the paper. In Criteri
 
 Each test has four parts of 8 marks. Each part matches a pair of levels, so the pattern of scores points to the level. The other six papers use a rubric, with one level for each strand. These guides are suggestions, not official IB conversions, so your judgement comes last.
 
+### Is there a unit to go with them?
+
+Yes, for chemical reactions. All four sit in the [chemical reactions unit](/sequences/reactions-unit/), in teaching order.
+
 ### Do they work outside the MYP?
 
 Yes. The tests are ordinary science tests with an answer key. The other papers cover planning, data and science in society, which most courses ask for. Leave out the levels if you do not need them.

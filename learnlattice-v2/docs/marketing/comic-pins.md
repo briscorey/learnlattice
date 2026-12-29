@@ -142,3 +142,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/is-the-dominant-gene-the-most-common/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-the-dominant-gene-the-most-common
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Dominant means that most of the group have it.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Does Fire Destroy Things? A Comic About Burning and Atoms (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Fire destroys things, so most of the log is gone.](../../static/img/pins/comics/does-fire-destroy-things.jpg)
+
+- **Title** (74/100): Does Fire Destroy Things? A Comic About Burning and Atoms (Free Printable)
+- **Description** (312/500): A big log burns and only a little ash is left. Where did the rest go? A short science comic about burning and conservation of mass for Grades 7 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Fire destroys things, so most of the log is gone.”
+- **Link:** https://learnlattice.org/comics/does-fire-destroy-things/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-fire-destroy-things
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Fire destroys things, so most of the log is gone.
+- **Boards:** Free science and maths comics for middle school; Middle school science

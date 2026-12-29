@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze counting atoms (brackets too) and simple reactions of elements, silver three or four substances and a missing number, gold combustion of fuels, polyatomic ions in brackets and word equations"
 related:
+  - title: "Balancing equations with bricks"
+    url: "/resources/balancing-equations-with-bricks/"
+    note: "Two lessons: build the molecules, then write the equation"
+  - title: "Chemical reactions unit"
+    url: "/sequences/reactions-unit/"
+    note: "Eight weeks in teaching order, Grades 7–9"
   - title: "Balancing equations, step by step"
     url: "/worked-examples/balancing-equations.html"
     note: "Worked example: count, balance, check"
