@@ -229,4 +229,4 @@ html.dark .au-go{color:#141c26}
   .au-week-head>.au-stop-marks{flex-basis:100%;justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.au-card,.au-stop a,.au-fcard,.au-more a,.au-go{transition:none}}
-@media (min-width:1101px){.au-route:has(>:nth-child(8)){grid-template-columns:repeat(4,1fr);row-gap:22px}}
+@media (min-width:1101px){.au-route:has(>:nth-child(8)){grid-template-columns:repeat(4,1fr);row-gap:22px}.au-route:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,1fr)}}

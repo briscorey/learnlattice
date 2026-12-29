@@ -124,7 +124,7 @@
       <div class="mh-stat s1"><b>{{ len $weeks }}</b><span>weeks</span></div>
       <div class="mh-stat s2"><b>{{ $nLessons }}</b><span>lessons</span></div>
       <div class="mh-stat s3"><b>{{ len $pages }}</b><span>free resources</span></div>
-      <div class="mh-stat s4"><b>{{ len $gens }}</b><span>generators</span></div>
+      <div class="mh-stat s4"><b>{{ len $gens }}</b><span>{{ cond (eq (len $gens) 1) "worksheet maker" "generators" }}</span></div>
     </div>
     <div class="mh-actions">
       <a class="mh-btn mh-btn-go" href="#route">See the route</a>
