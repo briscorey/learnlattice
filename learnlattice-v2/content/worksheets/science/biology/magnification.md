@@ -24,6 +24,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze magnification with both lengths in mm and total magnification = eyepiece × objective; silver rearranging for image size or actual size, mm ↔ µm, measuring a drawn cell with the ruler on the sheet and finding the objective lens; gold µm ↔ nm, electron micrographs of viruses, ribosomes, mitochondria and bacteria, standard form and scale bars"
 related:
+  - title: "Cells unit"
+    url: "/sequences/cells-unit/"
+    note: "Seven weeks in teaching order, Grades 7–9"
   - title: "Measuring cells (Criterion C)"
     url: "/resources/measuring-cells-microscope-criterion-c/"
     note: "Grades 6–7: estimate cell size with a real microscope"

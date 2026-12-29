@@ -324,6 +324,20 @@
   ja: "器官"
   review: true
 
+- id: organ-system
+  term: organ system
+  pos: noun
+  tier: 3
+  def: "A group of organs that work together on one big job."
+  example: "The heart and the blood vessels are part of one organ system."
+  family: [organ systems]
+  picture: organ-system
+  zh_hans: "系统"
+  zh_hant: "器官系統"
+  ko: "기관계"
+  ja: "器官系"
+  review: true
+
 - id: slide
   term: slide
   pos: noun

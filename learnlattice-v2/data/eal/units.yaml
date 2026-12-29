@@ -40,6 +40,8 @@
     - { label: "Measuring cells task (Criterion C)", url: "/resources/measuring-cells-microscope-criterion-c/" }
     - { label: "Thirsty Cells osmosis challenge", url: "/resources/thirsty-cells-osmosis-challenge/" }
     - { label: "Cell City game", url: "/resources/cell-explorer-game/" }
+    - { label: "Why are cells so small?", url: "/resources/why-are-cells-so-small-cube-investigation/" }
+    - { label: "From cell to body", url: "/resources/from-cell-to-body-levels-of-organisation/" }
 
 - id: expanding-brackets
   title: Expanding Brackets

@@ -31,6 +31,10 @@ The Cells Test has four parts of 8 marks. Each part matches a pair of levels, so
 
 No. Thirsty Cells asks students to plan, and they can try their plan in the free [osmosis virtual lab](/labs/osmosis/). Measuring Cells gives them the data. The other two need only paper.
 
+### Is there a unit to go with them?
+
+Yes. All four sit in the [cells unit](/sequences/cells-unit/), in teaching order.
+
 ### Can students find these online?
 
 Yes, because the pages are public. For a test that must be unseen, change the Word version or use version B of The Cells Test.
