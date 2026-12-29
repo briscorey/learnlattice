@@ -221,7 +221,7 @@ function num(q,s,r){
     pI:'Find each branch current (V ÷ R), then add.',pB:'Each branch has the battery’s full p.d.: I = V ÷ R.'})[q.k]);
 }
 // ── levels ──
-const W=(w,mk)=>({w,make:mk}),g=(s,u)=>({s:String(s),u});
+const W=(w,mk,t)=>({w,make:mk,t}),g=(s,u)=>({s:String(s),u});
 const E12=['10','12','15','18','22','27','33','39','47','56','68','82'],RS=['2','4','5','6','8','10','12','15','20','24','30','40','48','60'];
 const VS=['1.5','3','4.5','6','9','12','24'],IA=['0.1','0.2','0.25','0.3','0.4','0.5','0.6','0.8','1.2','1.5','2','2.5','3'];
 const SR=['2','3','4','5','6','8','10','12','15','20','22','30','33','47','100'];
@@ -234,36 +234,40 @@ const ap=r=>{var a=r.pick(AP);return [a[0],r.pick(a[1])];};
 function distinct(r,n,from){var o=[];while(o.length<n){var x=r.pick(from);if(o.indexOf(x)<0) o.push(x);}return o;}
 var levels={
   bronze:{label:'Bronze',templates:[
-    W(3,r=>{var x=IR(r);return {k:'V',c:r.pick(CO),I:x[0],R:x[1]};}),
+    W(3,r=>{var x=IR(r);return {k:'V',c:r.pick(CO),I:x[0],R:x[1]};},'1'),
     W(3,r=>{var x=IR(r),V=r.pick(VS),k=x[1].u!==O;if(!k&&r()<.25) return {k:'I',c:CO[2],V:'230',R:g(r.pick(['20','23','25','40','46','50','100']),O),u:'A'};
-      var i=div(Q(V),Q(x[1].s));return {k:'I',c:r.pick(CO),V,R:x[1],u:k||val(i)<.1?'mA':'A'};}),
-    W(2,r=>{var x=IR(r);return x[1].u!==O?null:{k:'R',c:r.pick(CO),V:r.pick(VS),I:x[0]};}),
+      var i=div(Q(V),Q(x[1].s));return {k:'I',c:r.pick(CO),V,R:x[1],u:k||val(i)<.1?'mA':'A'};},'1'),
+    W(2,r=>{var x=IR(r);return x[1].u!==O?null:{k:'R',c:r.pick(CO),V:r.pick(VS),I:x[0]};},'1'),
     W(3,r=>({k:'Q',I:r()<.7?g(r.pick(['0.2','0.25','0.4','0.5','1.5','2','3','4','5']),'A'):g(r.pick(['20','50','200','250','400','500']),'mA'),
-      t:r()<.6?g(r.pick([5,10,20,30,40,45,60,90,120,150,200,300]),'s'):g(r.int(2,15),'min')})),
-    W(1,r=>{var I=r.pick(['0.2','0.25','0.4','0.5','1.5','2','3','4']),t=r.int(2,30)*5,q=dt(mul(Q(I),F(t)));return r()<.5?{k:'Qi',Q:q,t:String(t)}:{k:'Qt',Q:q,I};})
+      t:r()<.6?g(r.pick([5,10,20,30,40,45,60,90,120,150,200,300]),'s'):g(r.int(2,15),'min')}),'2'),
+    W(1,r=>{var I=r.pick(['0.2','0.25','0.4','0.5','1.5','2','3','4']),t=r.int(2,30)*5,q=dt(mul(Q(I),F(t)));return r()<.5?{k:'Qi',Q:q,t:String(t)}:{k:'Qt',Q:q,I};},'2')
   ]},
   silver:{label:'Silver',templates:[
-    W(2,r=>{var x=IR(r);return x[0].u==='mA'&&x[1].u!==O?null:{k:'P',c:r.pick(CO),V:r.pick(VS.concat(['230'])),I:x[0]};}),
-    W(2,r=>({k:'P2',c:r.pick([CO[0],CO[2]]),I:r.pick(['0.1','0.2','0.3','0.5','1.5','2','3','4','0.25']),R:r.pick(['4','5','6','8','10','12','15','20','47','100'])})),
-    W(1,r=>{var a=ap(r);return r()<.2?{k:'IP',a:'car headlamp',P:r.pick(['55','60']),V:'12'}:{k:'IP',a:a[0],P:a[1],V:'230'};}),
+    W(2,r=>{var x=IR(r);return x[0].u==='mA'&&x[1].u!==O?null:{k:'P',c:r.pick(CO),V:r.pick(VS.concat(['230'])),I:x[0]};},'3'),
+    W(2,r=>({k:'P2',c:r.pick([CO[0],CO[2]]),I:r.pick(['0.1','0.2','0.3','0.5','1.5','2','3','4','0.25']),R:r.pick(['4','5','6','8','10','12','15','20','47','100'])}),'3'),
+    W(1,r=>{var a=ap(r);return r()<.2?{k:'IP',a:'car headlamp',P:r.pick(['55','60']),V:'12'}:{k:'IP',a:a[0],P:a[1],V:'230'};},'3'),
     W(2,r=>{var a=ap(r),t=r()<.5?g(r.pick([10,20,30,45,60,90,120,180,300]),'s'):g(r.int(2,20),'min'),E=mul(Q(a[1]),F(+t.s*(t.u==='min'?60:1)));
-      return {k:'E',a:a[0],P:a[1],t,u:val(E)>=1e5?'kJ':'J'};}),
-    W(2,r=>{var a=ap(r);return {k:'kWh',a:a[0],P:a[1],t:r()<.55?g(r.pick(['0.5','1','1.5','2','3','4','5','6','8']),'h'):g(r.pick([6,12,15,20,30,45,90]),'min'),d:r()<.25?r.pick([5,7,30]):0};}),
-    W(2,r=>{var a=ap(r);return {k:'cost',a:a[0],P:a[1],t:r()<.6?g(r.pick(['0.5','1','2','3','4','5','6','8']),'h'):g(r.pick([15,30,45,90]),'min'),d:r()<.3?r.pick([7,30]):0,c:r.pick(['20','24','25','28','30','32','35','40'])};})
+      return {k:'E',a:a[0],P:a[1],t,u:val(E)>=1e5?'kJ':'J'};},'4'),
+    W(2,r=>{var a=ap(r);return {k:'kWh',a:a[0],P:a[1],t:r()<.55?g(r.pick(['0.5','1','1.5','2','3','4','5','6','8']),'h'):g(r.pick([6,12,15,20,30,45,90]),'min'),d:r()<.25?r.pick([5,7,30]):0};},'4'),
+    W(2,r=>{var a=ap(r);return {k:'cost',a:a[0],P:a[1],t:r()<.6?g(r.pick(['0.5','1','2','3','4','5','6','8']),'h'):g(r.pick([15,30,45,90]),'min'),d:r()<.3?r.pick([7,30]):0,c:r.pick(['20','24','25','28','30','32','35','40'])};},'4')
   ]},
   gold:{label:'Gold',templates:[
-    W(1.5,r=>({k:'sR',R:distinct(r,r()<.5?2:3,SR)})),
-    W(2,r=>({k:'sI',V:r.pick(VS.slice(1)),R:distinct(r,r()<.7?2:3,SR)})),
-    W(2,r=>{var R=distinct(r,r()<.75?2:3,SR);return {k:'sV',V:r.pick(VS.slice(1)),R,n:r.int(0,R.length-1)};}),
-    W(2,r=>({k:'pR',R:distinct(r,2,SR)})),
-    W(1.5,r=>({k:'pI',V:r.pick(VS.slice(1)),R:distinct(r,2,SR)})),
-    W(1,r=>({k:'pB',V:r.pick(VS.slice(1)),R:distinct(r,2,SR),n:r.int(0,1)}))
+    W(1.5,r=>({k:'sR',R:distinct(r,r()<.5?2:3,SR)}),'5'),
+    W(2,r=>({k:'sI',V:r.pick(VS.slice(1)),R:distinct(r,r()<.7?2:3,SR)}),'5'),
+    W(2,r=>{var R=distinct(r,r()<.75?2:3,SR);return {k:'sV',V:r.pick(VS.slice(1)),R,n:r.int(0,R.length-1)};},'5'),
+    W(2,r=>({k:'pR',R:distinct(r,2,SR)}),'6'),
+    W(1.5,r=>({k:'pI',V:r.pick(VS.slice(1)),R:distinct(r,2,SR)}),'6'),
+    W(1,r=>({k:'pB',V:r.pick(VS.slice(1)),R:distinct(r,2,SR),n:r.int(0,1)}),'6')
   ]}
 };
 L.register({
   id:'electricity',
   title:'Electricity calculations',
   equation:true,
+  // the order is the digit in ?mix= ; `topics:` on the page has the same names
+  topics:[['Voltage, current and resistance','V = I × R. Change mA to A (÷ 1000) and kΩ to Ω (× 1000) first.'],['Charge','Q = I × t. Change mA to A (÷ 1000) and minutes to seconds (× 60) first.'],
+    ['Power','P = V × I, so I = P ÷ V. P = I² × R.'],['Energy and cost','E = P × t (t in seconds for joules). For kWh use kW and hours. Cost = kWh × price.'],
+    ['Series circuits','R = R₁ + R₂, the same current everywhere, the p.d. shared.'],['Parallel circuits','The same p.d. across each branch, the branch currents add; 1/R = 1/R₁ + 1/R₂ (Extended).']].map(([name,line])=>({name,line})),
   tip:'Units are optional: <kbd>4.5</kbd> or <kbd>4.5 V</kbd>; type <kbd>ohm</kbd> for Ω. Where a question asks for 3 significant figures, give at least 3.',
   instruction:{bronze:'V = I × R and Q = I × t. Change mA to A (÷ 1000), kΩ to Ω (× 1000) and minutes to seconds (× 60) first.',
     silver:'P = V × I, P = I² × R and E = P × t (t in seconds for joules). For kWh use kW and hours. Cost = kWh × price.',

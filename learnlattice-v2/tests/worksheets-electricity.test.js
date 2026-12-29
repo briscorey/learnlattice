@@ -243,6 +243,27 @@ for (let s = 0; s < 200; s++) {
   ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === a[2].questions.map(q => q.text).join(), `code: sheet from code ${a[2].code} differs`);
 }
 
+// ── 2b. topic sheets: only the chosen topics, no question twice, the code rebuilds the sheet ──
+const TOPIC = { V: 1, I: 1, R: 1, Q: 2, Qi: 2, Qt: 2, P: 3, P2: 3, IP: 3, E: 4, kWh: 4, cost: 4, sR: 5, sI: 5, sV: 5, pR: 6, pI: 6, pB: 6 };
+const HAS = { bronze: '12', silver: '34', gold: '56' };
+const fm = fs.readFileSync(path.join(__dirname, '../content/worksheets/science/physics/electricity.md'), 'utf8').match(/^topics: (\[.*\])$/m);
+ok(fm && fm[1] === JSON.stringify(SK.topics.map(t => t.name)).replace(/","/g, '", "'), 'topics: the page lists the same names in the same order');
+for (const level of L.LEVELS) {
+  for (const m of HAS[level]) {
+    for (let s = 0; s < 40; s++) {
+      const k = s % 2 ? 24 : 12;
+      L.sheets(SK, { seed: L.newCode(), level, n: k, v: 4, mix: m }).forEach(sh => {
+        sh.questions.forEach(q => { const P = readQ(q.text); ok(TOPIC[P.kind] === +m, `topic: ${level} ${m} has ${q.text}`); });
+        ok(new Set(sh.questions.map(q => q.text)).size === k, `topic: ${level} ${m} n=${k} repeats a question`);
+        ok(sh.mix === m && sh.code.endsWith('-' + m) && sh.line, `topic: ${level} ${m} code ${sh.code}`);
+        const c = L.parseCode(sh.code); ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === sh.questions.map(q => q.text).join(), `topic: code ${sh.code}`);
+      });
+    }
+  }
+  const full = L.sheet(SK, { seed: 'K7QM4', level, n: 12 });
+  ['', HAS[level], '123456'].forEach(m => ok(L.sheet(SK, { seed: 'K7QM4', level, n: 12, mix: m }).code === full.code, `topic: ${level} "${m}" is the full sheet`));
+}
+
 // ── 3. the page's examples and the classic slips ──
 const mk = z => SK.make(Object.assign({}, z), 'gold'), g = (s, u) => ({ s, u });
 let q, r;

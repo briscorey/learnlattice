@@ -9,6 +9,7 @@ skill: "electricity"
 online_url: "/worksheets/science/physics/electricity/online/"
 promise: "New questions every click, from the p.d. across a 1.2 kΩ resistor to the cost of running a 2000 W heater for a week, each circuit drawn with standard symbols, an answer key and worked solutions that change the units first."
 grades: "Grades 8–10"
+topics: ["Voltage, current and resistance", "Charge", "Power", "Energy and cost", "Series circuits", "Parallel circuits"]
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
 owner_review: true
@@ -24,6 +25,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze V = IR for any one quantity and Q = It, with mA to A, kΩ to Ω and minutes to seconds; silver P = VI, P = I²R, I = P ÷ V, E = Pt in J and kJ, energy in kWh and the cost of electricity; gold series circuits (total resistance, current, the p.d. across one resistor) and parallel circuits (branch currents, the current from the battery, and the combined resistance 1/R = 1/R₁ + 1/R₂, marked Extended)"
 related:
+  - title: "Electricity and magnets unit"
+    url: "/sequences/electricity-unit/"
+    note: "Six weeks in teaching order, Grades 7–9"
   - title: "Series and Parallel Circuits lab"
     url: "/labs/circuits/"
     note: "Virtual lab: build circuits, read the meters"

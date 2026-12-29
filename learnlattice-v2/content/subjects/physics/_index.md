@@ -17,7 +17,7 @@ LearnLattice offers free MYP physics resources built around the principle that s
 
 Our physics resources cover forces and motion (including friction, gravity and air resistance), energy transfer and conservation, electricity and circuits (with an [interactive Circuit Rescue game](/resources/circuit-challenge-game/)), waves and sound, light and optics, simple machines, magnetism and pressure. Grade 9 resources extend into momentum, Ohm's law and the electromagnetic spectrum.
 
-Two eight-week units are ready in teaching order, each with five virtual labs: [forces and motion](/sequences/forces-unit/) and [light and the electromagnetic spectrum](/sequences/light-unit/). There are printable assessments for Criteria A to D on [light](/assessment/light/), [forces](/assessment/forces/) and [electricity](/assessment/electricity/).
+Three units are ready in teaching order, with virtual labs in each: [forces and motion](/sequences/forces-unit/), [light and the electromagnetic spectrum](/sequences/light-unit/) and [electricity and magnets](/sequences/electricity-unit/). There are printable assessments for Criteria A to D on [light](/assessment/light/), [forces](/assessment/forces/) and [electricity](/assessment/electricity/).
 
 ### Bridging Mathematics and Science
 

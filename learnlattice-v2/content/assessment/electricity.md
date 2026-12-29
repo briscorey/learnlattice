@@ -35,6 +35,10 @@ No. The Scrapyard Electromagnet asks students to plan, and they can try their pl
 
 Yes, because the pages are public. For a test that must be unseen, change the numbers in the Word version.
 
+### Is there a unit to go with them?
+
+Yes. All four sit in the [electricity and magnets unit](/sequences/electricity-unit/), in teaching order.
+
 ### Where can students practise first?
 
 The [electricity generator](/worksheets/science/physics/electricity/) makes a new worksheet every click, with answers. The [Circuit Rescue game](/resources/circuit-challenge-game/) is a good five-minute starter.
