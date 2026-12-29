@@ -307,6 +307,29 @@ for (let s = 0; s < 200; s++) {
   ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === a[2].questions.map(q => q.text).join(), `code: sheet from code ${a[2].code} differs`);
 }
 
+// ── 2b. topic sheets: only the chosen topics, no question twice, the code rebuilds the sheet ──
+const TOPIC = { res: 1, W: 2, F: 3, aF: 3, mF: 3, net: 3, a: 4, vg: 4, vd: 4, V: 4, S: 4, A: 4, p: 5, pv: 5, st: 5, re: 5, Ft: 6 };
+const HAS = { bronze: '123', silver: '34', gold: '456' };
+const fm = fs.readFileSync(path.join(__dirname, '../content/worksheets/science/physics/forces.md'), 'utf8').match(/^topics: (\[.*\])$/m);
+ok(fm && fm[1] === JSON.stringify(SK.topics.map(t => t.name)).replace(/","/g, '", "'), 'topics: the page lists the same names in the same order');
+for (const level of L.LEVELS) {
+  for (const m of [...HAS[level], HAS[level].slice(0, 2), HAS[level].slice(1)].filter(m => m !== HAS[level])) {
+    const used = new Set();
+    for (let s = 0; s < 40; s++) {
+      const seed = L.newCode(), k = s % 2 ? 24 : 12, x = L.sheets(SK, { seed, level, n: k, v: 4, mix: m });
+      x.forEach(sh => {
+        sh.questions.forEach(q => { const P = readQ(q.text); ok(P && m.includes(TOPIC[P.kind]), `topic: ${level} ${m} has ${strip(q.text)}`); if (P) used.add(TOPIC[P.kind]); });
+        ok(new Set(sh.questions.map(q => q.text)).size === k, `topic: ${level} ${m} n=${k} repeats a question`);
+        ok(sh.mix === m && sh.code.endsWith('-' + m) && sh.line, `topic: ${level} ${m} code ${sh.code}`);
+        const c = L.parseCode(sh.code); ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === sh.questions.map(q => q.text).join(), `topic: code ${sh.code}`);
+      });
+    }
+    ok(used.size === m.length, `topic: ${level} ${m} uses every chosen topic`);
+  }
+  const full = L.sheet(SK, { seed: 'K7QM4', level, n: 12 });
+  ['', HAS[level], '123456'].forEach(m => ok(L.sheet(SK, { seed: 'K7QM4', level, n: 12, mix: m }).code === full.code, `topic: ${level} "${m}" is the full sheet`));
+}
+
 // ── 3. the page's examples and the classic slips ──
 const mk = z => SK.make(Object.assign({}, z), 'gold');
 let q, r;
@@ -349,7 +372,7 @@ for (const lv of L.LEVELS) for (let k = 0; k < 30; k++) for (const qq of L.sheet
 
 // ── 5. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'forces.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 37.5 * 1024 && bytes < 37700, `size: forces.js is ${bytes} bytes (budget 37 700: the online page's scripts must stay under 110 KB)`);
+ok(bytes < 37700, `size: forces.js is ${bytes} bytes (budget 37 700: the online page's scripts must stay inside tools/check_perf.py)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

@@ -20,6 +20,8 @@
   "reflect"       (dict "label" "Reflect" "icon" "mirror" "stage" "assess")
   "lab"           (dict "label" "Virtual lab" "icon" "microscope" "stage" "investigate")
   "words"         (dict "label" "Key words" "icon" "speech" "stage" "explain")
+  "comic"         (dict "label" "Comic" "icon" "chat" "stage" "explain")
+  "game"          (dict "label" "Game" "icon" "gamepad" "stage" "practise")
 -}}
 {{- /* ui: what a unit says about itself in its front matter (`unit_ui`). The algebra unit is the default. */ -}}
 {{- $ui := merge (dict
@@ -57,7 +59,7 @@
       {{- $k := index $kinds $st.kind -}}
       {{- with $st.label }}{{ $k = merge $k (dict "label" .) }}{{ end -}}
       {{- if not $k }}{{ errorf "unit %s: unknown step kind %q (%s)" $.File.Path $st.kind $st.page }}{{ end -}}
-      {{- $u := $st.page -}}{{- $title := $st.title | default "" -}}{{- $crit := slice -}}{{- $meta := "" -}}{{- $levels := slice -}}
+      {{- $u := $st.page -}}{{- $title := $st.title | default "" -}}{{- $crit := slice -}}{{- $meta := "" -}}{{- $levels := slice -}}{{- $mix := slice -}}
       {{- if hasPrefix $u "/worksheets/" -}}
         {{- $sk := false }}{{ range first 1 (where site.Data.worksheets.skills "url" $u) }}{{ $sk = . }}{{ end -}}
         {{- if not $sk }}{{ errorf "unit %s: generator %s is not in data/worksheets.yaml" $.File.Path $u }}{{ end -}}
@@ -69,7 +71,12 @@
           {{- $levels = $levels | append (dict "k" . "d" (index $sk.levels $i)) -}}
         {{- end -}}{{- end -}}
         {{- if $st.level }}{{ $u = printf "%s?level=%s" $u $st.level }}{{ end -}}
-        {{- with $st.mix }}{{ $u = printf "%s&mix=%s" $u . }}{{ end -}}
+        {{- /* the names of the chosen topics: the generator page's own `topics`, else mixed algebra's skills */ -}}
+        {{- with $st.mix -}}
+          {{- $u = printf "%s&mix=%s" $u . -}}
+          {{- $names := (site.GetPage (strings.TrimSuffix "/" $st.page)).Params.topics | default slice -}}
+          {{- range split . "" }}{{ $mix = $mix | append (dict "n" . "t" (cond (gt (len $names) 0) (index $names (sub (int .) 1)) (index $mixNames .))) }}{{ end -}}
+        {{- end -}}
         {{- $meta = $sk.grades -}}{{- $crit = slice "A" -}}
         {{- if not (in $gens $sk.id) }}{{ $gens = $gens | append $sk.id }}{{ end -}}
       {{- else if hasSuffix $u ".html" -}}
@@ -93,7 +100,7 @@
       {{- if not (in $pages $st.page) }}{{ $pages = $pages | append $st.page }}{{ end -}}
       {{- $stageN = merge $stageN (dict $k.stage (add (index $stageN $k.stage | default 0) 1)) -}}
       {{- if in (slice "checkpoint" "task" "summative") $st.kind }}{{ if not $st.stretch }}{{ $marks = $marks | append $k.label }}{{ end }}{{ end -}}
-      {{- $cards = $cards | append (dict "st" $st "k" $k "url" $u "title" $title "crit" $crit "meta" $meta "levels" $levels) -}}
+      {{- $cards = $cards | append (dict "st" $st "k" $k "url" $u "title" $title "crit" $crit "meta" ($st.meta | default $meta) "levels" $levels "mix" $mix) -}}
       {{- $nCards = add $nCards 1 -}}
     {{- end -}}
     {{- $lessons = $lessons | append (dict "l" $l "label" $label "cards" $cards) -}}
@@ -203,15 +210,17 @@
     {{- range .lessons }}
     <li class="au-lesson">
       <p class="au-lesson-h"><b>{{ .label }}</b> {{ .l.focus }}</p>
-      {{- range .cards }}
+      {{- range .cards }}{{ $card := . }}
       <a class="au-card k-{{ .st.kind }}{{ if .st.stretch }} is-stretch{{ end }}" href="{{ .url }}">
         <span class="au-card-top"><span class="au-kind">{{ partial "icon.html" .k.icon }}{{ .k.label }}</span>{{ if .st.stretch }}<span class="au-stretch">Stretch</span>{{ end }}</span>
         <h3>{{ .title }}</h3>
         {{- with .levels }}
         <span class="au-levels">{{ range $i, $lv := . }}{{ if $i }}<span class="au-lv-to" aria-hidden="true">→</span>{{ end }}<span class="au-lv lv-{{ $lv.k }}" title="{{ $lv.d }}">{{ humanize $lv.k }}</span>{{ end }}</span>
+        {{- if not $card.mix }}
         <small class="au-lv-d">{{ (index . 0).d }}{{ if gt (len .) 1 }}{{ $d := (index . 1).d }}, then {{ lower (substr $d 0 1) }}{{ substr $d 1 }}{{ end }}</small>
         {{- end }}
-        {{- with .st.mix }}<span class="au-mix">{{ range split . "" }}<i class="t{{ . }}">{{ index $mixNames . }}</i>{{ end }}</span>{{ end }}
+        {{- end }}
+        {{- with .mix }}<span class="au-mix">{{ range . }}<i class="t{{ .n }}">{{ .t }}</i>{{ end }}</span>{{ end }}
         <p>{{ .st.why }}</p>
         <span class="au-card-foot">
           <span class="mh-crit">{{ range .crit }}<b class="cr-{{ lower . }}">{{ . }}</b>{{ end }}</span>

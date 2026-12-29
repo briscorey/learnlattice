@@ -22,6 +22,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze speed = distance ÷ time with whole numbers and one unit system (m and s, km and h, cm and s); silver distance = speed × time and time = distance ÷ speed with the formula triangle, times in minutes changed into hours, km/h to m/s and back (× 3.6 or ÷ 3.6); gold distance–time graphs drawn to scale (the speed of one section from its gradient, how long a stop lasts, the fastest section, the average speed of the whole journey) and the average speed of a journey with a stop, told in words"
 related:
+  - title: "Forces and motion unit"
+    url: "/sequences/forces-unit/"
+    note: "Speed is week 5 of an eight-week unit"
   - title: "Speed down a ramp"
     url: "/labs/ramp/"
     note: "Virtual lab: time a ball and work out its average speed"

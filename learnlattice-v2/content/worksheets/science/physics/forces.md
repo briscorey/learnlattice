@@ -10,6 +10,7 @@ skill: "forces"
 online_url: "/worksheets/science/physics/forces/online/"
 promise: "New questions every click, from the resultant force on a sledge to two trolleys that collide and stick, each drawn with arrows to scale, with an answer key and worked solutions that show the direction as well as the number."
 grades: "Grades 9–10"
+topics: ["Resultant force", "Weight", "Force, mass, acceleration", "Acceleration and graphs", "Momentum", "Crash forces"]
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
 owner_review: true
@@ -25,6 +26,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze (Grade 9) the resultant of a force diagram with its direction, W = mg on Earth and other worlds, F = ma; silver (Grades 9–10) a = (v − u) ÷ t, F = ma rearranged, resultant force then acceleration, acceleration and distance from a velocity–time graph; gold (Grade 10) momentum, collisions that stick together, recoil, force = change in momentum ÷ time, all marked Higher / Extended, and v² = u² + 2as, marked Equation given"
 related:
+  - title: "Forces and motion unit"
+    url: "/sequences/forces-unit/"
+    note: "Eight weeks in teaching order, Grades 7–9"
   - title: "Force, Mass and Acceleration lab"
     url: "/labs/newtons-second-law/"
     note: "Virtual lab: a trolley, hanging masses and light gates"

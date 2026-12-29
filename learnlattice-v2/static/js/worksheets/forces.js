@@ -1,7 +1,5 @@
-/* Skill (Science, Physics, Grades 9–10): forces, acceleration and momentum. Bronze resultant force, W = mg, F = ma; silver
- acceleration, rearranging, resultant then acceleration, velocity–time graphs; gold momentum, collisions, recoil, F = Δp ÷ t
- and v² = u² + 2as (given). Exact fractions, 3 s.f. where an answer has over 4 figures. Right and up are positive.
- Tests: tests/worksheets-forces.test.js, which also holds this file to 37.5 KB (the page's 110 KB script budget). */
+/* Skill (Science, Physics, Grades 9–10): forces, acceleration and momentum. Exact fractions, 3 s.f. where an answer has over
+ 4 figures; right and up are positive. Tests: tests/worksheets-forces.test.js, which also limits this file's size. */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -12,7 +10,6 @@ const dt=a=>Fr.text(a,1),K=F(1000),TWO=F(2),mg=a=>Fr.abs(a);
 // 14000 -> 14 000
 const gp=s=>String(s).replace(/^(−?)(\d{5,})/,(m,a,b)=>a+b.replace(/\B(?=(\d{3})+$)/g,'\u00a0'));
 const N=a=>gp(dt(a));
-// significant figures
 const sig=s=>{s=s.replace(/[-−]/,'');var d=s.replace('.','').replace(/^0+/,'');return s.indexOf('.')<0?d.replace(/0+$/,'').length||1:d.length;};
 // {t: text, r: rounded} or null (too close to a rounding boundary)
 function fmt(x){
@@ -25,18 +22,16 @@ function fmt(x){
   if(2*r>D) q++;if(q>=1000||p<=0&&q%10===0) return null;
   return {t:sg+gp(p>0?(q/pow(10,p)).toFixed(p):String(q*pow(10,-p))),r:1};
 }
-// a value inside a step: exact if short, else 5 s.f. and …
+// inside a step: 5 s.f. and …
 const sh=x=>{var a=mg(x),sg=x[0]<0?MI:'';if(!a[0]) return '0';if(Fr.ends(a)){var s=dt(a);if(s.length<=8) return sg+gp(s);}
   var v=val(a),k=max(0,4-floor(log10(v))),p=pow(10,k);return sg+gp((floor(v*p*(1+1e-12))/p).toFixed(k))+'…';};
 const br=x=>x[0]<0?`(${sh(x)})`:sh(x);
 // exact square root, or 9 decimal places
 const root=x=>{var a=round(sqrt(x[0])),b=round(sqrt(x[1]));return a*a===x[0]&&b*b===x[1]?F(a,b):F(round(sqrt(val(x))*1e9),1e9);};
 const an=w=>(/^[aeiou]/.test(w)?'An ':'A ')+w,a1=w=>an(w).toLowerCase(),cap=w=>w[0].toUpperCase()+w.slice(1);
-// worked steps
 const row=(c,lab,h)=>({k:'el',html:`<span class="wfo-row wfo-k${c}"><span class="wfo-chip">${lab}</span><span class="ws-m wfo-line">${h}</span></span>`});
 const vis=h=>({k:'el',html:`<span class="wfo-vis">${h}</span>`});
 const C=c=>v=>`<b class="wfo-c${c}">${v}</b>`,cF=C('f'),cM=C('m'),cA=C('a'),cV=C('v'),cT=C('t'),cP=C('p');
-// drawings
 const svg=(w,h,b,c)=>`<svg class="wfo-fig wfo-${c}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${b.replace(/ c="/g,' class="wfo-').replace(/\d+\.\d\d+(?=[^<>]*>)/g,v=>round(v*10)/10)}</svg>`;
 const CL=c=>c?c.split(' ').map(x=>'wfo-'+(x[1]?x:'f-'+x)).join(' '):'';
 const tx=(x,y,t,c,an)=>`<text c="t ${CL(c)}" x="${x}" y="${y}"${an?` style="text-anchor:${an>1?'end':'start'}"`:''}>${t.replace(/[^,]*\?[^,]*/,'<tspan c="un">$&</tspan>')}</text>`;
@@ -270,8 +265,7 @@ function num(q,s,x){
   if(q.rnd&&ab(a-M)<.01*M) return no('wrong','Check your rounding to 3 significant figures.');
   return no('wrong','Look again. '+q.hint);
 }
-// levels
-const T=(w,mk)=>({w,make:mk}),sp=(r,s)=>r.pick(s.split(' ')),lst=s=>+s.split(' ').pop(),un=(r,a)=>a+r()*(1-a);
+const T=(w,mk,t)=>({w,make:mk,t}),sp=(r,s)=>r.pick(s.split(' ')),lst=s=>+s.split(' ').pop(),un=(r,a)=>a+r()*(1-a);
 // [name, picture, masses, accelerations, forces, [top speed, braking, times from, to, step], graph steps t, v, in grams]
 const PL=['pull','friction','push'],DR=['driving force','drag'],MV=[['laboratory trolley','trolley','0.5 0.8 1.2 1.5 2 2.5','0.4 0.5 0.8 1.2 1.5 2.5',PL],['loaded sledge','sledge','15 20 25 30 40','0.3 0.5 0.8 1.2',PL],
   ['car','car','900 1100 1200 1250 1400 1500','0.8 1.2 1.5 2 2.5 3',DR,[30,8,2,10,1],[1,2],[5]],['cyclist','bike','65 70 75 80 90','0.4 0.5 0.6 0.8 1.2 1.5',DR,[12,3,2,10,1],[2,5],[2]],['train','train','120000 200000 250000','0.2 0.3 0.4 0.5',DR,[50,1.2,20,80,5],[10,20],[5,10]],
@@ -298,7 +292,6 @@ function speeds(r){
   var x=r.pick(MV),t=x[5];if(!t) return null;var up=r()<.6,hi=t[0],u=up?r()<.4?0:r.int(1,round(hi*.6)):r.int(ceil(hi*.3),hi),v=up?r.int(u+1,hi):r()<.35?0:r.int(1,u-1),T0=r.int(t[2]/t[4],t[3]/t[4])*t[4],a=(v-u)/T0,mx=lst(x[3]);
   return a>mx||a<-t[1]||ab(a)<mx*.15?null:{o:x[0],i:x[1],u:String(u),v:String(v),t:String(T0),a,x};
 }
-// a journey on the lines of the grid
 function trip(r){
   var x=r.pick(MV);if(!x[6]) return null;var ts=r.pick(x[6]),vs=r.pick(x[7]),s0=r()<.7?0:r.int(1,2),pk=r.int(s0+1,5),e=r()<.7?0:r.int(1,3),d=[r.int(1,4),r.int(1,4),r.int(1,3)],t=0,p=[[0,s0*vs]];
   if(e>=pk||d[0]+d[1]+d[2]>9||pk*vs>x[5][0]||(pk-s0)*vs/(d[0]*ts)>lst(x[3])*1.3||(pk-e)*vs/(d[2]*ts)>x[5][1]) return null;
@@ -312,43 +305,45 @@ const SPC=[['rover','190 210 900 1025'],['rock sample','0.5 1.5 2.5 4 6'],['spac
 const TR='0.5 0.8 1 1.2 1.5 2 2.5 3',TL=['trolley',TR,TR,'0.4 0.5 0.6 0.8 1.2 1.5 1.8 2 2.4 3'],BM=[TL,TL,TL,['railway wagon','10000 12000 15000 20000','10000 18000 25000 30000','1.5 2 3 4'],['bumper car','220 240 250 260','230 250 270 280','1.5 2 2.5 3']];
 const CR=[['car','car','900 1100 1200 1400 1500',0,'8 10 12 14 15 20','crashes and stops','0.1 0.15 0.2 0.4 0.5 0.6'],['crash-test dummy','diver','50 75 78',0,'10 12 14 15','is stopped by an air bag','0.08 0.1 0.12 0.15 0.2'],
   ['cricket ball','ball','160',1,'12 15 20 25 30','is caught and stops','0.05 0.08 0.1 0.2 0.4'],['football','ball','430',1,'10 12 15 18','a wall','0.01 0.015 0.02','6 7 8 9'],['tennis ball','ball','58',1,'20 25 30','a racket','0.004 0.005','15 18 24 35']];
-// momentum: a ball from the crash list, or something from MV
 const pmr=r=>{var b=r()<.45,x=b?CR[r.int(2,4)]:r.pick(MV.filter(x=>x[5]));return {k:'p',o:x[0],i:x[1],m:sp(r,x[2]),v:b?sp(r,x[4]):String(r.int(ceil(x[5][0]*.2),x[5][0])),g:b};};
 const times=(z,y)=>dt(mul(z.g?div(Q(z.m),K):Q(z.m),Q(y)));
 var levels={
   bronze:{label:'Bronze',templates:[
-  T(4,force),
-  T(2,r=>{var x=r.pick(HV);return {k:'W',o:x[0],m:sp(r,x[1]),g:x[2],w:0};}),
-  T(2,r=>{var w=r.int(1,4),x=w>3?SPC[2]:r.pick(SPC);return x===SPC[0]&&w>2?null:{k:'W',o:x[0],m:sp(r,x[1]),g:x[2],w};}),
-  T(4,r=>Object.assign(mvr(r),{k:'F'}))
+  T(4,force,'1'),
+  T(2,r=>{var x=r.pick(HV);return {k:'W',o:x[0],m:sp(r,x[1]),g:x[2],w:0};},'2'),
+  T(2,r=>{var w=r.int(1,4),x=w>3?SPC[2]:r.pick(SPC);return x===SPC[0]&&w>2?null:{k:'W',o:x[0],m:sp(r,x[1]),g:x[2],w};},'2'),
+  T(4,r=>Object.assign(mvr(r),{k:'F'}),'3')
   ]},
   silver:{label:'Silver',templates:[
-  T(3,r=>{var z=speeds(r),a=z&&F(z.v-z.u,+z.t);if(!z||r()<.7&&!(Fr.ends(a)&&sig(dt(a))<4)) return null;z.k='a';return z;}),
-  T(2.4,r=>{var z=mvr(r);z.k=z.g||r()<.6?'aF':'mF';z.F=times(z,z.a);if(z.k==='aF'&&!z.g&&r()<.3) z.F=String(nice(+z.F));return z;}),
-  T(3,net),
-  T(2.2,r=>{var z=trip(r);if(!z) return null;z.k='vg';z.n=r()<.08?1:r()<.5?0:2;return z;}),
-  T(2.6,r=>{var z=trip(r);if(!z) return null;z.k='vd';z.n=r()<.5?-1:r.int(0,2);return z;})
+  T(3,r=>{var z=speeds(r),a=z&&F(z.v-z.u,+z.t);if(!z||r()<.7&&!(Fr.ends(a)&&sig(dt(a))<4)) return null;z.k='a';return z;},'4'),
+  T(2.4,r=>{var z=mvr(r);z.k=z.g||r()<.6?'aF':'mF';z.F=times(z,z.a);if(z.k==='aF'&&!z.g&&r()<.3) z.F=String(nice(+z.F));return z;},'3'),
+  T(3,net,'3'),
+  T(2.2,r=>{var z=trip(r);if(!z) return null;z.k='vg';z.n=r()<.08?1:r()<.5?0:2;return z;},'4'),
+  T(2.6,r=>{var z=trip(r);if(!z) return null;z.k='vd';z.n=r()<.5?-1:r.int(0,2);return z;},'4')
   ]},
   gold:{label:'Gold',templates:[
-  T(2.4,r=>{var z=pmr(r);if(r()<.4){z.k='pv';z.p=times(z,z.v);}return z;}),
-  T(3,r=>{var x=r.pick(BM),w=r(),u=sp(r,x[3]),v=sp(r,x[3]);return w>.7&&+v>=+u?null:{k:'st',o:x[0],m:[sp(r,x[1]),sp(r,x[2])],u:[u,w<.35?'0':w<=.7?'-'+v:v]};}),
-  T(2.4,r=>{var c=r()<.35,m=()=>sp(r,c?'40 45 48 50 55 60 64 70':TR),a=m(),b=m();return a===b?null:{k:'re',o:c?'skater':'trolley',c,m:[a,b],v:sp(r,c?'0.8 1.2 1.5 1.8 2':TL[3]),n:r.int(0,1)};}),
-  T(2.4,r=>{var x=r.pick(CR);return {k:'Ft',o:x[0],i:x[1],m:sp(r,x[2]),g:x[3],u:sp(r,x[4]),x:x[5],t:sp(r,x[6]),r:x[7]&&sp(r,x[7])};}),
+  T(2.4,r=>{var z=pmr(r);if(r()<.4){z.k='pv';z.p=times(z,z.v);}return z;},'5'),
+  T(3,r=>{var x=r.pick(BM),w=r(),u=sp(r,x[3]),v=sp(r,x[3]);return w>.7&&+v>=+u?null:{k:'st',o:x[0],m:[sp(r,x[1]),sp(r,x[2])],u:[u,w<.35?'0':w<=.7?'-'+v:v]};},'5'),
+  T(2.4,r=>{var c=r()<.35,m=()=>sp(r,c?'40 45 48 50 55 60 64 70':TR),a=m(),b=m();return a===b?null:{k:'re',o:c?'skater':'trolley',c,m:[a,b],v:sp(r,c?'0.8 1.2 1.5 1.8 2':TL[3]),n:r.int(0,1)};},'5'),
+  T(2.4,r=>{var x=r.pick(CR);return {k:'Ft',o:x[0],i:x[1],m:sp(r,x[2]),g:x[3],u:sp(r,x[4]),x:x[5],t:sp(r,x[6]),r:x[7]&&sp(r,x[7])};},'6'),
   T(2.6,r=>{var w=r(),z,a,d,n;
   if(w<.2) return {k:'V',d:1,o:r.pick(['stone','ball','coin']),u:'0',a:G,s:sp(r,'1.6 2 2.5 3 4.9 5 8 10 12 15 20')};
   z=speeds(r);if(!z||z.a<0&&z.o!=='car') return null;a=sp(r,z.a<0?'2 2.5 3 4 5 6':z.x[3]);d=ab(z.v*z.v-z.u*z.u)/2/a;if(z.a<0) a=MI+a;
   if(d<4||z.o==='sprinter'&&d>30||w<.5&&z.a<0&&r()<.6) return null;n=d<30?1:d<200?5:50;
-  z.s=String(round(d/n)*n);z.k=w<.5?'V':w<.75?'S':'A';if(z.k==='A') delete z.a;else z.a=a;if(z.k==='S') delete z.s;return z;})
+  z.s=String(round(d/n)*n);z.k=w<.5?'V':w<.75?'S':'A';if(z.k==='A') delete z.a;else z.a=a;if(z.k==='S') delete z.s;return z;},'4')
   ]}
 };
+// topics: the order is the digit in ?mix=
+const A1='Add forces in the same direction, subtract forces in opposite directions, then give the direction (balanced forces: 0 N).',IK=', with the mass in kg.',
+  S1='a = (v − u) ÷ t: slowing down gives a negative answer.',S2='a = resultant force ÷ mass.',S3='On a velocity–time graph the gradient is the acceleration and the area is the distance.',
+  G1='Take right as positive. p = m × v. Total momentum before = total momentum after.',G2='Force = change in momentum ÷ time.';
 L.register({
   id:'forces',
   title:'Forces, acceleration and momentum',
   equation:true,
+  topics:[['Resultant force',A1],['Weight','W = m × g'+IK],['Force, mass, acceleration',{bronze:'F = m × a'+IK,silver:S2}],['Acceleration and graphs',{silver:S1+' '+S3,gold:'v² = u² + 2as'}],['Momentum',G1],['Crash forces',G2]].map(([name,line])=>({name,line})),
   tip:'Units are optional: <kbd>7.5</kbd> or <kbd>7.5 m/s^2</kbd>. Add a direction where the question asks for one: <kbd>7 N right</kbd>, <kbd>12 up</kbd>.',
-  instruction:{bronze:'Add forces in the same direction, subtract forces in opposite directions, then give the direction (balanced forces: 0 N). W = m × g and F = m × a, with the mass in kg.',
-    silver:'a = (v − u) ÷ t: slowing down gives a negative answer. a = resultant force ÷ mass. On a velocity–time graph the gradient is the acceleration and the area is the distance.',
-    gold:'Take right as positive. p = m × v. Total momentum before = total momentum after. Force = change in momentum ÷ time.'},
+  instruction:{bronze:A1+' W = m × g and F = m × a'+IK,silver:S1+' '+S2+' '+S3,gold:G1+' '+G2},
   levels,util:{fmt,Q,unitOf},
   make:(z,level)=>z&&make(z,level)
 });
