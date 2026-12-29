@@ -24,6 +24,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze genotype and phenotype, dominant and recessive, homozygous and heterozygous, completing a monohybrid Punnett square; silver probabilities as fractions and percentages, phenotype and genotype ratios, expected numbers out of a total, parent genotypes from offspring counts; gold sex determination, sex-linked inheritance, codominance and ABO blood groups, test crosses and pedigree charts"
 related:
+  - title: "Genetics unit"
+    url: "/sequences/genetics-unit/"
+    note: "Seven weeks in teaching order, Grades 8–10"
   - title: "Inheritance lab"
     url: "/labs/inheritance/"
     note: "Virtual lab: cross pea plants and count the offspring"

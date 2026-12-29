@@ -627,6 +627,36 @@ def family_tree():
     return svg(680, 190, b)
 
 
+def cat_tree(parents, kits, key, second=None):
+    """A cat family tree: parents (male, female) and kits as (sex, shows); second = (kit number that has kittens, mate, kits)."""
+    def cat(x, y, n, sex, on):
+        c, k = (INK, "#fff") if on else ("#fff", INK)
+        s = rect(x - 22, y - 22, 44, 44, c) if sex == "m" else '<circle cx="%g" cy="%g" r="22" fill="%s"/>' % (x, y, c)
+        return s + text(x, y + 7, str(n), 20, weight=700, fill=k)
+
+    def row(px, y, xs):
+        """The line down from a pair at px to the kittens at xs."""
+        return "M%g %gV%gM%g %gH%g" % (px, y, y + 52, min(xs), y + 52, max(xs)) + "".join("M%g %gV%g" % (x, y + 52, y + 78) for x in xs)
+
+    n, mid, y = len(kits), 235, 40
+    xs = [mid + (i - (n - 1) / 2) * 100 for i in range(n)]
+    d = "M%g %gH%g" % (mid - 75, y, mid + 75) + row(mid, y, xs)
+    b = cat(mid - 75, y, 1, "m", parents[0]) + cat(mid + 75, y, 2, "f", parents[1])
+    b += "".join(cat(x, y + 100, 3 + i, k[0], k[1]) for i, (x, k) in enumerate(zip(xs, kits)))
+    h = 178
+    if second:
+        who, mate, kk = second
+        # the parent of the second family stands at the right end of its row, next to its mate
+        x0 = xs[who - 3]; x1 = x0 + 120; m2 = (x0 + x1) / 2; ys = y + 100
+        zs = [m2 + (i - (len(kk) - 1) / 2) * 100 for i in range(len(kk))]
+        d += "M%g %gH%g" % (x0, ys, x1) + row(m2, ys, zs)
+        b += cat(x1, ys, 3 + n, mate[0], mate[1]) + "".join(cat(z, ys + 100, 4 + n + i, k[0], k[1]) for i, (z, k) in enumerate(zip(zs, kk)))
+        h = 278
+    b += rect(520, 20, 22, 22, "#fff") + text(552, 38, "male", 17, "start") + '<circle cx="531" cy="66" r="11" fill="#fff"/>' + text(552, 72, "female", 17, "start")
+    b += rect(520, 90, 22, 22, INK) + text(552, 108, key, 17, "start")
+    return svg(680, h, '<path d="%s"/>' % d + b)
+
+
 def mint(x, y, h, tint, leaves):
     b = '<path d="M%g %gV%g" stroke-width="3"/>' % (x, y, y - h)
     for i in range(leaves):
@@ -891,6 +921,9 @@ FIGS = {
     "es-moon-orbit": moon_orbit, "es-june-tilt": june_tilt, "es-two-rocks": two_rocks, "es-rock-shaker": rock_shaker, "es-asteroid-nudge": asteroid_nudge,
     "soup-wraps": soup_wraps,
     "wave-parts": wave_parts, "ship-echo": ship_echo, "model-turbine": model_turbine, "ripple-tank": ripple_tank, "wind-farm": wind_farm,
+    "cat-tree-long-hair": lambda: cat_tree((0, 0), (("f", 0), ("m", 0), ("m", 1)), "long hair", (5, ("f", 0), (("f", 1), ("m", 0)))),
+    "cat-tree-white-fur": lambda: cat_tree((1, 1), (("f", 1), ("m", 0), ("f", 1), ("m", 1)), "all white"),
+    "cat-tree-tail-tip": lambda: cat_tree((1, 0), (("f", 1), ("m", 0), ("f", 0), ("m", 1)), "white tip"),
     "gen-cell-to-gene": cell_to_gene, "gen-family-tree": family_tree, "gen-clones": clones,
     "circle-parts": circle_parts, "cylinder-tin": cylinder_tin, "garden-semicircle": garden_semicircle,
     "tennis-tube": tennis_tube, "paper-tubes": paper_tubes, "scaling-boxes": scaling_boxes,

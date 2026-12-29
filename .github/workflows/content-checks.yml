@@ -67,7 +67,7 @@ jobs:
 
       - name: Word packs and their EAL versions match their pages (static/downloads/packs, tools/check_packs.py)
         if: always()
-        run: python3 tools/check_packs.py -v
+        run: python3 tools/check_packs.py -v && python3 tools/gen_picture_packs.py --check
 
       - name: Printable assessment papers match their pages (static/downloads/papers, tools/gen_papers.py, tools/gen_paper_figs.py)
         if: always()

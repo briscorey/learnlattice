@@ -106,7 +106,7 @@ groups:
       - {code: "MS-LS1-7", say: "Model how food releases energy in cells", also: "cellular respiration", labs: [yeast]}
       - {code: "MS-LS2-3", say: "Model how energy and matter move through an ecosystem", also: "food webs", games: [web-keeper]}
       - {code: "MS-LS2-4", say: "Explain how one change affects other populations", also: "food webs", games: [web-keeper]}
-      - {code: "MS-LS3-2", say: "Model why children differ from their parents", also: "genetics heredity punnett", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes]}
+      - {code: "MS-LS3-2", say: "Model why children differ from their parents", also: "genetics heredity punnett", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes], comics: [is-the-dominant-gene-the-most-common]}
       - {code: "MS-LS4-4", say: "Explain why some traits help survival", also: "natural selection evolution", labs: [natural-selection]}
       - {code: "MS-LS4-6", say: "Use numbers to show natural selection over time", also: "evolution", labs: [natural-selection]}
       - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases], games: [moon-post], comics: [why-is-summer-hot]}
@@ -124,7 +124,7 @@ groups:
       - {code: "HS-PS3-1", say: "Calculate how energy changes in a system", sheets: [energy]}
       - {code: "HS-PS4-1", say: "Use wave speed, frequency and wavelength", sheets: [waves], labs: [refraction], games: [wave-match]}
       - {code: "HS-LS1-3", say: "Investigate how the body keeps itself in balance", also: "homeostasis feedback", labs: [heart-rate]}
-      - {code: "HS-LS3-3", say: "Use probability to explain how traits are shared out", also: "genetics heredity", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes]}
+      - {code: "HS-LS3-3", say: "Use probability to explain how traits are shared out", also: "genetics heredity", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes], comics: [is-the-dominant-gene-the-most-common]}
       - {code: "HS-LS4-3", say: "Use statistics to show a helpful trait spreading", also: "evolution natural selection", labs: [natural-selection]}
 no_code:
   - {t: "Mixtures and density", sheets: [separating-mixtures, density], labs: [separating-mixtures, chromatography, density, dissolving], games: [separation-station, float-fleet], comics: [where-did-the-sugar-go, why-does-a-huge-ship-float]}
