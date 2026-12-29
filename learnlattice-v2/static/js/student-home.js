@@ -4,12 +4,12 @@
   'use strict';
   var home = document.querySelector('[data-st-home]'); if (!home) return;
   var all = function (s) { return [].slice.call(home.querySelectorAll(s)); };
-  var paths = all('[data-st-path]'), pick = home.querySelector('[data-st-pick]'), subs = home.querySelector('[data-st-subs]');
+  var paths = all('[data-st-path]'), pick = home.querySelector('[data-st-pick]');
   var carry = home.querySelector('[data-st-carry]'), KEY = 'll-st-topic', SUB = 'll-st-subject';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } }
   function subject(k, keep) {
-    all('[data-st-group]').forEach(function (g) { g.hidden = g.dataset.stGroup !== k; });
+    home.dataset.sub = k; /* css/student.css shows one group */
     all('[data-st-sub]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.stSub === k ? 'true' : 'false'); });
     if (keep) put(SUB, k);
   }
@@ -38,7 +38,6 @@
       var t = home.querySelector('.st-tile[href="' + id + '"]'); if (t) t.focus({ preventScroll: true });
     });
   });
-  subs.hidden = false;
   subject(get(SUB) === 'maths' ? 'maths' : 'science');
   window.addEventListener('hashchange', route); window.addEventListener('popstate', route);
   route();

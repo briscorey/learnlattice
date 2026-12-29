@@ -15,6 +15,7 @@
 .st-subs{display:inline-flex;gap:6px;padding:5px;border-radius:999px;background:var(--soft);border:1.5px solid var(--line)}
 .st-subs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 20px 4px 12px;border:0;border-radius:999px;background:none;color:var(--ink);font:700 17px/1 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
 .st-subs .ink-icon{width:28px;height:28px}.st-subs button[aria-pressed="true"]{background:var(--card);box-shadow:0 2px 8px rgba(31,42,46,.14)}
+.st:not(.st-js) .st-subs,.st-js[data-sub="science"] [data-st-group="maths"],.st-js[data-sub="maths"] [data-st-group="science"]{display:none}
 .st-js .st-group-h{display:none}.st-group-h{margin:18px 0 10px;font-size:1.4rem}
 .st-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
 .sp .st-tile{display:flex;align-items:center;gap:14px;height:100%;min-height:86px;padding:12px 16px;border-radius:18px;background:linear-gradient(150deg,var(--cw),var(--card) 85%),var(--card);border:2px solid color-mix(in srgb,var(--c) 28%,transparent);transition:transform .16s,border-color .16s}
