@@ -1147,3 +1147,25 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/geometry/transformations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=transformations-2
 - **Alt text:** Worked example in steps: Translate shape P by the vector (−3, 2). Shape P has corners (−2, −2), (−1, −2), A(−2, −5). Draw the image, Q. Where is A′? (−5, −3), with the common mistake (−3, −3)
 - **Boards:** Free maths worksheets with answer keys; Transformations: reflections, rotations and translations; Middle school math: geometry, angles and area; MYP Mathematics
+
+## Acids and alkalis
+
+### acids-and-alkalis-1.png
+
+![Acids and alkalis worksheet generator: a bronze, silver and gold question with answers, for example solve Nitric acid reacts with calcium oxide. Name the salt., so calcium nitrate](../../static/img/pins/acids-and-alkalis-1.png)
+
+- **Title** (71/100): Free Acids and Alkalis Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (497/500): Free acids and alkalis worksheets in one click, at three levels (Bronze: Read pH, indicators, name the salt; Silver: Two indicators, choose the acid, metals and carbonates; Gold: Factors of 10, formulas, concentrations). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: solve Nitric acid reacts with calcium oxide. Name the salt., so calcium nitrate. Grades 7–9. MYP Sciences Years 2–4, GCSE Chemistry.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/acids-and-alkalis/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=acids-and-alkalis-1
+- **Alt text:** Acids and alkalis worksheet generator: a bronze, silver and gold question with answers, for example solve Nitric acid reacts with calcium oxide. Name the salt., so calcium nitrate
+- **Boards:** Free maths worksheets with answer keys; Acids and bases: pH scale, indicators and salts; Middle school algebra; MYP Mathematics
+
+### acids-and-alkalis-2.png
+
+![Worked example in steps: solve Nitric acid reacts with calcium oxide. Name the salt., so calcium nitrate, with the common mistake calcium chloride](../../static/img/pins/acids-and-alkalis-2.png)
+
+- **Title** (63/100): Name the Salt: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (465/500): Name the salt: a worked example, step by step. Solve Nitric acid reacts with calcium oxide. Name the salt., so calcium nitrate. A common mistake is calcium chloride; the online mode's hint: The second word comes from the acid. Nitric acid makes nitrates. From a free acids and alkalis worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–9. Acids and bases, pH scale, indicators, neutralization, salts, word equations.
+- **Link:** https://learnlattice.org/worksheets/science/chemistry/acids-and-alkalis/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=acids-and-alkalis-2
+- **Alt text:** Worked example in steps: solve Nitric acid reacts with calcium oxide. Name the salt., so calcium nitrate, with the common mistake calcium chloride
+- **Boards:** Free maths worksheets with answer keys; Acids and bases: pH scale, indicators and salts; Middle school algebra; MYP Mathematics

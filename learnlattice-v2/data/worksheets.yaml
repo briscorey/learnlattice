@@ -736,7 +736,7 @@ skills:
     blurb: "Amplitude, wavelength and period from graphs drawn to scale, v = f × λ with MHz and nm, echoes and sonar, the electromagnetic spectrum, then the speed of light in standard form and refractive index."
     sample: "λ = 3.00 × 10⁸ m/s ÷ 93.5 MHz = 3.21 m"
     levels: ["Wave graphs, f = 1 ÷ T, v = f × λ", "λ = v ÷ f, unit prefixes, echoes, the EM spectrum", "Speed of light, new media, refractive index (Extended)"]
-  # ── maths, added after the science list (the pins number the skills in this order, so new skills go at the end) ──
+  # ── added after the first science list (the pins number the skills in this order, so new skills go at the end) ──
   - id: transformations
     title: Transformations
     status: live
@@ -750,3 +750,17 @@ skills:
     blurb: "Slide, flip, turn and grow: translations, reflections, rotations and enlargements, each on its own grid, with a choice of topics and every image drawn in the key."
     sample: "(1, 2) moved by the vector (3, −5) = (4, −3)"
     levels: ["Vectors, the axes, centre (0, 0)", "Any line or centre, describe fully", "y = x, find the centre, combine two moves"]
+  - id: acids-and-alkalis
+    title: Acids and alkalis
+    subject: science
+    status: live
+    url: /worksheets/science/chemistry/acids-and-alkalis/
+    branch: Chemistry
+    topic: "Acids and bases"
+    icon: flask
+    job: "read pH and name salts"
+    grades: "Grades 7–9"
+    tags: ["MYP Sciences Years 2–4", "GCSE Chemistry", "IGCSE 0620", "NGSS"]
+    blurb: "The pH scale, indicators, naming salts, word equations and neutralisation, with a choice of topics, then factors of 10, formulas from ions and titration calculations."
+    sample: "sulfuric acid + zinc oxide → zinc sulfate + water"
+    levels: ["Read pH, indicators, name the salt", "Two indicators, choose the acid, metals and carbonates", "Factors of 10, formulas, concentrations"]

@@ -1,0 +1,54 @@
+{{- /* worksheets/visual-acids-and-alkalis.html: the animated diagram at the top of the acids and alkalis page. Alkali drips into
+   25 cm³ of acid of the same concentration (0.1 mol/dm³). The pH is 1, 2, 4, 7 and 12 after 0, 20, 24.9, 25 and 30 cm³, rounded to
+   whole numbers. Five steps, about 7 s. Inline SVG + CSS (static/css/ws-acids-and-alkalis.css) + a few lines of JS, no libraries.
+   Plays once when it scrolls into view, then Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows pH 7. */ -}}
+<figure class="wach ws-vis" id="wach" data-step="3" aria-labelledby="wach-t">
+  <figcaption class="wach-head"><span class="wach-kind">Neutralisation</span><b id="wach-t">Add alkali to acid, drop by drop</b></figcaption>
+  <svg class="wach-svg" viewBox="8 0 384 246" role="img" aria-labelledby="wach-alt">
+    <title id="wach-alt">Alkali drips into a flask of acid with universal indicator. After 20 cubic centimetres the pH is only 2. At 25 cubic centimetres it is 7 and the liquid is green. At 30 cubic centimetres it is 12 and the liquid is purple.</title>
+    <g aria-hidden="true">
+    <path class="wach-o" d="M168 4V44M192 4V44M160 4H200M174 44L180 60 186 44M168 24H192"/><path d="M170 24H190V43H170Z" fill="#CFE4F8"/><path d="M180 70q7 10 0 13q-7-3 0-13z" fill="#5AAEE8" stroke="var(--ink)" stroke-width="2"/>
+    <text class="wach-t" x="140" y="30" style="text-anchor:end">alkali</text><text class="wach-t" x="112" y="126" style="text-anchor:end">acid</text>
+    <g data-is="0"><path d="M150 96L128 140Q122 156 140 156H220Q238 156 232 140L210 96Z" fill="#E5484D"/><path d="M56 170V190M50 183l6 8 6-8" class="wach-o"/><text class="wach-v" x="250" y="96">0 cm³ added</text><text class="wach-v" x="250" y="126">pH 1</text></g><g data-is="1"><path d="M150 96L128 140Q122 156 140 156H220Q238 156 232 140L210 96Z" fill="#E5484D"/><path d="M80 170V190M74 183l6 8 6-8" class="wach-o"/><text class="wach-v" x="250" y="96">20 cm³ added</text><text class="wach-v" x="250" y="126">pH 2</text></g><g data-is="2"><path d="M150 96L128 140Q122 156 140 156H220Q238 156 232 140L210 96Z" fill="#F08A24"/><path d="M128 170V190M122 183l6 8 6-8" class="wach-o"/><text class="wach-v" x="250" y="96">24.9 cm³ added</text><text class="wach-v" x="250" y="126">pH 4</text></g><g data-is="3"><path d="M150 96L128 140Q122 156 140 156H220Q238 156 232 140L210 96Z" fill="#3FA45B"/><path d="M200 170V190M194 183l6 8 6-8" class="wach-o"/><text class="wach-v" x="250" y="96">25 cm³ added</text><text class="wach-v" x="250" y="126">pH 7</text></g><g data-is="4"><path d="M150 96L128 140Q122 156 140 156H220Q238 156 232 140L210 96Z" fill="#7B4FC9"/><path d="M320 170V190M314 183l6 8 6-8" class="wach-o"/><text class="wach-v" x="250" y="96">30 cm³ added</text><text class="wach-v" x="250" y="126">pH 12</text></g>
+    <path class="wach-o" d="M166 88V96L128 140Q122 156 140 156H220Q238 156 232 140L194 96V88M160 88H200"/>
+    <rect x="20" y="196" width="24" height="26" fill="#E5484D" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="32" y="214">0</text><rect x="44" y="196" width="24" height="26" fill="#E9584A" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="56" y="214">1</text><rect x="68" y="196" width="24" height="26" fill="#ED6E3F" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="80" y="214">2</text><rect x="92" y="196" width="24" height="26" fill="#F08A24" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="104" y="214">3</text><rect x="116" y="196" width="24" height="26" fill="#F3A72A" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n dk" x="128" y="214">4</text><rect x="140" y="196" width="24" height="26" fill="#F6C62C" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n dk" x="152" y="214">5</text><rect x="164" y="196" width="24" height="26" fill="#E3CF35" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n dk" x="176" y="214">6</text><rect x="188" y="196" width="24" height="26" fill="#3FA45B" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="200" y="214">7</text><rect x="212" y="196" width="24" height="26" fill="#2E9C8F" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="224" y="214">8</text><rect x="236" y="196" width="24" height="26" fill="#2F8FBF" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="248" y="214">9</text><rect x="260" y="196" width="24" height="26" fill="#3B78D6" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="272" y="214">10</text><rect x="284" y="196" width="24" height="26" fill="#4C63CF" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="296" y="214">11</text><rect x="308" y="196" width="24" height="26" fill="#5F55C9" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="320" y="214">12</text><rect x="332" y="196" width="24" height="26" fill="#7049C3" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="344" y="214">13</text><rect x="356" y="196" width="24" height="26" fill="#8040BC" stroke="var(--ink)" stroke-width="1.4"/><text class="wach-n" x="368" y="214">14</text><text class="wach-t" x="20" y="240" style="text-anchor:start">acidic</text><text class="wach-t" x="200" y="240">neutral</text><text class="wach-t" x="380" y="240" style="text-anchor:end">alkaline</text>
+    </g>
+  </svg>
+  <p class="wach-cap" aria-live="polite">
+    <span data-cap="0"><b class="wach-k" style="--kc:#B4232A">start</b> 25 cm³ of acid with universal indicator: red, pH 1.</span>
+    <span data-cap="1"><b class="wach-k" style="--kc:#B4232A">slow</b> After 20 cm³ of alkali, most of the acid has reacted. The pH is only 2.</span>
+    <span data-cap="2"><b class="wach-k" style="--kc:#A14A00">careful</b> Almost there: one drop to go.</span>
+    <span data-cap="3"><b class="wach-k" style="--kc:#256B41">neutral</b> At 25 cm³ the pH is 7. Only salt and water are left.</span>
+    <span data-cap="4"><b class="wach-k" style="--kc:#5B34A5">too much</b> At 30 cm³ there is extra alkali: purple, pH 12.</span>
+  </p>
+  <div class="wach-btns" hidden>
+    <button type="button" class="wach-btn" data-wach-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wach-btn" data-wach-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wach-btn wach-btn--go" data-wach-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wach');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-is]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-is')===step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(3);return;}
+    f.classList.add('wach-nt');show(0);void f.offsetWidth;f.classList.remove('wach-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1500:1000);})();}
+  f.classList.add('wach-js');f.querySelector('.wach-btns').hidden=false;show(3);
+  f.querySelector('[data-wach-play]').addEventListener('click',play);
+  f.querySelector('[data-wach-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wach-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

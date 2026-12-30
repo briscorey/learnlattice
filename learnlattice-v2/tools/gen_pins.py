@@ -120,6 +120,10 @@ COPY.update({
     "transformations": {"how": "Follow one corner", "keywords": "geometric transformations, translations, reflections, rotations, dilations, enlargements, coordinate grid",
                         "board": "Transformations: reflections, rotations and translations"},
 })
+COPY.update({
+    "acids-and-alkalis": {"how": "Name the salt", "short": True, "keywords": "acids and bases, pH scale, indicators, neutralization, salts, word equations",
+                          "board": "Acids and bases: pH scale, indicators and salts"},
+})
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
 NODE = r"""
@@ -168,7 +172,10 @@ function mistake(q, sk) {     // a likely wrong answer whose engine hint is spec
   // a sign slip
   A.replace(/ [+−] /g, (m, off) => { add(2, A.slice(0, off) + (m === ' + ' ? ' − ' : ' + ') + A.slice(off + 3)); return m; });
   if (eq) add(2, A.indexOf('−') > 0 ? A.replace('−', '') : eq[1] + ' = −' + A.slice(4));
-  else add(2, A[0] === '−' ? A.slice(1) : '−' + A);
+  else if (sk.id !== 'acids-and-alkalis' || /\d/.test(A)) add(2, A[0] === '−' ? A.slice(1) : '−' + A);
+  // the salt of another acid
+  const salt = A.match(/^([a-z]+) (chloride|sulfate|nitrate)$/);
+  if (salt) ['chloride', 'nitrate', 'sulfate'].forEach(e => add(-1, salt[1] + ' ' + e));
   const GENERIC = /^(Look again|Substitute to check|Not quite|Compare your answer|Put each value in)/;
   let best = null;
   for (const c of cands) {

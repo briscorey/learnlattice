@@ -127,6 +127,7 @@ science:
     t: "pH Scale"
     icon: pipette
     next:
+      - {t: "Practise acids and alkalis", u: /worksheets/science/chemistry/acids-and-alkalis/online/}
       - {t: "Acids & Bases Investigation", u: /resources/acids-bases-and-neutralisation-investigation/}
       - {t: "Indicators and pH", u: /resources/investigating-indicators-and-ph/}
   - k: chemical-reactions

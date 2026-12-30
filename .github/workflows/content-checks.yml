@@ -229,6 +229,9 @@ jobs:
         run: node tests/worksheets-trigonometry.test.js
       - name: Worksheet generator, transformations (every shape read back from its grid)
         run: node tests/worksheets-transformations.test.js
+      - name: Worksheet generator, acids and alkalis (every salt, equation and pH worked out again)
+        if: always()
+        run: node tests/worksheets-acids-and-alkalis.test.js
       - name: Straight-line graphs generator tests
         if: always()
         run: node tests/worksheets-straight-line-graphs.test.js

@@ -182,3 +182,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-a-mirror-swap-left-and-right/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-mirror-swap-left-and-right
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A mirror always swaps left and right.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Are All Acids Dangerous? A Comic About pH and Alkalis (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Acids are dangerous and alkalis are safe.](../../static/img/pins/comics/are-all-acids-dangerous.jpg)
+
+- **Title** (70/100): Are All Acids Dangerous? A Comic About pH and Alkalis (Free Printable)
+- **Description** (284/500): Zib finds out that lemonade is an acid and panics. A short science comic about acids, alkalis and the pH scale for Grades 6 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Acids are dangerous and alkalis are safe.”
+- **Link:** https://learnlattice.org/comics/are-all-acids-dangerous/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=are-all-acids-dangerous
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Acids are dangerous and alkalis are safe.
+- **Boards:** Free science and maths comics for middle school; Middle school science

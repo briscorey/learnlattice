@@ -88,7 +88,7 @@ groups:
     label: "Middle school science"
     set: "NGSS"
     rows:
-      - {code: "MS-PS1-2", say: "Use properties to decide if a chemical reaction happened", also: "chemical change physical change", labs: [rusting, reactivity]}
+      - {code: "MS-PS1-2", say: "Use properties to decide if a chemical reaction happened", also: "chemical change physical change acids bases salts", sheets: [acids-and-alkalis], labs: [rusting, reactivity], comics: [are-all-acids-dangerous]}
       - {code: "MS-PS1-4", say: "Model what particles do when a substance is heated or cooled", also: "states of matter phases kinetic", labs: [heating-curve, diffusion], games: [state-shifter]}
       - {code: "MS-PS1-5", say: "Show that atoms, and so mass, are not lost in a reaction", also: "conservation of mass", labs: [conservation-of-mass], games: [reaction-bench], comics: [does-fire-destroy-things]}
       - {code: "MS-PS1-6", say: "Design something that heats or cools with a chemical reaction", also: "exothermic endothermic", labs: [exo-endo]}
@@ -129,7 +129,7 @@ groups:
       - {code: "HS-LS4-3", say: "Use statistics to show a helpful trait spreading", also: "evolution natural selection", labs: [natural-selection]}
 no_code:
   - {t: "Mixtures and density", sheets: [separating-mixtures, density], labs: [separating-mixtures, chromatography, density, dissolving], games: [separation-station, float-fleet], comics: [where-did-the-sugar-go, why-does-a-huge-ship-float]}
-  - {t: "Acids and testing", labs: [neutralisation, antacid, flame-tests, food-tests], games: [lake-rescue]}
+  - {t: "Acids and testing", sheets: [acids-and-alkalis], labs: [neutralisation, antacid, flame-tests, food-tests], games: [lake-rescue]}
   - {t: "Electricity", sheets: [electricity], labs: [circuits, resistance, electrolysis], games: [circuit-rescue]}
   - {t: "More physics", labs: [pendulum, spring, gas-pressure, infrared, fuels]}
   - {t: "Biology and data skills", sheets: [processing-data], labs: [enzymes, quadrats]}

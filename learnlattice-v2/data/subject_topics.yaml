@@ -230,7 +230,7 @@
           - {"key": "atoms", "label": "Atoms and the periodic table", "gen_topics": ["Particles and atoms"], "match": 'atom|periodic|element|proton|electron|group 1|flame test|fireworks|\bions?\b'}
           - {"key": "mixtures", "label": "Mixtures and separation", "gen_topics": ["Separating mixtures"], "match": 'mixture|separat|filter|chromatograph|clean water|water quality|ink\b|who wrote|solution|crystal|distil'}
           - {"key": "reactions", "label": "Chemical reactions", "gen_topics": ["Reactions", "Moles"], "match": 'reaction|react|rust|combust|fuel|stove|petrol|conservation of mass|mass go|exotherm|endotherm|cold pack|equation|electroly|plating|splitting water|displacement|candle|metal|chemical change|packaging|classifier'}
-          - {"key": "acids", "label": "Acids and alkalis", "match": 'acid|alkali|\bbases?\b|\bph\b|indicator|neutralis|antacid|indigestion|cabbage|mystery powders'}
+          - {"key": "acids", "label": "Acids and alkalis", "gen_topics": ["Acids and bases"], "match": 'make a salt|eggshell|tablet test|lime for the lakes|acid|alkali|\bbases?\b|\bph\b|indicator|neutralis|antacid|indigestion|cabbage|mystery powders'}
         "disciplines": ["Chemistry"]
         "lab_prefix": ["Chemistry"]
         "gen_branches": ["Chemistry"]
