@@ -681,6 +681,49 @@ def spare_oxygen():
     return svg(630, 130, b)
 
 
+def frac(x, y, n, d, size=20, weight=700, fill=INK):
+    """A fraction with a line, centred on (x, y)."""
+    w = size * .5 * max(len(str(n)), len(str(d))) + 6
+    return text(x, y - size * .22, str(n), size, weight=weight, fill=fill) + '<path d="M%g %gh%g" stroke="%s" stroke-width="2"/>' % (x - w / 2, y, w, fill) + text(x, y + size * .92, str(d), size, weight=weight, fill=fill)
+
+
+def paper_strips():
+    """The four paper strips of 24 cm: halves, thirds, quarters and sixths, under one whole."""
+    b, w, h, x0 = "", 600, 46, 10
+    for i, (n, c) in enumerate(((1, "#F3EDE0"), (2, "#FFE0AE"), (3, "#C9EFE3"), (4, "#D6E6FA"), (6, "#F6D3E4"))):
+        y = 10 + i * (h + 8)
+        for k in range(n):
+            b += rect(x0 + k * w / n, y, w / n, h, c)
+            b += text(x0 + w / 2, y + 30, "1 whole strip: 24 cm", 20, weight=700) if n == 1 else frac(x0 + (k + .5) * w / n, y + h / 2, 1, n, 18)
+    return svg(620, 286, b)
+
+
+def long_sandwich():
+    """One long sandwich as a bar: a half, a third and an unknown part."""
+    b = rect(10, 40, 300, 62, "#FFE0AE") + rect(310, 40, 200, 62, "#C9EFE3") + rect(510, 40, 100, 62, "#fff", extra='stroke-dasharray="7 6"')
+    b += text(116, 78, "Nia:", 21, weight=700) + frac(160, 71, 1, 2, 21) + text(384, 78, "Omar:", 21, weight=700) + frac(434, 71, 1, 3, 21) + text(560, 80, "left: ?", 21, weight=700)
+    b += '<path d="M10 26v-8h600v8" stroke-width="2"/>'
+    return svg(620, 116, b)
+
+
+def percent_bar(whole, unit, marks, shade=0, labels=None, blanks=()):
+    """A 100% bar of ten blocks with two scales: per cent on top, the amount below. `marks` are the per cents that get a number."""
+    x0, w, y, h = 40, 560, 44, 56
+    b = "".join(rect(x0 + i * w / 10, y, w / 10, h, "#fff") for i in range(10))
+    n = shade
+    while n > 0:
+        k = min(10, n)
+        b += rect(x0 + (shade - n) * w / 100, y, k * w / 100, h, "#DCCBF6" if k == 10 else "#FFD9A3")
+        n -= k
+    for m in marks:
+        x = x0 + m * w / 100
+        b += '<path d="M%g %gv-9M%g %gv9" stroke-width="2"/>' % (x, y, x, y + h) + text(x, y - 15, "%d%%" % m, 18, weight=700)
+        b += rect(x - 25, y + h + 12, 50, 28, "#fff", 5, 'stroke-width="1.6"') if m in blanks else text(x, y + h + 31, unit % (whole * m / 100), 18, weight=700)
+    for x, t in labels or ():
+        b += text(x0 + x * w / 100, y + 36, t, 17)
+    return svg(650, 148, b)
+
+
 def mint(x, y, h, tint, leaves):
     b = '<path d="M%g %gV%g" stroke-width="3"/>' % (x, y, y - h)
     for i in range(leaves):
@@ -970,6 +1013,9 @@ FIGS = {
     "algebra-pyramid": lambda: pyramid(5, 8, 37), "algebra-pyramid-b": lambda: pyramid(6, 9, 43),
     "fish-tank": tank, "leaf-cell": leaf_cell, "animal-cell": animal_cell, "root-hair-cell": root_hair, "nerve-cell": nerve_cell,
     "light-mirror": mirror_rays, "light-glass": glass_ray, "forces-box": box_forces, "forces-journey": journey, "electric-circuit": circuit,
+    "paper-strips": paper_strips, "long-sandwich": long_sandwich,
+    "percent-jacket": lambda: percent_bar(60, "€%g", (0, 10, 20, 50, 100), blanks=(10, 20, 50)),
+    "percent-build": lambda: percent_bar(120, "%g g", (0, 10, 35, 100), 35, [(5, "12 g"), (15, "12 g"), (25, "12 g"), (32.5, "6 g")]),
     "balance-numbers": big_small, "balance-spare": spare_oxygen,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),
 }

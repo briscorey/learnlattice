@@ -10,6 +10,8 @@ seo_title: "MYP Fractions and Ratio Lessons and Investigations"
 seo_description: "Free MYP lessons and investigations on fractions, ratio and proportion for Grades 6–8, with worksheet makers, games and printable tests."
 ---
 
+Want the lessons in order? [Fractions, decimals and percentages](/sequences/fractions-unit/) is a free seven-week unit for Grades 6–7, with comics, games, worksheets and printable assessments for Criteria A to D.
+
 ## Free MYP Fractions and Ratios Resources
 
 Fractions are where many students first decide whether they are "good at maths." Our resources build conceptual understanding through visual models and real contexts, so that fractions make sense before they become procedures.

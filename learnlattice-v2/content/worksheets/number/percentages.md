@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze 10%, 25% and 50% of friendly amounts, silver any whole percentage built from 10%, 5% and 1% without a calculator, gold increase and decrease, finding the percentage, finding the whole and fraction, decimal and percentage conversions"
 related:
+  - title: "Percentages on a bar"
+    url: "/resources/percentages-on-a-bar/"
+    note: "Two lessons that teach the 10%, 5% and 1% method"
+  - title: "Fractions, decimals and percentages unit"
+    url: "/sequences/fractions-unit/"
+    note: "Seven weeks in teaching order, Grades 6–7"
   - title: "Understand percentages"
     url: "/interactives/percentages.html"
     note: "Interactive: per cent means out of 100"

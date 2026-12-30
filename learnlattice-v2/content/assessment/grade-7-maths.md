@@ -35,6 +35,10 @@ It depends on the paper, and each teacher copy shows how. Papers A and D have ma
 
 Yes. [Version B](/resources/summative-criterion-a-fractions-decimals-percentages/) has the same skills with new numbers. It is on the task page and in the Word file, and its answers are in the teacher copy.
 
+### Is there a unit to go with them?
+
+Yes, for papers A, B and D. All three are in the [fractions, decimals and percentages unit](/sequences/fractions-unit/), in teaching order.
+
 ### Do you have an algebra set for Grade 7?
 
 Yes. The [algebra set](/assessment/algebra/) has four papers for Grades 7–8.

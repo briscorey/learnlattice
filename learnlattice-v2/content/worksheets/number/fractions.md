@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze equivalent fractions, simplifying, + and − with the same denominator, a fraction × a fraction and \"how many ½ in 3?\"; silver different denominators, × a whole number and ÷ a fraction; gold mixed numbers with all four operations, carrying and borrowing"
 related:
+  - title: "Adding fractions with paper strips"
+    url: "/resources/adding-fractions-with-paper-strips/"
+    note: "Two lessons: see why the pieces must match"
+  - title: "Fractions, decimals and percentages unit"
+    url: "/sequences/fractions-unit/"
+    note: "Seven weeks in teaching order, Grades 6–7"
   - title: "Dividing by fractions"
     url: "/resources/why-does-dividing-by-half-make-you-bigger/"
     note: "Criteria A, B and C: why dividing by ½ makes it bigger"

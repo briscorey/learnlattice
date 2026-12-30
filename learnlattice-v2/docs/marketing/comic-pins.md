@@ -152,3 +152,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-fire-destroy-things/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-fire-destroy-things
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Fire destroys things, so most of the log is gone.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Does a Half Plus a Third Make Two Fifths? A Comic About Adding Fractions (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: To add fractions, add the tops and add the bottoms.](../../static/img/pins/comics/does-a-half-plus-a-third-make-two-fifths.jpg)
+
+- **Title** (89/100): Does a Half Plus a Third Make Two Fifths? A Comic About Adding Fractions (Free Printable)
+- **Description** (305/500): Zib adds the tops and the bottoms: 1/2 + 1/3 = 2/5. But Zib ate a half alone! A short maths comic about adding fractions for Grades 6 and 7. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “To add fractions, add the tops and add the bottoms.”
+- **Link:** https://learnlattice.org/comics/does-a-half-plus-a-third-make-two-fifths/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-half-plus-a-third-make-two-fifths
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: To add fractions, add the tops and add the bottoms.
+- **Boards:** Free science and maths comics for middle school; Middle school math

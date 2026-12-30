@@ -136,6 +136,9 @@
     - { label: "Fractions, decimals and percentages explained", url: "/resources/understand-fractions-decimals-and-percentages/" }
     - { label: "Fractions, decimals and percentages test (Criterion A)", url: "/resources/summative-criterion-a-fractions-decimals-percentages/" }
     - { label: "Which Fractions Terminate? (Criterion B)", url: "/resources/which-fractions-terminate/" }
+    - { label: "Adding fractions with paper strips", url: "/resources/adding-fractions-with-paper-strips/" }
+    - { label: "Percentages on a bar", url: "/resources/percentages-on-a-bar/" }
+    - { label: "Fractions, decimals and percentages unit (Grades 6 to 7)", url: "/sequences/fractions-unit/" }
     - { label: "The Discount Shopping Challenge (Criterion D)", url: "/resources/the-discount-shopping-challenge/" }
 - id: acids-and-alkalis
   title: Acids and Alkalis

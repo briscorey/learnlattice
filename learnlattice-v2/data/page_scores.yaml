@@ -243,6 +243,7 @@ pages:
 - {page: "labs/yeast", type: lab, score: 100, missing: []}
 - {page: "resources/acids-bases-and-neutralisation-investigation", type: task, score: 100, missing: []}
 - {page: "resources/adaptation-and-natural-selection-case-study", type: task, score: 15, missing: [kit, pack, rubric, samples, sheet]}
+- {page: "resources/adding-fractions-with-paper-strips", type: task, score: 99, missing: [words]}
 - {page: "resources/algebra-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/balancing-equations-with-bricks", type: task, score: 98, missing: [lab, words]}
 - {page: "resources/btc-always-sometimes-never", type: thinking, score: 100, missing: []}
@@ -403,6 +404,7 @@ pages:
 - {page: "resources/particles-and-mixtures-test-criterion-a", type: task, score: 85, missing: [samples, hook, pins, words]}
 - {page: "resources/pattern-lab-game", type: game, score: 100, missing: []}
 - {page: "resources/pea-plant-ratios-criterion-c", type: task, score: 100, missing: []}
+- {page: "resources/percentages-on-a-bar", type: task, score: 99, missing: [words]}
 - {page: "resources/photosynthesis-and-cellular-respiration-comparison", type: task, score: 24, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/planetary-data-and-habitable-zones-investigation", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/planning-a-school-trip-budget", type: task, score: 100, missing: []}

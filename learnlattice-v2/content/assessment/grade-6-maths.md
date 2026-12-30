@@ -35,6 +35,10 @@ Yes. Ratios and percentages are both Grade 6 topics in the Common Core. [See all
 
 Each paper has marks for every question, and a box for each part on the front page. The teacher copy says how many marks point to each level, and which part a student needs for the higher levels. These guides are suggestions, not official IB conversions, so your judgement comes last.
 
+### Is there a unit to go with them?
+
+Yes, for The Class Garden and The Party Drink. Both are in the [fractions, decimals and percentages unit](/sequences/fractions-unit/), in teaching order.
+
 ### Is there a second version?
 
 Yes, for The Class Garden. [Version B](/resources/summative-criterion-a-class-garden-fractions/) has the same skills with new numbers. It is on the task page and in the Word file, and its answers are in the teacher copy.
