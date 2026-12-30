@@ -1,0 +1,75 @@
+# What Is the Mean? and The Averages and Graphs Test (December 2026)
+- page: resources/what-is-the-mean-level-the-towers
+  what: "The five towers"
+  compute: "(sum([2,7,4,1,6]), sum([2,7,4,1,6])//5)"
+  fmt: "2 + 7 + 4 + 1 + 6 = {0[0]}, and {0[0]} ÷ 5 = {0[1]}"
+  expect: "2 + 7 + 4 + 1 + 6 = 20, and 20 ÷ 5 = 4"
+- page: resources/what-is-the-mean-level-the-towers
+  what: "Three sets"
+  compute: "(sum([8,5,11,4])//4, sum([3,9,6,2,10])//5, sum([3,6,4,5])/4)"
+  fmt: "so the mean is 18 ÷ 4 = {0[2]}."
+  expect: "so the mean is 18 ÷ 4 = 4.5."
+  contains: ["so the mean is 28 ÷ 4 = 7.", "so the mean is 30 ÷ 5 = 6."]
+- page: resources/what-is-the-mean-level-the-towers
+  what: "Gus joins"
+  compute: "(20+10, (20+10)//6)"
+  fmt: "New total: 20 + 10 = {0[0]}, and {0[0]} ÷ 6 = {0[1]}."
+  expect: "New total: 20 + 10 = 30, and 30 ÷ 6 = 5."
+- page: resources/what-is-the-mean-level-the-towers
+  what: "The fourth tower"
+  compute: "4*6 - 5 - 8 - 4"
+  fmt: "24 − 5 − 8 − 4 = {0} cubes"
+  expect: "24 − 5 − 8 − 4 = 7 cubes"
+- page: resources/what-is-the-mean-level-the-towers
+  what: "Weekly money"
+  compute: "(sum([4,5,5,6,30])//5, sorted([4,5,5,6,30])[2])"
+  fmt: "Mean: 50 ÷ 5 = €{0[0]}. Median: €{0[1]}."
+  expect: "Mean: 50 ÷ 5 = €10. Median: €5."
+- page: resources/what-is-the-mean-level-the-towers
+  what: "Mina: one student gets more"
+  compute: "(sum([4,5,5,6,55]), sum([4,5,5,6,55])//5)"
+  fmt: "the total is €{0[0]} and the mean goes from €10 to €{0[1]}"
+  expect: "the total is €75 and the mean goes from €10 to €15"
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "Students who answered"
+  compute: "9+6+4+5"
+  fmt: "9 + 6 + 4 + 5 = {0} students"
+  expect: "9 + 6 + 4 + 5 = 24 students"
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "Quiz marks"
+  compute: "(sum([7,3,9,3,8]), sum([7,3,9,3,8])//5)"
+  fmt: "{0[0]} ÷ 5 = {0[1]}."
+  expect: "30 ÷ 5 = 6."
+  contains: ["9 − 3 = 6."]
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "Temperatures"
+  compute: "(sum([12,15,9,14,10,24])//6, (sorted([12,15,9,14,10,24])[2]+sorted([12,15,9,14,10,24])[3])//2)"
+  fmt: "so the median is {0[1]} °C"
+  expect: "so the median is 13 °C"
+  contains: ["84 ÷ 6 = 14 °C"]
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "Walkers in the pie chart"
+  compute: "36*120//360"
+  fmt: "(1 mark) = {0} students"
+  expect: "(1 mark) = 12 students"
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "Mean number of pets"
+  compute: "(0*5+1*8+2*4+3*3, 5+8+4+3, (0*5+1*8+2*4+3*3)/(5+8+4+3))"
+  fmt: "The mean is {0[0]} ÷ {0[1]} = {0[2]} pets"
+  expect: "The mean is 25 ÷ 20 = 1.25 pets"
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "The fifth number"
+  compute: "5*12-(9+15+11+10)"
+  fmt: "60 − 45 = {0}"
+  expect: "60 − 45 = 15"
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "Two buses"
+  compute: "(sum([4,5,5,6,5])//5, sum([0,1,0,2,22])//5, sorted([4,5,5,6,5])[2], sorted([0,1,0,2,22])[2], 6-4, 22-0)"
+  fmt: "Medians: {0[2]} minutes for bus A and {0[3]} minute for bus B"
+  expect: "Medians: 5 minutes for bus A and 1 minute for bus B"
+  contains: ["Ranges: 2 minutes for bus A and 22 minutes for bus B", "25 ÷ 5 = 5 minutes for both"]
+- page: resources/averages-and-graphs-test-criterion-a
+  what: "All the sets for question 17"
+  compute: "'; then '.join(', '.join(str(v) for v in t) for t in [(a, b, 8, d, a + 10) for a in range(0, 8) for b in range(a + 1, 8) for d in range(9, a + 10) if a + b + 8 + d + a + 10 == 45])"
+  fmt: "There are four correct answers: {0}."
+  expect: "There are four correct answers: 4, 6, 8, 13, 14; then 4, 7, 8, 12, 14; then 5, 6, 8, 11, 15; then 5, 7, 8, 10, 15."

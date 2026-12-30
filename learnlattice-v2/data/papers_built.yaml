@@ -11,6 +11,12 @@ algebra-test-criterion-a-b:
   student_pages: 6
   teacher_kb: 163
   teacher_pages: 3
+averages-and-graphs-test-criterion-a:
+  source: 247392ea95e0e83e
+  student_kb: 213
+  student_pages: 6
+  teacher_kb: 167
+  teacher_pages: 3
 bus-or-tram-criterion-d:
   source: 405437c5a394b398
   student_kb: 184

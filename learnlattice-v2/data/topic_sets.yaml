@@ -46,9 +46,9 @@ maths:
   - {id: angles, shelf: geometry/angles, sheets: [angles], tags: ["Angles", "Angle Properties"]}
   - {id: pythagoras, shelf: geometry/triangles, sheets: [pythagoras, trigonometry], learn: /resources/understand-trigonometric-ratios/, test: grade-9-maths, tags: ["Trigonometry", "Similarity", "Similar Triangles"]}
   - {id: transformations, shelf: geometry/transformations, tags: ["Transformations", "Translations", "Reflections", "Rotations", "Tessellations"]}
-  - {id: averages, shelf: statistics/averages, sheets: [averages, pie-charts], tags: ["Averages", "Bar Charts"]}
+  - {id: averages, shelf: statistics/averages, sheets: [averages, pie-charts], words: averages-and-data, test: grade-7-maths, unit: statistics-unit, comics: [is-the-average-what-most-people-have], tags: ["Averages", "Bar Charts"]}
   - {id: probability, shelf: statistics/probability, sheets: [probability, two-way-tables], comics: [six-must-be-next], test: probability, tags: ["Probability", "Chance", "Conditional Probability", "Tree Diagrams", "Experimental Probability", "Theoretical Probability"]}
-  - {id: scatter, name: Scatter graphs, sheets: [scatter-graphs], learn: /resources/understand-scatter-graphs/, tags: ["Scatter Graphs", "Correlation", "Line of Best Fit"]}
+  - {id: scatter, name: Scatter graphs, sheets: [scatter-graphs], words: averages-and-data, learn: /resources/understand-scatter-graphs/, unit: statistics-unit, tags: ["Scatter Graphs", "Correlation", "Line of Best Fit"]}
   - {id: data, name: Handling data, sheets: [processing-data], learn: /understand/graphs-and-anomalies/}
 # a page that several topics share: the topic its own row shows
-pages: {/assessment/algebra/: equations, /sequences/algebra-unit/: equations, /sequences/fractions-unit/: fractions, /eal/expanding-brackets/: brackets, /resources/understand-factorising-expressions/: brackets}
+pages: {/assessment/algebra/: equations, /sequences/algebra-unit/: equations, /sequences/fractions-unit/: fractions, /sequences/statistics-unit/: averages, /eal/averages-and-data/: averages, /assessment/grade-7-maths/: averages, /eal/expanding-brackets/: brackets, /resources/understand-factorising-expressions/: brackets}

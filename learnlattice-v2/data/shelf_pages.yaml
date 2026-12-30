@@ -46,7 +46,7 @@
       "tone": "p"
       "items":
         - {"url": "/unit-planning/", "label": "Unit planning"}
-        - {"url": "/sequences/", "label": "Teaching sequences", "note": "including a full [algebra unit](/sequences/algebra-unit/) and [fractions unit](/sequences/fractions-unit/)"}
+        - {"url": "/sequences/", "label": "Teaching sequences", "note": "including full units on [algebra](/sequences/algebra-unit/), [fractions](/sequences/fractions-unit/) and [data](/sequences/statistics-unit/)"}
         - {"url": "/year-levels/", "label": "Year levels", "note": "everything for one grade"}
         - {"url": "/concept-map/", "label": "Concept map"}
     - "title": "Also useful"

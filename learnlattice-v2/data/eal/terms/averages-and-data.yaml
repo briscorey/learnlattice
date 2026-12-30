@@ -1,0 +1,448 @@
+# Averages and Data: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the generators /worksheets/statistics/averages/, pie-charts/ and scatter-graphs/, the lesson What Is the Mean?,
+# the survey task and the averages and graphs test. Translations need native-speaker review (review: true).
+
+# ---------- Tier 3 ----------
+- id: mean-data
+  term: mean
+  pos: noun
+  tier: 3
+  def: "Add all the values, then divide by how many there are."
+  example: "The marks 3, 5, 5 and 7 have a mean of 20 ÷ 4 = 5."
+  family: [the mean, mean value]
+  confusion: "In everyday English, 'mean' can also be 'not kind', or 'to have a meaning'."
+  picture: st-mean
+  zh_hans: "平均数"
+  zh_hant: "平均數"
+  ko: "평균"
+  ja: "平均値"
+  review: true
+
+- id: median
+  term: median
+  pos: noun
+  tier: 3
+  def: "The middle value when the values are in order."
+  example: "In order, the marks are 2, 4, 5, 8, 9, so the median is 5."
+  family: [medians]
+  confusion: "Put the values in order first. The middle of the list as it was written is not the median."
+  picture: st-median
+  zh_hans: "中位数"
+  zh_hant: "中位數"
+  ko: "중앙값"
+  ja: "中央値"
+  review: true
+
+- id: mode-data
+  term: mode
+  pos: noun
+  tier: 3
+  def: "The value that appears most often."
+  example: "Nine students chose football, so football is the mode."
+  family: [modal, modes]
+  confusion: "The mode is the value, not how many times it appears."
+  picture: st-mode
+  zh_hans: "众数"
+  zh_hant: "眾數"
+  ko: "최빈값"
+  ja: "最頻値"
+  review: true
+
+- id: frequency-data
+  term: frequency
+  pos: noun
+  tier: 3
+  def: "How many times a value appears."
+  example: "Seven students have one pet, so the frequency of 1 is 7."
+  family: [frequencies]
+  confusion: "In science, frequency means how many waves pass each second."
+  picture: st-frequency
+  zh_hans: "频数"
+  zh_hant: "次數"
+  ko: "도수"
+  ja: "度数"
+  review: true
+
+- id: frequency-table
+  term: frequency table
+  pos: noun
+  tier: 3
+  def: "A table that shows each value and how many times it appears."
+  example: "We made a frequency table for the shoe sizes in our class."
+  family: [frequency tables]
+  picture: st-frequency-table
+  zh_hans: "频数分布表"
+  zh_hant: "次數分配表"
+  ko: "도수분포표"
+  ja: "度数分布表"
+  review: true
+
+- id: bar-chart
+  term: bar chart
+  pos: noun
+  tier: 3
+  def: "A graph with bars. The height of a bar shows how many."
+  example: "The tallest bar in the bar chart is football."
+  family: [bar graph, bar charts]
+  confusion: "Bars for separate groups have gaps between them."
+  picture: st-bar-chart
+  zh_hans: "条形图"
+  zh_hant: "長條圖"
+  ko: "막대그래프"
+  ja: "棒グラフ"
+  review: true
+
+- id: pie-chart
+  term: pie chart
+  pos: noun
+  tier: 3
+  def: "A circle cut into parts that show how a whole is shared."
+  example: "In the pie chart, a quarter of the circle is for students who cycle."
+  family: [pie charts, circle graph]
+  confusion: "A pie chart shows parts of a whole, not how many people there are."
+  picture: st-pie-chart
+  zh_hans: "扇形图"
+  zh_hant: "圓形圖"
+  ko: "원그래프"
+  ja: "円グラフ"
+  review: true
+
+- id: sector
+  term: sector
+  pos: noun
+  tier: 3
+  def: "One slice of a circle or a pie chart."
+  example: "The sector for bus has an angle of 150°."
+  family: [sectors]
+  picture: st-sector
+  zh_hans: "扇形"
+  zh_hant: "扇形"
+  ko: "부채꼴"
+  ja: "おうぎ形"
+  review: true
+
+- id: scatter-graph
+  term: scatter graph
+  pos: noun
+  tier: 3
+  def: "A graph with a point for each pair of values."
+  example: "We drew a scatter graph of height and armspan."
+  family: [scatter plot, scatter graphs]
+  confusion: "Do not join the points on a scatter graph."
+  picture: st-scatter-graph
+  zh_hans: "散点图"
+  zh_hant: "散佈圖"
+  ko: "산점도"
+  ja: "散布図"
+  review: true
+
+- id: correlation
+  term: correlation
+  pos: noun
+  tier: 3
+  def: "A link between two sets of values on a scatter graph."
+  example: "Hot days and ice cream sales have a positive correlation."
+  family: [positive correlation, negative correlation, no correlation]
+  confusion: "A correlation does not prove that one thing causes the other."
+  picture: st-correlation
+  zh_hans: "相关"
+  zh_hant: "相關"
+  ko: "상관관계"
+  ja: "相関"
+  review: true
+
+- id: line-of-best-fit
+  term: line of best fit
+  pos: noun
+  tier: 3
+  def: "A straight line that follows the pattern of the points."
+  example: "Draw a line of best fit with about half of the points on each side."
+  family: [trend line]
+  confusion: "It does not have to go through every point, or through zero."
+  picture: st-line-of-best-fit
+  zh_hans: "最佳拟合线"
+  zh_hant: "最適直線"
+  ko: "추세선"
+  ja: "近似直線"
+  note: "Japanese and Taiwanese middle schools may not teach this term; this is a common classroom wording."
+  review: true
+
+- id: outlier
+  term: outlier
+  pos: noun
+  tier: 3
+  def: "A value that is far away from all the other values."
+  example: "The times were 5, 6, 5 and 31 minutes, so 31 is an outlier."
+  family: [outliers]
+  confusion: "An outlier can be a true value. Check it before you take it out."
+  picture: anomaly
+  zh_hans: "异常值"
+  zh_hant: "離群值"
+  ko: "이상값"
+  ja: "外れ値"
+  review: true
+
+- id: axis-data
+  term: axis
+  pos: noun
+  tier: 3
+  def: "One of the two lines on a graph that show the numbers."
+  example: "Time goes on the horizontal axis."
+  family: [axes, horizontal axis, vertical axis]
+  confusion: "One axis, two axes. Say 'ak-seez' for the plural."
+  picture: st-axis
+  zh_hans: "坐标轴"
+  zh_hant: "坐標軸"
+  ko: "축"
+  ja: "軸"
+  review: true
+
+
+# ---------- Tier 2 ----------
+- id: range-data
+  term: range
+  pos: noun
+  tier: 2
+  def: "The biggest value minus the smallest value."
+  example: "The marks go from 3 to 10, so the range is 7."
+  family: [ranges]
+  confusion: "In everyday English, a range can be a group of things, or mountains."
+  picture: st-range
+  zh_hans: "极差"
+  zh_hant: "全距"
+  ko: "범위"
+  ja: "範囲"
+  review: true
+
+- id: average
+  term: average
+  pos: noun
+  tier: 2
+  def: "One number that stands for a whole set of values."
+  example: "The mean, the median and the mode are three kinds of average."
+  family: [averages, on average]
+  confusion: "In everyday English, 'average' often means the mean, or 'normal'."
+  picture: st-average
+  zh_hans: "平均值"
+  zh_hant: "平均值"
+  ko: "대푯값"
+  ja: "代表値"
+  note: "Korean and Japanese use a school term that means representative value. Chinese uses the same word as for the mean value."
+  review: true
+
+- id: sample-data
+  term: sample
+  pos: noun
+  tier: 2
+  def: "A small part of a group that you ask or measure."
+  example: "We asked a sample of 40 students, not the whole school."
+  family: [samples, sampling]
+  confusion: "In science, a sample is also a small amount of a material."
+  picture: st-sample
+  zh_hans: "样本"
+  zh_hant: "樣本"
+  ko: "표본"
+  ja: "標本"
+  review: true
+
+- id: bias
+  term: bias
+  pos: noun
+  tier: 2
+  def: "Something that makes the results of a survey unfair."
+  example: "Asking only the football team gives a bias in a survey about sport."
+  family: [biased, unbiased]
+  picture: st-bias
+  zh_hans: "偏差"
+  zh_hant: "偏差"
+  ko: "편향"
+  ja: "偏り"
+  review: true
+
+- id: scale-axis
+  term: scale
+  pos: noun
+  tier: 2
+  def: "The numbers along an axis, with equal steps."
+  example: "The scale goes up in tens: 0, 10, 20, 30."
+  family: [scales]
+  confusion: "Scales are also tools that measure mass."
+  picture: st-scale
+  zh_hans: "刻度"
+  zh_hant: "刻度"
+  ko: "눈금"
+  ja: "目盛り"
+  review: true
+
+- id: key-chart
+  term: key
+  pos: noun
+  tier: 2
+  def: "A small box that says what each colour or picture means."
+  example: "The key says that blue is for Grade 7."
+  family: [legend]
+  confusion: "A key also opens a door."
+  picture: st-key
+  zh_hans: "图例"
+  zh_hant: "圖例"
+  ko: "범례"
+  ja: "凡例"
+  review: true
+
+- id: spread-data
+  term: spread
+  pos: noun
+  tier: 2
+  def: "How far apart the values are."
+  example: "The two buses have the same mean, but bus B has more spread."
+  family: [spread out]
+  confusion: "You can also spread butter on bread."
+  picture: st-spread
+  zh_hans: "离散程度"
+  zh_hant: "離散程度"
+  ko: "산포도"
+  ja: "散らばり"
+  review: true
+
+
+# ---------- Tier 1 ----------
+- id: data
+  term: data
+  pos: noun
+  tier: 1
+  def: "Facts or numbers that you collect."
+  example: "We used the data from our survey to draw a graph."
+  family: [data set]
+  picture: st-data
+  zh_hans: "数据"
+  zh_hant: "資料"
+  ko: "자료"
+  ja: "データ"
+  review: true
+
+- id: survey
+  term: survey
+  pos: noun
+  tier: 1
+  def: "Questions that you ask many people."
+  example: "Our survey had three questions about lunch."
+  family: [surveys]
+  picture: st-survey
+  zh_hans: "调查"
+  zh_hant: "調查"
+  ko: "설문 조사"
+  ja: "調査"
+  review: true
+
+- id: random-sample
+  term: random
+  pos: adjective
+  tier: 1
+  def: "Chosen by chance, so everyone has the same chance."
+  example: "We put all the names in a box and took a random sample."
+  family: [at random, randomly]
+  confusion: "'Random' does not mean 'strange' here."
+  picture: random
+  zh_hans: "无规则的"
+  zh_hant: "無規則的"
+  ko: "무작위의"
+  ja: "不規則な"
+  review: true
+
+- id: typical
+  term: typical
+  pos: adjective
+  tier: 1
+  def: "Normal for the group. Most of the others are like this."
+  example: "A typical student in our class sleeps for 8 hours."
+  family: [typically]
+  picture: st-typical
+  zh_hans: "典型的"
+  zh_hant: "典型的"
+  ko: "전형적인"
+  ja: "典型的な"
+  review: true
+
+- id: misleading
+  term: misleading
+  pos: adjective
+  tier: 1
+  def: "True or partly true, but it makes people think something wrong."
+  example: "The graph is misleading, because its scale starts at 50."
+  family: [mislead, misled]
+  picture: st-misleading
+  zh_hans: "误导性的"
+  zh_hant: "誤導的"
+  ko: "오해를 일으키는"
+  ja: "誤解を招く"
+  review: true
+
+- id: compare-data
+  term: compare
+  pos: verb
+  tier: 1
+  def: "Say how two sets of data are the same and different."
+  example: "Use the median and the range to compare the two teams."
+  family: [comparison]
+  picture: compare
+  zh_hans: "比较"
+  zh_hant: "比較"
+  ko: "비교하다"
+  ja: "比較する"
+  review: true
+
+- id: describe-data
+  term: describe
+  pos: verb
+  tier: 1
+  def: "Say what you see in a graph or a table, with numbers."
+  example: "Describe the shape of the bar chart."
+  family: [description]
+  picture: describe
+  zh_hans: "描述"
+  zh_hant: "描述"
+  ko: "서술하다"
+  ja: "記述する"
+  review: true
+
+- id: interpret-data
+  term: interpret
+  pos: verb
+  tier: 1
+  def: "Say what a graph or a number means in the real situation."
+  example: "Interpret the mean: the class sleeps for about 8 hours."
+  family: [interpretation]
+  picture: fm-interpret
+  zh_hans: "解读"
+  zh_hant: "解讀"
+  ko: "해석하다"
+  ja: "解釈する"
+  review: true
+
+- id: estimate-data
+  term: estimate
+  pos: verb
+  tier: 1
+  def: "Find a sensible value that is not exact."
+  example: "Use the line of best fit to estimate the height."
+  family: [estimation]
+  picture: estimate
+  zh_hans: "估计"
+  zh_hant: "估計"
+  ko: "추정하다"
+  ja: "推定する"
+  review: true
+
+- id: conclude
+  term: conclude
+  pos: verb
+  tier: 1
+  def: "Say what your data tells you."
+  example: "We can conclude that most students walk to school."
+  family: [conclusion]
+  picture: st-conclude
+  zh_hans: "得出结论"
+  zh_hant: "得出結論"
+  ko: "결론을 내리다"
+  ja: "結論づける"
+  review: true

@@ -1,0 +1,26 @@
+{{- /* Level the towers: 2, 7, 4, 1 and 6 cubes. The five cubes above the line at 4 fill the five gaps below it.
+     pack-check: "2 + 7 + 4 + 1 + 6 = 20, and 20 ÷ 5 = 4" "Above: 3 + 2 = 5. Below: 2 + 3 = 5." */ -}}
+<style>
+.pk--level-towers{--pk-c:#1F6FB2;--pk-c2:#A3195B;--pk-w:#E5F0FA}
+html.dark .pk--level-towers{--pk-c:#8EC1EC;--pk-c2:#F29BC4;--pk-w:rgba(142,193,236,.14)}
+</style>
+<div class="pv pv-lt" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-lt-t pv-lt-d">
+    <title id="pv-lt-t">The mean is the level</title>
+    <desc id="pv-lt-d">Five towers of cubes: 2, 7, 4, 1 and 6. A line is drawn at 4. Five cubes are above the line, and five empty spaces are below it. When the cubes move into the spaces, every tower has 4 cubes.</desc>
+    <g class="pv-a" style="--d:0.2s"><rect x="34" y="210" width="46" height="26" rx="3" fill="#FFB74A" stroke="#1F2A2E" stroke-width="2.4"/><rect x="34" y="184" width="46" height="26" rx="3" fill="#FFB74A" stroke="#1F2A2E" stroke-width="2.4"/></g>
+    <g class="pv-a" style="--d:0.4s"><rect x="104" y="210" width="46" height="26" rx="3" fill="#7DB8F0" stroke="#1F2A2E" stroke-width="2.4"/><rect x="104" y="184" width="46" height="26" rx="3" fill="#7DB8F0" stroke="#1F2A2E" stroke-width="2.4"/><rect x="104" y="158" width="46" height="26" rx="3" fill="#7DB8F0" stroke="#1F2A2E" stroke-width="2.4"/><rect x="104" y="132" width="46" height="26" rx="3" fill="#7DB8F0" stroke="#1F2A2E" stroke-width="2.4"/><rect x="104" y="106" width="46" height="26" rx="3" fill="#7DB8F0" fill-opacity=".35" stroke="var(--pv-ink)" stroke-width="2" stroke-dasharray="5 4"/><rect x="104" y="80" width="46" height="26" rx="3" fill="#7DB8F0" fill-opacity=".35" stroke="var(--pv-ink)" stroke-width="2" stroke-dasharray="5 4"/><rect x="104" y="54" width="46" height="26" rx="3" fill="#7DB8F0" fill-opacity=".35" stroke="var(--pv-ink)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="pv-a" style="--d:0.6s"><rect x="174" y="210" width="46" height="26" rx="3" fill="#6CCFB5" stroke="#1F2A2E" stroke-width="2.4"/><rect x="174" y="184" width="46" height="26" rx="3" fill="#6CCFB5" stroke="#1F2A2E" stroke-width="2.4"/><rect x="174" y="158" width="46" height="26" rx="3" fill="#6CCFB5" stroke="#1F2A2E" stroke-width="2.4"/><rect x="174" y="132" width="46" height="26" rx="3" fill="#6CCFB5" stroke="#1F2A2E" stroke-width="2.4"/></g>
+    <g class="pv-a" style="--d:0.8s"><rect x="244" y="210" width="46" height="26" rx="3" fill="#F29BC4" stroke="#1F2A2E" stroke-width="2.4"/></g>
+    <g class="pv-a" style="--d:1.0s"><rect x="314" y="210" width="46" height="26" rx="3" fill="#B79BEF" stroke="#1F2A2E" stroke-width="2.4"/><rect x="314" y="184" width="46" height="26" rx="3" fill="#B79BEF" stroke="#1F2A2E" stroke-width="2.4"/><rect x="314" y="158" width="46" height="26" rx="3" fill="#B79BEF" stroke="#1F2A2E" stroke-width="2.4"/><rect x="314" y="132" width="46" height="26" rx="3" fill="#B79BEF" stroke="#1F2A2E" stroke-width="2.4"/><rect x="314" y="106" width="46" height="26" rx="3" fill="#B79BEF" fill-opacity=".35" stroke="var(--pv-ink)" stroke-width="2" stroke-dasharray="5 4"/><rect x="314" y="80" width="46" height="26" rx="3" fill="#B79BEF" fill-opacity=".35" stroke="var(--pv-ink)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <rect class="pv-a" style="--d:1.8s" x="34" y="158" width="46" height="26" rx="3" fill="#7DB8F0" stroke="#1F2A2E" stroke-width="2.4"/>
+    <rect class="pv-a" style="--d:2.1s" x="34" y="132" width="46" height="26" rx="3" fill="#B79BEF" stroke="#1F2A2E" stroke-width="2.4"/>
+    <rect class="pv-a" style="--d:2.4s" x="244" y="184" width="46" height="26" rx="3" fill="#7DB8F0" stroke="#1F2A2E" stroke-width="2.4"/>
+    <rect class="pv-a" style="--d:2.7s" x="244" y="158" width="46" height="26" rx="3" fill="#7DB8F0" stroke="#1F2A2E" stroke-width="2.4"/>
+    <rect class="pv-a" style="--d:3.0s" x="244" y="132" width="46" height="26" rx="3" fill="#B79BEF" stroke="#1F2A2E" stroke-width="2.4"/>
+    <path d="M20 236H380" stroke="var(--pv-ink)" stroke-width="3" stroke-linecap="round"/><g class="pv-a" style="--d:1.4s"><path d="M20 132H380" stroke="#D6336C" stroke-width="3" stroke-dasharray="9 6"/></g>
+    <g class="pv-a pv-strong" style="--d:3.5s;font-size:21px" text-anchor="middle"><text x="200" y="268">20 cubes ÷ 5 towers = 4</text></g>
+    <text class="pv-small pv-muted" x="200" y="291" text-anchor="middle" style="font-size:14px">The mean is the equal share</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

@@ -22,6 +22,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze reading a drawn scatter graph: the type of correlation, one point's values and how many points are above a value; silver plotting points from a table (the answer key shows the finished graph), choosing the sentence that describes the relationship in context and finding the outlier; gold estimates from a line of best fit drawn through the mean point (in either direction), interpolation or extrapolation, why extrapolation is unreliable and correlation is not causation"
 related:
+  - title: "Averages and data unit"
+    url: "/sequences/statistics-unit/"
+    note: "Seven weeks in teaching order, Grades 7–8"
   - title: "Scatter graphs explained"
     url: "/resources/understand-scatter-graphs/"
     note: "Animated graphs, worked examples and a self-check"
@@ -43,6 +46,7 @@ related:
   - title: "Statistics and probability hub"
     url: "/subjects/statistics/"
     note: "More statistics resources for Grades 6–9"
+eal_unit: "averages-and-data"
 ---
 
 ## Worked examples

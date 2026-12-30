@@ -21,7 +21,7 @@ SITE = "https://learnlattice.org"
 POST = "/blog/common-misconceptions-maths-science-comics/"
 W, H, MAX = 1000, 1500, 400 * 1024
 START = {"where-did-the-sugar-go": 2, "divide-by-a-half-and-get-more": 2, "why-does-a-huge-ship-float": 2, "why-does-metal-feel-colder": 1,
-         "below-zero": 1, "six-must-be-next": 1, "what-do-plants-eat": 1, "why-is-summer-hot": 1, "do-moving-things-need-a-push": 1, "longer-is-not-bigger": 1, "do-lamps-use-up-current": 1, "do-big-animals-have-big-cells": 1, "is-the-dominant-gene-the-most-common": 1, "does-fire-destroy-things": 1, "does-a-half-plus-a-third-make-two-fifths": 1}
+         "below-zero": 1, "six-must-be-next": 1, "what-do-plants-eat": 1, "why-is-summer-hot": 1, "do-moving-things-need-a-push": 1, "longer-is-not-bigger": 1, "do-lamps-use-up-current": 1, "do-big-animals-have-big-cells": 1, "is-the-dominant-gene-the-most-common": 1, "does-fire-destroy-things": 1, "does-a-half-plus-a-third-make-two-fifths": 1, "is-the-average-what-most-people-have": 1}
 TINT = ["#FFC93C", "#FF8FB4", "#7CC98F", "#7CC8F5", "#C2A8EF", "#F6AC80"]
 
 
