@@ -162,3 +162,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-a-half-plus-a-third-make-two-fifths/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-half-plus-a-third-make-two-fifths
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: To add fractions, add the tops and add the bottoms.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Is the Average What Most People Have? A Comic About the Mean (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: If the average is 10, most people have about 10.](../../static/img/pins/comics/is-the-average-what-most-people-have.jpg)
+
+- **Title** (77/100): Is the Average What Most People Have? A Comic About the Mean (Free Printable)
+- **Description** (290/500): The poster says 10 cookies each on average, but Zib gets 2. A short maths comic about the mean and the median for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “If the average is 10, most people have about 10.”
+- **Link:** https://learnlattice.org/comics/is-the-average-what-most-people-have/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-the-average-what-most-people-have
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: If the average is 10, most people have about 10.
+- **Boards:** Free science and maths comics for middle school; Middle school math

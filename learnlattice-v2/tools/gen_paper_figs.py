@@ -681,6 +681,63 @@ def spare_oxygen():
     return svg(630, 130, b)
 
 
+def towers(level=None):
+    """Five towers of cubes: 2, 7, 4, 1 and 6 (mean 4). With a level: a dashed line and arrows from the tall towers to the short ones."""
+    c, base, b = 24, 196, ""
+    for i, (n, name, fill) in enumerate(((2, "Ana", "#FFE0AE"), (7, "Ben", "#D6E6FA"), (4, "Chloe", "#C9EFE3"), (1, "Dev", "#F6D3E4"), (6, "Eli", "#E4DAF8"))):
+        x = 60 + i * 110
+        for k in range(n):
+            over = level and k >= level
+            b += rect(x, base - (k + 1) * c, 44, c, fill, 3, 'stroke-dasharray="5 4"' if over else "")
+        b += text(x + 22, base + 24, name, 19) + text(x + 22, base - n * c - 8, str(n), 20, weight=700)
+    b += '<path d="M30 %gH590" stroke-width="3"/>' % base
+    if level:
+        y = base - level * c
+        b += '<path d="M30 %gH590" stroke="#A3195B" stroke-width="2.6" stroke-dasharray="9 6"/>' % y + text(596, y + 6, "4", 20, "start", 700, fill="#A3195B")
+    return svg(620, 230, b)
+
+
+def sport_bars():
+    """How many students chose each sport: football 9, swimming 6, tennis 4, running 5."""
+    x0, y0, u, b = 62, 212, 19, ""
+    for v in range(0, 11):
+        b += '<path d="M%g %gH470" stroke="#C6D0D6" stroke-width="%g"/>' % (x0, y0 - v * u, 1.6 if v % 2 == 0 else .8)
+        if v % 2 == 0:
+            b += text(x0 - 10, y0 - v * u + 6, str(v), 17, "end")
+    for i, (t, n, c) in enumerate((("Football", 9, "#FFE0AE"), ("Swimming", 6, "#D6E6FA"), ("Tennis", 4, "#C9EFE3"), ("Running", 5, "#F6D3E4"))):
+        x = x0 + 26 + i * 98
+        b += rect(x, y0 - n * u, 60, n * u, c) + text(x + 30, y0 + 24, t, 17)
+    b += '<path d="M%g 16V%gH470" stroke-width="2.6"/>' % (x0, y0) + text(266, 264, "Favourite sport", 18, weight=700)
+    b += '<g transform="translate(20 116) rotate(-90)">%s</g>' % text(0, 0, "Number of students", 18, weight=700)
+    return svg(490, 276, b)
+
+
+def travel_pie():
+    """How 36 students travel to school: walk 120 degrees, bus 150, car 90."""
+    cx, cy, r, b, a = 150, 126, 108, "", 0
+    for name, d, c in (("Walk", 120, "#C9EFE3"), ("Bus", 150, "#FFE0AE"), ("Car", 90, "#D6E6FA")):
+        p, q, m = (math.radians(t - 90) for t in (a, a + d, a + d / 2))
+        b += '<path d="M%g %gL%.1f %.1fA%g %g 0 0 1 %.1f %.1fZ" fill="%s"/>' % (cx, cy, cx + r * math.cos(p), cy + r * math.sin(p), r, r, cx + r * math.cos(q), cy + r * math.sin(q), c)
+        b += text(cx + 66 * math.cos(m), cy + 66 * math.sin(m), name, 20, weight=700) + text(cx + 66 * math.cos(m), cy + 66 * math.sin(m) + 21, "%d\u00b0" % d, 18)
+        a += d
+    return svg(300, 252, b)
+
+
+def smoothie_scatter():
+    """Eight days: temperature and smoothies sold. Positive correlation."""
+    x0, y0, b = 66, 220, ""
+    X, Y = lambda t: x0 + (t - 10) * 20, lambda n: y0 - n * 4.5
+    for t in range(10, 31, 5):
+        b += '<path d="M%g %gV%g" stroke="#C6D0D6" stroke-width="1.2"/>' % (X(t), Y(0), Y(44)) + text(X(t), y0 + 22, str(t), 17)
+    for n in range(0, 41, 10):
+        b += '<path d="M%g %gH%g" stroke="#C6D0D6" stroke-width="1.2"/>' % (x0, Y(n), X(30.8)) + text(x0 - 9, Y(n) + 6, str(n), 17, "end")
+    b += '<path d="M%g %gV%gH%g" stroke-width="2.6"/>' % (x0, Y(44), y0, X(30.8))
+    for t, n in ((12, 8), (14, 13), (16, 12), (19, 20), (21, 25), (24, 27), (26, 34), (29, 38)):
+        b += '<path d="M%g %gl10 10m0 -10l-10 10" stroke-width="2.8"/>' % (X(t) - 5, Y(n) - 5)
+    b += text(274, 266, "Temperature (\u00b0C)", 18, weight=700) + '<g transform="translate(20 122) rotate(-90)">%s</g>' % text(0, 0, "Smoothies sold", 18, weight=700)
+    return svg(500, 278, b)
+
+
 def frac(x, y, n, d, size=20, weight=700, fill=INK):
     """A fraction with a line, centred on (x, y)."""
     w = size * .5 * max(len(str(n)), len(str(d))) + 6
@@ -1013,6 +1070,7 @@ FIGS = {
     "algebra-pyramid": lambda: pyramid(5, 8, 37), "algebra-pyramid-b": lambda: pyramid(6, 9, 43),
     "fish-tank": tank, "leaf-cell": leaf_cell, "animal-cell": animal_cell, "root-hair-cell": root_hair, "nerve-cell": nerve_cell,
     "light-mirror": mirror_rays, "light-glass": glass_ray, "forces-box": box_forces, "forces-journey": journey, "electric-circuit": circuit,
+    "level-towers": towers, "level-towers-line": lambda: towers(4), "sport-bars": sport_bars, "travel-pie": travel_pie, "smoothie-scatter": smoothie_scatter,
     "paper-strips": paper_strips, "long-sandwich": long_sandwich,
     "percent-jacket": lambda: percent_bar(60, "€%g", (0, 10, 20, 50, 100), blanks=(10, 20, 50)),
     "percent-build": lambda: percent_bar(120, "%g g", (0, 10, 35, 100), 35, [(5, "12 g"), (15, "12 g"), (25, "12 g"), (32.5, "6 g")]),

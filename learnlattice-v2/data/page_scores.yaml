@@ -245,6 +245,7 @@ pages:
 - {page: "resources/adaptation-and-natural-selection-case-study", type: task, score: 15, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/adding-fractions-with-paper-strips", type: task, score: 99, missing: [words]}
 - {page: "resources/algebra-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
+- {page: "resources/averages-and-graphs-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/balancing-equations-with-bricks", type: task, score: 98, missing: [lab, words]}
 - {page: "resources/btc-always-sometimes-never", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-area-vs-perimeter", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
@@ -515,6 +516,7 @@ pages:
 - {page: "resources/warm-homes-for-winter-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/waves-and-sound-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/what-is-dna-strawberry-extraction", type: task, score: 98, missing: [lab]}
+- {page: "resources/what-is-the-mean-level-the-towers", type: task, score: 99, missing: [words]}
 - {page: "resources/what-keeps-satellites-in-orbit", type: task, score: 37, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/which-fractions-terminate", type: task, score: 100, missing: []}
 - {page: "resources/who-wrote-the-note-chromatography-criterion-c", type: task, score: 100, missing: []}

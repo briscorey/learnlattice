@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze mean (whole-number answers), median (odd number of values), mode and range of a list; silver even-length lists, decimal means, negative temperatures, dot plots, stem-and-leaf diagrams and a missing value for a given mean; gold frequency tables, grouped data (estimated mean, modal class, the class with the median), a number added to a mean and the mean of two groups"
 related:
+  - title: "What is the mean? Level the towers"
+    url: "/resources/what-is-the-mean-level-the-towers/"
+    note: "Two lessons: cubes first, then the rule"
+  - title: "Averages and data unit"
+    url: "/sequences/statistics-unit/"
+    note: "Seven weeks in teaching order, Grades 7–8"
   - title: "Probability generator"
     url: "/worksheets/statistics/probability/"
     note: "Bags, spinners, dice and sample spaces"
@@ -40,6 +46,7 @@ related:
   - title: "Statistics and probability hub"
     url: "/subjects/statistics/"
     note: "More statistics resources for Grades 6–9"
+eal_unit: "averages-and-data"
 ---
 
 ## Worked examples

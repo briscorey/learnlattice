@@ -10,6 +10,8 @@ refresher: {id: "mean-median-mode", label: "mean, median and mode"}
 seo_title: "MYP Statistics and Probability Lessons and Tasks"
 ---
 
+Want the lessons in order? [Averages and data](/sequences/statistics-unit/) is a free seven-week unit for Grades 7–8, with comics, games, worksheets and assessments for Criteria A to D.
+
 ## Free MYP Statistics and Probability Resources
 
 Statistics on LearnLattice starts with real questions and real data. Students collect, organise, represent, and interpret data to answer questions that matter to them, not textbook exercises with pre-cleaned datasets.

@@ -22,6 +22,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze reads a drawn pie chart with friendly angles: the fraction or percentage of a sector, the most or least popular choice, and the frequency of a sector from the total; silver draws one from a frequency table: the angle for one item (360° ÷ total), sector angles, a missing angle and a half-finished table of frequencies and angles; gold compares two pie charts with different totals, finds a frequency from an angle and the total, the total or another frequency from one known sector, and turns percentages into angles"
 related:
+  - title: "Averages and data unit"
+    url: "/sequences/statistics-unit/"
+    note: "Seven weeks in teaching order, Grades 7–8"
   - title: "Averages generator"
     url: "/worksheets/statistics/averages/"
     note: "Mean, median, mode and range"
@@ -40,6 +43,7 @@ related:
   - title: "Statistics and probability hub"
     url: "/subjects/statistics/"
     note: "More statistics resources for Grades 6–9"
+eal_unit: "averages-and-data"
 ---
 
 ## Worked examples

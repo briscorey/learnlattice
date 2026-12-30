@@ -145,6 +145,7 @@ sets:
     url: /assessment/grade-7-maths/
     papers:
       - {criterion: A, slug: summative-criterion-a-fractions-decimals-percentages, topic: "Fractions and percentages"}
+      - {criterion: A, slug: averages-and-graphs-test-criterion-a, topic: "Averages and graphs"}
       - {criterion: B, slug: which-fractions-terminate, topic: "Terminating decimals"}
       - {criterion: C, slug: summative-criterion-c-screen-time-data, topic: "Statistics"}
       - {criterion: D, slug: summative-criterion-d-school-market-percentages, topic: "Profit"}
@@ -650,6 +651,11 @@ pages:
     score: parts
     need: "Pen and calculator."
     space: {1: none, 2: line, 3: line, 4: none, 5: line, 6: "lines 2", 7: line, 8: "work 1.4", 9: "work 1.8", 10: "lines 3", 11: none, 12: "work 1.4", 13: "work 2.4", 14: "work 2.4", 15: "blank 4.6", 16: "blank 9.5"}
+  averages-and-graphs-test-criterion-a:
+    set: grade-7-maths
+    score: parts
+    need: "Pen, ruler and calculator."
+    space: {1: line, 2: line, 3: line, 4: line, 5: line, 6: line, 7: line, 8: "work 1.4", 9: "work 4.2", 10: "work 3.4", 11: none, 12: "work 3.4", 13: line, 14: "work 2.4", 15: "lines 3", 16: "blank 6.4 + lines 3", 17: "blank 7.6"}
   is-this-game-fair:
     set: probability
     score: strands

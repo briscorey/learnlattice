@@ -238,3 +238,20 @@
     - { label: "Refraction lab", url: "/labs/refraction/" }
     - { label: "Convex lens lab", url: "/labs/lenses/" }
     - { label: "Coloured light and filters lab", url: "/labs/colour/" }
+
+- id: averages-and-data
+  title: Averages and Data
+  subject: Mathematics
+  grades: [6, 7, 8]
+  colour: "#2F6FB5"
+  icon: "📊"
+  summary: "Words for collecting data, finding averages, and reading and drawing graphs."
+  big_idea: "An average and a graph each show one side of the data, so we choose with care and say what they hide."
+  links:
+    - { label: "Averages and data unit (Grades 7 to 8)", url: "/sequences/statistics-unit/" }
+    - { label: "What is the mean? Level the towers", url: "/resources/what-is-the-mean-level-the-towers/" }
+    - { label: "Averages worksheet generator", url: "/worksheets/statistics/averages/" }
+    - { label: "Pie charts worksheet generator", url: "/worksheets/statistics/pie-charts/" }
+    - { label: "Scatter graphs worksheet generator", url: "/worksheets/statistics/scatter-graphs/" }
+    - { label: "Survey Your School", url: "/resources/grade-6-survey-your-school-investigation/" }
+    - { label: "Averages and graphs test (Criterion A)", url: "/resources/averages-and-graphs-test-criterion-a/" }
