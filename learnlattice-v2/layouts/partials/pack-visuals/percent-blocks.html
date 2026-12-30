@@ -1,0 +1,21 @@
+{{- /* 35% of 120 g on a 100% bar: three 10% blocks of 12 g and a 5% half block of 6 g.
+     pack-check: "So 35% is 12 + 12 + 12 + 6 = 42 g." */ -}}
+<style>
+.pk--percent-blocks{--pk-c:#6D28D9;--pk-c2:#B45309;--pk-w:#F1EAFE}
+html.dark .pk--percent-blocks{--pk-c:#C4B5FD;--pk-c2:#FBBF77;--pk-w:rgba(196,181,253,.14)}
+</style>
+<div class="pv pv-pb" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-pb-t pv-pb-d">
+    <title id="pv-pb-t">Build 35% from blocks</title>
+    <desc id="pv-pb-d">A bar for 120 grams is cut into ten equal blocks. Three blocks of 10% are filled, 12 grams each, then half a block, 6 grams. Together 35% is 42 grams.</desc>
+    <g class="pv-a" style="--d:.2s"><rect x="20" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="56" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="92" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="128" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="164" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="200" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="236" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="272" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="308" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><rect x="344" y="86" width="36" height="72" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/></g>
+    <g class="pv-a pv-small" style="--d:.5s;font-size:15px" text-anchor="middle"><text x="24" y="72">0%</text><text x="368" y="72">100%</text><text x="368" y="184">120 g</text></g>
+    <g class="pv-a" style="--d:0.9s"><rect x="20" y="86" width="36" height="72" fill="#C9B2F2" stroke="#1F2A2E" stroke-width="2.6"/><g text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1F2A2E"><text x="38" y="116">10%</text><text x="38" y="140">12 g</text></g></g>
+    <g class="pv-a" style="--d:1.4s"><rect x="56" y="86" width="36" height="72" fill="#C9B2F2" stroke="#1F2A2E" stroke-width="2.6"/><g text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1F2A2E"><text x="74" y="116">10%</text><text x="74" y="140">12 g</text></g></g>
+    <g class="pv-a" style="--d:1.9s"><rect x="92" y="86" width="36" height="72" fill="#C9B2F2" stroke="#1F2A2E" stroke-width="2.6"/><g text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1F2A2E"><text x="110" y="116">10%</text><text x="110" y="140">12 g</text></g></g>
+    <g class="pv-a" style="--d:2.5s"><rect x="128" y="86" width="18" height="72" fill="#FFC98A" stroke="#1F2A2E" stroke-width="2.6"/><path d="M137 82V58H160" fill="none" stroke="var(--pv-ink)" stroke-width="2.2"/><text class="pv-small" x="166" y="63" style="font-size:15px">5% is 6 g</text></g>
+    <g class="pv-a pv-strong" style="--d:3.1s;font-size:23px" text-anchor="middle"><path d="M20 196v10h126v-10" fill="none" stroke="var(--pv-ink)" stroke-width="2.4"/><text x="200" y="240">35% = 12 + 12 + 12 + 6 = 42 g</text></g>
+    <text class="pv-small pv-muted" x="200" y="280" text-anchor="middle" style="font-size:14px">One bar for every percentage question</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

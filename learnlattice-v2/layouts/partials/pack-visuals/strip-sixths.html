@@ -1,0 +1,24 @@
+{{- /* Same-size pieces: a half strip and a third strip, then the same length cut into sixths: 3 orange and 2 green, 1 left.
+     pack-check: "3/6 + 2/6 = 5/6" "6/6 − 5/6 = 1/6" */ -}}
+<style>
+.pk--strip-sixths{--pk-c:#B45309;--pk-c2:#0F766E;--pk-w:#FEF3E2}
+html.dark .pk--strip-sixths{--pk-c:#FBBF77;--pk-c2:#5EEAD4;--pk-w:rgba(251,191,119,.14)}
+</style>
+<div class="pv pv-ss" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-ss-t pv-ss-d">
+    <title id="pv-ss-t">Cut both into sixths</title>
+    <desc id="pv-ss-d">Two strips of paper. The top strip shows one half in orange and one third in green, end to end. The strip under it has the same length and is cut into six equal pieces: three orange, two green and one empty. Three sixths plus two sixths is five sixths.</desc>
+    <g class="pv-a" style="--d:.2s"><rect x="20" y="34" width="180" height="58" rx="5" fill="#FFB74A" stroke="var(--pv-ink)" stroke-width="2.6"/><g text-anchor="middle" style="font-size:22px;font-weight:700;fill:#1F2A2E"><text x="110" y="58">1</text><path d="M100 64h20" stroke="#1F2A2E" stroke-width="2.4"/><text x="110" y="85">2</text></g></g>
+    <g class="pv-a" style="--d:.8s"><rect x="200" y="34" width="120" height="58" rx="5" fill="#6CCFB5" stroke="var(--pv-ink)" stroke-width="2.6"/><g text-anchor="middle" style="font-size:22px;font-weight:700;fill:#1F2A2E"><text x="260" y="58">1</text><path d="M250 64h20" stroke="#1F2A2E" stroke-width="2.4"/><text x="260" y="85">3</text></g></g>
+    <rect class="pv-a" style="--d:1.2s" x="320" y="34" width="60" height="58" rx="5" fill="none" stroke="var(--pv-ink)" stroke-width="2.4" stroke-dasharray="7 6"/>
+    <g class="pv-a" style="--d:1.60s"><rect x="20" y="118" width="60" height="58" rx="5" fill="#FFB74A" stroke="var(--pv-ink)" stroke-width="2.6"/><g text-anchor="middle" style="font-size:22px;font-weight:700;fill:#1F2A2E"><text x="50" y="142">1</text><path d="M40 148h20" stroke="#1F2A2E" stroke-width="2.4"/><text x="50" y="169">6</text></g></g>
+    <g class="pv-a" style="--d:1.82s"><rect x="80" y="118" width="60" height="58" rx="5" fill="#FFB74A" stroke="var(--pv-ink)" stroke-width="2.6"/><g text-anchor="middle" style="font-size:22px;font-weight:700;fill:#1F2A2E"><text x="110" y="142">1</text><path d="M100 148h20" stroke="#1F2A2E" stroke-width="2.4"/><text x="110" y="169">6</text></g></g>
+    <g class="pv-a" style="--d:2.04s"><rect x="140" y="118" width="60" height="58" rx="5" fill="#FFB74A" stroke="var(--pv-ink)" stroke-width="2.6"/><g text-anchor="middle" style="font-size:22px;font-weight:700;fill:#1F2A2E"><text x="170" y="142">1</text><path d="M160 148h20" stroke="#1F2A2E" stroke-width="2.4"/><text x="170" y="169">6</text></g></g>
+    <g class="pv-a" style="--d:2.26s"><rect x="200" y="118" width="60" height="58" rx="5" fill="#6CCFB5" stroke="var(--pv-ink)" stroke-width="2.6"/><g text-anchor="middle" style="font-size:22px;font-weight:700;fill:#1F2A2E"><text x="230" y="142">1</text><path d="M220 148h20" stroke="#1F2A2E" stroke-width="2.4"/><text x="230" y="169">6</text></g></g>
+    <g class="pv-a" style="--d:2.48s"><rect x="260" y="118" width="60" height="58" rx="5" fill="#6CCFB5" stroke="var(--pv-ink)" stroke-width="2.6"/><g text-anchor="middle" style="font-size:22px;font-weight:700;fill:#1F2A2E"><text x="290" y="142">1</text><path d="M280 148h20" stroke="#1F2A2E" stroke-width="2.4"/><text x="290" y="169">6</text></g></g>
+    <g class="pv-a" style="--d:2.70s"><rect x="320" y="118" width="60" height="58" rx="5" fill="none" stroke="var(--pv-ink)" stroke-width="2.4" stroke-dasharray="7 6"/></g>
+    <g class="pv-a pv-strong" style="--d:3.2s;font-size:26px" text-anchor="middle"><text x="108" y="219">3</text><path d="M96 226h24" stroke="var(--pv-ink)" stroke-width="2.8"/><text x="108" y="250">6</text><text x="150" y="235">+</text><text x="192" y="219">2</text><path d="M180 226h24" stroke="var(--pv-ink)" stroke-width="2.8"/><text x="192" y="250">6</text><text x="236" y="235">=</text><text x="280" y="219">5</text><path d="M268 226h24" stroke="var(--pv-ink)" stroke-width="2.8"/><text x="280" y="250">6</text></g>
+    <text class="pv-small pv-muted" x="200" y="284" text-anchor="middle" style="font-size:14px">Same length, same-size pieces</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

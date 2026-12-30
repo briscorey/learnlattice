@@ -504,3 +504,18 @@
   ja: "直す"
   note: "'Convert to a decimal': 化成小数 / 化成小數 / 소수로 나타내다 / 小数に直す."
   review: true
+
+- id: percentage-point
+  term: percentage point
+  pos: noun
+  tier: 3
+  def: "The difference between two percentages. From 82% to 85% is 3 percentage points."
+  example: "Mia scored 85% and 82%, so the first score is 3 percentage points higher."
+  family: [percentage points, percentage, per cent]
+  confusion: "From 10% to 15% is 5 percentage points, but it is an increase of 50%."
+  picture: percentage-point
+  zh_hans: "百分点"
+  zh_hant: "百分點"
+  ko: "퍼센트포인트"
+  ja: "パーセントポイント"
+  review: true
