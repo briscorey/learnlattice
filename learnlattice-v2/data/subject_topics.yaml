@@ -140,7 +140,7 @@
           - {"key": "angles", "label": "Angles and polygons", "gen_topics": ["Angles"], "match": 'angle|polygon|tessellat|hexagon|impossible'}
           - {"key": "area", "label": "Area, perimeter and volume", "gen_topics": ["Area and perimeter"], "match": '\barea|perimeter|volume|packaging|tiny house|cube|pizza|surface'}
           - {"key": "circles", "label": "Circles", "gen_topics": ["Circles"], "match": 'circle|\bpi\b|rope around'}
-          - {"key": "triangles", "label": "Pythagoras and trigonometry", "gen_topics": ["Triangles"], "match": 'pythag|trigon|triangle|shadow|basketball'}
+          - {"key": "triangles", "label": "Pythagoras and trigonometry", "gen_topics": ["Triangles"], "match": 'pythag|trigon|triangle|shadow|basketball|clinometer|not only squares|ramp for everyone'}
           - {"key": "transformations", "label": "Transformations and scale", "gen_topics": ["Transformations"], "match": 'transform|\bscal|similar|rotate|\blogo|coordinat|gerrymand|königsberg|crowd'}
         "math_topic": ["Geometry", "Geometry & Trigonometry"]
         "tags": ["Geometry & Trigonometry"]

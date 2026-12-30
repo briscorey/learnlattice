@@ -186,8 +186,10 @@ sets:
     papers:
       - {criterion: A, slug: lines-and-triangles-test-criterion-a, topic: "Lines and triangles"}
       - {criterion: B, slug: summative-criterion-b-recurring-decimal-cycles, topic: "Recurring decimals"}
+      - {criterion: B, slug: not-only-squares-criterion-b, topic: "Pythagoras patterns"}
       - {criterion: C, slug: the-short-cut-criterion-c, topic: "Pythagoras"}
       - {criterion: D, slug: modelling-taxi-fares, topic: "Linear models"}
+      - {criterion: D, slug: a-ramp-for-everyone-criterion-d, topic: "Trigonometry"}
   grade-10-maths:
     order: 6
     title: "Grade 10 maths"
@@ -733,3 +735,18 @@ pages:
     need: "Pen, pencil, ruler and calculator."
     space: {1: "lines 4", 2: "lines 3", 3: "blank 7", 4: "lines 5", 5: "blank 7.5", 6: "blank 4.6", 7: "blank 6.4", 8: "lines 3", 9: "blank 6", 10: "lines 11", 11: "lines 9"}
     break: ["The Situation", "Part B", "Part C", "Part D", "Part E"]
+  not-only-squares-criterion-b:
+    set: grade-9-maths
+    score: marks
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "blank 1.8", 2: "table 0.8", 3: "lines 2", 4: "lines 4", 5: "blank 5", 6: "blank 2.6", 7: "blank 4.6", 8: "blank 4", 9: "blank 6.5", 10: "lines 6", 11: "blank 7", 12: "lines 4"}
+    break: ["The Problem", "Part B", "Part C", "Part D", "Part E"]
+    teacher_break: ["Part B"]
+  a-ramp-for-everyone-criterion-d:
+    set: grade-9-maths
+    score: strands
+    strands: ["Identify", "Model", "Solve", "Accuracy", "Makes sense"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 4", 2: "blank 3.6", 3: "blank 7.5", 4: "blank 3.4", 5: "blank 3.2", 6: "blank 4", 7: "blank 5.2", 8: "blank 6.5", 9: "lines 6", 10: "lines 10", 11: "lines 9"}
+    break: ["The Situation", "Part B", "Part C", "Part D", "Part E"]
+    teacher_break: ["Part C (strand iii)"]

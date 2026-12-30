@@ -202,3 +202,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/is-x-plus-3-squared-x-squared-plus-9/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-x-plus-3-squared-x-squared-plus-9
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: To square a bracket, square each part.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Does Double the Angle Make Double the Height? A Trigonometry Comic (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: If you double the angle, you double the height.](../../static/img/pins/comics/does-double-the-angle-make-double-the-height.jpg)
+
+- **Title** (83/100): Does Double the Angle Make Double the Height? A Trigonometry Comic (Free Printable)
+- **Description** (278/500): Zib flies a kite at 30°, doubles the angle and loses some metres. A short maths comic about sine for Grades 9 and 10. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “If you double the angle, you double the height.”
+- **Link:** https://learnlattice.org/comics/does-double-the-angle-make-double-the-height/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-double-the-angle-make-double-the-height
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: If you double the angle, you double the height.
+- **Boards:** Free science and maths comics for middle school; Middle school math

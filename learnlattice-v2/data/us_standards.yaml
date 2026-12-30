@@ -63,7 +63,7 @@ groups:
       - {code: "8.G.A.3", say: "Move and resize shapes on a grid", also: "transformations translation rotation reflection dilation", sheets: [transformations], games: [shape-shift]}
       - {code: "8.G.A.5", say: "Use angles in triangles and on parallel lines", also: "transversal triangle sum", sheets: [angles]}
       - {code: "8.G.B.6", say: "Test if a triangle has a right angle", also: "pythagorean theorem converse", sheets: [pythagoras]}
-      - {code: "8.G.B.7", say: "Find a missing side in a right triangle", also: "pythagorean theorem hypotenuse", sheets: [pythagoras]}
+      - {code: "8.G.B.7", say: "Find a missing side in a right triangle", also: "pythagorean theorem hypotenuse right triangle", sheets: [pythagoras]}
       - {code: "8.G.B.8", say: "Find the distance between two points", also: "pythagorean theorem distance formula coordinate", sheets: [pythagoras]}
       - {code: "8.SP.A.1", say: "Draw and describe scatter plots", also: "scatterplot correlation association", sheets: [scatter-graphs]}
       - {code: "8.SP.A.2", say: "Draw a line of best fit", also: "trend line", sheets: [scatter-graphs]}
@@ -82,7 +82,7 @@ groups:
       - {code: "HSF-BF.A.2", say: "Write a rule for an arithmetic sequence", also: "arithmetic sequences explicit formula", sheets: [nth-term], games: [rule-machine]}
       - {code: "HSF-LE.A.1c", say: "Recognise growth or decay by the same percent each time", also: "exponential percents", sheets: [percentage-change]}
       - {code: "HSF-LE.A.4", say: "Use logarithms to solve exponential equations", sheets: [indices-and-logarithms]}
-      - {code: "HSG-SRT.C.8", say: "Use sine, cosine, tangent and Pythagoras in right triangles", also: "trigonometry pythagorean theorem sohcahtoa", sheets: [trigonometry, pythagoras]}
+      - {code: "HSG-SRT.C.8", say: "Use sine, cosine, tangent and Pythagoras in right triangles", also: "trigonometry pythagorean theorem sohcahtoa", sheets: [trigonometry, pythagoras], comics: [does-double-the-angle-make-double-the-height]}
       - {code: "HSG-SRT.D.11", say: "Use the law of sines and the law of cosines", also: "trigonometry", sheets: [trigonometry]}
   - id: ms-sci
     label: "Middle school science"

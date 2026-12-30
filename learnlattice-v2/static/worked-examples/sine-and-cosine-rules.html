@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Sine Rule and Cosine Rule: Worked Examples, Step by Step | LearnLattice</title>
+<meta name="description" content="Sine rule and cosine rule worked examples, one step at a time: a missing side, a missing angle, and how to choose the right rule. Free, no login.">
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head-->
+<link rel="stylesheet" href="/css/worked-example.css?v=82f9e06b09">
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap we we--green">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-green" aria-hidden="true" focusable="false"><use href="/icons/v/triangle-right.svg?v=7ecbf512d2#triangle-right"></use></svg>
+<div><p class="lls-kicker">Worked example &middot; Geometry</p><h1 class="lls-title">The Sine Rule and the Cosine Rule</h1><p class="lls-lead">Triangles without a right angle: how to choose the rule, and how to use it.</p></div>
+</header>
+<div class="we-ex"><div class="prob"><div class="prob-l">Your problem</div><div class="prob-t" id="pt"></div><div id="pic"></div></div><div class="pg" id="pg"></div><div class="steps" id="ss" aria-live="polite"></div><button class="btn" id="btn" onclick="next()">Show next step</button><div class="nav" id="nav"></div></div>
+<script>
+function tri(A,B,la,lb,lc,ta,tb,tc){var r=Math.PI/180,C=180-A-B,c=240,b=c*Math.sin(B*r)/Math.sin(C*r),x=b*Math.cos(A*r),y=b*Math.sin(A*r),m=Math.min(0,x),w=Math.max(c,x)-m,ox=58-m,oy=y+30;function T(X,Y,t,k,z){return t?'<text x="'+X.toFixed(0)+'" y="'+Y.toFixed(0)+'" text-anchor="middle" font-size="'+(z||17)+'" font-weight="700" fill="'+(k||'currentColor')+'">'+t+'</text>':''}
+return '<svg viewBox="0 0 '+(w+116).toFixed(0)+' '+(y+62).toFixed(0)+'" style="display:block;width:100%;max-width:'+(w+116).toFixed(0)+'px;margin:12px auto 0;font-family:var(--font)" aria-hidden="true"><path d="M'+ox+' '+oy.toFixed(0)+'h'+c+'L'+(ox+x).toFixed(0)+' '+(oy-y).toFixed(0)+'z" fill="#7DB8F0" fill-opacity=".25" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'+T(ox+c/2,oy+24,lc)+T(ox+x/2-31,oy-y/2,lb)+T(ox+(x+c)/2+32,oy-y/2,la)+T(ox+40,oy-9,ta,'#C2185B')+T(ox+c-38,oy-9,tb,'#C2185B')+T(ox+x+2,oy-y+42,tc,'#C2185B')+'</svg>'}
+var P=[
+{t:"Triangle ABC has angle A = 40°, angle B = 75° and side a = 8 cm. Find side b.",g:tri(40,75,'8 cm','b','','40°','75°',''),s:[
+{t:"Is there a right angle?",e:"No. So sin, cos and tan of a right-angled triangle do not work here. Look for a pair: a side and the angle opposite it.",m:"8 cm is opposite 40° ✓"},
+{t:"Choose the rule",e:"We know a full pair, and half of another pair. That is the sine rule.",m:"b ÷ sin B = a ÷ sin A"},
+{t:"Put in the numbers",e:"b is opposite 75°. The pair that we know is 8 cm and 40°.",m:"b ÷ sin 75° = 8 ÷ sin 40°"},
+{t:"Get b on its own",e:"Multiply both sides by sin 75°.",m:"b = 8 × sin 75° ÷ sin 40° = <span class='hl'>12.0 cm</span>"},
+{t:"Does it make sense?",e:"The larger side must be opposite the larger angle. 75° is larger than 40°, and 12.0 cm is longer than 8 cm.",m:"12.0 &gt; 8 ✓"}
+]},
+{t:"Two sides of a triangle are 6 cm and 9 cm. The angle between them is 50°. Find the third side.",g:tri(50,41.8,'x','6 cm','9 cm','50°','',''),s:[
+{t:"Look for a pair",e:"We do not know any angle that is opposite a side that we know. There is no pair, so the sine rule cannot start.",m:"no pair ✗"},
+{t:"Choose the rule",e:"Two sides and the angle between them: use the cosine rule.",m:"a² = b² + c² − 2bc cos A"},
+{t:"Put in the numbers",e:"The side that we want is opposite the 50° angle.",m:"x² = 6² + 9² − 2 × 6 × 9 × cos 50°"},
+{t:"Work it out in steps",e:"6² + 9² = 117 and 2 × 6 × 9 = 108. Do 108 × cos 50° first, then subtract.",m:"x² = 117 − 69.42… = <span class='hl'>47.57…</span>"},
+{t:"Square root",e:"Keep all the digits in the calculator until the end.",m:"x = √47.57… = <span class='hl'>6.90 cm</span>"},
+{t:"See Pythagoras inside it",e:"If the angle were 90°, cos 90° = 0 and the last part would disappear. The rule would be x² = 6² + 9².",m:"Pythagoras = the cosine rule at 90°"}
+]},
+{t:"The sides of a triangle are 5 cm, 6 cm and 9 cm. Find the largest angle.",g:tri(38.9,31.6,'6 cm','5 cm','9 cm','','','θ'),s:[
+{t:"Which angle is the largest?",e:"The largest angle is opposite the longest side.",m:"θ is opposite 9 cm"},
+{t:"Choose the rule",e:"Three sides and no angles: use the cosine rule, written for the angle.",m:"cos θ = (b² + c² − a²) ÷ 2bc"},
+{t:"Put in the numbers",e:"The side opposite θ is the one that we subtract.",m:"cos θ = (5² + 6² − 9²) ÷ (2 × 5 × 6)"},
+{t:"Work it out",e:"25 + 36 − 81 = −20 and 2 × 5 × 6 = 60.",m:"cos θ = −20 ÷ 60 = <span class='hl'>−0.333…</span>"},
+{t:"Find the angle",e:"Use cos⁻¹. A negative cosine tells you that the angle is more than 90°.",m:"θ = <span class='hl'>109.5°</span>"}
+]},
+{t:"Which rule? Choose for each triangle before you open the step.",g:'',s:[
+{t:"Two angles and one side",e:"You can find the third angle, so you always have a pair.",m:"Sine rule"},
+{t:"Two sides and the angle between them",e:"There is no pair yet.",m:"Cosine rule"},
+{t:"Three sides, no angles",e:"There is no angle, so there is no pair.",m:"Cosine rule, for an angle"},
+{t:"Two sides and an angle that is not between them",e:"One of the sides is opposite the angle, so you have a pair. Take care: sometimes two different triangles fit.",m:"Sine rule"},
+{t:"A right angle",e:"The two rules work here too, but there is a shorter way.",m:"Pythagoras, or sin, cos and tan"}
+]}
+];
+var ci=0,ri=0;
+function load(i){ci=i;ri=0;document.getElementById('pt').textContent=P[i].t;document.getElementById('pic').innerHTML=P[i].g;var s=P[i].s,c=document.getElementById('ss');c.innerHTML='';s.forEach(function(st,j){var d=document.createElement('div');d.className='step';d.id='s'+j;d.innerHTML='<div class="step-h"><div class="step-n">'+(j+1)+'</div><div class="step-t">'+st.t+'</div></div><div class="step-b"><div class="step-e">'+st.e+'</div><div class="step-m">'+st.m+'</div></div>';c.appendChild(d)});var p=document.getElementById('pg');p.innerHTML='';s.forEach(function(){var d=document.createElement('div');d.className='dot';p.appendChild(d)});var n=document.getElementById('nav');n.innerHTML='';P.forEach(function(pr,j){var b=document.createElement('button');b.className=j===i?'on':'';b.textContent='Problem '+(j+1);b.onclick=function(){load(j)};n.appendChild(b)});document.getElementById('btn').textContent='Show next step';document.getElementById('btn').className='btn';document.getElementById('btn').onclick=next}
+function next(){var s=P[ci].s;if(ri>=s.length)return;document.getElementById('s'+ri).classList.add('on','cur');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('cur');document.querySelectorAll('.dot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='✓ Complete';b.className='btn done';b.onclick=function(){load((ci+1)%P.length)}}}
+load(0);
+</script></div>
+</main>
+<!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

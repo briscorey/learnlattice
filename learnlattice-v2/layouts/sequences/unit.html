@@ -79,8 +79,8 @@
         {{- end -}}
         {{- $meta = $sk.grades -}}{{- $crit = slice "A" -}}
         {{- if not (in $gens $sk.id) }}{{ $gens = $gens | append $sk.id }}{{ end -}}
-      {{- else if hasSuffix $u ".html" -}}
-        {{- if not (fileExists (printf "static%s" $u)) }}{{ errorf "unit %s: static page %s does not exist" $.File.Path $u }}{{ end -}}
+      {{- else if hasSuffix (index (split $u "#") 0) ".html" -}}
+        {{- if not (fileExists (printf "static%s" (index (split $u "#") 0))) }}{{ errorf "unit %s: static page %s does not exist" $.File.Path $u }}{{ end -}}
         {{- if not $title }}{{ errorf "unit %s: give the static page %s a title" $.File.Path $u }}{{ end -}}
       {{- else -}}
         {{- $p := site.GetPage (strings.TrimSuffix "/" $u) -}}

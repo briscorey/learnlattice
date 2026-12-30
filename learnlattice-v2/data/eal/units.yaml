@@ -293,3 +293,21 @@
     - { label: "Tile Garden game", url: "/games/tile-garden/" }
     - { label: "The Fountain (Criterion C)", url: "/resources/the-fountain-criterion-c/" }
     - { label: "The quadratics test (Criterion A)", url: "/resources/quadratics-test-criterion-a/" }
+
+- id: triangles-and-trigonometry
+  title: Triangles and Trigonometry
+  subject: Mathematics
+  grades: [8, 9, 10]
+  colour: "#1F7A3D"
+  icon: "📐"
+  summary: "Words for right-angled triangles: Pythagoras, sine, cosine, tangent, angles of elevation and measuring."
+  big_idea: "In triangles of the same shape the ratios of the sides stay the same, so an angle and one side can give us the rest."
+  links:
+    - { label: "Pythagoras and trigonometry unit (Grades 9 to 10)", url: "/sequences/trigonometry-unit/" }
+    - { label: "How tall is your school? Make a clinometer", url: "/resources/how-tall-is-your-school-clinometer/" }
+    - { label: "Trigonometric ratios explained", url: "/resources/understand-trigonometric-ratios/" }
+    - { label: "Comic: Does double the angle make double the height?", url: "/comics/does-double-the-angle-make-double-the-height/" }
+    - { label: "Pythagoras worksheet generator", url: "/worksheets/geometry/pythagoras/" }
+    - { label: "Trigonometry worksheet generator", url: "/worksheets/geometry/trigonometry/" }
+    - { label: "Not Only Squares (Criterion B)", url: "/resources/not-only-squares-criterion-b/" }
+    - { label: "A Ramp for Everyone (Criterion D)", url: "/resources/a-ramp-for-everyone-criterion-d/" }

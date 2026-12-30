@@ -1,0 +1,427 @@
+# Triangles and trigonometry: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Pythagoras and trigonometry generators, the Triangle Explorer, the clinometer lesson, the kite comic and the papers
+# Not Only Squares and A Ramp for Everyone. Translations need native-speaker review (review: true).
+
+- id: right-angled-triangle
+  term: right-angled triangle
+  pos: phrase
+  tier: 3
+  def: "A triangle with one angle of 90°."
+  example: "A ladder, a wall and the ground make a right-angled triangle."
+  family: [right triangle]
+  picture: tr-right
+  zh_hans: "直角三角形"
+  zh_hant: "直角三角形"
+  ko: "직각삼각형"
+  ja: "直角三角形"
+  review: true
+
+- id: hypotenuse
+  term: hypotenuse
+  pos: noun
+  tier: 3
+  def: "The longest side of a right-angled triangle. It is across from the right angle."
+  example: "The ladder is the hypotenuse."
+  confusion: "Only right-angled triangles have a hypotenuse."
+  picture: tr-hyp
+  zh_hans: "斜边"
+  zh_hant: "斜邊"
+  ko: "빗변"
+  ja: "斜辺"
+  review: true
+
+- id: opposite-trig
+  term: opposite
+  pos: adjective
+  tier: 3
+  def: "The side across from the angle that you use."
+  example: "The height of the wall is the opposite side."
+  family: [opposite side]
+  confusion: "In everyday English, opposite means completely different: hot is the opposite of cold."
+  picture: tr-opp
+  zh_hans: "对边"
+  zh_hant: "對邊"
+  ko: "높이 (마주 보는 변)"
+  ja: "対辺"
+  review: true
+
+- id: adjacent-trig
+  term: adjacent
+  pos: adjective
+  tier: 3
+  def: "The side next to the angle that you use. It is not the hypotenuse."
+  example: "The distance along the ground is the adjacent side."
+  family: [adjacent side]
+  picture: tr-adj
+  zh_hans: "邻边"
+  zh_hant: "鄰邊"
+  ko: "밑변 (이웃한 변)"
+  ja: "隣辺"
+  review: true
+
+- id: pythagoras-theorem
+  term: Pythagoras’ theorem
+  pos: phrase
+  tier: 3
+  def: "The rule a² + b² = c² for right-angled triangles."
+  example: "Use Pythagoras’ theorem to find the third side."
+  family: [Pythagorean theorem]
+  picture: tr-pyth
+  zh_hans: "勾股定理"
+  zh_hant: "畢氏定理"
+  ko: "피타고라스 정리"
+  ja: "三平方の定理"
+  review: true
+
+- id: trigonometry
+  term: trigonometry
+  pos: noun
+  tier: 3
+  def: "Mathematics that connects the angles and the sides of a triangle."
+  example: "We used trigonometry to measure the tower."
+  family: [trig, trigonometric]
+  picture: tr-trig
+  zh_hans: "三角学"
+  zh_hant: "三角學"
+  ko: "삼각법"
+  ja: "三角法"
+  review: true
+
+- id: sine
+  term: sine
+  pos: noun
+  tier: 3
+  def: "The opposite side divided by the hypotenuse."
+  example: "The sine of 30° is 0.5."
+  family: [sin]
+  picture: tr-sin
+  zh_hans: "正弦"
+  zh_hant: "正弦"
+  ko: "사인"
+  ja: "正弦"
+  review: true
+
+- id: cosine
+  term: cosine
+  pos: noun
+  tier: 3
+  def: "The adjacent side divided by the hypotenuse."
+  example: "The cosine of 60° is 0.5."
+  family: [cos]
+  picture: tr-cos
+  zh_hans: "余弦"
+  zh_hant: "餘弦"
+  ko: "코사인"
+  ja: "余弦"
+  review: true
+
+- id: tangent-trig
+  term: tangent
+  pos: noun
+  tier: 3
+  def: "The opposite side divided by the adjacent side."
+  example: "The tangent of 45° is 1."
+  family: [tan]
+  confusion: "A tangent is also a line that touches a circle at one point."
+  picture: tr-tan
+  zh_hans: "正切"
+  zh_hant: "正切"
+  ko: "탄젠트"
+  ja: "正接"
+  review: true
+
+- id: angle-of-elevation
+  term: angle of elevation
+  pos: phrase
+  tier: 3
+  def: "How far you look up from the horizontal."
+  example: "The angle of elevation of the roof is 38°."
+  family: [elevation]
+  picture: tr-elev
+  zh_hans: "仰角"
+  zh_hant: "仰角"
+  ko: "올려본각"
+  ja: "仰角"
+  review: true
+
+- id: angle-of-depression
+  term: angle of depression
+  pos: phrase
+  tier: 3
+  def: "How far you look down from the horizontal."
+  example: "From the cliff, the angle of depression of the boat is 35°."
+  confusion: "In other lessons, depression can mean feeling very sad for a long time."
+  picture: tr-dep
+  zh_hans: "俯角"
+  zh_hant: "俯角"
+  ko: "내려본각"
+  ja: "俯角"
+  review: true
+
+- id: bearing
+  term: bearing
+  pos: noun
+  tier: 3
+  def: "An angle measured clockwise from north, written with three digits."
+  example: "The ship sails on a bearing of 050°."
+  family: [bearings]
+  picture: tr-bearing
+  zh_hans: "方位角"
+  zh_hant: "方位角"
+  ko: "방위각"
+  ja: "方位角"
+  review: true
+
+- id: sine-rule
+  term: sine rule
+  pos: phrase
+  tier: 3
+  def: "A rule that uses a side and the angle opposite it."
+  example: "Use the sine rule when you know a pair."
+  family: [law of sines]
+  picture: tr-srule
+  zh_hans: "正弦定理"
+  zh_hant: "正弦定理"
+  ko: "사인법칙"
+  ja: "正弦定理"
+  review: true
+
+- id: cosine-rule
+  term: cosine rule
+  pos: phrase
+  tier: 3
+  def: "A rule for two sides and the angle between them, or for three sides."
+  example: "Use the cosine rule to find the third side."
+  family: [law of cosines]
+  picture: tr-crule
+  zh_hans: "余弦定理"
+  zh_hant: "餘弦定理"
+  ko: "코사인법칙"
+  ja: "余弦定理"
+  review: true
+
+- id: similar-triangles
+  term: similar triangles
+  pos: phrase
+  tier: 3
+  def: "Triangles with the same shape but different sizes."
+  example: "The two shadows make similar triangles."
+  family: [similar]
+  confusion: "In everyday English, similar means almost the same. Here the angles are exactly the same."
+  picture: tr-similar
+  zh_hans: "相似三角形"
+  zh_hant: "相似三角形"
+  ko: "닮은 삼각형"
+  ja: "相似な三角形"
+  review: true
+
+- id: right-angle
+  term: right angle
+  pos: phrase
+  tier: 2
+  def: "An angle of 90°, like the corner of a page."
+  example: "The wall and the ground make a right angle."
+  family: [right angles]
+  confusion: "Right does not mean the opposite of left here."
+  picture: tr-rangle
+  zh_hans: "直角"
+  zh_hant: "直角"
+  ko: "직각"
+  ja: "直角"
+  review: true
+
+- id: horizontal
+  term: horizontal
+  pos: adjective
+  tier: 2
+  def: "Flat from side to side, like the sea."
+  example: "Look along the horizontal line first."
+  family: [horizontally]
+  picture: tr-horiz
+  zh_hans: "水平的"
+  zh_hant: "水平的"
+  ko: "수평의"
+  ja: "水平な"
+  review: true
+
+- id: vertical
+  term: vertical
+  pos: adjective
+  tier: 2
+  def: "Straight up and down, like a wall."
+  example: "The flagpole is vertical."
+  family: [vertically]
+  picture: tr-vert
+  zh_hans: "竖直的"
+  zh_hant: "鉛直的"
+  ko: "수직의"
+  ja: "鉛直な"
+  review: true
+
+- id: slope
+  term: slope
+  pos: noun
+  tier: 2
+  def: "How steep something is, or a surface that goes up or down."
+  example: "The slope of the ramp is 1 in 12."
+  family: [slopes, gradient]
+  picture: tr-slope
+  zh_hans: "坡度"
+  zh_hant: "坡度"
+  ko: "경사"
+  ja: "傾斜"
+  review: true
+
+- id: clinometer
+  term: clinometer
+  pos: noun
+  tier: 2
+  def: "A tool that measures how far you look up or down."
+  example: "We made a clinometer from a protractor and a straw."
+  family: [clinometers]
+  picture: tr-clino
+  zh_hans: "测角仪"
+  zh_hant: "測角儀"
+  ko: "경사계"
+  ja: "傾斜計"
+  review: true
+
+- id: accuracy
+  term: accuracy
+  pos: noun
+  tier: 2
+  def: "How close a measurement is to the true value."
+  example: "One degree changes the accuracy of our answer."
+  family: [accurate]
+  picture: tr-acc
+  zh_hans: "准确度"
+  zh_hant: "準確度"
+  ko: "정확도"
+  ja: "正確さ"
+  review: true
+
+- id: proof
+  term: proof
+  pos: noun
+  tier: 2
+  def: "Steps that show why something is always true."
+  example: "A table of examples is not a proof."
+  family: [prove, proved]
+  picture: tr-proof
+  zh_hans: "证明"
+  zh_hant: "證明"
+  ko: "증명"
+  ja: "証明"
+  review: true
+
+- id: diagonal
+  term: diagonal
+  pos: noun
+  tier: 2
+  def: "A straight line from one corner to another corner that is not next to it."
+  example: "The diagonal is the shortest way across the park."
+  family: [diagonals]
+  picture: tr-diag
+  zh_hans: "对角线"
+  zh_hant: "對角線"
+  ko: "대각선"
+  ja: "対角線"
+  review: true
+
+- id: shadow-triangle
+  term: shadow
+  pos: noun
+  tier: 2
+  def: "The dark shape that something makes when it blocks the light."
+  example: "The shadow of the stick is 80 cm long."
+  family: [shadows]
+  picture: tr-shadow
+  zh_hans: "影子"
+  zh_hant: "影子"
+  ko: "그림자"
+  ja: "影"
+  review: true
+
+- id: corner
+  term: corner
+  pos: noun
+  tier: 1
+  def: "The point where two sides meet."
+  example: "The right angle is in this corner."
+  family: [corners]
+  picture: tr-corner
+  zh_hans: "角（顶点）"
+  zh_hant: "角（頂點）"
+  ko: "모서리"
+  ja: "かど"
+  review: true
+
+- id: longest
+  term: longest
+  pos: adjective
+  tier: 1
+  def: "Longer than all the others."
+  example: "The hypotenuse is the longest side."
+  family: [long, longer]
+  picture: tr-longest
+  zh_hans: "最长的"
+  zh_hant: "最長的"
+  ko: "가장 긴"
+  ja: "最も長い"
+  review: true
+
+- id: ladder
+  term: ladder
+  pos: noun
+  tier: 1
+  def: "Something with steps that you use to climb a wall."
+  example: "The ladder is 4 m long."
+  family: [ladders]
+  picture: tr-ladder
+  zh_hans: "梯子"
+  zh_hant: "梯子"
+  ko: "사다리"
+  ja: "はしご"
+  review: true
+
+- id: steep
+  term: steep
+  pos: adjective
+  tier: 1
+  def: "Going up or down quickly."
+  example: "This ramp is too steep."
+  family: [steeper, steepest]
+  picture: tr-steep
+  zh_hans: "陡的"
+  zh_hant: "陡的"
+  ko: "가파른"
+  ja: "急な"
+  review: true
+
+- id: distance-triangle
+  term: distance
+  pos: noun
+  tier: 1
+  def: "How far it is from one place to another."
+  example: "Measure the distance to the wall."
+  family: [far]
+  picture: tr-dist
+  zh_hans: "距离"
+  zh_hant: "距離"
+  ko: "거리"
+  ja: "距離"
+  review: true
+
+- id: label-triangle
+  term: label
+  pos: verb
+  tier: 1
+  def: "Write names or numbers on a picture."
+  example: "Label the three sides before you start."
+  family: [labels, labelled]
+  picture: tr-label
+  zh_hans: "标注"
+  zh_hant: "標註"
+  ko: "표시하다"
+  ja: "書き入れる"
+  review: true

@@ -41,7 +41,7 @@ The two tests, The Cooling Cup and The Fountain have four parts of 8 marks, and 
 
 ### Is there a unit to go with them?
 
-Yes, for quadratics. The Quadratics Test, Matchstick Grids, The Fountain and The Carnival Arch are in the [quadratics unit](/sequences/quadratics-unit/), in teaching order.
+Yes, for quadratics. The Quadratics Test, Matchstick Grids, The Fountain and The Carnival Arch are in the [quadratics unit](/sequences/quadratics-unit/), in teaching order. The Trigonometry Test closes the [Pythagoras and trigonometry unit](/sequences/trigonometry-unit/).
 
 ### Can students find these online?
 

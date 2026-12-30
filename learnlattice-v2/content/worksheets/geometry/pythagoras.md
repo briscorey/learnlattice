@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze the hypotenuse, from whole-number triples and to 1 decimal place; silver a shorter side, halves such as 2.5, rectangle diagonals; gold ladders, walks, screens and kites, the distance between two coordinates, is it right-angled?"
 related:
+  - title: "Pythagoras and trigonometry unit"
+    url: "/sequences/trigonometry-unit/"
+    note: "Seven weeks in teaching order, Grades 9–10"
+  - title: "Triangle explorer"
+    url: "/interactives/triangles.html"
+    note: "Interactive: three squares, then sin, cos and tan"
   - title: "Circles generator"
     url: "/worksheets/geometry/circles/"
     note: "Circumference and area, drawn and coloured"

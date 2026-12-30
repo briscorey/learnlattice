@@ -285,4 +285,4 @@ This guide is a suggestion, not an official IB conversion. If a student secures 
 
 **After the test.** Question 17 is a good one to go through together. Ask students to mark the angle of depression on the diagram first. Many will mark the angle with the cliff wall.
 
-**Practice before or after:** the [trigonometry generator](/worksheets/geometry/trigonometry/), the [Pythagoras generator](/worksheets/geometry/pythagoras/) and [Trigonometric Ratios Explained](/resources/understand-trigonometric-ratios/).
+**Practice before or after:** the [trigonometry generator](/worksheets/geometry/trigonometry/), the [Pythagoras generator](/worksheets/geometry/pythagoras/) and [Trigonometric Ratios Explained](/resources/understand-trigonometric-ratios/). The test closes the [Pythagoras and trigonometry unit](/sequences/trigonometry-unit/).

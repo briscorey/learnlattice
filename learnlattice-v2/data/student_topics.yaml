@@ -37,7 +37,8 @@ maths:
   - {id: graphs, t: "Graphs", icon: graph, colour: num, see: {help: graph-reading}, example: distance-time-graphs, practise: straight-line-graphs, check: {quick: coordinates}}
   - {id: quadratics, t: "Quadratics", icon: parabola, colour: alg, see: {help: parabolas}, words: quadratics, practise: quadratics, check: {url: /games/topics/quadratics/, t: "Quadratics review games"}}
   - {id: area, t: "Area and perimeter", icon: shapes, colour: geo, see: {help: area-perimeter}, practise: area-and-perimeter, check: {url: /games/tiny-town/, t: "Tiny Town game"}}
-  - {id: angles, t: "Angles and triangles", icon: angle, colour: geo, example: pythagoras, practise: angles, check: {url: /games/angle-bounce/, t: "Angle Bounce game"}}
+  - {id: angles, t: "Angles", icon: angle, colour: geo, practise: angles, check: {url: /games/angle-bounce/, t: "Angle Bounce game"}}
+  - {id: pythagoras, t: "Pythagoras and trigonometry", icon: triangle-right, colour: geo, see: {help: triangles}, words: triangles-and-trigonometry, example: pythagoras, practise: pythagoras, check: {url: /games/topics/pythagoras/, t: "Pythagoras review games"}}
   - {id: transformations, t: "Transformations", icon: mirror, colour: geo, see: {help: transformations}, words: transformations, practise: transformations, check: {url: /resources/transform-game/, t: "Shape Shift game"}}
   - {id: averages, t: "Averages", icon: histogram, colour: stat, see: {help: mean-median-mode}, words: averages-and-data, example: mean-from-table, practise: averages, check: {url: /games/level-up-towers/, t: "Tower Shuffle game"}}
   - {id: probability, t: "Probability", icon: dice, colour: stat, see: {help: probability}, practise: probability, check: {quick: probability}}

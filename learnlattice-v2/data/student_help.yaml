@@ -1,4 +1,4 @@
-# The 25 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# The 26 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
 # the #link (/students/help/#algebra). `next`: two places to go after it.
 maths:
   - k: negative-numbers
@@ -50,6 +50,12 @@ maths:
       - {t: "Shape Shift game", u: /resources/transform-game/}
       - {t: "Practise transformations", u: /worksheets/geometry/transformations/online/}
       - {t: "Tessellation Explorer", u: /resources/grade-6-tessellation-explorer-investigation/}
+  - k: triangles
+    t: "Triangles"
+    icon: triangle-right
+    next:
+      - {t: "Pythagoras step by step", u: /worked-examples/pythagoras.html}
+      - {t: "Sine rule and cosine rule", u: /worked-examples/sine-and-cosine-rules.html}
   - k: graph-reading
     t: "Graphs"
     icon: graph

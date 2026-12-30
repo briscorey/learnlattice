@@ -5,6 +5,7 @@
 # Checked by tests/help_links.test.py.
 pages:
   # maths
+  a-ramp-for-everyone-criterion-d: triangles
   btc-area-vs-perimeter: area-perimeter
   btc-four-consecutive-numbers: algebra
   complete-the-square-with-tiles: parabolas
@@ -14,6 +15,7 @@ pages:
   grade-8-compound-interest-investigation: percentages
   grade-8-scatter-graphs-investigation: graph-reading
   how-many-fish-in-the-lake: ratio
+  how-tall-is-your-school-clinometer: triangles
   idu-body-in-motion: graph-reading
   idu-disease-detectives: probability
   idu-sustainable-packaging-design: area-perimeter
