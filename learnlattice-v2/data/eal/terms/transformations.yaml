@@ -1,0 +1,437 @@
+# Transformations: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the generator /worksheets/geometry/transformations/, the lesson Translate, Reflect, Rotate, the comic about mirrors,
+# the transformations test and the tessellation investigation. Translations need native-speaker review (review: true).
+
+- id: transformation
+  term: transformation
+  pos: noun
+  tier: 3
+  def: "A move that changes where a shape is, how it points or its size."
+  example: "A reflection is one type of transformation."
+  family: [transform, transformations]
+  picture: tm-transformation
+  zh_hans: "图形变换"
+  zh_hant: "圖形變換"
+  ko: "도형의 변환"
+  ja: "図形の移動"
+  review: true
+
+- id: translation-shape
+  term: translation
+  pos: noun
+  tier: 3
+  def: "A move that slides a shape. It does not turn or flip."
+  example: "The translation moves the shape 3 right and 5 down."
+  family: [translate, translated]
+  confusion: "In everyday English, a translation puts words into another language."
+  picture: tm-translation
+  zh_hans: "平移"
+  zh_hant: "平移"
+  ko: "평행이동"
+  ja: "平行移動"
+  review: true
+
+- id: vector
+  term: vector
+  pos: noun
+  tier: 3
+  def: "Two numbers that say how far to move across, then up or down."
+  example: "The top number of the vector is 3, so go 3 right."
+  family: [vectors, column vector]
+  confusion: "The top number is always across. A negative number means left, or down."
+  picture: tm-vector
+  zh_hans: "向量"
+  zh_hant: "向量"
+  ko: "벡터"
+  ja: "ベクトル"
+  review: true
+
+- id: reflection-shape
+  term: reflection
+  pos: noun
+  tier: 3
+  def: "A move that flips a shape over a mirror line."
+  example: "The reflection of (1, 2) in the x-axis is (1, −2)."
+  family: [reflect, reflected]
+  confusion: "In science, reflection is light that bounces off a surface."
+  picture: tm-reflection
+  zh_hans: "轴对称变换"
+  zh_hant: "鏡射"
+  ko: "대칭이동"
+  ja: "対称移動"
+  note: "zh_hant: Taiwan 鏡射; Hong Kong 反射."
+  review: true
+
+- id: mirror-line
+  term: mirror line
+  pos: phrase
+  tier: 3
+  def: "The line you flip a shape over. It is halfway to the image."
+  example: "Draw the mirror line x = 2 before you reflect the shape."
+  family: [line of reflection]
+  picture: tm-mirror-line
+  zh_hans: "对称轴"
+  zh_hant: "對稱軸"
+  ko: "대칭축"
+  ja: "対称の軸"
+  review: true
+
+- id: rotation-shape
+  term: rotation
+  pos: noun
+  tier: 3
+  def: "A move that turns a shape about a point."
+  example: "This is a rotation of 90° clockwise about (0, 0)."
+  family: [rotate, rotated]
+  confusion: "A full description needs the angle, the direction and the centre."
+  picture: tm-rotation
+  zh_hans: "旋转"
+  zh_hant: "旋轉"
+  ko: "회전이동"
+  ja: "回転移動"
+  review: true
+
+- id: clockwise
+  term: clockwise
+  pos: adverb
+  tier: 3
+  def: "In the same direction as the hands of a clock."
+  example: "Turn the shape 90° clockwise."
+  picture: tm-clockwise
+  zh_hans: "顺时针"
+  zh_hant: "順時針"
+  ko: "시계 방향"
+  ja: "時計回り"
+  review: true
+
+- id: anticlockwise
+  term: anticlockwise
+  pos: adverb
+  tier: 3
+  def: "In the opposite direction to the hands of a clock."
+  example: "Turn the shape 90° anticlockwise."
+  confusion: "In American English this word is counterclockwise."
+  picture: tm-anticlockwise
+  zh_hans: "逆时针"
+  zh_hant: "逆時針"
+  ko: "시계 반대 방향"
+  ja: "反時計回り"
+  review: true
+
+- id: centre-of-rotation
+  term: centre of rotation
+  pos: phrase
+  tier: 3
+  def: "The point that stays still when a shape turns."
+  example: "Hold your pencil on the centre of rotation and turn the paper."
+  family: [centre, center]
+  confusion: "It can be outside the shape. It is not always (0, 0)."
+  picture: tm-centre
+  zh_hans: "旋转中心"
+  zh_hant: "旋轉中心"
+  ko: "회전의 중심"
+  ja: "回転の中心"
+  review: true
+
+- id: enlargement
+  term: enlargement
+  pos: noun
+  tier: 3
+  def: "A move that changes the size of a shape from a centre."
+  example: "An enlargement with scale factor 2 makes every side twice as long."
+  family: [enlarge, enlarged]
+  confusion: "A shape can get smaller. In maths this is still an enlargement."
+  picture: tm-enlargement
+  zh_hans: "位似变换"
+  zh_hant: "縮放"
+  ko: "확대"
+  ja: "拡大"
+  note: "zh_hant: Taiwan 縮放; Hong Kong 放大. In American English: dilation."
+  review: true
+
+- id: scale-factor
+  term: scale factor
+  pos: phrase
+  tier: 3
+  def: "The number you multiply every length by."
+  example: "The scale factor is 6 ÷ 3 = 2."
+  family: [scale factors]
+  confusion: "The area does not grow by the same number. With scale factor 2, the area is 4 times as big."
+  picture: tm-scale-factor
+  zh_hans: "缩放比"
+  zh_hant: "縮放倍數"
+  ko: "확대 비율"
+  ja: "倍率"
+  review: true
+
+- id: congruent
+  term: congruent
+  pos: adjective
+  tier: 3
+  def: "The same shape and the same size."
+  example: "After a rotation, the image is congruent to the shape."
+  family: [congruence]
+  picture: tm-congruent
+  zh_hans: "全等"
+  zh_hant: "全等"
+  ko: "합동"
+  ja: "合同"
+  review: true
+
+- id: coordinates-shape
+  term: coordinates
+  pos: noun
+  tier: 3
+  def: "Two numbers that say where a point is: across first, then up."
+  example: "The coordinates of A are (1, 2)."
+  family: [coordinate]
+  picture: tm-coordinates
+  zh_hans: "坐标"
+  zh_hant: "座標"
+  ko: "좌표"
+  ja: "座標"
+  review: true
+
+- id: origin
+  term: origin
+  pos: noun
+  tier: 3
+  def: "The point (0, 0), where the two axes cross."
+  example: "Rotate the shape 180° about the origin."
+  confusion: "In everyday English, an origin is where something comes from."
+  picture: tm-origin
+  zh_hans: "原点"
+  zh_hant: "原點"
+  ko: "원점"
+  ja: "原点"
+  review: true
+
+- id: vertex
+  term: vertex
+  pos: noun
+  tier: 3
+  def: "A corner of a shape."
+  example: "Follow one vertex of the triangle to its image."
+  family: [vertices, corner]
+  confusion: "One vertex, two vertices."
+  picture: tm-vertex
+  zh_hans: "顶点"
+  zh_hant: "頂點"
+  ko: "꼭짓점"
+  ja: "頂点"
+  review: true
+
+- id: symmetry
+  term: symmetry
+  pos: noun
+  tier: 3
+  def: "A shape has symmetry if it looks the same after a flip or a turn."
+  example: "A butterfly has one line of symmetry."
+  family: [symmetrical, line of symmetry]
+  picture: tm-symmetry
+  zh_hans: "对称"
+  zh_hant: "對稱"
+  ko: "대칭"
+  ja: "対称"
+  review: true
+
+- id: tessellation
+  term: tessellation
+  pos: noun
+  tier: 3
+  def: "A pattern of shapes that fit together with no gaps."
+  example: "Bees make a tessellation of hexagons."
+  family: [tessellate, tessellations]
+  picture: tm-tessellation
+  zh_hans: "密铺"
+  zh_hant: "鑲嵌"
+  ko: "테셀레이션"
+  ja: "敷き詰め"
+  review: true
+
+- id: image-shape
+  term: image
+  pos: noun
+  tier: 2
+  def: "The shape after the move."
+  example: "Draw the image and label it Q."
+  family: [images]
+  confusion: "In everyday English, an image is a picture."
+  picture: tm-image
+  zh_hans: "像"
+  zh_hant: "像"
+  ko: "이동한 도형"
+  ja: "移動後の図形"
+  review: true
+
+- id: slide-shape
+  term: slide
+  pos: verb
+  tier: 2
+  def: "To move without a turn or a flip."
+  example: "Slide the tracing paper 3 squares to the right."
+  family: [slides, translate]
+  confusion: "A slide is also a page of a presentation."
+  picture: tm-slide
+  zh_hans: "滑动"
+  zh_hant: "滑動"
+  ko: "밀기"
+  ja: "ずらす"
+  review: true
+
+- id: flip-shape
+  term: flip
+  pos: verb
+  tier: 2
+  def: "To turn something over, like a pancake."
+  example: "Flip the tracing paper over the mirror line."
+  family: [flips, reflect]
+  picture: tm-flip
+  zh_hans: "翻转"
+  zh_hant: "翻轉"
+  ko: "뒤집기"
+  ja: "裏返す"
+  review: true
+
+- id: turn
+  term: turn
+  pos: verb
+  tier: 2
+  def: "To move round a point."
+  example: "Turn the paper, and keep the pencil still."
+  family: [turns, rotate]
+  confusion: "'Your turn' means that it is time for you to do something."
+  picture: tm-turn
+  zh_hans: "转动"
+  zh_hant: "轉動"
+  ko: "돌리기"
+  ja: "回す"
+  review: true
+
+- id: similar-shapes
+  term: similar
+  pos: adjective
+  tier: 2
+  def: "The same shape, but it can be a different size."
+  example: "After an enlargement, the two triangles are similar."
+  family: [similarity]
+  confusion: "In everyday English, similar means nearly the same. In maths, the angles must be equal."
+  picture: tm-similar
+  zh_hans: "相似"
+  zh_hant: "相似"
+  ko: "닮음"
+  ja: "相似"
+  review: true
+
+- id: grid-squares
+  term: grid
+  pos: noun
+  tier: 2
+  def: "Lines that cross to make equal squares."
+  example: "Count the squares on the grid."
+  family: [grids, square grid]
+  picture: tm-grid
+  zh_hans: "方格"
+  zh_hant: "方格"
+  ko: "모눈"
+  ja: "方眼"
+  review: true
+
+- id: quarter-turn
+  term: quarter turn
+  pos: phrase
+  tier: 2
+  def: "A turn of 90°. Four of them make a full turn."
+  example: "A quarter turn clockwise takes (0, 2) to (2, 0)."
+  family: [half turn, full turn]
+  picture: tm-quarter-turn
+  zh_hans: "四分之一圈"
+  zh_hant: "四分之一圈"
+  ko: "4분의 1바퀴"
+  ja: "4分の1回転"
+  review: true
+
+- id: single
+  term: single
+  pos: adjective
+  tier: 2
+  def: "Only one."
+  example: "Which single transformation does the job of both moves?"
+  confusion: "In everyday English, a single person is not married."
+  picture: tm-single
+  zh_hans: "单一"
+  zh_hant: "單一"
+  ko: "하나의"
+  ja: "1つの"
+  review: true
+
+- id: original-shape
+  term: original
+  pos: adjective
+  tier: 1
+  def: "The one you start with, before anything changes."
+  example: "The original shape is blue and the image is orange."
+  family: [originally]
+  picture: tm-original
+  zh_hans: "原来的"
+  zh_hant: "原來的"
+  ko: "원래의"
+  ja: "もとの"
+  review: true
+
+- id: direction-turn
+  term: direction
+  pos: noun
+  tier: 1
+  def: "The way something moves or points."
+  example: "Write the angle and the direction of the turn."
+  family: [directions]
+  picture: tm-direction
+  zh_hans: "方向"
+  zh_hant: "方向"
+  ko: "방향"
+  ja: "方向"
+  review: true
+
+- id: describe-move
+  term: describe
+  pos: verb
+  tier: 1
+  def: "To give all the details in words."
+  example: "Describe fully the transformation that takes P to Q."
+  family: [description, describe fully]
+  picture: tm-describe
+  zh_hans: "描述"
+  zh_hant: "描述"
+  ko: "설명하다"
+  ja: "説明する"
+  note: "MYP command term."
+  review: true
+
+- id: opposite-side
+  term: opposite
+  pos: adjective
+  tier: 1
+  def: "On the other side, facing."
+  example: "The image is on the opposite side of the mirror line."
+  family: [opposites]
+  picture: tm-opposite
+  zh_hans: "对面的"
+  zh_hant: "對面的"
+  ko: "반대쪽의"
+  ja: "反対側の"
+  review: true
+
+- id: distance-grid
+  term: distance
+  pos: noun
+  tier: 1
+  def: "How far it is from one place to another."
+  example: "The distance from A to the mirror line is 3 squares."
+  family: [distances]
+  picture: tm-distance
+  zh_hans: "距离"
+  zh_hant: "距離"
+  ko: "거리"
+  ja: "距離"
+  review: true

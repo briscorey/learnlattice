@@ -1125,3 +1125,25 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/science/physics/waves/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=waves-2
 - **Alt text:** Worked example in steps: solve A water wave in a ripple tank has a period of 0.2 s. Find its frequency in Hz., so 5 Hz, with the common mistake −5 Hz
 - **Boards:** Free maths worksheets with answer keys; Middle school algebra; MYP Mathematics
+
+## Transformations
+
+### transformations-1.png
+
+![Transformations worksheet generator: a bronze, silver and gold question with answers, for example Rotate shape P 90° anticlockwise about (0, 0). Shape P has corners (2, 1), (3, 1), (3, 4), A(2, 2). Draw the image, Q. Where is A′? (−2, 2)](../../static/img/pins/transformations-1.png)
+
+- **Title** (69/100): Free Transformations Worksheet Generator with Answer Key (Grades 7–9)
+- **Description** (496/500): Free transformations worksheets in one click, at three levels (Bronze: Vectors, the axes, centre (0, 0); Silver: Any line or centre, describe fully; Gold: y = x, find the centre, combine two moves). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: Rotate shape P 90° anticlockwise about (0, 0). Shape P has corners (2, 1), (3, 1), (3, 4), A(2, 2). Draw the image, Q. Where is A′? (−2, 2). Grades 7–9..
+- **Link:** https://learnlattice.org/worksheets/geometry/transformations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=transformations-1
+- **Alt text:** Transformations worksheet generator: a bronze, silver and gold question with answers, for example Rotate shape P 90° anticlockwise about (0, 0). Shape P has corners (2, 1), (3, 1), (3, 4), A(2, 2). Draw the image, Q. Where is A′? (−2, 2)
+- **Boards:** Free maths worksheets with answer keys; Transformations: reflections, rotations and translations; Middle school math: geometry, angles and area; MYP Mathematics
+
+### transformations-2.png
+
+![Worked example in steps: Translate shape P by the vector (−3, 2). Shape P has corners (−2, −2), (−1, −2), A(−2, −5). Draw the image, Q. Where is A′? (−5, −3), with the common mistake (−3, −3)](../../static/img/pins/transformations-2.png)
+
+- **Title** (67/100): Follow One Corner: Worked Example and a Common Mistake (Grades 7–9)
+- **Description** (482/500): Follow one corner: a worked example, step by step. Translate shape P by the vector (−3, 2). Shape P has corners (−2, −2), (−1, −2), A(−2, −5). Draw the image, Q. Where is A′? (−5, −3). A common mistake is (−3, −3). The online mode explains why. From a free transformations worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 7–9. Geometric transformations, translations, reflections, rotations, dilations, enlargements, coordinate grid.
+- **Link:** https://learnlattice.org/worksheets/geometry/transformations/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=transformations-2
+- **Alt text:** Worked example in steps: Translate shape P by the vector (−3, 2). Shape P has corners (−2, −2), (−1, −2), A(−2, −5). Draw the image, Q. Where is A′? (−5, −3), with the common mistake (−3, −3)
+- **Boards:** Free maths worksheets with answer keys; Transformations: reflections, rotations and translations; Middle school math: geometry, angles and area; MYP Mathematics

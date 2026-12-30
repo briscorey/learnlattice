@@ -722,6 +722,21 @@
    },
    "url": "/worksheets/algebra/substitution/"
   },
+  "transformations": {
+   "pins": {
+    "transformations-1.png": {
+     "bytes": 74958,
+     "model": "ad59e0db0f26c0f4",
+     "png": "66d99ab8b058bff4"
+    },
+    "transformations-2.png": {
+     "bytes": 58091,
+     "model": "f1a312a496f5557b",
+     "png": "418d1c7e7bab1839"
+    }
+   },
+   "url": "/worksheets/geometry/transformations/"
+  },
   "trigonometry": {
    "pins": {
     "trigonometry-1.png": {

@@ -255,3 +255,19 @@
     - { label: "Scatter graphs worksheet generator", url: "/worksheets/statistics/scatter-graphs/" }
     - { label: "Survey Your School", url: "/resources/grade-6-survey-your-school-investigation/" }
     - { label: "Averages and graphs test (Criterion A)", url: "/resources/averages-and-graphs-test-criterion-a/" }
+- id: transformations
+  title: Transformations
+  subject: Mathematics
+  grades: [6, 7, 8]
+  colour: "#2E7A4C"
+  icon: "🔁"
+  summary: "Words for sliding, flipping, turning and enlarging shapes on a grid."
+  big_idea: "Every move changes some things about a shape and keeps others the same, so we describe exactly what moved and how."
+  links:
+    - { label: "Transformations unit (Grades 7 to 8)", url: "/sequences/transformations-unit/" }
+    - { label: "Translate, reflect, rotate: follow one corner", url: "/resources/translate-reflect-rotate-follow-one-corner/" }
+    - { label: "Transformations worksheet generator", url: "/worksheets/geometry/transformations/" }
+    - { label: "Shape Shift game", url: "/resources/transform-game/" }
+    - { label: "Tessellations and bee hexagons", url: "/resources/grade-6-tessellation-explorer-investigation/" }
+    - { label: "The Scaling Investigation (Criterion B)", url: "/resources/the-scaling-investigation/" }
+    - { label: "The transformations test (Criterion A)", url: "/resources/transformations-test-criterion-a/" }

@@ -1,14 +1,14 @@
 ---
 title: "Geometry worksheet generators"
 seo_title: "Free Geometry Worksheet Generators (with Answers) | LearnLattice"
-description: "Free geometry worksheet generators for Grades 6–10: angles, area and perimeter, circles and Pythagoras, with diagrams drawn for every question, answer keys, worked solutions and an online mode."
-seo_description: "Free geometry worksheet generators for Grades 6–10: angles, area and perimeter, circles and Pythagoras, with drawn diagrams, answers and worked solutions."
+description: "Free geometry worksheet generators for Grades 6–10: angles, area and perimeter, circles, Pythagoras and transformations, with diagrams drawn for every question, answer keys, worked solutions and an online mode."
+seo_description: "Free geometry worksheet generators for Grades 6–10: angles, area and perimeter, circles, Pythagoras and transformations, with drawn diagrams, answers and worked solutions."
 layout: branch
 branch: "Geometry"
 date: 2026-12-11
 math: false
 owner_review: true
-intro: "Angles, area and perimeter, circles and Pythagoras, with a diagram drawn for every question. Answers with units are accepted with or without the unit, and each sheet says how to round."
+intro: "Angles, area and perimeter, circles, Pythagoras and transformations, with a diagram drawn for every question. Answers with units are accepted with or without the unit, and each sheet says how to round."
 faq:
   - q: "Are the diagrams drawn to scale?"
     a: "They are drawn to look right, so students can sense whether an answer is sensible. Where a diagram is not accurate it says \"not drawn to scale\", as exam papers do."

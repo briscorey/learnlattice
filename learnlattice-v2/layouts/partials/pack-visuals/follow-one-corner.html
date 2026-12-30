@@ -1,0 +1,22 @@
+{{- /* Follow one corner: the L shape and three moves. Slide 5 left and 3 down, flip over the y-axis, turn 90° clockwise about (0, 0).
+     The pink dot is corner A in every picture: (1, 1), (−4, −2), (−1, 1) and (1, −1).
+     pack-check: "A′ (−4, −2), B′ (−2, −2)" "A′ (−1, 1), B′ (−3, 1), E′ (−2, 4)." "A′ (1, −1), B′ (1, −3), E′ (4, −2)." */ -}}
+<style>
+.pk--follow-one-corner{--pk-c:#256B41;--pk-c2:#A3195B;--pk-w:#E4F2E8}
+html.dark .pk--follow-one-corner{--pk-c:#8FD1A8;--pk-c2:#F29BC4;--pk-w:rgba(143,209,168,.14)}
+</style>
+<div class="pv pv-foc" data-pv>
+  <svg viewBox="0 0 400 300" role="img" aria-labelledby="pv-foc-t pv-foc-d">
+    <title id="pv-foc-t">One corner, three moves</title>
+    <desc id="pv-foc-d">A blue L shape on a grid with a pink dot on corner A, at (1, 1). A slide takes A to (−4, −2). A flip over the y-axis takes A to (−1, 1). A quarter turn clockwise about (0, 0) takes A to (1, −1).</desc>
+    <path d="M20 20V220M40 20V220M60 20V220M80 20V220M100 20V220M120 20V220M140 20V220M160 20V220M180 20V220M200 20V220M220 20V220M240 20V220M260 20V220M280 20V220M300 20V220M320 20V220M340 20V220M360 20V220M380 20V220M20 220H380M20 200H380M20 180H380M20 160H380M20 140H380M20 120H380M20 100H380M20 80H380M20 60H380M20 40H380M20 20H380" fill="none" stroke="var(--pv-ink)" stroke-width="1" opacity=".16"/>
+    <path d="M20 120H380M200 20V220" fill="none" stroke="var(--pv-ink)" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="220,100 260,100 260,80 240,80 240,40 220,40" fill="#7DB8F0" stroke="#1A5E98" stroke-width="2.6" stroke-linejoin="round"/><circle cx="220" cy="100" r="4.6" fill="#D6336C" stroke="#fff" stroke-width="1.4"/>
+    <g class="pv-a" style="--d:0.6s"><polygon points="120,160 160,160 160,140 140,140 140,100 120,100" fill="#6CCFB5" stroke="#0F6B58" stroke-width="2.6" stroke-linejoin="round"/><circle cx="120" cy="160" r="4.6" fill="#D6336C" stroke="#fff" stroke-width="1.4"/><text x="74.0" y="148.0" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--pv-ink)">slide</text></g>
+    <g class="pv-a" style="--d:1.5s"><polygon points="180,100 140,100 140,80 160,80 160,40 180,40" fill="#F29BC4" stroke="#A3195B" stroke-width="2.6" stroke-linejoin="round"/><circle cx="180" cy="100" r="4.6" fill="#D6336C" stroke="#fff" stroke-width="1.4"/><text x="114.0" y="60" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--pv-ink)">flip</text></g>
+    <g class="pv-a" style="--d:2.4s"><polygon points="220,140 220,180 240,180 240,160 280,160 280,140" fill="#FFB74A" stroke="#9A4B00" stroke-width="2.6" stroke-linejoin="round"/><circle cx="220" cy="140" r="4.6" fill="#D6336C" stroke="#fff" stroke-width="1.4"/><text x="312.0" y="156.0" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--pv-ink)">turn</text></g>
+    <g class="pv-a pv-strong" style="--d:3.2s;font-size:21px" text-anchor="middle"><text x="200" y="262">Where does corner A go?</text></g>
+    <text class="pv-small pv-muted" x="200" y="287" text-anchor="middle" style="font-size:14px">Follow the pink dot</text>
+  </svg>
+  <button type="button" class="pv-replay" data-pv-replay aria-label="Replay the animation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/></svg></button>
+</div>

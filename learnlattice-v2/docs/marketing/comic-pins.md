@@ -172,3 +172,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/is-the-average-what-most-people-have/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-the-average-what-most-people-have
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: If the average is 10, most people have about 10.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Does a Mirror Swap Left and Right? A Comic About Reflection (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A mirror always swaps left and right.](../../static/img/pins/comics/does-a-mirror-swap-left-and-right.jpg)
+
+- **Title** (76/100): Does a Mirror Swap Left and Right? A Comic About Reflection (Free Printable)
+- **Description** (282/500): Zib's name is backwards in the mirror, but up is still up. A short maths comic about reflection and mirror lines for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “A mirror always swaps left and right.”
+- **Link:** https://learnlattice.org/comics/does-a-mirror-swap-left-and-right/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-mirror-swap-left-and-right
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A mirror always swaps left and right.
+- **Boards:** Free science and maths comics for middle school; Middle school math

@@ -157,9 +157,11 @@ sets:
     url: /assessment/grade-8-maths/
     papers:
       - {criterion: A, slug: circles-and-cylinders-test-criterion-a, topic: "Circles and volume"}
+      - {criterion: A, slug: transformations-test-criterion-a, topic: "Transformations"}
       - {criterion: B, slug: the-scaling-investigation, topic: "Scale factor"}
       - {criterion: C, slug: the-hot-chocolate-stall-criterion-c, topic: "Scatter graphs"}
       - {criterion: D, slug: summative-criterion-d-mural-paint-order, topic: "Proportion"}
+      - {criterion: D, slug: one-logo-three-sizes-criterion-d, topic: "Enlargement"}
   probability:
     order: 7
     title: "Probability"
@@ -656,6 +658,18 @@ pages:
     score: parts
     need: "Pen, ruler and calculator."
     space: {1: line, 2: line, 3: line, 4: line, 5: line, 6: line, 7: line, 8: "work 1.4", 9: "work 4.2", 10: "work 3.4", 11: none, 12: "work 3.4", 13: line, 14: "work 2.4", 15: "lines 3", 16: "blank 6.4 + lines 3", 17: "blank 7.6"}
+  transformations-test-criterion-a:
+    set: grade-8-maths
+    score: parts
+    need: "Pen, pencil, ruler and tracing paper. No calculator."
+    space: {1: line, 2: line, 3: line, 4: line, 5: line, 6: line, 7: line, 8: none, 9: none, 10: none, 11: line, 12: none, 13: none, 14: "lines 3", 15: "work 2.4", 16: "lines 4", 17: "lines 8"}
+  one-logo-three-sizes-criterion-d:
+    set: grade-8-maths
+    score: strands
+    strands: ["Identify", "Model", "Solve", "Accuracy", "Makes sense"]
+    need: "Pen and calculator."
+    space: {1: "lines 5", 2: "blank 2.4 + lines 3", 3: "lines 3", 4: "blank 7.4", 5: "blank 5", 6: "blank 6.4", 7: "blank 3 + lines 3", 8: "blank 4 + lines 3", 9: "lines 3", 10: "blank 2 + lines 3", 11: "lines 6"}
+    break: ["The Situation", "Part A", "Part B", "Part C", "Part D", "Part E"]
   is-this-game-fair:
     set: probability
     score: strands

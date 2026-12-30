@@ -59,7 +59,8 @@ groups:
       - {code: "8.EE.C.7b", say: "Solve equations with parentheses and fractions", also: "linear equations multi-step", sheets: [equations-with-brackets]}
       - {code: "8.EE.C.8b", say: "Solve two equations together", also: "systems of equations", sheets: [simultaneous-equations]}
       - {code: "8.F.B.4", say: "Build a linear function from a table, points or a story", also: "slope rate of change linear", sheets: [straight-line-graphs, nth-term], games: [rule-machine, line-launch]}
-      - {code: "8.G.A.3", say: "Move and resize shapes on a grid", also: "transformations translation rotation reflection dilation", games: [shape-shift]}
+      - {code: "8.G.A.1", say: "See what slides, flips and turns keep the same", also: "rigid motions translation rotation reflection congruent", sheets: [transformations], comics: [does-a-mirror-swap-left-and-right]}
+      - {code: "8.G.A.3", say: "Move and resize shapes on a grid", also: "transformations translation rotation reflection dilation", sheets: [transformations], games: [shape-shift]}
       - {code: "8.G.A.5", say: "Use angles in triangles and on parallel lines", also: "transversal triangle sum", sheets: [angles]}
       - {code: "8.G.B.6", say: "Test if a triangle has a right angle", also: "pythagorean theorem converse", sheets: [pythagoras]}
       - {code: "8.G.B.7", say: "Find a missing side in a right triangle", also: "pythagorean theorem hypotenuse", sheets: [pythagoras]}

@@ -48,7 +48,7 @@ branches:
     icon: geometry
     art: geometry
     symbols: ["∠", "°", "π", "△", "²", "="]
-    topics: ["Angles", "Area and perimeter", "Circles", "Triangles"]
+    topics: ["Angles", "Area and perimeter", "Circles", "Triangles", "Transformations"]
     start: angles
     planned: ["Angles", "Area and perimeter", "Circles", "Pythagoras"]
   - name: Statistics and probability

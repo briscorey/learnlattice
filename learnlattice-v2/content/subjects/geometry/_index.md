@@ -10,6 +10,8 @@ shelf_topic: "geometry"
 refresher: {id: "area-perimeter", label: "area and perimeter"}
 ---
 
+Want the lessons in order? [Transformations](/sequences/transformations-unit/) is a free six-week unit for Grades 7–8, with a comic, games, worksheets and printable assessments for Criteria A to D.
+
 ## Free MYP Geometry Resources
 
 Geometry on LearnLattice is visual and hands-on. Students explore spatial relationships through construction, transformation, and proof, not just formula application.

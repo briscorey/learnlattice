@@ -116,6 +116,10 @@ COPY.update({
                            "board": "Area and perimeter"},
 })
 BRANCH_BOARD["Geometry"] = "Middle school math: geometry, angles and area"
+COPY.update({
+    "transformations": {"how": "Follow one corner", "keywords": "geometric transformations, translations, reflections, rotations, dilations, enlargements, coordinate grid",
+                        "board": "Transformations: reflections, rotations and translations"},
+})
 
 # ── the engine, run in Node ──────────────────────────────────────────────────────────────────────────────────
 NODE = r"""

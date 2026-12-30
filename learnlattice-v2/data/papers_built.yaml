@@ -191,6 +191,12 @@ nudging-an-asteroid-criterion-d:
   student_pages: 7
   teacher_kb: 151
   teacher_pages: 3
+one-logo-three-sizes-criterion-d:
+  source: 98d7f919f6b80c75
+  student_kb: 196
+  student_pages: 7
+  teacher_kb: 153
+  teacher_pages: 3
 particles-and-mixtures-test-criterion-a:
   source: 109d3b0107821b2f
   student_kb: 259
@@ -418,6 +424,12 @@ thirsty-cells-osmosis-challenge:
   student_kb: 177
   student_pages: 6
   teacher_kb: 113
+  teacher_pages: 3
+transformations-test-criterion-a:
+  source: 11d186acc1f232c1
+  student_kb: 555
+  student_pages: 6
+  teacher_kb: 164
   teacher_pages: 3
 trigonometry-test-criterion-a:
   source: c0e1a6c7fec7424c
