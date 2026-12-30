@@ -136,6 +136,11 @@ for (let s = 0; s < 150; s++) {
   const c = L.parseCode(a[2].code); ok(c && L.sheet(SK, c).questions.map(q => q.text).join() === a[2].questions.map(q => q.text).join(), `code: ${a[2].code}`);
 }
 
+// ── the smallest pool: silver topic 6 has 31 questions, and these codes used to repeat one on a 30-question sheet ──
+for (const code of ['39H7Y-S30-D-6', 'V478E-S30-D-6', 'RYFVP-S30-D-6', '3JVT5-S30-C-6', '8PMPX-S30-D-6']) {
+  const c = L.parseCode(code), x = c && L.sheet(SK, c); ok(x && x.code === code && new Set(x.questions.map(q => q.text)).size === 30, `pool: ${code} repeats a question`);
+}
+
 // ── topic sheets: only the chosen topics, no question twice, the code and the link rebuild the sheet ──
 const TOPIC = { src: 1, mat: 1, refl: 2, surf: 2, betw: 2, corn: 2, turn: 2, bend: 3, mag: 4, hgt: 4, thin: 4, filt: 5, obj: 5, em: 6, time: 6 };
 const HAS = { bronze: '1245', silver: '23456', gold: '2456' };

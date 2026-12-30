@@ -377,7 +377,7 @@ function versionQs(skill, gens, plan, r, level, before) {
   var qs = [], seen = {};
   for (var i = 0; i < plan.length; i++) {
     var q = null, tries = 0, taken = before.map(t => t[i]);
-    while (tries < 200) {
+    while (tries < 4000) { // was 200: a 30-question sheet from a pool of 31 repeated a question about once in 9000 sheets
       var g = gens[tries < 60 ? plan[i] : r.weighted(gens)];
       q = skill.make(g.make(r), level);
       if (q && !seen[q.text] && (tries >= 150 || taken.indexOf(q.text) < 0)) break;
