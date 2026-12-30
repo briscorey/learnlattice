@@ -35,6 +35,7 @@ pages:
   circles-and-cylinders-test-criterion-a: geometry--circle-pi-compass-draw-checklist
   circuit-challenge-game: physics--circuit-battery-bulb
   clean-water-for-riverside-criterion-d: chemistry--funnel-filter-drop
+  complete-the-square-with-tiles: geometry--cube-ruler-parabola
   conductors-and-insulators-investigation: physics--circuit-battery-bulb
   copper-plating-electrolysis-criterion-c: chemistry--flame-flask-circuit
   criterion-a-exemplar-biology-systems: biology--heart-organ-stopwatch-checklist
@@ -210,6 +211,7 @@ pages:
   the-breathing-rate-mystery: biology--lungs-heart-organ-stopwatch
   the-bridges-of-konigsberg: geometry--histogram-chart-clipboard
   the-carbon-footprint-calculator: maths--abacus-number-line-recycle
+  the-carnival-arch-criterion-d: algebra--parabola-ruler-balance
   the-chocolate-bar-problem: maths--fraction-cube-idea
   the-colour-changing-cabbage: chemistry--testtube-pipette-flask
   the-cooling-cup-criterion-c: algebra--cup-graph-thermometer
@@ -221,6 +223,7 @@ pages:
   the-eggshell-test-criterion-c: chemistry--flask-balance-scatter
   the-fairness-problem-fractions-inquiry: maths--fraction-pie-ratio
   the-fish-tank-criterion-c: algebra--graph-chat-pencil
+  the-fountain-criterion-c: algebra--parabola-drop-pencil
   the-growing-squares: algebra--sequence-dots-brackets
   the-hand-bacteria-experiment: biology--bacterium-petri-microscope
   the-heat-island-effect: science--thermometer-flame-cloud

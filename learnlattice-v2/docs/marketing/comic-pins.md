@@ -192,3 +192,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/are-all-acids-dangerous/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=are-all-acids-dangerous
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Acids are dangerous and alkalis are safe.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Is (x + 3)² the Same as x² + 9? A Comic About Expanding (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: To square a bracket, square each part.](../../static/img/pins/comics/is-x-plus-3-squared-x-squared-plus-9.jpg)
+
+- **Title** (72/100): Is (x + 3)² the Same as x² + 9? A Comic About Expanding (Free Printable)
+- **Description** (281/500): Zib buys two mats for a square garden, and two strips stay bare. A short maths comic about squaring a bracket for Grades 8 to 10. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “To square a bracket, square each part.”
+- **Link:** https://learnlattice.org/comics/is-x-plus-3-squared-x-squared-plus-9/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-x-plus-3-squared-x-squared-plus-9
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: To square a bracket, square each part.
+- **Boards:** Free science and maths comics for middle school; Middle school math

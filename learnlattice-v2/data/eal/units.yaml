@@ -275,3 +275,21 @@
     - { label: "Tessellations and bee hexagons", url: "/resources/grade-6-tessellation-explorer-investigation/" }
     - { label: "The Scaling Investigation (Criterion B)", url: "/resources/the-scaling-investigation/" }
     - { label: "The transformations test (Criterion A)", url: "/resources/transformations-test-criterion-a/" }
+
+- id: quadratics
+  title: Quadratics
+  subject: Mathematics
+  grades: [8, 9, 10]
+  colour: "#7B3FBF"
+  icon: "🎢"
+  summary: "Words for double brackets, parabolas, completing the square and solving quadratic equations."
+  big_idea: "One quadratic can be written in several forms, and each form shows something different: the roots, the turning point or the start."
+  links:
+    - { label: "Quadratics unit (Grades 9 to 10)", url: "/sequences/quadratics-unit/" }
+    - { label: "Complete the square with tiles", url: "/resources/complete-the-square-with-tiles/" }
+    - { label: "Comic: Is (x + 3)² the same as x² + 9?", url: "/comics/is-x-plus-3-squared-x-squared-plus-9/" }
+    - { label: "Quadratics worksheet generator", url: "/worksheets/algebra/quadratics/" }
+    - { label: "Expanding double brackets generator", url: "/worksheets/algebra/expanding-double-brackets/" }
+    - { label: "Tile Garden game", url: "/games/tile-garden/" }
+    - { label: "The Fountain (Criterion C)", url: "/resources/the-fountain-criterion-c/" }
+    - { label: "The quadratics test (Criterion A)", url: "/resources/quadratics-test-criterion-a/" }

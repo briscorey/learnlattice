@@ -49,6 +49,7 @@
   - {"title": "Growing patterns", "url": "/understand/growing-patterns/", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 75, "date": "2026-12-04"}
   - {"title": "Equations as a balance", "url": "/interactives/algebra.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Sequences: find the rule", "url": "/interactives/sequences.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Parabola explorer", "url": "/interactives/parabolas.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [9, 10], "score": 70, "date": "2026-12-30"}
   - {"title": "Reading graphs", "url": "/interactives/graph-reading.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Negative numbers", "url": "/interactives/negative-numbers.html", "kind": "explainer", "subject": "mathematics", "topic": "number", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Comparing fractions", "url": "/interactives/fractions.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}

@@ -35,6 +35,7 @@ maths:
   - {id: equations, t: "Equations", icon: variable-x, colour: alg, see: {help: algebra}, words: equations-and-inequalities, example: solving-linear-equation, practise: solving-equations, check: {quick: algebra}}
   - {id: sequences, t: "Sequences", icon: sequence, colour: alg, see: {help: sequences}, words: sequences-and-patterns, example: nth-term, practise: nth-term, check: {url: /resources/pattern-lab-game/, t: "Rule Machine game"}}
   - {id: graphs, t: "Graphs", icon: graph, colour: num, see: {help: graph-reading}, example: distance-time-graphs, practise: straight-line-graphs, check: {quick: coordinates}}
+  - {id: quadratics, t: "Quadratics", icon: parabola, colour: alg, see: {help: parabolas}, words: quadratics, practise: quadratics, check: {url: /games/topics/quadratics/, t: "Quadratics review games"}}
   - {id: area, t: "Area and perimeter", icon: shapes, colour: geo, see: {help: area-perimeter}, practise: area-and-perimeter, check: {url: /games/tiny-town/, t: "Tiny Town game"}}
   - {id: angles, t: "Angles and triangles", icon: angle, colour: geo, example: pythagoras, practise: angles, check: {url: /games/angle-bounce/, t: "Angle Bounce game"}}
   - {id: transformations, t: "Transformations", icon: mirror, colour: geo, see: {help: transformations}, words: transformations, practise: transformations, check: {url: /resources/transform-game/, t: "Shape Shift game"}}

@@ -1206,7 +1206,72 @@ def lime_lake():
     return svg(530, 232, b)
 
 
+def qd_corner():
+    """x squared with three x strips on the right and three below. The 3 by 3 corner is missing."""
+    a, w, x0, y0 = 150, 24, 60, 34
+    b = rect(x0, y0, a, a, "#BFDDF3") + text(x0 + a / 2, y0 + a / 2 + 9, "x²", 30, weight=700)
+    for i in range(3):
+        b += rect(x0 + a + i * w, y0, w, a, "#F9D5E3", 0, 'stroke-width="2"') + rect(x0, y0 + a + i * w, a, w, "#F9D5E3", 0, 'stroke-width="2"')
+        b += text(x0 + a + i * w + w / 2, y0 + a / 2 + 6, "x", 17, italic=True) + text(x0 + a / 2, y0 + a + i * w + 18, "x", 17, italic=True)
+    b += rect(x0 + a, y0 + a, 3 * w, 3 * w, "#FFF8DD", 0, 'stroke-dasharray="7 6"') + text(x0 + a + 1.5 * w, y0 + a + 1.5 * w + 13, "?", 38, weight=700)
+    b += text(x0 + a / 2, 24, "x", 20, italic=True) + text(x0 + a + 1.5 * w, 24, "3", 20) + text(x0 - 16, y0 + a / 2 + 6, "x", 20, italic=True) + text(x0 - 16, y0 + a + 1.5 * w + 7, "3", 20)
+    return svg(330, 272, b)
+
+
+def qd_words():
+    """y = x^2 - 6x + 5 with letters: A y-intercept, B a root, C turning point, D line of symmetry."""
+    u, ox, oy = 30, 66, 218
+    X, Y = (lambda x: ox + x * u), (lambda y: oy - y * u)
+    b = '<g stroke="#C3CFD4" stroke-width="1">' + "".join('<path d="M%d %dV%d"/>' % (X(i), Y(-5), Y(6)) for i in range(-1, 8)) + "".join('<path d="M%d %dH%d"/>' % (X(-1), Y(j), X(7)) for j in range(-5, 7)) + "</g>"
+    b += '<path d="M%d %dH%dM%d %dV%d"/>' % (X(-1) - 8, Y(0), X(7) + 14, X(0), Y(-5) + 8, Y(6) - 12)
+    b += '<path d="M%d %dl10 6l-10 6M%d %dl6 -10l6 10"/>' % (X(7) + 6, Y(0) - 6, X(0) - 6, Y(6) - 2)
+    b += '<path d="M%d %dV%d" stroke-dasharray="9 7"/>' % (X(3), Y(6), Y(-5))
+    pts = [(-.16 + i * .06, (-.16 + i * .06) ** 2 - 6 * (-.16 + i * .06) + 5) for i in range(106)]
+    b += '<path d="M%s" stroke="#7B3FBF" stroke-width="3.6"/>' % "L".join("%.1f %.1f" % (X(x), Y(y)) for x, y in pts)
+    b += "".join(text(X(i) + (12 if i in (3, 5) else 0), Y(0) + 20, str(i), 15) for i in (2, 3, 5, 7)) + "".join(text(X(0) - 9, Y(j) + 5, str(j).replace("-", "−"), 15, "end") for j in (-4, -3, -2, -1, 1, 2, 3, 4))
+    b += label(X(0), Y(5), X(1.5), Y(5.4), "A") + label(X(1), Y(0), X(1.9), Y(1.7), "B") + label(X(3), Y(-4), X(4.7), Y(-4.3), "C") + label(X(3), Y(3), X(4.3), Y(3.4), "D")
+    return svg(330, 392, b)
+
+
+def qd_fountain():
+    """A jet that starts at a nozzle on the ground and lands again. x along the ground, h up."""
+    u, ox, oy = 72, 66, 236
+    X, Y = (lambda x: ox + x * u), (lambda y: oy - y * 46)
+    pts = [(i * .05, 4 * i * .05 - (i * .05) ** 2) for i in range(81)]
+    line = "L".join("%.1f %.1f" % (X(x), Y(y)) for x, y in pts)
+    b = '<path d="M%d %dh%dl-20 24h-%dz" fill="#CFE3F7"/>' % (X(-.6), oy, 5.2 * u, 5.2 * u - 40)
+    b += '<path d="M%s" stroke="#5FA8E4" stroke-width="13"/><path d="M%s" stroke="#D8ECFB" stroke-width="4.5"/>' % (line, line)
+    b += "".join('<circle cx="%g" cy="%g" r="%g" fill="#8FC1E8" stroke-width="1.6"/>' % q for q in ((X(4) + 20, oy - 24, 5), (X(4) - 22, oy - 18, 4), (X(4) + 8, oy - 38, 3.4), (X(3.4), Y(3.0) - 14, 3.6)))
+    b += rect(X(0) - 11, oy - 22, 22, 24, "#D9DEE1", 3) + text(X(0) - 2, oy + 48, "nozzle", 18)
+    b += '<path d="M%g %gV%g" stroke-dasharray="6 6"/><path d="M%g %gl5 -9l5 9M%g %gl5 9l5 -9" stroke-width="2"/>' % (X(1.2), oy - 4, Y(3.36) + 12, X(1.2) - 5, Y(3.36) + 20, X(1.2) - 5, oy - 12)
+    b += text(X(1.2) + 13, oy - 62, "h", 24, "start", 700, True) + '<path d="M%g %gH%gm-8 -5l8 5l-8 5" stroke-width="2"/>' % (X(0) + 16, oy + 12, X(1.2)) + text(X(.78), oy + 47, "x", 24, "middle", 700, True)
+    return svg(420, 296, b)
+
+
+def qd_arch():
+    """The arch, 8 m by 6 m, and the float: roof 4 m wide at 4.3 m, dragon's head 1 m wide at 5.6 m. Drawn to scale."""
+    u, ox, oy = 46, 96, 330
+    X, Y = (lambda x: ox + x * u), (lambda y: oy - y * u)
+    curve = "L".join("%.1f %.1f" % (X(i * .1), Y(.375 * i * .1 * (8 - i * .1))) for i in range(81))
+    b = '<path d="M%g %gV%gH%gV%gH%gL%sL%g %gz" fill="#E9E1D3" fill-rule="evenodd"/>' % (X(-1), oy, Y(6.7), X(9), oy, X(8), "L".join(reversed(curve.split("L"))), X(-1), oy)
+    b += "".join('<path d="M%g %gh%g" stroke="#B9AB90" stroke-width="1.6"/>' % (X(x), Y(y), w * u) for x, y, w in ((-.8, 6.2, 1.1), (.9, 6.3, 1.2), (6, 6.3, 1.1), (7.6, 6.2, 1.1), (-.8, 5.2, 1.2), (.7, 5.1, .8), (6.7, 5.1, .7), (7.8, 5.2, .9), (-.7, 4, .9), (.4, 3.6, .6), (7.1, 3.7, .6), (8, 4.1, .8), (-.8, 2.6, .9), (8.1, 2.6, .7), (-.7, 1.2, .5), (8.3, 1.2, .5)))
+    b += '<path d="M%g %gH%g"/>' % (X(-1.4), oy, X(9.4))
+    b += rect(X(2), Y(4.3), 4 * u, 3.6 * u, "#CFE8BF", 4) + '<path d="M%g %gH%g" stroke-width="5"/>' % (X(2), Y(4.3), X(6))
+    b += "".join('<circle cx="%g" cy="%g" r="%g" fill="#5B666B"/><circle cx="%g" cy="%g" r="6" fill="#fff"/>' % (X(x), Y(.38), .38 * u, X(x), Y(.38)) for x in (2.8, 5.2))
+    b += '<path d="M%g %gV%gq0 -%g %g -%gq%g 0 %g %gV%gz" fill="#F6B48A"/>' % (X(3.5), Y(4.3), Y(5.25), .35 * u, .5 * u, .35 * u, .5 * u, .5 * u, .35 * u, Y(4.3))
+    b += '<circle cx="%g" cy="%g" r="4" fill="%s" stroke="none"/><circle cx="%g" cy="%g" r="4" fill="%s" stroke="none"/><path d="M%g %gl6 8l6 -8l6 8l6 -8l6 8l6 -8" fill="#fff" stroke-width="2"/><path d="M%g %gl-7 -9l9 3M%g %gl7 -9l-9 3" stroke-width="2"/>' % (X(3.8), Y(5.1), INK, X(4.2), Y(5.1), INK, X(4) - 18, Y(4.75), X(3.78), Y(5.32), X(4.22), Y(5.32))
+    dim = lambda x1, y1, x2, y2: '<path d="M%g %gL%g %g" stroke-width="1.8"/><circle cx="%g" cy="%g" r="3.6" fill="%s" stroke="none"/><circle cx="%g" cy="%g" r="3.6" fill="%s" stroke="none"/>' % (x1, y1, x2, y2, x1, y1, INK, x2, y2, INK)
+    b += dim(X(0), oy + 20, X(8), oy + 20) + text(X(4), oy + 42, "8.0 m", 18, weight=700)
+    b += dim(X(2), Y(2.35), X(6), Y(2.35)) + rect(X(4) - 30, Y(2.35) - 13, 60, 26, "#CFE8BF", 0, 'stroke="none"') + text(X(4), Y(2.35) + 6, "4.0 m", 18, weight=700)
+    b += dim(X(5.55), oy - 2, X(5.55), Y(4.3) + 3) + rect(X(5.55) - 24, Y(1.45) - 13, 48, 26, "#CFE8BF", 0, 'stroke="none"') + text(X(5.55), Y(1.45) + 6, "4.3 m", 17, weight=700)
+    b += dim(X(-1.9), oy, X(-1.9), Y(6)) + '<path d="M%g %gH%g" stroke-dasharray="5 6" stroke-width="1.6"/>' % (X(-1.8), Y(6), X(4)) + text(X(-1.9) - 6, Y(3) + 6, "6.0 m", 18, "end", 700)
+    b += '<path d="M%g %gH%g" stroke-dasharray="5 6" stroke-width="1.6"/>' % (X(4.5), Y(5.6), X(9.7)) + dim(X(9.8), oy, X(9.8), Y(5.6)) + text(X(9.8) + 7, Y(2.8) + 6, "5.6 m", 18, "start", 700)
+    b = '<g transform="translate(54 0)">' + b + "</g>"
+    return svg(676, 384, b)
+
+
 FIGS = {
+    "qd-corner": qd_corner, "qd-words": qd_words, "qd-fountain": qd_fountain, "qd-arch": qd_arch,
     "acid-hazards": hazard_signs, "acid-indicators": indicator_bars, "acid-salt-steps": salt_steps, "acid-tablets": tablet_test, "acid-eggshell": eggshell_cups, "acid-lake": lime_lake,
     "prob-spinner": prob_spinner, "prob-cup": prob_cup, "prob-two-bags": prob_two_bags, "prob-sock-drawer": prob_sock_drawer, "prob-dice-game": prob_dice_game, "prob-film-night": prob_film_night,
     "es-moon-orbit": moon_orbit, "es-june-tilt": june_tilt, "es-two-rocks": two_rocks, "es-rock-shaker": rock_shaker, "es-asteroid-nudge": asteroid_nudge,

@@ -73,8 +73,8 @@ groups:
     set: "Common Core"
     rows:
       - {code: "HSN-RN.A.1", say: "Use fractional exponents", also: "rational exponents", sheets: [indices-and-logarithms]}
-      - {code: "HSA-SSE.B.3", say: "Factor or complete the square to find out more about a quadratic", also: "completing the square", sheets: [quadratics]}
-      - {code: "HSA-APR.A.1", say: "Multiply two binomials", also: "foil polynomials", sheets: [expanding-double-brackets], games: [tile-garden]}
+      - {code: "HSA-SSE.B.3", say: "Factor or complete the square to find out more about a quadratic", also: "completing the square turning point vertex", sheets: [quadratics]}
+      - {code: "HSA-APR.A.1", say: "Multiply two binomials", also: "foil polynomials", sheets: [expanding-double-brackets], games: [tile-garden], comics: [is-x-plus-3-squared-x-squared-plus-9]}
       - {code: "HSA-CED.A.4", say: "Rearrange a formula", also: "literal equations", sheets: [rearranging-formulas]}
       - {code: "HSA-REI.B.3", say: "Solve linear inequalities in one variable", sheets: [inequalities]}
       - {code: "HSA-REI.B.4", say: "Solve quadratic equations", also: "quadratic formula factoring", sheets: [quadratics]}
