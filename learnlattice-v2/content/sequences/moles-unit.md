@@ -141,6 +141,7 @@ weeks:
       - focus: "In water and in air"
         steps:
           - { kind: generator, page: "/worksheets/science/chemistry/moles/", level: silver, mix: "46", title: "Concentration and gas volumes", meta: "Silver suits Grade 10", why: "Change cm³ to dm³ on its own line, every time. This is not on the test, so leave it out if you are short of time." }
+          - { kind: game, page: "/games/topics/moles/", title: "Moles review games", meta: "Teams on the board, no calculator", why: "The last twenty minutes. The questions go from formula mass to reacting masses, with a few on concentration." }
       - focus: "Criterion D task"
         span: 2
         steps:

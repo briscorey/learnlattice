@@ -138,7 +138,7 @@ weeks:
           - { kind: task, label: "Criterion D task", page: "/resources/a-ramp-for-everyone-criterion-d/", why: "Three steps close a library for one student. Students compare three plans and find out what one degree means." }
       - focus: "Review as a class"
         steps:
-          - { kind: game, page: "/games/topics/pythagoras/", title: "Pythagoras review games", meta: "Teams on the board, no login", why: "Pick one game for the whole class. Write three trigonometry questions of your own for the last round." }
+          - { kind: game, page: "/games/topics/trigonometry/", title: "Trigonometry review games", meta: "Teams on the board, no calculator", why: "Pick one game for the whole class. There is a set on Pythagoras too, for the first ten minutes." }
       - focus: "The Trigonometry Test"
         steps:
           - { kind: summative, page: "/resources/trigonometry-test-criterion-a/", why: "Four parts that match the levels, with a calculator. It is written for Extended classes, and the notes say what to change." }

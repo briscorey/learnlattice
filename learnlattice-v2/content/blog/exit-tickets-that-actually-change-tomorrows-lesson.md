@@ -18,7 +18,7 @@ cover:
 # "Use this tomorrow": the pages this post talks about (layouts/partials/topic-row.html)
 use:
   - {k: class, t: "Question Board, any topic", u: /games/question-board/}
-  - {k: class, t: "35 topics of quick review questions", u: /games/}
+  - {k: class, t: "37 topics of quick review questions", u: /games/}
   - {k: sheet, t: "Bronze, silver and gold practice", u: /worksheets/}
 ---
 

@@ -2273,6 +2273,180 @@
    }
   ]
  },
+ "moles": {
+  "id": "moles",
+  "name": "Moles",
+  "subject": "science",
+  "icon": "beaker",
+  "tone": "orange",
+  "grades": "9 to 10",
+  "cats": [
+   "Formula mass",
+   "Moles and grams",
+   "Particles and formulas",
+   "Reacting masses",
+   "Solutions and gases"
+  ],
+  "n": 19,
+  "makers": 5,
+  "words": [
+   {
+    "t": "mole",
+    "d": "A counting word for 6.02 × 10²³ particles."
+   },
+   {
+    "t": "molar mass",
+    "d": "How many grams 6.02 × 10²³ particles of a substance have."
+   },
+   {
+    "t": "relative atomic mass",
+    "d": "A number that compares how heavy atoms are. It is 12 for carbon."
+   },
+   {
+    "t": "relative formula mass",
+    "d": "What you get when you add up the numbers for all the atoms in a compound."
+   },
+   {
+    "t": "Avogadro constant",
+    "d": "The number of particles in one mole."
+   },
+   {
+    "t": "balanced equation",
+    "d": "Formulas with an arrow and the same atoms on each side."
+   },
+   {
+    "t": "ratio",
+    "d": "A comparison of two amounts, such as 2 : 1."
+   },
+   {
+    "t": "limiting reactant",
+    "d": "The starting substance that runs out first."
+   },
+   {
+    "t": "excess",
+    "d": "Describes a starting substance when there is more than you need."
+   },
+   {
+    "t": "theoretical yield",
+    "d": "The most product you could make, by calculation."
+   },
+   {
+    "t": "percentage yield",
+    "d": "What you made ÷ the most you could make × 100."
+   },
+   {
+    "t": "empirical formula",
+    "d": "The simplest whole-number ratio of the atoms in a compound."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Formula mass",
+    "l": 1,
+    "q": "What is the relative formula mass of calcium oxide, CaO? (Ca 40, O 16)",
+    "a": "56",
+    "x": "40 + 16 = 56."
+   },
+   {
+    "c": "Formula mass",
+    "l": 2,
+    "q": "Why does relative formula mass have no unit?",
+    "a": "It is a comparison between masses",
+    "x": "It says how many times heavier a particle is. The mass of 1 mol does have a unit: g/mol."
+   },
+   {
+    "c": "Formula mass",
+    "l": 3,
+    "q": "A metal X makes the compound XBr. Its relative formula mass is 119. What is X? (Br 80)",
+    "a": "Potassium",
+    "x": "119 − 80 = 39, and that is potassium."
+   },
+   {
+    "c": "Moles and grams",
+    "l": 1,
+    "q": "Kai has 1 mol of iron and 1 mol of carbon. What is the same?",
+    "a": "The number of atoms",
+    "x": "1 mol of anything has 6.02 × 10²³ particles."
+   },
+   {
+    "c": "Moles and grams",
+    "l": 2,
+    "q": "What is a mole?",
+    "a": "A number of particles",
+    "x": "It is a counting word, like a dozen. 1 mol is 6.02 × 10²³ particles."
+   },
+   {
+    "c": "Moles and grams",
+    "l": 3,
+    "q": "What is the mass of 1 mol of carbon? (C 12)",
+    "a": "12 g",
+    "x": "Read the relative atomic mass and write g after it."
+   },
+   {
+    "c": "Particles and formulas",
+    "l": 1,
+    "q": "The ratio of iron to oxygen is 1 : 1.5. What do you do next?",
+    "a": "Multiply both by 2",
+    "x": "1 : 1.5 is the same as 2 : 3, so the formula is Fe<sub>2</sub>O<sub>3</sub>."
+   },
+   {
+    "c": "Particles and formulas",
+    "l": 2,
+    "q": "How many moles of hydrogen atoms are in 1 mol of CH<sub>4</sub>?",
+    "a": "4 mol",
+    "x": "Every molecule has 4 H atoms, so every mole of molecules has 4 mol of H."
+   },
+   {
+    "c": "Particles and formulas",
+    "l": 3,
+    "q": "A compound has 1.2 g of carbon and 0.4 g of hydrogen. What is its empirical formula? (C 12, H 1)",
+    "a": "CH<sub>4</sub>",
+    "x": "1.2 ÷ 12 = 0.1 and 0.4 ÷ 1 = 0.4, so the ratio is 1 : 4."
+   },
+   {
+    "c": "Reacting masses",
+    "l": 1,
+    "q": "What do the large numbers in a balanced equation tell you?",
+    "a": "The ratio of the moles",
+    "x": "In 2Mg + O<sub>2</sub> → 2MgO, 2 mol of Mg react with 1 mol of O<sub>2</sub>."
+   },
+   {
+    "c": "Reacting masses",
+    "l": 2,
+    "q": "What is the right order for a reacting mass question?",
+    "a": "Grams, moles, moles, grams",
+    "x": "Divide by M, use the ratio, then multiply by the new M."
+   },
+   {
+    "c": "Reacting masses",
+    "l": 3,
+    "q": "2SO<sub>2</sub> + O<sub>2</sub> → 2SO<sub>3</sub>. You mix 8 mol of sulfur dioxide with 7 mol of oxygen. What is left over?",
+    "a": "3 mol of oxygen",
+    "x": "The sulfur dioxide needs 4 mol of oxygen. There are 7, so 3 mol stays."
+   },
+   {
+    "c": "Solutions and gases",
+    "l": 1,
+    "q": "You add water to a salt solution. What happens to the concentration?",
+    "a": "It goes down",
+    "x": "The same moles in more dm³ make a smaller number."
+   },
+   {
+    "c": "Solutions and gases",
+    "l": 2,
+    "q": "0.2 mol of sugar is dissolved to make 2 dm³ of solution. What is the concentration?",
+    "a": "0.1 mol/dm³",
+    "x": "c = n ÷ V = 0.2 ÷ 2 = 0.1 mol/dm³."
+   },
+   {
+    "c": "Solutions and gases",
+    "l": 3,
+    "q": "How many cm³ are in 1 dm³?",
+    "a": "1000",
+    "x": "1 dm³ is 1 litre: a box of 10 cm by 10 cm by 10 cm."
+   }
+  ]
+ },
  "atoms": {
   "id": "atoms",
   "name": "Atoms and elements",
@@ -5374,6 +5548,180 @@
     "q": "Why does the height of an isosceles triangle cut the base in half?",
     "a": "The two halves are mirror images",
     "x": "The line of symmetry goes from the top to the middle of the base."
+   }
+  ]
+ },
+ "trigonometry": {
+  "id": "trigonometry",
+  "name": "Trigonometry",
+  "subject": "maths",
+  "icon": "protractor",
+  "tone": "orange",
+  "grades": "9 to 10",
+  "cats": [
+   "Name the sides",
+   "Find a side",
+   "Find an angle",
+   "Heights and distances",
+   "Sine and cosine rules"
+  ],
+  "n": 18,
+  "makers": 5,
+  "words": [
+   {
+    "t": "hypotenuse",
+    "d": "The longest side of a triangle with a 90° corner."
+   },
+   {
+    "t": "opposite",
+    "d": "The side across from the angle that you use."
+   },
+   {
+    "t": "adjacent",
+    "d": "The side next to the angle that you use, but not the longest one."
+   },
+   {
+    "t": "sine",
+    "d": "Side across from the angle ÷ longest side."
+   },
+   {
+    "t": "cosine",
+    "d": "Side next to the angle ÷ longest side."
+   },
+   {
+    "t": "tangent",
+    "d": "Side across from the angle ÷ side next to it."
+   },
+   {
+    "t": "ratio",
+    "d": "One number divided by another, to compare them."
+   },
+   {
+    "t": "similar",
+    "d": "Describes shapes that are equal in form but not in size."
+   },
+   {
+    "t": "angle of elevation",
+    "d": "How many degrees you look up from the horizontal."
+   },
+   {
+    "t": "angle of depression",
+    "d": "How many degrees you look down from the horizontal."
+   },
+   {
+    "t": "horizontal",
+    "d": "Flat from side to side, like still water."
+   },
+   {
+    "t": "vertical",
+    "d": "Straight up and down, like a wall."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Name the sides",
+    "l": 1,
+    "q": "Why can sin never be more than 1 in a right-angled triangle?",
+    "a": "The hypotenuse is the longest side",
+    "x": "sin = opposite ÷ hypotenuse, and you divide by the larger number."
+   },
+   {
+    "c": "Name the sides",
+    "l": 2,
+    "q": "You choose the other sharp angle of the same triangle. What happens to the names?",
+    "a": "Opposite and adjacent swap",
+    "x": "Opposite and adjacent depend on the angle. The hypotenuse does not."
+   },
+   {
+    "c": "Name the sides",
+    "l": 3,
+    "q": "A triangle is made twice as large. What happens to the sin of its angles?",
+    "a": "It stays the same",
+    "x": "Similar triangles have the same angles and the same ratios."
+   },
+   {
+    "c": "Find a side",
+    "l": 1,
+    "q": "You type sin 30 and the calculator does not show 0.5. What is the most likely reason?",
+    "a": "It is not in degree mode",
+    "x": "In another mode the calculator reads 30 as a different kind of angle."
+   },
+   {
+    "c": "Find a side",
+    "l": 2,
+    "q": "Your answer for the opposite side is longer than the hypotenuse. What does this tell you?",
+    "a": "There is a mistake",
+    "x": "Many people multiply when they should divide. Always check the size."
+   },
+   {
+    "c": "Find a side",
+    "l": 3,
+    "q": "A kite string stays 10 m long. Its angle goes from 30° to 60°. What happens to the height?",
+    "a": "It is less than double",
+    "x": "It goes from 5 m to about 8.7 m. The kite moves on a circle."
+   },
+   {
+    "c": "Find an angle",
+    "l": 1,
+    "q": "A calculator says ERROR for sin⁻¹(8 ÷ 5). Why?",
+    "a": "sin is never more than 1",
+    "x": "The hypotenuse must be the larger number: 5 ÷ 8."
+   },
+   {
+    "c": "Find an angle",
+    "l": 2,
+    "q": "What does the tan⁻¹ key do?",
+    "a": "It turns a ratio into an angle",
+    "x": "Use it when you know two sides and want the angle."
+   },
+   {
+    "c": "Find an angle",
+    "l": 3,
+    "q": "One angle of a right-angled triangle is 20°. What are the other two?",
+    "a": "90° and 70°",
+    "x": "180 − 90 − 20 = 70."
+   },
+   {
+    "c": "Heights and distances",
+    "l": 1,
+    "q": "From a cliff, the angle of depression of a boat is 25°. What does a person in the boat measure to the top?",
+    "a": "An angle of elevation of 25°",
+    "x": "The two horizontal lines are parallel, so the angles are equal."
+   },
+   {
+    "c": "Heights and distances",
+    "l": 2,
+    "q": "A tool gives the angle as 37° or 39°. Where does this matter more?",
+    "a": "Very far from the tower",
+    "x": "The same small turn moves the far end of the line of sight much more."
+   },
+   {
+    "c": "Heights and distances",
+    "l": 3,
+    "q": "What is an angle of elevation?",
+    "a": "How far you look up from horizontal",
+    "x": "It is measured from the horizontal line at your eyes."
+   },
+   {
+    "c": "Sine and cosine rules",
+    "l": 1,
+    "q": "You find cos <em>θ</em> = −0.3 in a triangle. What does this mean?",
+    "a": "The angle is more than 90°",
+    "x": "cos goes from 1 at 0°, to 0 at 90°, to −1 at 180°."
+   },
+   {
+    "c": "Sine and cosine rules",
+    "l": 2,
+    "q": "When can you use the sine rule?",
+    "a": "When you have a side and its opposite angle",
+    "x": "One full pair and half of another pair are enough."
+   },
+   {
+    "c": "Sine and cosine rules",
+    "l": 3,
+    "q": "Two sides are 12 cm and 5 cm, with 150° between them. (sin 150° = 0.5) What is the area of the triangle?",
+    "a": "15 cm²",
+    "x": "½ × 12 × 5 × 0.5 = 15."
    }
   ]
  },
