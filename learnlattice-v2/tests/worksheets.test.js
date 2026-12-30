@@ -313,6 +313,9 @@ SKILL_KB['waves.js'] = 37;
 // light.js (science, Grades 6–10) has fourteen kinds of question over three levels, draws mirrors with true angles, two mirrors,
 // refraction paths, filters, lenses and the spectrum, and reads words, letters and units; tests/worksheets-light.test.js holds it to 28 KB.
 SKILL_KB['light.js'] = 28;
+// transformations.js (Grades 7–9) has twelve kinds of question over five topics, draws every shape, mirror, centre, arrow and ray on a
+// grid, and reads points, vectors, lines, scale factors and words; tests/worksheets-transformations.test.js holds it to 24 KB too.
+SKILL_KB['transformations.js'] = 24;
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js') && !['engine.js', 'signup.js'].includes(f))) {
   const n = fs.statSync(path.join(DIR, f)).size, kb = SKILL_KB[f] || 16;
   ok(n <= kb * 1024, `size: ${f} is ${n} bytes (budget ${kb} KB per skill, unminified)`);

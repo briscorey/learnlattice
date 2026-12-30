@@ -1040,6 +1040,65 @@ def prob_film_night():
     return svg(640, 172, b + text(100, 162, "1: open air", 19, weight=600) + text(315, 162, "2: tent", 19, weight=600) + text(530, 162, "3: school hall", 19, weight=600))
 
 
+def on_grid(x0, x1, y0, y1, shapes, mirrors=(), marks=(), u=26):
+    """A coordinate grid with shapes: (corners, fill, letter), dashed mirror lines ('x', 1) and named corners (x, y, letter, dx, dy)."""
+    X, Y, b = lambda x: 24 + (x - x0) * u, lambda y: 20 + (y1 - y) * u, ""
+    num = lambda n: str(n).replace("-", "\u2212")
+    for x in range(x0, x1 + 1):
+        b += '<path d="M%g %gV%g" stroke="#C6D0D6" stroke-width="1"/>' % (X(x), Y(y1), Y(y0))
+    for y in range(y0, y1 + 1):
+        b += '<path d="M%g %gH%g" stroke="#C6D0D6" stroke-width="1"/>' % (X(x0), Y(y), X(x1))
+    b += '<path d="M%g %gH%gM%g %gV%g" stroke-width="2.4"/>' % (X(x0), Y(0), X(x1) + 6, X(0), Y(y1) - 6, Y(y0))
+    for v, fill, name in shapes:
+        b += '<polygon points="%s" fill="%s" fill-opacity=".85" stroke-width="2.6"/>' % (" ".join("%g,%g" % (X(x), Y(y)) for x, y in v), fill)
+    halo = 'paint-order="stroke" stroke="#fff" stroke-width="4"'
+    for a, k in mirrors:
+        b += ('<path d="M%g %gV%g" ' % (X(k), Y(y1), Y(y0)) if a == "x" else '<path d="M%g %gH%g" ' % (X(x0), Y(k), X(x1))) + 'stroke="#A3195B" stroke-width="3" stroke-dasharray="9 6"/>'
+        b += text(X(k) + 6, Y(y1) + 16, "%s = %s" % (a, num(k)), 15, "start", 700, fill="#A3195B").replace('stroke="none"', halo) if a == "x" else ""
+    for x in range(x0, x1 + 1):
+        if x:
+            b += text(X(x), Y(0) + 17, num(x), 13).replace('stroke="none"', halo)
+    for y in range(y0, y1 + 1):
+        if y:
+            b += text(X(0) - 6, Y(y) + 5, num(y), 13, "end").replace('stroke="none"', halo)
+    for v, fill, name in shapes:
+        if name:
+            a = [(p, v[(i + 1) % len(v)]) for i, p in enumerate(v)]
+            w = [p[0] * q[1] - q[0] * p[1] for p, q in a]
+            cx, cy = (sum((p[i] + q[i]) * k for (p, q), k in zip(a, w)) / (3 * sum(w)) for i in (0, 1))
+            b += text(X(cx), Y(cy) + 7, name, 19, weight=700)
+    for x, y, name, dx, dy in marks:
+        b += '<circle cx="%g" cy="%g" r="4.6" fill="%s" stroke="none"/>' % (X(x), Y(y), "#1A5E98") + text(X(x) + dx, Y(y) + dy, name, 18, weight=700, fill="#1A5E98").replace('stroke="none"', halo)
+    return svg(48 + (x1 - x0) * u, 40 + (y1 - y0) * u, b)
+
+
+BLUE, PEACH, MINT, ROSE, LILAC = "#D6E6FA", "#FFE0AE", "#C9EFE3", "#F6D3E4", "#E4DAF8"
+TF_L = [(1, 1), (3, 1), (3, 2), (2, 2), (2, 4), (1, 4)]
+TF_P = [(1, 1), (4, 1), (1, 3)]
+TF_K = [(1, 1), (3, 1), (3, 2), (1, 4)]
+TF = {
+    "tf-corners": lambda: on_grid(-6, 6, -6, 6, [(TF_L, BLUE, "")], marks=[(1, 1, "A", -13, 17), (3, 1, "B", 13, 17), (3, 2, "C", 14, 0), (2, 2, "D", 13, -5), (2, 4, "E", 13, -5), (1, 4, "F", -13, -5)]),
+    "tf-describe": lambda: on_grid(-6, 6, -6, 6, [(TF_P, BLUE, "P"), ([(-3, 1), (-6, 1), (-3, 3)], ROSE, "Q"), ([(1, -1), (1, -4), (3, -1)], PEACH, "R"), ([(-5, -4), (-2, -4), (-5, -2)], MINT, "S")]),
+    "tf-types": lambda: on_grid(-6, 10, -5, 7, [(TF_K, BLUE, "P"), ([(-5, 2), (-3, 2), (-3, 3), (-5, 5)], MINT, "A"), ([(1, -1), (3, -1), (3, -2), (1, -4)], ROSE, "B"),
+                                                ([(-1, -1), (-3, -1), (-3, -2), (-1, -4)], PEACH, "C"), ([(5, 1), (9, 1), (9, 3), (5, 7)], LILAC, "D")], marks=[(3, 1, "K", 14, 16)]),
+    "tf-draw": lambda: on_grid(-6, 6, -6, 6, [([(2, 1), (5, 1), (2, 3)], BLUE, "T")]),
+    "tf-enlarge": lambda: on_grid(-7, 6, -2, 7, [([(-5, 4), (-3, 4), (-5, 5)], BLUE, "")], marks=[(-6, 6, "C", -13, -6)]),
+    "tf-fully": lambda: on_grid(-3, 6, -6, 5, [([(1, 2), (4, 2), (4, 3), (1, 4)], BLUE, "M"), ([(1, -2), (1, -5), (2, -5), (3, -2)], PEACH, "N")]),
+    "tf-mirrors": lambda: on_grid(-1, 10, -1, 5, [([(1, 1), (3, 1), (3, 2), (2, 2), (2, 4), (1, 4)], BLUE, "")], [("x", 4), ("x", 7)], u=30),
+    "tf-squares": lambda: on_grid(-1, 9, -1, 6, [([(1, 1), (3, 1), (3, 3), (1, 3)], BLUE, "S"), ([(5, 1), (7, 1), (7, 3), (5, 3)], PEACH, "T")], u=30),
+}
+
+
+def one_logo():
+    """The logo, 8 cm by 6 cm, and the banner, 200 cm by 120 cm, with a dashed margin of 10 cm."""
+    b = rect(40, 40, 176, 132, "#E3F2FB", 4) + '<circle cx="176" cy="76" r="17" fill="#FFD766"/>'
+    b += '<path d="M40 172L98 86L136 142L158 114L216 172Z" fill="#9BD3A9"/><path d="M83 108L98 86L113 108L104 103L97 110L90 103Z" fill="#fff"/>'
+    b += text(128, 200, "8 cm", 19, weight=700) + text(30, 112, "6 cm", 19, "end", 700).replace('x="30" y="112"', 'x="0" y="0" transform="translate(26 82) rotate(-90)"') + text(128, 26, "The logo", 19)
+    b += rect(290, 28, 270, 162, "#fff", 4) + rect(303.5, 41.5, 243, 135, "none", 2, 'stroke="#A3195B" stroke-width="2" stroke-dasharray="8 6"') + text(425, 116, "banner", 21)
+    b += text(425, 214, "200 cm", 19, weight=700) + text(572, 116, "120 cm", 19, "start", 700) + text(425, 20, "at least 10 cm of white on every side", 16, fill="#A3195B")
+    return svg(650, 226, b)
+
+
 FIGS = {
     "prob-spinner": prob_spinner, "prob-cup": prob_cup, "prob-two-bags": prob_two_bags, "prob-sock-drawer": prob_sock_drawer, "prob-dice-game": prob_dice_game, "prob-film-night": prob_film_night,
     "es-moon-orbit": moon_orbit, "es-june-tilt": june_tilt, "es-two-rocks": two_rocks, "es-rock-shaker": rock_shaker, "es-asteroid-nudge": asteroid_nudge,
@@ -1075,6 +1134,7 @@ FIGS = {
     "percent-jacket": lambda: percent_bar(60, "€%g", (0, 10, 20, 50, 100), blanks=(10, 20, 50)),
     "percent-build": lambda: percent_bar(120, "%g g", (0, 10, 35, 100), 35, [(5, "12 g"), (15, "12 g"), (25, "12 g"), (32.5, "6 g")]),
     "balance-numbers": big_small, "balance-spare": spare_oxygen,
+    **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),
 }
 

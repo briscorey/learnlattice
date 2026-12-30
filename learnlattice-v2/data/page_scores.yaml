@@ -399,6 +399,7 @@ pages:
 - {page: "resources/noise-next-to-the-school-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/nudging-an-asteroid-criterion-d", type: task, score: 86, missing: [samples, hook, lab, words]}
 - {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 100, missing: []}
+- {page: "resources/one-logo-three-sizes-criterion-d", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/pandemic-math-modeling-disease-transmission", type: task, score: 37, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/parallax-in-the-playground", type: task, score: 98, missing: [lab]}
 - {page: "resources/particle-party-game", type: game, score: 100, missing: []}
@@ -503,6 +504,8 @@ pages:
 - {page: "resources/three-act-the-water-tank", type: three-act, score: 46, missing: [pack, answers, summary, visual, sheet]}
 - {page: "resources/too-many-plugs-electricity-safety-cost", type: task, score: 98, missing: [lab]}
 - {page: "resources/transform-game", type: game, score: 100, missing: []}
+- {page: "resources/transformations-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
+- {page: "resources/translate-reflect-rotate-follow-one-corner", type: task, score: 99, missing: [words]}
 - {page: "resources/trigonometry-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/understand-compound-interest", type: explainer, score: 100, missing: []}
 - {page: "resources/understand-expanding-brackets", type: explainer, score: 96, missing: [words-key, words]}
@@ -546,6 +549,7 @@ pages:
 - {page: "worksheets/geometry/area-and-perimeter", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/circles", type: generator, score: 100, missing: []}
 - {page: "worksheets/geometry/pythagoras", type: generator, score: 100, missing: []}
+- {page: "worksheets/geometry/transformations", type: generator, score: 96, missing: [pins]}
 - {page: "worksheets/geometry/trigonometry", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/decimals", type: generator, score: 100, missing: []}
 - {page: "worksheets/number/factors-and-multiples", type: generator, score: 100, missing: []}

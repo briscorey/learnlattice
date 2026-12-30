@@ -1,0 +1,57 @@
+{{- /* worksheets/visual-transformations.html: the animated diagram at the top of the transformations page. One shape P, with
+   corners (1, 1), (3, 1), (2, 2) and (1, 2), and four moves: a translation by the vector (5, 1), a reflection in the y-axis, a
+   rotation of 90° clockwise about (0, 0) and an enlargement, scale factor 2, centre (8, 6). Five steps, about 7 s. Inline SVG + CSS
+   (static/css/ws-transformations.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then Replay / Back /
+   Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wtfh ws-vis" id="wtfh" data-step="4" aria-labelledby="wtfh-t">
+  <figcaption class="wtfh-head"><span class="wtfh-kind">Transformations</span><b id="wtfh-t">One shape, four moves: slide, flip, turn, grow</b></figcaption>
+  <svg class="wtfh-svg" viewBox="4 -6 392 246" role="img" aria-labelledby="wtfh-alt">
+    <title id="wtfh-alt">Shape P on a coordinate grid with four images. A translation slides it 5 right and 1 up. A reflection flips it in the y-axis. A rotation turns it 90 degrees clockwise about (0, 0). An enlargement from the centre (8, 6) makes every side twice as long.</title>
+    <g aria-hidden="true">
+    <path class="wtfh-g" d="M10 8V236M29 8V236M48 8V236M67 8V236M86 8V236M105 8V236M124 8V236M143 8V236M162 8V236M181 8V236M200 8V236M219 8V236M238 8V236M257 8V236M276 8V236M295 8V236M314 8V236M333 8V236M352 8V236M371 8V236M390 8V236M10 236H390M10 217H390M10 198H390M10 179H390M10 160H390M10 141H390M10 122H390M10 103H390M10 84H390M10 65H390M10 46H390M10 27H390M10 8H390"/>
+    <path class="wtfh-ax" d="M10 122H390M200 8V236"/>
+    <g data-at="0"><polygon class="wtfh-s wtfh-s1" points="219,103 257,103 238,84 219,84"/><text class="wtfh-t" x="229.45" y="98.25" style="fill:var(--p)">P</text></g>
+    <g data-at="1"><polygon class="wtfh-s wtfh-s2" points="314,84 352,84 333,65 314,65"/><path class="wtfh-l" style="stroke:var(--t)" d="M257 103L352 84M343.4 81.3L352 84L345.1 89.8"/><text class="wtfh-t" x="340.6" y="53.6" style="fill:var(--t)">slide</text></g>
+    <g data-at="2"><polygon class="wtfh-s wtfh-s3" points="181,103 143,103 162,84 181,84"/><path class="wtfh-l" style="stroke:var(--r);stroke-dasharray:8 5;stroke-width:3" d="M200 8V236"/><text class="wtfh-t" x="158.2" y="72.6" style="fill:var(--r)">flip</text></g>
+    <g data-at="3"><polygon class="wtfh-s wtfh-s4" points="219,141 219,179 238,160 238,141"/><path class="wtfh-l" style="stroke:var(--o)" d="M257 103A60.1 60.1 0 0 1 219 179M228.5 174L219 179L228 184.5"/><text class="wtfh-t" x="274.1" y="167.6" style="fill:var(--o)">turn</text></g>
+    <g data-at="4"><polygon class="wtfh-s wtfh-s5" points="86,198 162,198 124,160 86,160"/><path class="wtfh-l" style="stroke:var(--e);stroke-dasharray:3 5;stroke-width:1.6" d="M352 8L86 198M352 8L162 198M352 8L124 160M352 8L86 160"/><path class="wtfh-l" style="stroke:var(--e);stroke-width:3.4" d="M347 3l10 10m0-10l-10 10"/><text class="wtfh-t" x="59.4" y="182.8" style="fill:var(--e)">grow</text></g>
+    </g>
+  </svg>
+  <p class="wtfh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wtfh-k" style="--kc:var(--p)">start</b> Shape P. Watch what each move changes, and what stays the same.</span>
+    <span data-cap="1"><b class="wtfh-k" style="--kc:var(--t)">translation</b> P slides 5 right and 1 up. It faces the same way.</span>
+    <span data-cap="2"><b class="wtfh-k" style="--kc:var(--r)">reflection</b> P flips in the y-axis. Now it is a mirror image.</span>
+    <span data-cap="3"><b class="wtfh-k" style="--kc:var(--o)">rotation</b> P turns 90° clockwise about (0, 0).</span>
+    <span data-cap="4"><b class="wtfh-k" style="--kc:var(--e)">enlargement</b> Scale factor 2, centre (8, 6). Only this move changes the size.</span>
+  </p>
+  <div class="wtfh-btns" hidden>
+    <button type="button" class="wtfh-btn" data-wtfh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wtfh-btn" data-wtfh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wtfh-btn wtfh-btn--go" data-wtfh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wtfh');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wtfh-nt');show(0);void f.offsetWidth;f.classList.remove('wtfh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1700:900);})();}
+  f.classList.add('wtfh-js');f.querySelector('.wtfh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wtfh-play]').addEventListener('click',play);
+  f.querySelector('[data-wtfh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wtfh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

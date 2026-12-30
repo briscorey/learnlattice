@@ -1,0 +1,116 @@
+/* Transformations generator (/worksheets/geometry/transformations/ and its online page). Loaded only there, after
+   worksheet-generator.css. The grids in questions, keys and worked solutions (static/js/worksheets/transformations.js): shape P
+   blue, its image Q orange, a middle shape grey, the mirror line pink, the centre a purple cross, arrows and rays green.
+   The animated hero is layouts/partials/worksheets/visual-transformations.html. Colours live on :root so printed sheets keep
+   them; the paper preview stays white in dark mode and the online page follows the site theme. */
+:root{--tr-p:#1F6FB2;--tr-pf:#CFE4F8;--tr-q:#C2410C;--tr-qf:#FFE0C2;--tr-r:#5C6366;--tr-rf:#E9ECEF;--tr-m:#C2255C;--tr-c:#7B3FBF;--tr-ar:#2E7A4C;--tr-ok:#2E7A4C;
+  --tr-grid:#DDE3E6;--tr-ax:#1F2A2E;--tr-lab:#4A5357;--tr-paper:#fff;--tr-mute:#5C6366}
+html.dark .ws-preview--online{--tr-p:#8CBDEB;--tr-pf:#1F3F63;--tr-q:#FFA472;--tr-qf:#5A3218;--tr-r:#B7C1C8;--tr-rf:#334155;--tr-m:#F39AC4;--tr-c:#C4A3F0;--tr-ar:#8FD1A8;--tr-ok:#8FD1A8;
+  --tr-grid:#334155;--tr-ax:#E8EEF4;--tr-lab:#B7C1C8;--tr-paper:#1e293b;--tr-mute:#A9B4BC}
+.wtr-rm{--k:var(--tr-c)}.wtr-rx{--k:var(--tr-p)}.wtr-ry{--k:var(--tr-q)}
+
+/* ── question, options, answer ── */
+.wtr-q{display:block;white-space:normal;line-height:1.5}
+.wtr-pic{display:block;margin:.35em 0 .3em}
+.wtr-ask{display:block;font-weight:700}
+.wtr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wtr-mc{display:grid;gap:.25em;margin-top:.35em;font-weight:400}
+.wtr-mc>span{display:grid;grid-template-columns:1.7em 1fr;align-items:center}
+.wtr-mc>span>b{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;font:700 .8em/1 'Atkinson Hyperlegible',sans-serif;color:#fff;background:#7B3FBF;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wtr-a,.ws-key .wtr-a{color:var(--tr-ok);font-weight:700}
+.ws-key .wtr-a{white-space:normal;min-width:0}
+.ws-key .wtr-a>.wtr-b{width:min(100%,12em);margin:.1em 0 .25em}
+.ws-key:has(.wtr-a){grid-template-columns:repeat(2,minmax(0,1fr))}
+.ws-key li:has(.wtr-a),.ws-key li:has(.wtr-a)>span{min-width:0}
+.ws-key li:has(.wtr-b){align-items:flex-start}
+.ws-qs:has(.wtr-q){grid-auto-rows:auto}
+
+/* ── a column vector: two numbers in tall brackets ── */
+.wtr-v{display:inline-grid;justify-items:center;vertical-align:middle;margin:0 .15em;padding:.05em .5em;line-height:1.12;font-weight:700;font-variant-numeric:tabular-nums;position:relative}
+.wtr-v i{font-style:normal}
+.wtr-v::before,.wtr-v::after{content:"";position:absolute;top:0;bottom:0;width:.42em;border:.11em solid currentColor}
+.wtr-v::before{left:0;border-right:0;border-radius:1em 0 0 1em/50% 0 0 50%;border-top-color:transparent;border-bottom-color:transparent}
+.wtr-v::after{right:0;border-left:0;border-radius:0 1em 1em 0/0 50% 50% 0;border-top-color:transparent;border-bottom-color:transparent}
+
+/* ── the grid (main.css caps svg at max-width:100vw !important, so the size is set with width) ── */
+.wtr-b{display:block;width:min(100%,17.5em);height:auto;overflow:visible;font-family:'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wtr-g{fill:none;stroke:var(--tr-grid);stroke-width:.9}
+.wtr-ax{fill:none;stroke:var(--tr-ax);stroke-width:1.5}
+.wtr-n{font-size:8.5px;font-weight:700;fill:var(--tr-lab);text-anchor:middle;paint-order:stroke;stroke:var(--tr-paper);stroke-width:2.2px}
+.wtr-n.wtr-ny{text-anchor:end}
+.wtr-s{stroke-width:2;stroke-linejoin:round;fill-opacity:.82}
+.wtr-s.wtr-p{fill:var(--tr-pf);stroke:var(--tr-p)}
+.wtr-s.wtr-q{fill:var(--tr-qf);stroke:var(--tr-q)}
+.wtr-s.wtr-r{fill:var(--tr-rf);stroke:var(--tr-r);stroke-dasharray:4 3}
+.wtr-l{font-size:13px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--tr-paper);stroke-width:3px;stroke-linejoin:round}
+.wtr-w{font-size:11px;stroke:none}
+.wtr-l.wtr-p,.wtr-d.wtr-p{fill:var(--tr-p)}.wtr-l.wtr-q,.wtr-d.wtr-q{fill:var(--tr-q)}
+.wtr-m{fill:none;stroke:var(--tr-m);stroke-width:2.6;stroke-dasharray:8 5;stroke-linecap:round}
+.wtr-c{fill:none;stroke:var(--tr-c);stroke-width:3;stroke-linecap:round}
+.wtr-ar,path.wtr-ry{fill:none;stroke:var(--tr-ar);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+path.wtr-ry{stroke-width:1.5;stroke-dasharray:5 4}
+@media screen and (prefers-reduced-motion:no-preference){
+  .wtr-vis .wtr-ar,.wtr-vis path.wtr-ry,.wtr-vis .wtr-m{animation:wtr-in .5s .15s both}
+  .wtr-vis .wtr-q{animation:wtr-in .5s .6s both}
+}
+@keyframes wtr-in{from{opacity:0}}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wtr-row){padding-left:1.1em;gap:.32em}
+.wtr-row{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wtr-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;
+  background:color-mix(in srgb,var(--k,#5C6366) 14%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wtr-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+.wtr-line{white-space:normal}
+.wtr-fin{display:block}
+.wtr-vis{margin:.15em 0 .3em}
+.wtr-vis .wtr-b{width:min(100%,16em)}
+.wtr-fin .ws-m{font-size:1.06em;font-weight:700;color:var(--tr-ok);white-space:normal}
+.ws-sol-q .wtr-b{width:min(100%,12em)}
+.ws-oq .wtr-q{white-space:normal}
+.ws-oq .wtr-b{width:min(100%,340px)}
+
+/* ── print ── */
+@media print{
+  .wtfh{display:none}
+  #ws-print-root .wtr-b{width:min(100%,58mm)}
+  #ws-print-root .ws-sol-q .wtr-b{width:44mm}
+  #ws-print-root .ws-key .wtr-b{width:min(100%,46mm)}
+  #ws-print-root .ws-key:has(.wtr-a){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #ws-print-root .wtr-vis .wtr-b{width:56mm}
+  #ws-print-root .ws-qs li:has(.wtr-q){padding-bottom:3pt}
+}
+
+/* ── hero: one shape, four moves ── */
+.wtfh{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--g:#DDE3E6;--c:#2E7A4C;--p:#1F6FB2;--pf:#CFE4F8;--t:#0F7B85;--tf:#C5EEF0;--r:#C2255C;--rf:#FFDCE8;--o:#C2410C;--of:#FFE0C2;--e:#7B3FBF;--ef:#E9DCFB;
+  position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(46,122,76,.22);box-shadow:0 10px 30px rgba(46,122,76,.1)}
+html.dark .wtfh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--g:#334155;--c:#8FD1A8;--p:#8CBDEB;--pf:#1F3F63;--t:#7FD6DC;--tf:#12474C;--r:#F39AC4;--rf:#5A2038;--o:#FFA472;--of:#5A3218;--e:#C4A3F0;--ef:#43295F;border-color:#334155;box-shadow:none}
+.wtfh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;color:var(--ink)}
+.wtfh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wtfh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wtfh-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wtfh-g{fill:none;stroke:var(--g);stroke-width:1}
+.wtfh-ax{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.wtfh-s{stroke-width:2.6;stroke-linejoin:round}
+.wtfh-s1{fill:var(--pf);stroke:var(--p)}.wtfh-s2{fill:var(--tf);stroke:var(--t)}.wtfh-s3{fill:var(--rf);stroke:var(--r)}.wtfh-s4{fill:var(--of);stroke:var(--o)}.wtfh-s5{fill:var(--ef);stroke:var(--e)}
+.wtfh-l{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wtfh-t{font:700 13px 'Atkinson Hyperlegible',sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.wtfh-cap{min-height:2.9em;margin:4px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wtfh-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .55em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--kc,var(--p))}
+html.dark .wtfh-k{color:#141c26}
+.wtfh-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wtfh-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wtfh-btn:hover{border-color:var(--c)}
+.wtfh-btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.wtfh-btn--go{margin-left:auto;background:var(--c);border-color:var(--c);color:#fff}
+html.dark .wtfh-btn--go{color:#141c26}
+.wtfh:not(.wtfh-js) [data-cap]:not([data-cap="4"]){display:none}
+.wtfh-js [data-at]{opacity:0;transition:opacity .5s ease}
+.wtfh-js .on{opacity:1}
+.wtfh-js [data-cap]{display:none}
+.wtfh-js [data-cap].on{display:inline}
+.wtfh-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wtfh *{transition:none!important;animation:none!important}}
+
+/* ── Pinterest pins (tools/gen_pins.py renders .pin pages with this stylesheet) ── */
+.pin .wtr-vis *{animation:none!important}.pin .wtr-q{display:flow-root;font-size:.78em;line-height:1.35}.pin .wtr-pic{float:right;margin:0 0 0 14px}.pin .wtr-b{width:148px}.pin .wtr-a .wtr-b{display:none}.pin .wtr-mc{font-size:.72em}.pin .wtr-vis .wtr-b{width:230px}

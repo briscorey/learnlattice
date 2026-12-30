@@ -736,3 +736,17 @@ skills:
     blurb: "Amplitude, wavelength and period from graphs drawn to scale, v = f × λ with MHz and nm, echoes and sonar, the electromagnetic spectrum, then the speed of light in standard form and refractive index."
     sample: "λ = 3.00 × 10⁸ m/s ÷ 93.5 MHz = 3.21 m"
     levels: ["Wave graphs, f = 1 ÷ T, v = f × λ", "λ = v ÷ f, unit prefixes, echoes, the EM spectrum", "Speed of light, new media, refractive index (Extended)"]
+  # ── maths, added after the science list (the pins number the skills in this order, so new skills go at the end) ──
+  - id: transformations
+    title: Transformations
+    status: live
+    url: /worksheets/geometry/transformations/
+    branch: Geometry
+    topic: Transformations
+    icon: flip
+    job: "move shapes on a grid"
+    grades: "Grades 7–9"
+    tags: ["MYP Years 2–4", "GCSE", "IGCSE 0580", "Common Core 8.G.A.1–4"]
+    blurb: "Slide, flip, turn and grow: translations, reflections, rotations and enlargements, each on its own grid, with a choice of topics and every image drawn in the key."
+    sample: "(1, 2) moved by the vector (3, −5) = (4, −3)"
+    levels: ["Vectors, the axes, centre (0, 0)", "Any line or centre, describe fully", "y = x, find the centre, combine two moves"]
