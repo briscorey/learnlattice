@@ -39,6 +39,7 @@
   - {"title": "Percentage change", "url": "/worked-examples/percentage-change.html", "kind": "worked-example", "subject": "mathematics", "topic": "fractions-ratio", "grades": [7, 8], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
   - {"title": "Converting units", "url": "/worked-examples/unit-conversion.html", "kind": "worked-example", "subject": "mathematics", "topic": "number", "grades": [6, 7], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   - {"title": "Pythagoras' theorem", "url": "/worked-examples/pythagoras.html", "kind": "worked-example", "subject": "mathematics", "topic": "geometry", "grades": [8, 9], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
+  - {"title": "The sine rule and the cosine rule", "url": "/worked-examples/sine-and-cosine-rules.html", "kind": "worked-example", "subject": "mathematics", "topic": "geometry", "grades": [9, 10], "score": 60, "date": "2026-12-30"}
   - {"title": "Mean from a frequency table", "url": "/worked-examples/mean-from-table.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   - {"title": "Drawing a line of best fit", "url": "/worked-examples/line-of-best-fit.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   # Worked examples (science): static-tools.html, b "science" (no discipline there; topic chosen here)
@@ -57,6 +58,7 @@
   - {"title": "Ratio", "url": "/interactives/ratio.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Area and perimeter", "url": "/interactives/area-perimeter.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Coordinates", "url": "/interactives/coordinates.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Triangle explorer", "url": "/interactives/triangles.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [8, 9, 10], "score": 70, "date": "2026-12-30"}
   - {"title": "Transformations", "url": "/interactives/transformations.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Mean, median and mode", "url": "/interactives/mean-median-mode.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Does probability work?", "url": "/interactives/probability.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}

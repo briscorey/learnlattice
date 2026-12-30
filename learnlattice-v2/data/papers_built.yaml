@@ -1,4 +1,10 @@
 # Written by tools/gen_papers.py. Do not edit.
+a-ramp-for-everyone-criterion-d:
+  source: 0e9bf24bb4fb75bc
+  student_kb: 201
+  student_pages: 6
+  teacher_kb: 145
+  teacher_pages: 3
 acids-and-alkalis-test-criterion-a:
   source: 181225b32734caa1
   student_kb: 210
@@ -197,6 +203,12 @@ modelling-taxi-fares:
   student_pages: 6
   teacher_kb: 179
   teacher_pages: 5
+not-only-squares-criterion-b:
+  source: 6da85abc6848e49b
+  student_kb: 191
+  student_pages: 6
+  teacher_kb: 166
+  teacher_pages: 3
 nudging-an-asteroid-criterion-d:
   source: cc360384f9c4204f
   student_kb: 204
@@ -468,7 +480,7 @@ transformations-test-criterion-a:
   teacher_kb: 164
   teacher_pages: 3
 trigonometry-test-criterion-a:
-  source: c0e1a6c7fec7424c
+  source: 241b9e9686087ffd
   student_kb: 206
   student_pages: 5
   teacher_kb: 166

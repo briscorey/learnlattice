@@ -241,6 +241,7 @@ pages:
 - {page: "labs/spring", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/water-filter", type: lab, score: 94, missing: [seo]}
 - {page: "labs/yeast", type: lab, score: 100, missing: []}
+- {page: "resources/a-ramp-for-everyone-criterion-d", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/acids-and-alkalis-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/acids-bases-and-neutralisation-investigation", type: task, score: 100, missing: []}
 - {page: "resources/adaptation-and-natural-selection-case-study", type: task, score: 15, missing: [kit, pack, rubric, samples, sheet]}
@@ -359,6 +360,7 @@ pages:
 - {page: "resources/how-far-is-a-light-year", type: task, score: 85, missing: [samples, notes, kit, words]}
 - {page: "resources/how-many-fish-in-the-lake", type: task, score: 75, missing: [samples, marking, rubric, why, kit]}
 - {page: "resources/how-many-grains-of-rice", type: task, score: 84, missing: [samples, rubric, words]}
+- {page: "resources/how-tall-is-your-school-clinometer", type: task, score: 99, missing: [words]}
 - {page: "resources/idu-body-in-motion", type: idu, score: 50, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-disease-detectives", type: idu, score: 54, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-earthquake-risk-mapping", type: idu, score: 52, missing: [pack, sheet, summary, visual, words]}
@@ -401,6 +403,7 @@ pages:
 - {page: "resources/natural-selection-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/newtons-second-law-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/noise-next-to-the-school-criterion-d", type: task, score: 100, missing: []}
+- {page: "resources/not-only-squares-criterion-b", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/nudging-an-asteroid-criterion-d", type: task, score: 86, missing: [samples, hook, lab, words]}
 - {page: "resources/nutrition-labels-do-the-numbers-add-up", type: task, score: 100, missing: []}
 - {page: "resources/one-logo-three-sizes-criterion-d", type: task, score: 86, missing: [samples, hook, words, kit]}

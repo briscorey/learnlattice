@@ -175,5 +175,5 @@ Got all five? Use trigonometry to measure something you cannot reach, like the s
 <a class="xe-card xe-card--main" href="/resources/the-shadow-stick/"><i>Use it</i><b>The Shadow Stick</b><span>Similar triangles and a stick's shadow measure the Earth: the idea behind every trigonometric ratio.</span></a>
 <a class="xe-card" href="/resources/three-act-the-basketball-court/"><i>Use it</i><b>The Basketball Court 3-Act Task</b><span>Right triangles on a real court with Pythagoras' theorem, the partner of trigonometry.</span></a>
 <a class="xe-card" href="/resources/the-number-that-broke-mathematics/"><i>Explore</i><b>Proving √2 Is Irrational</b><span>The diagonal of a unit square, a right triangle with a surprising hypotenuse.</span></a>
-<a class="xe-card" href="/resources/understand-standard-form/"><i>Explainer</i><b>Standard form explained</b><span>Another Grades 8–9 explainer: huge and tiny numbers with powers of ten.</span></a>
+<a class="xe-card" href="/resources/how-tall-is-your-school-clinometer/"><i>Go outside</i><b>How Tall Is Your School?</b><span>Make a clinometer and measure a building with tan.</span></a>
 </div>

@@ -1270,7 +1270,112 @@ def qd_arch():
     return svg(676, 384, b)
 
 
+def tr_halves():
+    """A 3, 4, 5 triangle with a half circle on each side, drawn to scale."""
+    u, x0, y0 = 40, 116, 214
+    A, B, C = (x0 + 4 * u, y0), (x0, y0 - 3 * u), (x0, y0)
+    b = '<path d="M%g %gA%g %g 0 0 0 %g %g" fill="#F9D5E3"/>' % (C[0], C[1], 2 * u, 2 * u, A[0], A[1])
+    b += '<path d="M%g %gA%g %g 0 0 0 %g %g" fill="#F9D5E3"/>' % (B[0], B[1], 1.5 * u, 1.5 * u, C[0], C[1])
+    b += '<path d="M%g %gA%g %g 0 0 1 %g %g" fill="#BFDDF3"/>' % (B[0], B[1], 2.5 * u, 2.5 * u, A[0], A[1])
+    b += '<path d="M%g %gL%g %gL%g %gz" fill="#FFF8DD" stroke-width="3"/>' % (A + B + C)
+    b += '<path d="M%g %gh14v14" stroke-width="2"/>' % (C[0], C[1] - 14)
+    b += text(x0 + 2 * u, y0 - 9, "4 cm", 17, weight=700) + text(x0 + 8, y0 - 1.35 * u, "3 cm", 17, "start", 700) + text(x0 + 2.05 * u, y0 - 1.75 * u, "5 cm", 17, "start", 700)
+    return svg(350, 310, b)
+
+
+def tr_strips():
+    """The same triangle with a strip 2 cm tall on each side."""
+    u, x0, y0 = 32, 96, 156
+    A, B, C = (x0 + 4 * u, y0), (x0, y0 - 3 * u), (x0, y0)
+    nx, ny = .6 * 2 * u, -.8 * 2 * u
+    b = rect(x0, y0, 4 * u, 2 * u, "#F9D5E3") + rect(x0 - 2 * u, y0 - 3 * u, 2 * u, 3 * u, "#F9D5E3")
+    b += '<path d="M%g %gL%g %gL%g %gL%g %gz" fill="#BFDDF3"/>' % (B + A + (A[0] + nx, A[1] + ny) + (B[0] + nx, B[1] + ny))
+    b += '<path d="M%g %gL%g %gL%g %gz" fill="#FFF8DD" stroke-width="3"/><path d="M%g %gh13v13" stroke-width="2"/>' % (A + B + C + (C[0], C[1] - 13))
+    b += text(x0 + 2 * u, y0 - 7, "4 cm", 15, weight=700) + text(x0 + 6, y0 - 1.3 * u, "3 cm", 15, "start", 700)
+    b += text(x0 + 2 * u, y0 + u + 6, "2 cm tall", 15) + text(x0 - u, y0 - 1.5 * u + 5, "2 cm", 15) + text(A[0] - 2 * u + nx / 2 + 2, A[1] - 1.5 * u + ny / 2 + 5, "2 cm", 15)
+    return svg(290, 236, b)
+
+
+def tr_moons():
+    """Half circles on the two short sides, and one on the long side drawn through the right angle: two moons are left."""
+    u, x0, y0 = 26, 60, 196
+    A, B = (x0, y0), (x0 + 10 * u, y0)
+    C = (x0 + 3.6 * u, y0 - 4.8 * u)
+    b = '<path d="M%g %gA%g %g 0 0 1 %g %gA%g %g 0 0 1 %g %g" fill="#F9D5E3"/>' % (A + (3 * u, 3 * u) + C + (4 * u, 4 * u) + B)
+    b += '<path d="M%g %gA%g %g 0 0 1 %g %g" fill="#fff"/>' % (A + (5 * u, 5 * u) + B)
+    b += '<path d="M%g %gL%g %gL%g %gz" fill="#FFF8DD" stroke-width="3"/>' % (A + C + B)
+    b += text(A[0] + 2.5 * u, A[1] - 1.7 * u, "a", 19, "middle", 700, True) + text(B[0] - 3.8 * u, B[1] - 1.7 * u, "b", 19, "middle", 700, True) + text((A[0] + B[0]) / 2, y0 + 22, "c", 19, "middle", 700, True)
+    return svg(390, 228, b)
+
+
+def tr_ramp():
+    """The library from the side: platform 0.72 m high, 7.0 m of free ground, then the fence. Heights are drawn four times too large."""
+    x0, y0, u, v = 96, 176, 58, 58 * 2.1
+    h = .72 * v
+    b = '<path d="M10 %gH560"/>' % y0 + '<path d="M%g %gV30H10V%gz" fill="#E9E1D3"/>' % (x0 - 44, y0, y0)
+    b += rect(18, y0 - h - 74, 26, 74, "#BCCFEA", 2) + '<circle cx="38" cy="%g" r="2.4" fill="%s"/>' % (y0 - h - 36, INK)
+    b += rect(x0 - 44, y0 - h, 44, h, "#D9DEE1") + '<path d="M%g %gH%g" stroke-width="4"/>' % (x0 - 44, y0 - h, x0)
+    b += "".join('<path d="M%g %gV%g"/>' % (x0 + 7 * u + 4 + i * 14, y0, y0 - 74 + (i % 2) * 5) for i in range(4)) + '<path d="M%g %gh48M%g %gh48"/>' % (x0 + 7 * u + 1, y0 - 56, x0 + 7 * u + 1, y0 - 24)
+    b += '<path d="M%g %gL%g %g" stroke-dasharray="9 7" stroke="#A6155B" stroke-width="3"/>' % (x0, y0 - h, x0 + 5.6 * u, y0) + text(x0 + 3.1 * u, y0 - h * .62, "ramp?", 19, "start", 700, fill="#A6155B")
+    dim = lambda a, c, d, e: '<path d="M%g %gL%g %g" stroke-width="1.8"/><circle cx="%g" cy="%g" r="3.6" fill="%s" stroke="none"/><circle cx="%g" cy="%g" r="3.6" fill="%s" stroke="none"/>' % (a, c, d, e, a, c, INK, d, e, INK)
+    b += dim(x0, y0 + 22, x0 + 7 * u, y0 + 22) + text(x0 + 3.5 * u, y0 + 46, "7.0 m of flat ground", 18, weight=700)
+    b += dim(x0 + 14, y0 - 1, x0 + 14, y0 - h) + rect(x0 + 21, y0 - h * .42 - 13, 58, 24, "#fff", 0, 'stroke="none"') + text(x0 + 24, y0 - h * .42 + 5, "0.72 m", 17, "start", 700)
+    b += text(x0 - 36, y0 - h - 10, "platform", 15, "start") + text(x0 + 7 * u + 26, y0 - 84, "fence", 16) + text(560, 22, "not to scale", 14, "end", italic=True)
+    return svg(570, 236, b)
+
+
+def tr_turn():
+    """The turning ramp from above: two lanes side by side and a flat landing at the turn."""
+    x0, y0, u = 92, 34, 58
+    b = rect(x0 - 66, y0, 66, 58, "#D9DEE1") + text(x0 - 33, y0 + 34, "platform", 14)
+    b += rect(x0, y0, 4.32 * u, 52, "#F9D5E3") + rect(x0, y0 + 60, 4.32 * u, 52, "#F9D5E3") + rect(x0 + 4.32 * u, y0, 1.53 * u, 112, "#D9DEE1")
+    b += text(x0 + 4.32 * u + .76 * u, y0 + 52, "flat", 16, weight=700) + text(x0 + 4.32 * u + .76 * u, y0 + 72, "landing", 16, weight=700)
+    ar = lambda a, c, d: '<path d="M%g %gH%gm%g -6l%g 6l%g 6" stroke-width="2.6"/>' % (a, c, d, -8 if d > a else 8, 8 if d > a else -8, -8 if d > a else 8)
+    b += ar(x0 + 24, y0 + 86, x0 + 3.9 * u) + ar(x0 + 3.9 * u, y0 + 26, x0 + 24) + text(x0 + 2.1 * u, y0 + 79, "up", 16) + text(x0 + 2.1 * u, y0 + 19, "up", 16)
+    b += '<path d="M%g %gV%g" stroke-width="5"/>' % (x0 + 7 * u, y0 - 14, y0 + 124) + text(x0 + 7 * u + 10, y0 + 60, "fence", 16, "start")
+    dim = lambda a, d, y, t: '<path d="M%g %gH%g" stroke-width="1.8"/><circle cx="%g" cy="%g" r="3.4" fill="%s" stroke="none"/><circle cx="%g" cy="%g" r="3.4" fill="%s" stroke="none"/>' % (a, y, d, a, y, INK, d, y, INK) + text((a + d) / 2, y + 22, t, 17, weight=700)
+    b += dim(x0 + 4.32 * u, x0 + 5.85 * u, y0 + 128, "1.53 m") + dim(x0, x0 + 7 * u, y0 + 168, "7.0 m")
+    return svg(560, 236, b)
+
+
+def tr_clinometer():
+    """A protractor with a straw along its flat edge, tilted up, and a string with a weight that hangs straight down."""
+    a = math.radians(38)
+    cx, cy, r = 150, 96, 92
+    rot = 'transform="rotate(-38 %g %g)"' % (cx, cy)
+    b = '<g %s><path d="M%g %gA%g %g 0 0 0 %g %gz" fill="#E6F3E3"/>' % (rot, cx - r, cy, r, r, cx + r, cy)
+    for d in range(0, 181, 10):
+        q = math.radians(d)
+        k = 14 if d % 30 == 0 else 8
+        b += '<path d="M%.1f %.1fL%.1f %.1f" stroke-width="1.6"/>' % (cx + r * math.cos(q), cy + r * math.sin(q), cx + (r - k) * math.cos(q), cy + (r - k) * math.sin(q))
+    for d in (30, 60, 90, 120, 150):
+        q = math.radians(d)
+        b += text(cx + (r - 27) * math.cos(q), cy + (r - 27) * math.sin(q) + 5, str(180 - d), 13)
+    b += rect(cx - r - 26, cy - 11, 2 * r + 60, 11, "#F8CBAE", 4) + "</g>"
+    b += '<path d="M%g %gV%g" stroke="#A6155B" stroke-width="2.6"/><circle cx="%g" cy="%g" r="11" fill="#5B666B"/>' % (cx, cy, cy + 130, cx, cy + 141)
+    ex, ey = cx - (r + 44) * math.cos(a), cy + (r + 44) * math.sin(a)
+    b += '<path d="M%g %gq14 -13 28 0q-14 13 -28 0z" fill="#fff" transform="rotate(-38 %g %g)"/><circle cx="%g" cy="%g" r="4.4" fill="%s" stroke="none"/>' % (ex - 24, ey, ex - 10, ey, ex - 9, ey, INK)
+    b += text(cx + r * math.cos(a) + 34, cy - r * math.sin(a) + 4, "straw", 17, "start", 700) + text(cx + 14, cy + 124, "string", 17, "start", 700) + text(cx + 20, cy + 147, "weight", 17, "start", 700) + text(cx + r + 6, cy + 44, "protractor", 17, "start", 700)
+    return svg(350, 260, b)
+
+
+def tr_building():
+    """Someone looks up at the top of a school. The line of sight starts at eye height."""
+    x0, y0, ey = 52, 232, 38
+    X, top = 420, 34
+    b = '<path d="M14 %gH560"/>' % y0
+    b += rect(X, top, 124, y0 - top, "#F8CBAE") + "".join(rect(X + 14 + i * 36, top + 22 + j * 44, 22, 24, "#D6E9F8", 2) for i in range(3) for j in range(4) if not (i == 1 and j == 3)) + rect(X + 48, y0 - 40, 28, 40, "#9A7B5B", 2)
+    b += '<circle cx="%g" cy="%g" r="10" fill="#FBE3AE"/><path d="M%g %gV%gM%g %gl-11 20M%g %gl11 20M%g %gl18 -9"/>' % (x0 - 8, y0 - ey - 2, x0 - 8, y0 - ey + 8, y0 - 20, x0 - 8, y0 - 20, x0 - 8, y0 - 20, x0 - 8, y0 - 24)
+    b += '<path d="M%g %gH%g" stroke-dasharray="8 6"/><path d="M%g %gL%g %g" stroke="#A6155B" stroke-width="3"/>' % (x0 + 4, y0 - ey, X, x0 + 4, y0 - ey, X, top)
+    t = math.atan2(y0 - ey - top, X - x0 - 4)
+    b += '<path d="M%g %gA64 64 0 0 0 %.1f %.1f" stroke-width="2.6"/>' % (x0 + 68, y0 - ey, x0 + 4 + 64 * math.cos(t), y0 - ey - 64 * math.sin(t)) + text(x0 + 88, y0 - ey - 13, "θ", 21, "start", 700)
+    b += '<path d="M%g %gV%g" stroke-width="1.8"/>' % (x0 + 330, y0, y0 - ey) + text(x0 + 322, y0 - 13, "eye height", 16, "end")
+    b += '<path d="M%g %gH%g" stroke-width="1.8"/><circle cx="%g" cy="%g" r="3.6" fill="%s" stroke="none"/><circle cx="%g" cy="%g" r="3.6" fill="%s" stroke="none"/>' % (x0 + 4, y0 + 18, X, x0 + 4, y0 + 18, INK, X, y0 + 18, INK) + text((x0 + X) / 2, y0 + 40, "distance", 18, weight=700)
+    return svg(572, 280, b)
+
+
 FIGS = {
+    "tr-halves": tr_halves, "tr-strips": tr_strips, "tr-moons": tr_moons, "tr-ramp": tr_ramp, "tr-turn": tr_turn, "tr-clinometer": tr_clinometer, "tr-building": tr_building,
     "qd-corner": qd_corner, "qd-words": qd_words, "qd-fountain": qd_fountain, "qd-arch": qd_arch,
     "acid-hazards": hazard_signs, "acid-indicators": indicator_bars, "acid-salt-steps": salt_steps, "acid-tablets": tablet_test, "acid-eggshell": eggshell_cups, "acid-lake": lime_lake,
     "prob-spinner": prob_spinner, "prob-cup": prob_cup, "prob-two-bags": prob_two_bags, "prob-sock-drawer": prob_sock_drawer, "prob-dice-game": prob_dice_game, "prob-film-night": prob_film_night,
