@@ -1,0 +1,56 @@
+# Acids and alkalis unit: lesson, test, tablet test, eggshell test and generator page (December 2026)
+- page: resources/make-a-salt-blue-crystals
+  what: "Percentage of the crystals"
+  compute: "1.9 / 2.5 * 100"
+  fmt: "The percentage is 1.9 ÷ 2.5 × 100 = {0:.0f}%."
+  expect: "The percentage is 1.9 ÷ 2.5 × 100 = 76%."
+- page: resources/acids-and-alkalis-test-criterion-a
+  what: "Where the 17% comes from"
+  compute: "((6.0 - 5.0) / 6.0, round((6.0 - 5.0) / 6.0 * 100))"
+  fmt: "1 ÷ 6 = {0[0]:.2f}, which is {0[1]}%"
+  expect: "1 ÷ 6 = 0.17, which is 17%"
+- page: resources/acids-and-alkalis-test-criterion-a
+  what: "One pH step"
+  compute: "round(10 ** (6.0 - 5.0))"
+  fmt: "The lake is now {0} times more acidic"
+  expect: "The lake is now 10 times more acidic"
+- page: resources/acids-and-alkalis-test-criterion-a
+  what: "Marks"
+  compute: "(4+2+1+1) + (2+1+1+2+2) + (3+3+2) + (4+4)"
+  fmt: "Total: {0} marks"
+  expect: "Total: 32 marks"
+- page: resources/the-eggshell-test-criterion-c
+  what: "Lemon juice"
+  compute: "((2.38 + 2.45 + 2.40) / 3, 2.45 - 2.38)"
+  fmt: "| Lemon juice | 2.3 | {0[0]:.2f} | {0[1]:.2f} |"
+  expect: "| Lemon juice | 2.3 | 2.41 | 0.07 |"
+- page: resources/the-eggshell-test-criterion-c
+  what: "Cola"
+  compute: "((0.11 + 0.13 + 0.12) / 3, 0.13 - 0.11)"
+  fmt: "| Cola | 2.5 | {0[0]:.2f} | {0[1]:.2f} |"
+  expect: "| Cola | 2.5 | 0.12 | 0.02 |"
+- page: resources/the-eggshell-test-criterion-c
+  what: "Apple juice"
+  compute: "((0.27 + 0.30 + 0.27) / 3, 0.30 - 0.27)"
+  fmt: "| Apple juice | 3.5 | {0[0]:.2f} | {0[1]:.2f} |"
+  expect: "| Apple juice | 3.5 | 0.28 | 0.03 |"
+- page: resources/the-eggshell-test-criterion-c
+  what: "Orange juice"
+  compute: "((0.50 + 0.55 + 0.51) / 3, 0.55 - 0.50)"
+  fmt: "| Orange juice | 3.7 | {0[0]:.2f} | {0[1]:.2f} |"
+  expect: "| Orange juice | 3.7 | 0.52 | 0.05 |"
+- page: resources/the-eggshell-test-criterion-c
+  what: "Sparkling water without the anomaly"
+  compute: "((0.07 + 0.09) / 2, 0.09 - 0.07)"
+  fmt: "| Sparkling water | 4.5 | {0[0]:.2f} | {0[1]:.2f} |"
+  expect: "| Sparkling water | 4.5 | 0.08 | 0.02 |"
+- page: resources/the-eggshell-test-criterion-c
+  what: "Sparkling water with the anomaly"
+  compute: "(0.07 + 0.41 + 0.09, (0.07 + 0.41 + 0.09) / 3)"
+  fmt: "{0[0]:.2f} ÷ 3 = {0[1]:.2f} g"
+  expect: "0.57 ÷ 3 = 0.19 g"
+- page: resources/the-eggshell-test-criterion-c
+  what: "Percentage and ratio"
+  compute: "(2.41 / 5.00 * 100, 0.52 / 0.12)"
+  fmt: "2.41 ÷ 5.00 × 100 = {0[0]:.1f}%. Orange juice and cola: 0.52 ÷ 0.12 = {0[1]:.1f} times more"
+  expect: "2.41 ÷ 5.00 × 100 = 48.2%. Orange juice and cola: 0.52 ÷ 0.12 = 4.3 times more"

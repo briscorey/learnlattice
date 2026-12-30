@@ -149,6 +149,10 @@
   summary: "Words for testing acids and alkalis with indicators, the pH scale, and neutralising an acid to make a salt."
   big_idea: "An indicator shows how acidic or alkaline a solution is, and an acid and a base react to make a salt and water."
   links:
+    - { label: "Acids and alkalis unit (Grades 7 to 9)", url: "/sequences/acids-unit/" }
+    - { label: "Acids and alkalis worksheet generator", url: "/worksheets/science/chemistry/acids-and-alkalis/" }
+    - { label: "Comic: Are all acids dangerous?", url: "/comics/are-all-acids-dangerous/" }
+    - { label: "Make a salt: blue crystals", url: "/resources/make-a-salt-blue-crystals/" }
     - { label: "Neutralisation and indicators lab", url: "/labs/neutralisation/" }
     - { label: "Comparing indigestion remedies lab", url: "/labs/antacid/" }
     - { label: "Acids, bases and neutralisation investigation", url: "/resources/acids-bases-and-neutralisation-investigation/" }

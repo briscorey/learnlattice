@@ -2,6 +2,21 @@
  "design": 3,
  "seed": "SHARE",
  "skills": {
+  "acids-and-alkalis": {
+   "pins": {
+    "acids-and-alkalis-1.png": {
+     "bytes": 72681,
+     "model": "4617ed707cd21527",
+     "png": "2a4f0567a3f3f764"
+    },
+    "acids-and-alkalis-2.png": {
+     "bytes": 65065,
+     "model": "35942fbc2f13d3a9",
+     "png": "7bfafc88fcdcfd7c"
+    }
+   },
+   "url": "/worksheets/science/chemistry/acids-and-alkalis/"
+  },
   "angles": {
    "pins": {
     "angles-1.png": {

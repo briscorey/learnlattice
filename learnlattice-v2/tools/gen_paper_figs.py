@@ -1099,7 +1099,115 @@ def one_logo():
     return svg(650, 226, b)
 
 
+def hazard(x, y, r, mark):
+    """A warning diamond with a red edge, centred on (x, y)."""
+    d = lambda q: "M%g %gL%g %gL%g %gL%g %gz" % (x, y - q, x + q, y, x, y + q, x - q, y)
+    b = '<path d="%s" fill="#fff" stroke="#C62839" stroke-width="7"/>' % d(r)
+    if mark == "flame":
+        return b + '<path d="M%g %gc20 14 24 30 14 42c-3 -8 -7 -11 -11 -13c2 9 -3 17 -10 21c-18 -8 -20 -24 -7 -35c2 6 5 8 8 9c4 -8 6 -15 6 -24z" fill="%s" stroke="none"/><path d="M%g %gh36" stroke-width="4"/>' % (x - 1, y - 26, INK, x - 18, y + 29)
+    if mark == "corrosive":
+        return b + ('<path d="M%g %gl15 -9M%g %gl15 9" stroke-width="7"/>' % (x - 28, y - 14, x + 13, y - 23)
+                    + "".join('<path d="M%g %gq5 7 0 10q-5 -3 0 -10z" fill="%s" stroke="none"/>' % (x + dx, y + dy, INK) for dx, dy in ((-13, -14), (-19, -2), (13, -14), (19, -2)))
+                    + '<path d="M%g %gh11l4 6h6l4 -6h9M%g %gh12q3 6 8 6t8 -6h6" stroke-width="5"/>' % (x - 34, y + 14, x + 2, y + 14))
+    return b + '<path d="M%g %gl5 28h2l5 -28z" fill="%s" stroke="none"/><circle cx="%g" cy="%g" r="5.4" fill="%s" stroke="none"/>' % (x - 6, y - 24, INK, x, y + 17, INK)
+
+
+def hazard_signs():
+    """Three warning signs: P flammable, Q corrosive, R harmful or irritant."""
+    b = ""
+    for i, (k, c) in enumerate((("flame", "P"), ("corrosive", "Q"), ("harm", "R"))):
+        b += hazard(80 + i * 150, 72, 58, k) + text(80 + i * 150, 156, c, 22, weight=700)
+    return svg(460, 166, b)
+
+
+def indicator_bars():
+    """Three indicators on one pH scale. The middle part of each bar is the range where the colour changes."""
+    X = lambda q: 172 + q * 26
+    b = ""
+    for i, (name, lo, hi, a, z, ca, cz) in enumerate((("methyl orange", 3.1, 4.4, "red", "yellow", "#F4B6B0", "#FBECB4"),
+                                                      ("bromothymol blue", 6.0, 7.6, "yellow", "blue", "#FBECB4", "#BCCFEA"),
+                                                      ("phenolphthalein", 8.2, 10, "no colour", "pink", "#FFFFFF", "#F6C3DA"))):
+        y = 14 + i * 44
+        b += text(158, y + 22, name, 17, "end", 700) + rect(X(0), y, X(lo) - X(0), 32, ca, 0, 'stroke-width="1.8"') + rect(X(hi), y, X(14) - X(hi), 32, cz, 0, 'stroke-width="1.8"')
+        b += rect(X(lo), y, X(hi) - X(lo), 32, "#D9DEE1", 0, 'stroke-width="1.8"')
+        for q in (0, 12, 24, 36, 48):
+            if X(lo) + q + 8 < X(hi):
+                b += '<path d="M%g %gl9 -32" stroke-width="1.4"/>' % (X(lo) + q + 1, y + 32)
+        b += (text((X(0) + X(lo)) / 2, y + 22, a, 16)) + text((X(hi) + X(14)) / 2, y + 22, z, 16)
+    b += '<path d="M%g 154H%g"/>' % (X(0), X(14)) + "".join('<path d="M%g 154v7"/>' % X(n) + text(X(n), 178, str(n), 15) for n in range(15)) + text(158, 178, "pH", 17, "end", 700)
+    return svg(556, 188, b)
+
+
+def beaker(x, y, w, h, fill, level):
+    """A beaker standing on (x, y), its middle at x, filled up to level (0 to 1)."""
+    return (rect(x - w / 2, y - h * level, w, h * level, fill, 0, 'stroke="none"') +
+            '<path d="M%g %gV%gH%gV%gl6 -6"/>' % (x - w / 2, y - h, y, x + w / 2, y - h))
+
+
+def salt_steps():
+    """Making copper sulfate: react, filter, evaporate, crystals."""
+    dots = lambda pts: "".join('<circle cx="%g" cy="%g" r="2.6" fill="%s" stroke="none"/>' % (x, y, INK) for x, y in pts)
+    b = ""
+    # 1 react: warm acid, black powder, a spatula and a flame
+    b += beaker(74, 128, 72, 78, "#BFDDF3", .62) + dots([(48 + i * 7, 124 - (i % 2) * 5) for i in range(8)]) + '<path d="M96 24L78 116" stroke-width="3.4"/><path d="M34 128H114M44 128L36 168M104 128L112 168"/>'
+    b += '<path d="M74 138q13 12 0 27q-13 -15 0 -27z" fill="#F7B267" stroke-width="2"/>' + '<path d="M22 34l26 10" stroke-width="6"/>' + dots([(50, 50), (54, 58), (51, 66)])
+    # 2 filter: funnel with black powder, blue drops into a flask
+    b += '<path d="M176 40H252L220 88V108H208V88z" fill="#fff"/><path d="M184 46L214 88L244 46" stroke-width="1.8"/>' + dots([(204, 72), (210, 78), (217, 78), (223, 72), (214, 70)]) + '<path d="M204 104V120L178 164H250L224 120V104"/><path d="M190 144H238L249 163H179z" fill="#8FC1E8" stroke="none"/><path d="M178 164H250"/><path d="M214 112v8" stroke="#1F6FB2" stroke-width="3.4"/>'
+    # 3 leave: a wide dish, water vapour going up
+    b += '<path d="M302 132q2 32 34 32h22q32 0 34 -32z" fill="#6FAEE0"/><path d="M296 132H398"/>' + "".join('<path d="M%d 116q-8 -12 0 -24t0 -24"/><path d="M%d 74l5 -8l5 8"/>' % (x, x - 5) for x in (322, 347, 372))
+    # 4 crystals
+    b += '<path d="M438 146q2 20 30 20h34q28 0 30 -20z" fill="#EAF3FA"/><path d="M432 146H538"/>'
+    for x, y, k in ((462, 146, 1), (484, 146, 1.35), (508, 146, 1.05)):
+        b += '<path d="M%g %gl%g %gl%g %gl%g %gl%g %gz" fill="#4C93D6"/><path d="M%g %gl%g %gv%g" stroke-width="1.6"/>' % (x - 11 * k, y, 0, -20 * k, 9 * k, -9 * k, 13 * k, 8 * k, 0, 21 * k, x - 11 * k, y - 20 * k, 12 * k, 7 * k, 13 * k)
+    for x, n, t in ((74, "1", "React"), (214, "2", "Filter"), (347, "3", "Leave"), (485, "4", "Dry")):
+        b += text(x, 198, n + "  " + t, 19, weight=700)
+    b += "".join('<path d="M%g 100h18m-7 -6l7 6l-7 6" stroke-width="2.6"/>' % x for x in (134, 266, 408))
+    return svg(556, 210, b)
+
+
+def tablet_test():
+    """A tablet on a balance, crushed, then in water with an indicator while acid is added from a burette."""
+    b = rect(20, 150, 104, 34, "#E6E1F7", 6) + rect(44, 158, 56, 18, "#fff", 3) + text(72, 173, "1.4 g", 15) + '<path d="M30 150V142H114V150"/>' + '<ellipse cx="72" cy="135" rx="24" ry="8" fill="#FBE3AE"/><path d="M48 130v5M96 130v5"/><ellipse cx="72" cy="129" rx="24" ry="8" fill="#FDF3D3"/>'
+    b += '<path d="M142 140h30m-8 -7l8 7l-8 7" stroke-width="2.6"/>'
+    b += '<path d="M190 128q2 52 44 52t44 -52z" fill="#EDEFF0"/><path d="M184 128H284"/><path d="M268 60L240 150" stroke-width="13"/><path d="M268 60L240 150" stroke="#fff" stroke-width="8"/>' + "".join('<circle cx="%g" cy="%g" r="3" fill="#C9A227" stroke="none"/>' % q for q in ((216, 164), (226, 168), (252, 166), (244, 171), (234, 162)))
+    b += '<path d="M298 140h30m-8 -7l8 7l-8 7" stroke-width="2.6"/>'
+    b += rect(402, 10, 20, 86, "#fff") + rect(402, 34, 20, 62, "#F9D5D8", 0, 'stroke-width="1.8"') + "".join('<path d="M402 %gh9" stroke-width="1.6"/>' % (22 + 12 * i) for i in range(7)) + '<path d="M396 102h32M412 96v18M412 120v6"/>'
+    b += beaker(412, 184, 96, 66, "#CFE3F7", .66) + '<path d="M484 18V184M424 58H484M462 184h40" stroke-width="3"/>' + text(392, 40, "acid", 17, "end") + text(412, 208, "tablet, water, indicator", 17)
+    b += text(72, 208, "weigh", 17) + text(234, 208, "crush", 17)
+    return svg(520, 224, b)
+
+
+def eggshell_cups():
+    """Six cups with pieces of eggshell, one for each drink."""
+    b = ""
+    for i, (n, c) in enumerate((("lemon juice", "#FBE58A"), ("cola", "#B08968"), ("apple juice", "#F2C879"), ("orange juice", "#F8B26A"), ("sparkling water", "#DCEBF5"), ("tap water", "#EAF3FA"))):
+        x = 50 + i * 88
+        b += '<path d="M%g 62L%g 132H%gL%g 62z" fill="%s" stroke="none"/><path d="M%g 40L%g 132H%gL%g 40z"/>' % (x - 28, x - 22, x + 22, x + 28, c, x - 30, x - 22, x + 22, x + 30)
+        b += "".join('<path d="M%g %gq6 -9 14 -4l-3 8z" fill="#fff" stroke-width="1.8"/>' % (x + dx, y) for dx, y in ((-17, 129), (-1, 128), (-9, 119)))
+        if n in ("cola", "sparkling water"):
+            b += "".join('<circle cx="%g" cy="%g" r="2.6" stroke-width="1.5" fill="#fff"/>' % (x + dx, y) for dx, y in ((-12, 80), (4, 92), (12, 74), (-4, 104)))
+        w = n.split(" ")
+        b += text(x, 156, w[0], 17) + (text(x, 175, w[1], 17) if len(w) > 1 else "")
+    b += text(270, 22, "24 hours, 100 ml in each cup, 5.00 g of eggshell", 18, weight=700)
+    return svg(540, 184, b)
+
+
+def lime_lake():
+    """A lake with a boat that spreads lime, forest, a wetland and a village."""
+    tree = lambda x, y, s=1: '<path d="M%g %gl%g %gh%gz" fill="#BFDDB8"/><path d="M%g %gv%g" stroke-width="3"/>' % (x, y - 44 * s, 15 * s, 36 * s, -30 * s, x, y - 8 * s, 9 * s)
+    b = '<path d="M0 66q60 -30 130 -14t150 -8t240 16V210H0z" fill="#EAF1DD" stroke="none"/><path d="M0 66q60 -30 130 -14t150 -8t240 16"/>'
+    b += '<path d="M120 116q60 -26 150 -20t132 26q28 24 -30 48t-150 14t-124 -26q-14 -22 22 -42z" fill="#C5E0F2"/>'
+    b += "".join(tree(x, y, s) for x, y, s in ((36, 104, 1), (68, 96, .9), (96, 112, 1), (52, 134, 1.05), (22, 152, 1), (398, 92, .8), (424, 100, .9)))
+    b += '<path d="M218 128H298L286 146H230z" fill="#F7D9A8"/>' + rect(236, 108, 24, 20, "#fff") + '<path d="M298 126q18 -16 34 4" stroke-dasharray="1 6" stroke-width="4"/><path d="M298 128q24 -8 44 14" stroke-dasharray="1 6" stroke-width="4"/>'
+    b += '<path d="M176 158q14 -12 28 0q-14 12 -28 0zM176 158l-10 -7v14z" fill="#fff" stroke-width="2"/>'
+    b += '<path d="M424 196q40 -26 96 -20V210H424z" fill="#D9E8C4" stroke="none"/>' + "".join('<path d="M%d 200v-20M%d 200l-7 -14M%d 200l7 -14" stroke-width="2"/>' % (x, x, x) for x in (440, 468, 496))
+    b += rect(446, 104, 30, 24, "#fff") + '<path d="M440 104L461 86L482 104z" fill="#F4B6B0"/>' + rect(488, 110, 24, 20, "#fff") + '<path d="M483 110L500 96L517 110z" fill="#F4B6B0"/>'
+    b += text(150, 138, "lake", 17, weight=700) + text(62, 178, "forest", 17, weight=700) + text(478, 150, "village", 17, weight=700) + text(468, 224, "wetland", 17, weight=700) + text(318, 163, "lime", 16, "start")
+    return svg(530, 232, b)
+
+
 FIGS = {
+    "acid-hazards": hazard_signs, "acid-indicators": indicator_bars, "acid-salt-steps": salt_steps, "acid-tablets": tablet_test, "acid-eggshell": eggshell_cups, "acid-lake": lime_lake,
     "prob-spinner": prob_spinner, "prob-cup": prob_cup, "prob-two-bags": prob_two_bags, "prob-sock-drawer": prob_sock_drawer, "prob-dice-game": prob_dice_game, "prob-film-night": prob_film_night,
     "es-moon-orbit": moon_orbit, "es-june-tilt": june_tilt, "es-two-rocks": two_rocks, "es-rock-shaker": rock_shaker, "es-asteroid-nudge": asteroid_nudge,
     "soup-wraps": soup_wraps,
