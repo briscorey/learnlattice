@@ -1,0 +1,455 @@
+# Quadratics: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the quadratics generator, the lesson Complete the Square with Tiles, the Parabola Explorer, the comic about (x + 3)² and the
+# Grade 10 quadratics papers. Translations need native-speaker review (review: true).
+
+- id: quadratic
+  term: quadratic
+  pos: adjective
+  tier: 3
+  def: "With x² as its highest power, such as x² + 5x + 6."
+  example: "The rule y = x² − 4 is quadratic."
+  family: [quadratics]
+  confusion: "Quad means four, but the power is 2. Think of a square, which has four sides."
+  picture: qd-quadratic
+  zh_hans: "二次的"
+  zh_hant: "二次的"
+  ko: "이차의"
+  ja: "二次の"
+  review: true
+
+- id: quadratic-equation
+  term: quadratic equation
+  pos: phrase
+  tier: 3
+  def: "An equation with an x² term. It can have two solutions."
+  example: "Solve the quadratic equation x² + 5x + 6 = 0."
+  family: [quadratic equations]
+  picture: qd-equation
+  zh_hans: "一元二次方程"
+  zh_hant: "一元二次方程式"
+  ko: "이차방정식"
+  ja: "二次方程式"
+  review: true
+
+- id: parabola
+  term: parabola
+  pos: noun
+  tier: 3
+  def: "The curved graph of a quadratic rule."
+  example: "The water follows a parabola."
+  family: [parabolas]
+  picture: qd-parabola
+  zh_hans: "抛物线"
+  zh_hant: "拋物線"
+  ko: "포물선"
+  ja: "放物線"
+  review: true
+
+- id: root-quadratic
+  term: root
+  pos: noun
+  tier: 3
+  def: "A value of x that makes y equal to 0."
+  example: "The curve crosses the x-axis at each root."
+  family: [roots]
+  confusion: "A square root is different. The roots of a plant are different too."
+  picture: qd-root
+  zh_hans: "根"
+  zh_hant: "根"
+  ko: "근"
+  ja: "解"
+  review: true
+
+- id: turning-point
+  term: turning point
+  pos: phrase
+  tier: 3
+  def: "The point where a curve stops falling and starts rising, or the opposite."
+  example: "The turning point of the curve is (3, −4)."
+  family: [turning points]
+  confusion: "Some books say vertex."
+  picture: qd-turning
+  zh_hans: "顶点"
+  zh_hant: "頂點"
+  ko: "꼭짓점"
+  ja: "頂点"
+  review: true
+
+- id: minimum
+  term: minimum
+  pos: noun
+  tier: 3
+  def: "The smallest value."
+  example: "The minimum of y is −4."
+  family: [min]
+  picture: qd-minimum
+  zh_hans: "最小值"
+  zh_hant: "最小值"
+  ko: "최솟값"
+  ja: "最小値"
+  review: true
+
+- id: maximum
+  term: maximum
+  pos: noun
+  tier: 3
+  def: "The largest value."
+  example: "The maximum height of the jet is 4 m."
+  family: [max]
+  picture: qd-maximum
+  zh_hans: "最大值"
+  zh_hant: "最大值"
+  ko: "최댓값"
+  ja: "最大値"
+  review: true
+
+- id: line-of-symmetry
+  term: line of symmetry
+  pos: phrase
+  tier: 3
+  def: "A line that cuts a shape into two halves that match."
+  example: "The line of symmetry is x = 3."
+  family: [axis of symmetry]
+  confusion: "It needs an equation, such as x = 3, not only the number 3."
+  picture: qd-symmetry
+  zh_hans: "对称轴"
+  zh_hant: "對稱軸"
+  ko: "대칭축"
+  ja: "対称軸"
+  review: true
+
+- id: y-intercept
+  term: y-intercept
+  pos: noun
+  tier: 3
+  def: "The place where a graph crosses the y-axis."
+  example: "The y-intercept of y = x² + 5 is 5."
+  family: [intercept]
+  picture: qd-yint
+  zh_hans: "纵截距"
+  zh_hant: "縱截距"
+  ko: "세로축 절편"
+  ja: "切片"
+  review: true
+
+- id: complete-the-square
+  term: complete the square
+  pos: phrase
+  tier: 3
+  def: "Write a quadratic with one squared bracket, such as (x + 3)² − 4."
+  example: "Complete the square to find the turning point."
+  family: [completing the square]
+  picture: qd-complete
+  zh_hans: "配方"
+  zh_hant: "配方法"
+  ko: "완전제곱식으로 고치기"
+  ja: "平方完成"
+  review: true
+
+- id: perfect-square
+  term: perfect square
+  pos: phrase
+  tier: 3
+  def: "Something multiplied by itself, such as 9 or (x + 3)²."
+  example: "x² + 6x + 9 is a perfect square."
+  family: [perfect squares]
+  picture: qd-perfect
+  zh_hans: "完全平方式"
+  zh_hant: "完全平方式"
+  ko: "완전제곱식"
+  ja: "完全平方式"
+  review: true
+
+- id: quadratic-formula
+  term: quadratic formula
+  pos: phrase
+  tier: 3
+  def: "A rule that solves every quadratic equation."
+  example: "Use the quadratic formula when you cannot factorise."
+  family: [the formula]
+  picture: qd-formula
+  zh_hans: "求根公式"
+  zh_hant: "公式解"
+  ko: "근의 공식"
+  ja: "解の公式"
+  review: true
+
+- id: discriminant
+  term: discriminant
+  pos: noun
+  tier: 3
+  def: "The part b² − 4ac. It shows how many solutions there are."
+  example: "If the discriminant is negative, there are no real solutions."
+  family: [discriminants]
+  picture: qd-disc
+  zh_hans: "判别式"
+  zh_hant: "判別式"
+  ko: "판별식"
+  ja: "判別式"
+  review: true
+
+- id: double-brackets
+  term: double brackets
+  pos: phrase
+  tier: 3
+  def: "Two brackets multiplied together, such as (x + 2)(x + 3)."
+  example: "Expand the double brackets with a grid."
+  family: [binomials]
+  picture: qd-double
+  zh_hans: "两个括号相乘"
+  zh_hant: "兩個括號相乘"
+  ko: "두 괄호의 곱"
+  ja: "二つのかっこの積"
+  review: true
+
+- id: difference-of-two-squares
+  term: difference of two squares
+  pos: phrase
+  tier: 3
+  def: "One square minus another, such as x² − 9."
+  example: "x² − 25 is a difference of two squares, so it is (x + 5)(x − 5)."
+  picture: qd-dots
+  zh_hans: "平方差"
+  zh_hant: "平方差"
+  ko: "제곱의 차"
+  ja: "平方の差"
+  review: true
+
+- id: plus-or-minus
+  term: plus or minus
+  pos: phrase
+  tier: 3
+  def: "The sign ±. It gives two answers."
+  example: "If x² = 9, then x is plus or minus 3."
+  family: [±]
+  picture: qd-pm
+  zh_hans: "正负"
+  zh_hant: "正負"
+  ko: "플러스 마이너스"
+  ja: "プラスマイナス"
+  review: true
+
+- id: surd
+  term: surd
+  pos: noun
+  tier: 3
+  def: "A root that is not a whole number or a fraction."
+  example: "Leave the surd √5 in your answer."
+  family: [surds]
+  picture: qd-surd
+  zh_hans: "根式"
+  zh_hant: "根式"
+  ko: "근호를 포함한 수"
+  ja: "根号を含む数"
+  review: true
+
+- id: factor-pair
+  term: factor pair
+  pos: phrase
+  tier: 3
+  def: "Two whole numbers that multiply to make a number."
+  example: "2 and 3 are a factor pair of 6."
+  family: [factor pairs]
+  picture: qd-pair
+  zh_hans: "因数对"
+  zh_hant: "因數對"
+  ko: "약수 쌍"
+  ja: "約数の組"
+  review: true
+
+- id: function-maths
+  term: function
+  pos: noun
+  tier: 3
+  def: "A rule that gives exactly one output for each input."
+  example: "f(x) = x² is a function."
+  family: [functions]
+  confusion: "In biology, a function is a job, such as the job of a cell part."
+  picture: qd-function
+  zh_hans: "函数"
+  zh_hant: "函數"
+  ko: "함수"
+  ja: "関数"
+  review: true
+
+- id: domain-function
+  term: domain
+  pos: noun
+  tier: 3
+  def: "All the inputs of a function."
+  example: "The domain is every x from 0 to 4."
+  family: [domains]
+  picture: qd-domain
+  zh_hans: "定义域"
+  zh_hant: "定義域"
+  ko: "정의역"
+  ja: "定義域"
+  review: true
+
+- id: range-function
+  term: range
+  pos: noun
+  tier: 3
+  def: "All the outputs of a function."
+  example: "The range of heights is from 0 to 4."
+  confusion: "In statistics, the range is the largest value minus the smallest."
+  picture: qd-range
+  zh_hans: "值域"
+  zh_hant: "值域"
+  ko: "치역"
+  ja: "値域"
+  review: true
+
+- id: form-maths
+  term: form
+  pos: noun
+  tier: 2
+  def: "One way to write something. The value stays the same."
+  example: "The factorised form shows the roots."
+  family: [forms]
+  picture: qd-form
+  zh_hans: "形式"
+  zh_hant: "形式"
+  ko: "꼴"
+  ja: "形"
+  review: true
+
+- id: sketch
+  term: sketch
+  pos: verb
+  tier: 2
+  def: "Draw quickly, with only the important points."
+  example: "Sketch the curve and label the roots."
+  family: [sketches, sketched]
+  picture: qd-sketch
+  zh_hans: "画草图"
+  zh_hant: "畫草圖"
+  ko: "개형을 그리다"
+  ja: "略図をかく"
+  review: true
+
+- id: reject
+  term: reject
+  pos: verb
+  tier: 2
+  def: "Say no to an answer because it does not fit the problem."
+  example: "Reject x = −8, because a width cannot be negative."
+  family: [rejected]
+  picture: qd-reject
+  zh_hans: "舍去"
+  zh_hant: "捨去"
+  ko: "제외하다"
+  ja: "除外する"
+  review: true
+
+- id: satisfy
+  term: satisfy
+  pos: verb
+  tier: 2
+  def: "Make an equation true."
+  example: "x = 2 and x = 3 satisfy the equation."
+  family: [satisfies]
+  picture: qd-satisfy
+  zh_hans: "满足"
+  zh_hant: "滿足"
+  ko: "만족하다"
+  ja: "満たす"
+  review: true
+
+- id: model-maths
+  term: model
+  pos: noun
+  tier: 2
+  def: "Mathematics that describes something real."
+  example: "The model for the arch is a parabola."
+  family: [models, modelling]
+  picture: qd-model
+  zh_hans: "模型"
+  zh_hant: "模型"
+  ko: "모델"
+  ja: "モデル"
+  review: true
+
+- id: symmetrical
+  term: symmetrical
+  pos: adjective
+  tier: 2
+  def: "The same on both sides."
+  example: "The curve is symmetrical."
+  family: [symmetry]
+  picture: qd-sym
+  zh_hans: "对称的"
+  zh_hant: "對稱的"
+  ko: "대칭인"
+  ja: "対称な"
+  review: true
+
+- id: curve
+  term: curve
+  pos: noun
+  tier: 1
+  def: "A line that bends."
+  example: "Draw a smooth curve through the points."
+  family: [curves, curved]
+  picture: qd-curve
+  zh_hans: "曲线"
+  zh_hant: "曲線"
+  ko: "곡선"
+  ja: "曲線"
+  review: true
+
+- id: highest
+  term: highest
+  pos: adjective
+  tier: 1
+  def: "Higher than all the others."
+  example: "The highest point of the arch is 6 m."
+  family: [high, higher]
+  picture: qd-highest
+  zh_hans: "最高的"
+  zh_hant: "最高的"
+  ko: "가장 높은"
+  ja: "最も高い"
+  review: true
+
+- id: lowest
+  term: lowest
+  pos: adjective
+  tier: 1
+  def: "Lower than all the others."
+  example: "The lowest point of the curve is (3, −4)."
+  family: [low, lower]
+  picture: qd-lowest
+  zh_hans: "最低的"
+  zh_hant: "最低的"
+  ko: "가장 낮은"
+  ja: "最も低い"
+  review: true
+
+- id: cross-axis
+  term: cross
+  pos: verb
+  tier: 1
+  def: "Go over a line from one side to the other."
+  example: "The curves cross the x-axis twice."
+  family: [crosses, crossed]
+  picture: qd-crossx
+  zh_hans: "穿过"
+  zh_hant: "穿過"
+  ko: "가로지르다"
+  ja: "横切る"
+  review: true
+
+- id: height
+  term: height
+  pos: noun
+  tier: 1
+  def: "How far something goes up from the ground."
+  example: "Find the height of the water."
+  family: [high]
+  picture: qd-height
+  zh_hans: "高度"
+  zh_hant: "高度"
+  ko: "높이"
+  ja: "高さ"
+  review: true

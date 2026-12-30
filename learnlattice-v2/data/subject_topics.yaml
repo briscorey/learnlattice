@@ -120,9 +120,9 @@
           "assess": "/resources/the-mobile-phone-plan-problem/"  # score 100, reviewed, G7-8, D
         "subtopics":
           - {"key": "expressions", "label": "Expressions and formulas", "gen_topics": ["Expressions", "Formulas"], "match": 'expression|bracket|factoris|simplif|substitut|index laws|like terms|consecutive|formula|rearrang'}
-          - {"key": "equations", "label": "Equations and inequalities", "gen_topics": ["Equations and inequalities"], "match": 'equation|inequalit|balance|weighing'}
+          - {"key": "equations", "label": "Equations and inequalities", "gen_topics": ["Equations and inequalities"], "match": 'equation|inequalit|balance|weighing|complete the square'}
           - {"key": "sequences", "label": "Sequences and patterns", "match": 'sequence|nth term|pattern|growing|geometric growth|staircase|starting number|generalis'}
-          - {"key": "graphs", "label": "Graphs and modelling", "match": 'graph|linear|model|taxi|phone plan|disease|population|ticket|\btank|motion|speed|cup tower|function|quadratic'}
+          - {"key": "graphs", "label": "Graphs and modelling", "match": 'graph|linear|model|taxi|phone plan|disease|population|ticket|\btank|motion|speed|cup tower|function|quadratic|fountain|carnival arch'}
         "math_topic": ["Algebra"]
         "tags": ["Algebra"]
         "gen_branches": ["Algebra", "Mixed revision"]

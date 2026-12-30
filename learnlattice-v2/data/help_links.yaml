@@ -7,6 +7,7 @@ pages:
   # maths
   btc-area-vs-perimeter: area-perimeter
   btc-four-consecutive-numbers: algebra
+  complete-the-square-with-tiles: parabolas
   does-the-starting-number-matter: graph-reading
   grade-6-survey-your-school-investigation: mean-median-mode
   grade-6-tessellation-explorer-investigation: transformations
@@ -41,6 +42,7 @@ pages:
   the-misleading-graph-statistics-investigation: graph-reading
   the-monty-hall-problem: probability
   the-number-line-walk: negative-numbers
+  the-fountain-criterion-c: parabolas
   the-pizza-problem: area-perimeter
   the-power-of-doubling: sequences
   the-reaction-time-experiment: mean-median-mode

@@ -8,6 +8,7 @@ url: "/worksheets/algebra/quadratics/"
 skill: "quadratics"
 online_url: "/worksheets/algebra/quadratics/online/"
 promise: "New quadratics every click, from x² + 5x + 6 = 0 to completing the square and projectile problems, with the answer key and worked solutions that draw each parabola with its roots and turning point."
+search_terms: ["quadratics", "quadratic equations"]
 grades: "Grades 9–10"
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
@@ -26,6 +27,15 @@ curriculum:
   - label: "Levels"
     value: "Bronze (usually Standard) x² + bx + c = 0 by factorising, x² − k² = 0, x² + bx = 0 and ax² = k; silver (Standard to Extended) a ≠ 1, the formula to 2 d.p. or exact, rearranging first; gold (usually Extended) completing the square, turning points, exact surd solutions, the discriminant and word problems"
 related:
+  - title: "Quadratics unit"
+    url: "/sequences/quadratics-unit/"
+    note: "Seven weeks in teaching order, Grades 9–10"
+  - title: "Parabola explorer"
+    url: "/interactives/parabolas.html"
+    note: "Interactive: drag the curve and watch its three forms"
+  - title: "Complete the square with tiles"
+    url: "/resources/complete-the-square-with-tiles/"
+    note: "Two lessons, from the missing corner to the formula"
   - title: "The Quadratics Test"
     url: "/resources/quadratics-test-criterion-a/"
     note: "A printable Criterion A test: 32 marks, answers and a level guide"

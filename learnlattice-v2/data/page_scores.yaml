@@ -276,6 +276,7 @@ pages:
 - {page: "resources/circles-and-cylinders-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/circuit-challenge-game", type: game, score: 100, missing: []}
 - {page: "resources/clean-water-for-riverside-criterion-d", type: task, score: 100, missing: []}
+- {page: "resources/complete-the-square-with-tiles", type: task, score: 99, missing: [words]}
 - {page: "resources/conductors-and-insulators-investigation", type: task, score: 100, missing: []}
 - {page: "resources/copper-plating-electrolysis-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/criterion-a-exemplar-biology-systems", type: exemplar, score: 62, missing: [criteria, visual, pack, summary, kit]}
@@ -451,6 +452,7 @@ pages:
 - {page: "resources/the-breathing-rate-mystery", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-bridges-of-konigsberg", type: task, score: 48, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-carbon-footprint-calculator", type: task, score: 86, missing: [kit, hook, seo, why]}
+- {page: "resources/the-carnival-arch-criterion-d", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-chocolate-bar-problem", type: thinking, score: 100, missing: []}
 - {page: "resources/the-colour-changing-cabbage", type: task, score: 38, missing: [pack, rubric, samples, summary, visual]}
 - {page: "resources/the-cooling-cup-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
@@ -462,6 +464,7 @@ pages:
 - {page: "resources/the-eggshell-test-criterion-c", type: task, score: 86, missing: [samples, hook, lab, words]}
 - {page: "resources/the-fairness-problem-fractions-inquiry", type: task, score: 54, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-fish-tank-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
+- {page: "resources/the-fountain-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-growing-squares", type: thinking, score: 46, missing: [answers, pack, summary, visual, words]}
 - {page: "resources/the-hand-bacteria-experiment", type: task, score: 84, missing: [samples, sheet, words, lab]}
 - {page: "resources/the-heat-island-effect", type: task, score: 34, missing: [pack, rubric, samples, sheet, summary]}

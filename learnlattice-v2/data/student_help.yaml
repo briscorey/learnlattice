@@ -1,4 +1,4 @@
-# The 24 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# The 25 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
 # the #link (/students/help/#algebra). `next`: two places to go after it.
 maths:
   - k: negative-numbers
@@ -56,6 +56,12 @@ maths:
     next:
       - {t: "Line of best fit", u: /worked-examples/line-of-best-fit.html}
       - {t: "Height vs Armspan", u: /resources/grade-8-scatter-graphs-investigation/}
+  - k: parabolas
+    t: "Parabolas"
+    icon: parabola
+    next:
+      - {t: "Practise quadratics", u: /worksheets/algebra/quadratics/online/}
+      - {t: "Complete the square with tiles", u: /resources/complete-the-square-with-tiles/}
   - k: mean-median-mode
     t: "Averages"
     icon: histogram

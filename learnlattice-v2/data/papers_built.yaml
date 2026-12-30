@@ -228,10 +228,10 @@ probability-test-criterion-a:
   teacher_kb: 163
   teacher_pages: 3
 quadratics-test-criterion-a:
-  source: 6afdd0dfed88d141
+  source: a6f94f028f97e43a
   student_kb: 199
   student_pages: 5
-  teacher_kb: 165
+  teacher_kb: 166
   teacher_pages: 3
 reading-every-babys-genome-criterion-d:
   source: 36f275aea95bc19c
@@ -335,6 +335,12 @@ the-beaver-question-criterion-d:
   student_pages: 6
   teacher_kb: 150
   teacher_pages: 3
+the-carnival-arch-criterion-d:
+  source: 7f6d9512fbbebfa9
+  student_kb: 190
+  student_pages: 6
+  teacher_kb: 139
+  teacher_pages: 3
 the-cooling-cup-criterion-c:
   source: 0d11744e46bc5ed8
   student_kb: 200
@@ -357,6 +363,12 @@ the-fish-tank-criterion-c:
   source: 74f20a8075a20a0c
   student_kb: 196
   student_pages: 5
+  teacher_kb: 161
+  teacher_pages: 3
+the-fountain-criterion-c:
+  source: 544ada4456f72473
+  student_kb: 219
+  student_pages: 6
   teacher_kb: 161
   teacher_pages: 3
 the-hot-chocolate-stall-criterion-c:

@@ -279,4 +279,6 @@ This guide is a suggestion, not an official IB conversion. If a student secures 
 
 **After the test.** Give the paper back with the four part totals. Question 10 is worth a class discussion: ask what happened to the solution x = 0 when someone divided by x.
 
+**In a unit:** the test closes the seven-week [quadratics unit](/sequences/quadratics-unit/).
+
 **Practice before or after:** the [quadratics generator](/worksheets/algebra/quadratics/), the [expanding double brackets generator](/worksheets/algebra/expanding-double-brackets/) and [Quadratic Sequences](/resources/investigating-quadratic-patterns/).
