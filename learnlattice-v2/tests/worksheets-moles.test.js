@@ -269,9 +269,16 @@ for (const bad of ['', '   ', 'abc', '3,5', '1/0', '--5', '9'.repeat(60), '3 fur
 require(path.join(DIR, 'units.js'));
 for (const lv of L.LEVELS) for (let k = 0; k < 30; k++) for (const x of L.sheet(SK, { seed: 'UNIT' + k, level: lv, n: 12 }).questions) ok(x.unitGuard === true && x.check(x.answerText).correct, `units: ${x.answerText} rejected online`);
 
+// ── topics: the page lists the same names, a chosen topic stays on the sheet and in its code ──
+const front = fs.readFileSync(path.join(__dirname, '../content/worksheets/science/chemistry/moles.md'), 'utf8').match(/^topics: (\[.*\])$/m);
+ok(front && JSON.stringify(JSON.parse(front[1])) === JSON.stringify(SK.topics.map(t => t.name)), 'topics: the page lists other names than the skill');
+const KT = { Mr: '1', n: '2', m: '2', N: '3', nN: '3', mN: '3', c: '4', cm: '4', cn: '4', cg: '4', pc: '5', emp: '5', gv: '6', gn: '6', gm: '6', rm: '7', lim: '8', limm: '8', yt: '9', yr: '9' };
+for (const [level, all] of [['bronze', '12'], ['silver', '3456'], ['gold', '5789']]) for (const mix of all) for (let s = 0; s < 15; s++) for (const sh of L.sheets(SK, { seed: 'TOP' + s, level, n: 20, v: 2, mix }))
+  ok(sh.code.endsWith('-' + mix) && sh.questions.every(q => KT[q.k] === mix) && new Set(sh.questions.map(q => q.text)).size === 20, `topics: ${sh.code} repeats a question or holds another topic`);
+
 // ── 5. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'moles.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 37 * 1024, `size: moles.js is ${bytes} bytes (budget 37 KB: 20 kinds of question, reactions, names and drawings)`);
+ok(bytes <= 37 * 1024, `size: moles.js is ${bytes} bytes (budget 37 KB: 20 kinds of question, nine topics, reactions, names and drawings)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function']) ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 
 console.log(`worksheets-moles: ${L.LEVELS.map(l => stats[l].n + ' ' + l).join(', ')} questions recomputed exactly (BigInt fractions); rounded to 3 s.f.: ${L.LEVELS.map(l => stats[l].rounded).join(', ')}; ${SK.util.RX.length} balanced equations; silver ${JSON.stringify(stats.silver.kinds)}; gold ${JSON.stringify(stats.gold.kinds)}; skill file ${bytes} bytes`);

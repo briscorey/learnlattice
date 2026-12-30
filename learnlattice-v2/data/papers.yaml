@@ -114,9 +114,9 @@ sets:
     order: 1
     title: "Chemistry"
     subject: science
-    grades: "Grades 6–9"
+    grades: "Grades 6–10"
     url: /assessment/chemistry/
-    groups: true  # three topics with A to D each: the page shows one heading and four small cards for each topic
+    groups: true  # four topics with A to D each: the page shows one heading and four small cards for each topic
     papers:
       - {criterion: A, slug: particles-and-mixtures-test-criterion-a, topic: "Particles and mixtures"}
       - {criterion: B, slug: the-sunrise-drink-diffusion-challenge, topic: "Particles and mixtures"}
@@ -130,6 +130,10 @@ sets:
       - {criterion: B, slug: the-tablet-test-criterion-b, topic: "Acids and alkalis"}
       - {criterion: C, slug: the-eggshell-test-criterion-c, topic: "Acids and alkalis"}
       - {criterion: D, slug: lime-for-the-lakes-criterion-d, topic: "Acids and alkalis"}
+      - {criterion: A, slug: the-moles-test-criterion-a, topic: "Moles"}
+      - {criterion: B, slug: the-fizz-limit-criterion-b, topic: "Moles"}
+      - {criterion: C, slug: the-formula-in-the-fire-criterion-c, topic: "Moles"}
+      - {criterion: D, slug: bread-from-the-air-criterion-d, topic: "Moles"}
   grade-6-maths:
     order: 1
     title: "Grade 6 maths"
@@ -750,3 +754,31 @@ pages:
     space: {1: "lines 4", 2: "blank 3.6", 3: "blank 7.5", 4: "blank 3.4", 5: "blank 3.2", 6: "blank 4", 7: "blank 5.2", 8: "blank 6.5", 9: "lines 6", 10: "lines 10", 11: "lines 9"}
     break: ["The Situation", "Part B", "Part C", "Part D", "Part E"]
     teacher_break: ["Part C (strand iii)"]
+  the-moles-test-criterion-a:
+    set: chemistry
+    score: parts
+    need: "Pen, pencil and calculator."
+    space: {1: "table 0.9", 2: line, 3: "lines 2", 4: line, 5: "blank 3", 6: "blank 3", 7: "lines 4", 8: "blank 3.4", 9: "blank 4", 10: "blank 3.2", 11: "blank 3.6", 12: "blank 5.6", 13: "blank 5.8"}
+    break: ["Relative Atomic Masses", "Part 2", "Part 3", "Part 4"]
+    teacher_break: ["Part 3"]
+  the-fizz-limit-criterion-b:
+    set: chemistry
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 7", 2: "lines 5", 3: "lines 4", 4: "lines 7", 5: "blank 6", 6: "table 2.6", 7: "lines 7", 8: "lines 3", 9: "lines 13", 10: "blank 5", 11: "blank 6.5", 12: "table 1.9 4"}
+    break: ["The Situation", "Part A", "Part B", "Part C", "Part D"]
+  the-formula-in-the-fire-criterion-c:
+    set: chemistry
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "blank 7.5", 3: "blank 4", 4: "grid 14", 5: "lines 6", 6: "lines 5", 7: "blank 4.5", 8: "lines 8", 9: "lines 9", 10: "lines 9"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  bread-from-the-air-criterion-d:
+    set: chemistry
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 6", 2: "blank 6.5", 3: "lines 6", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
+    break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]

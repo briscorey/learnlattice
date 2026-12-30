@@ -8,6 +8,7 @@ pages:
   algebra-test-criterion-a: algebra--variable-x-equals-checklist
   averages-and-graphs-test-criterion-a: statistics--histogram-pie-checklist
   balancing-equations-with-bricks: chemistry--flame-flask-balance
+  bread-from-the-air-criterion-d: chemistry--seedling-molecule-globe
   btc-always-sometimes-never: maths--abacus-number-line-sigma
   btc-area-vs-perimeter: geometry--cube-ruler-protractor
   btc-crossing-the-river: algebra--abacus-number-line-brackets
@@ -209,6 +210,7 @@ pages:
   superbugs-antibiotic-resistance-criterion-d: biology--bacterium-petri-checklist
   tectonic-puzzle-game: earth--earthquake-globe-puzzle
   the-aquarium-window-refraction-challenge: physics--ray-prism-lens
+  the-baking-soda-mystery: chemistry--flame-flask-balance
   the-beaver-question-criterion-d: ecology--footprint-leaf-balance
   the-bike-pump-pressure-challenge: physics--particles-molecule-drop
   the-breathing-rate-mystery: biology--lungs-heart-organ-stopwatch
@@ -226,6 +228,8 @@ pages:
   the-eggshell-test-criterion-c: chemistry--flask-balance-scatter
   the-fairness-problem-fractions-inquiry: maths--fraction-pie-ratio
   the-fish-tank-criterion-c: algebra--graph-chat-pencil
+  the-fizz-limit-criterion-b: chemistry--flask-graph-checklist
+  the-formula-in-the-fire-criterion-c: chemistry--fire-triangle-balance-graph
   the-fountain-criterion-c: algebra--parabola-drop-pencil
   the-growing-squares: algebra--sequence-dots-brackets
   the-hand-bacteria-experiment: biology--bacterium-petri-microscope
@@ -237,6 +241,7 @@ pages:
   the-million-dollar-question-number-sense: maths--abacus-number-line-graph
   the-misleading-graph-statistics-investigation: statistics--fish-magnifier-dice-pair
   the-mobile-phone-plan-problem: algebra--histogram-chart-clipboard
+  the-moles-test-criterion-a: chemistry--scales-molecule-checklist
   the-monty-hall-problem: statistics--dice-pair-spinner-histogram
   the-number-line-walk: maths--number-line-plus-minus-abacus
   the-number-that-broke-mathematics: maths--ratio-map-square-root

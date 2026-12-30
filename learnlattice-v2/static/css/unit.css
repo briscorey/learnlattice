@@ -146,7 +146,7 @@ html.dark .au-lesson-h b{color:#141c26}
 .au-mix{display:flex;flex-wrap:wrap;gap:4px}
 .au-mix i{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;font-style:normal;padding:5px 8px;border-radius:8px;color:#fff;background:var(--mc)}
 html.dark .au-mix i{color:#141c26}
-.au-mix .t1{--mc:var(--k-explainer)}.au-mix .t2{--mc:var(--k-generator)}.au-mix .t3{--mc:var(--k-investigation)}.au-mix .t4{--mc:var(--k-worked)}.au-mix .t5{--mc:var(--k-task)}.au-mix .t6{--mc:var(--k-checkpoint)}
+.au-mix .t1,.au-mix .t7{--mc:var(--k-explainer)}.au-mix .t2{--mc:var(--k-generator)}.au-mix .t3,.au-mix .t8{--mc:var(--k-investigation)}.au-mix .t4{--mc:var(--k-worked)}.au-mix .t5,.au-mix .t9{--mc:var(--k-task)}.au-mix .t6{--mc:var(--k-checkpoint)}
 .au-card-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
 .au-card-foot small{font-size:12px;color:var(--mh-muted)}
 .au-go{margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--kc);color:#fff;font-weight:700;transition:transform .2s}

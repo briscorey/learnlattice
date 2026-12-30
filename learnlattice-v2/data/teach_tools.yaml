@@ -43,6 +43,8 @@
   - {"title": "Mean from a frequency table", "url": "/worked-examples/mean-from-table.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   - {"title": "Drawing a line of best fit", "url": "/worked-examples/line-of-best-fit.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   # Worked examples (science): static-tools.html, b "science" (no discipline there; topic chosen here)
+  - {"title": "Reacting masses", "url": "/worked-examples/reacting-masses.html", "kind": "worked-example", "subject": "science", "topic": "chemistry", "grades": [9, 10], "score": 60, "date": "2026-12-30"}
+  - {"title": "Mole Explorer", "url": "/interactives/moles.html", "kind": "explainer", "subject": "science", "topic": "chemistry", "grades": [9, 10], "score": 70, "date": "2026-12-30"}
   - {"title": "Balancing chemical equations", "url": "/worked-examples/balancing-equations.html", "kind": "worked-example", "subject": "science", "topic": "chemistry", "grades": [8, 9, 10], "grades_inferred": true, "score": 50, "date": "2026-03-30"}
   - {"title": "Calculating density", "url": "/worked-examples/calculating-density.html", "kind": "worked-example", "subject": "science", "topic": "physics", "grades": [6, 7, 8], "grades_inferred": true, "score": 40, "date": "2026-03-30"}
   - {"title": "Punnett squares", "url": "/worked-examples/punnett-squares.html", "kind": "worked-example", "subject": "science", "topic": "biology", "grades": [9, 10], "grades_inferred": true, "score": 50, "date": "2026-03-30"}

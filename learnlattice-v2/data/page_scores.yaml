@@ -249,6 +249,7 @@ pages:
 - {page: "resources/algebra-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/averages-and-graphs-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/balancing-equations-with-bricks", type: task, score: 98, missing: [lab, words]}
+- {page: "resources/bread-from-the-air-criterion-d", type: task, score: 83, missing: [samples, hook, pins, lab, words]}
 - {page: "resources/btc-always-sometimes-never", type: thinking, score: 100, missing: []}
 - {page: "resources/btc-area-vs-perimeter", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/btc-crossing-the-river", type: thinking, score: 100, missing: []}
@@ -450,6 +451,7 @@ pages:
 - {page: "resources/superbugs-antibiotic-resistance-criterion-d", type: task, score: 98, missing: [seo]}
 - {page: "resources/tectonic-puzzle-game", type: game, score: 76, missing: [next, myths, kitlite, words]}
 - {page: "resources/the-aquarium-window-refraction-challenge", type: task, score: 98, missing: [seo]}
+- {page: "resources/the-baking-soda-mystery", type: task, score: 96, missing: [lab, words]}
 - {page: "resources/the-beaver-question-criterion-d", type: task, score: 85, missing: [samples, hook, lab, words]}
 - {page: "resources/the-bike-pump-pressure-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/the-breathing-rate-mystery", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
@@ -467,6 +469,8 @@ pages:
 - {page: "resources/the-eggshell-test-criterion-c", type: task, score: 86, missing: [samples, hook, lab, words]}
 - {page: "resources/the-fairness-problem-fractions-inquiry", type: task, score: 54, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-fish-tank-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
+- {page: "resources/the-fizz-limit-criterion-b", type: task, score: 83, missing: [samples, hook, pins, words, lab]}
+- {page: "resources/the-formula-in-the-fire-criterion-c", type: task, score: 85, missing: [samples, hook, words, lab]}
 - {page: "resources/the-fountain-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-growing-squares", type: thinking, score: 46, missing: [answers, pack, summary, visual, words]}
 - {page: "resources/the-hand-bacteria-experiment", type: task, score: 84, missing: [samples, sheet, words, lab]}
@@ -478,6 +482,7 @@ pages:
 - {page: "resources/the-million-dollar-question-number-sense", type: task, score: 98, missing: [words]}
 - {page: "resources/the-misleading-graph-statistics-investigation", type: task, score: 76, missing: [samples, marking, rubric, kit, seo]}
 - {page: "resources/the-mobile-phone-plan-problem", type: task, score: 100, missing: []}
+- {page: "resources/the-moles-test-criterion-a", type: task, score: 85, missing: [samples, hook, words, lab]}
 - {page: "resources/the-monty-hall-problem", type: task, score: 100, missing: []}
 - {page: "resources/the-number-line-walk", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/the-number-that-broke-mathematics", type: task, score: 50, missing: [pack, samples, summary, visual, marking]}

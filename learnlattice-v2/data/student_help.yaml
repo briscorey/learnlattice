@@ -1,4 +1,4 @@
-# The 26 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# The 27 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
 # the #link (/students/help/#algebra). `next`: two places to go after it.
 maths:
   - k: negative-numbers
@@ -142,6 +142,12 @@ science:
       - {t: "Practise acids and alkalis", u: /worksheets/science/chemistry/acids-and-alkalis/online/}
       - {t: "Acids & Bases Investigation", u: /resources/acids-bases-and-neutralisation-investigation/}
       - {t: "Indicators and pH", u: /resources/investigating-indicators-and-ph/}
+  - k: moles
+    t: "Moles"
+    icon: scales
+    next:
+      - {t: "Reacting masses step by step", u: /worked-examples/reacting-masses.html}
+      - {t: "Practise moles", u: /worksheets/science/chemistry/moles/online/}
   - k: chemical-reactions
     t: "Reactions"
     icon: flask
