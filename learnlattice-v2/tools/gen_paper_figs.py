@@ -1374,7 +1374,80 @@ def tr_building():
     return svg(572, 280, b)
 
 
+def crucible(x, y, s=1, lid=0):
+    """A small pot with its base at (x, y); `lid` lifts the lid by that many units."""
+    return '<g transform="translate(%g %g) scale(%g)"><path d="M-34 -52H34L22 0H-22z" fill="#F4EFE6"/><path d="M-40 -52H40"/>' % (x, y, s) + ('<path d="M-38 %gq38 -16 76 0z" fill="#E4DCCB"/><path d="M-5 %gv-7h10v7" fill="#E4DCCB"/>' % (-56 - lid, -64 - lid) if lid is not None else "") + "</g>"
+
+
+def bunsen(x, y, h=38, k=.68):
+    """A gas burner that stands at (x, y): `h` is the height of the tube, `k` the size of the flame."""
+    t = y - 12 - h
+    return '<g transform="translate(%g %g) scale(%g)"><path d="M0 0c-15 -18 -9 -32 0 -52c9 20 15 34 0 52z" fill="#F9D9A0"/><path d="M0 0c-6 -9 -4 -16 0 -25c4 9 6 16 0 25z" fill="#A9CDEB" stroke-width="1.6"/></g>' % (x, t, k) + rect(x - 7, t, 14, h, "#D9DEE1") + '<path d="M%g %gh44l-6 -12h-32z" fill="#D9DEE1"/><path d="M%g %gq-16 4 -30 0"/>' % (x - 22, y, x - 7, y - 20)
+
+
+def scale_box(x, y, t, w=100):
+    return rect(x - w / 2, y - 34, w, 34, "#E6E1F7", 6) + rect(x - 33, y - 27, 66, 20, "#fff", 3) + text(x, y - 11, t, 16) + '<path d="M%g %gV%gH%gV%g"/>' % (x - w / 2 + 6, y - 34, y - 41, x + w / 2 - 6, y - 34)
+
+
+def ml_soda():
+    """Weigh white powder in a pot, heat it gently and then strongly, let it cool, weigh it again."""
+    go = lambda x: '<path d="M%g 118h26m-8 -7l8 7l-8 7" stroke-width="2.6"/>' % x
+    b = scale_box(72, 186, "4.20 g") + crucible(72, 145, .95, None) + '<path d="M44 108q28 -20 56 0l-3 -3z" fill="#fff" stroke-width="2"/>' + go(136)
+    b += '<path d="M172 122H278M186 122L172 186M264 122L278 186"/>' + crucible(225, 122, .95, 8) + bunsen(225, 186, 16, .6) + '<path d="M262 60q-8 -10 0 -20t0 -18M278 66q-8 -10 0 -20t0 -18" stroke="#5F6F78" stroke-width="2"/>' + go(292)
+    b += rect(330, 176, 96, 10, "#EAD9C0") + crucible(378, 176, .95, None) + '<path d="M352 138q26 -14 52 0" stroke-width="2"/>' + text(378, 106, "wait", 17) + go(440)
+    b += scale_box(526, 186, "? g") + crucible(526, 145, .95, None) + '<path d="M500 108q26 -14 52 0" stroke-width="2"/>'
+    b += text(72, 210, "weigh", 17, weight=700) + text(225, 210, "heat", 17, weight=700) + text(378, 210, "cool", 17, weight=700) + text(526, 210, "weigh again", 17, weight=700) + text(300, 34, "gases", 16, "start")
+    return svg(598, 222, b)
+
+
+def ml_fire():
+    """Magnesium ribbon in a pot with a lid on a clay triangle over a flame; the cut shows the coil."""
+    b = '<path d="M92 128H268M110 128L92 224M250 128L268 224"/><path d="M128 128L180 134L232 128" stroke-width="5" stroke="#C9B79A"/>'
+    b += '<path d="M126 48H234L214 128H146z" fill="#FBF7EE"/><path d="M118 48H242"/><path d="M122 40q58 -24 116 0z" fill="#E4DCCB"/><path d="M174 27v-9h12v9" fill="#E4DCCB"/>'
+    b += '<path d="M158 104c-6 -26 44 -26 40 -4c-3 18 -32 16 -30 2c2 -10 18 -10 18 0" stroke-width="5" stroke="#6E7F88"/>' + bunsen(180, 222) + '<path d="M60 226H300"/>'
+    b += '<path d="M200 98L300 82M240 38L300 34M236 160L300 150" stroke-width="1.6"/>'
+    b += text(306, 87, "magnesium", 18, "start") + text(306, 39, "lid: open it a little, then close it", 18, "start") + text(306, 155, "strong heat from below", 18, "start")
+    return svg(572, 238, b)
+
+
+def ml_fizz():
+    """A bottle with vinegar. A balloon full of white powder hangs from the top; then the powder falls in and the balloon grows."""
+    def bottle(x, lvl, fizz):
+        o = '<path d="M%g 96V120q-30 14 -30 38V206q0 8 8 8h72q8 0 8 -8V158q0 -24 -30 -38V96z" fill="#fff"/>' % (x - 14)
+        o += '<path d="M%g %gh84V206q0 6 -6 6h-72q-6 0 -6 -6z" fill="#FBE9B7" stroke="none"/><path d="M%g %gh84" stroke-width="1.8"/>' % (x - 42, lvl, x - 42, lvl)
+        return o + ("".join('<circle cx="%g" cy="%g" r="%g" fill="#fff" stroke-width="1.6"/>' % (x + a, c, r) for a, c, r in ((-26, 198, 4), (-10, 186, 5), (8, 200, 4), (24, 188, 5), (-20, 172, 3.6), (14, 172, 4), (0, 162, 3))) if fizz else "") + '<path d="M%g 96V120q-30 14 -30 38V206q0 8 8 8h72q8 0 8 -8V158q0 -24 -30 -38V96z"/>' % (x - 14)
+    b = bottle(110, 172, 0) + '<path d="M94 104V90q0 -10 14 -10q26 2 40 24q14 24 4 38q-10 8 -20 -4q-10 -18 -12 -44V104z" fill="#F9D5E3"/><path d="M142 116q14 18 8 24q-8 4 -14 -8q-2 -8 6 -16z" fill="#fff" stroke-width="1.8"/>'
+    b += '<path d="M212 150h46m-9 -8l9 8l-9 8" stroke-width="3"/>'
+    b += bottle(352, 172, 1) + '<path d="M336 104V90q-34 -18 -34 -46q0 -36 50 -36t50 36q0 28 -34 46V104z" fill="#F9D5E3"/><path d="M322 28q8 -10 20 -11" stroke="#fff" stroke-width="5"/>'
+    b += '<path d="M158 124L190 100" stroke-width="1.6"/>' + text(194, 100, "baking soda", 17, "start") + text(110, 236, "50 cm³ of vinegar", 17) + text(352, 236, "gas fills the balloon", 17)
+    return svg(480, 250, b)
+
+
+def ml_cabin():
+    """A cabin in space: an astronaut breathes out, the air goes through a filter box and comes back clean."""
+    b = '<path d="M60 30H400q70 0 100 84q-30 84 -100 84H60q-22 0 -22 -22V52q0 -22 22 -22z" fill="#F3F6FA"/><path d="M430 60q36 14 46 54h-58z" fill="#CFE3F7"/>'
+    b += '<circle cx="120" cy="92" r="26" fill="#FBE3AE"/><circle cx="112" cy="88" r="2.6" fill="%s"/><circle cx="129" cy="88" r="2.6" fill="%s"/><path d="M114 103q7 6 13 0"/><path d="M84 184q0 -60 36 -60t36 60z" fill="#F7B267"/>' % (INK, INK)
+    b += '<path d="M160 92h60m-9 -8l9 8l-9 8" stroke-width="3"/>' + rect(232, 70, 96, 62, "#E6E1F7", 8) + "".join('<path d="M%d 80V122" stroke-width="2"/>' % x for x in range(248, 320, 14)) + '<path d="M334 112h54m-9 -8l9 8l-9 8" stroke-width="3"/>'
+    b += text(190, 76, "CO₂", 18, weight=700) + text(280, 154, "filter", 18, weight=700) + text(362, 98, "clean air", 16) + '<path d="M388 126q10 48 -40 50H176m8 -8l-8 8l8 8" stroke-width="2.4"/>'
+    b += "".join('<path d="M%d %dv8M%d %dh8" stroke-width="1.8"/>' % (x, y - 4, x - 4, y) for x, y in ((520, 40), (538, 170), (20, 20), (14, 206), (508, 206)))
+    return svg(556, 224, b)
+
+
+def ml_bread():
+    """Nitrogen from the air and natural gas go into a factory; fertiliser goes to a field; some of it reaches the river."""
+    go = lambda x, y: '<path d="M%g %gh28m-8 -7l8 7l-8 7" stroke-width="2.8"/>' % (x, y)
+    b = '<path d="M34 70q-18 -2 -16 -18t22 -14q6 -20 28 -16t24 18q20 0 18 16t-20 14z" fill="#E3EEF8"/>' + text(62, 58, "N₂", 20, weight=700) + rect(26, 112, 74, 36, "#FBE3AE", 6) + text(63, 136, "CH₄", 19, weight=700) + go(118, 98)
+    b += rect(164, 78, 84, 70, "#E6E1F7", 4) + '<path d="M164 78L192 56V78L220 56V78L248 56V78" fill="#D3CAF0"/>' + rect(228, 24, 13, 42, "#D9DEE1") + '<path d="M234 18q-8 -8 2 -14M242 14q-4 -8 6 -12" stroke-width="2"/>' + rect(194, 112, 24, 36, "#fff") + go(258, 118)
+    b += '<path d="M298 148V104q0 -8 8 -8h34q8 0 8 8V148z" fill="#fff"/><path d="M302 96l6 -10h30l6 10" fill="#fff"/>' + text(323, 130, "N", 24, weight=700) + go(358, 118)
+    b += '<path d="M398 148q60 -16 132 0z" fill="#CFE8BF"/>' + "".join('<path d="M%d 144V%dM%d %dl-7 -8M%d %dl7 -8M%d %dl-6 -8M%d %dl6 -8" stroke="#B4870C" stroke-width="2.6"/>' % (x, 92, x, 106, x, 106, x, 118, x, 118) for x in range(410, 530, 18))
+    b += '<path d="M530 150q14 24 46 20t44 18V152q-26 -8 -44 -4t-46 2z" fill="#A9CDEB"/><path d="M500 156q24 14 42 12m-8 -8l8 8l-9 6" stroke-width="2.4" stroke-dasharray="1 5"/>'
+    for x, t in ((62, "air and gas"), (206, "factory"), (323, "fertiliser"), (464, "field"), (584, "river")):
+        b += text(x, 206, t, 17, weight=700)
+    return svg(634, 218, b)
+
+
 FIGS = {
+    "ml-soda": ml_soda, "ml-fire": ml_fire, "ml-fizz": ml_fizz, "ml-cabin": ml_cabin, "ml-bread": ml_bread,
     "tr-halves": tr_halves, "tr-strips": tr_strips, "tr-moons": tr_moons, "tr-ramp": tr_ramp, "tr-turn": tr_turn, "tr-clinometer": tr_clinometer, "tr-building": tr_building,
     "qd-corner": qd_corner, "qd-words": qd_words, "qd-fountain": qd_fountain, "qd-arch": qd_arch,
     "acid-hazards": hazard_signs, "acid-indicators": indicator_bars, "acid-salt-steps": salt_steps, "acid-tablets": tablet_test, "acid-eggshell": eggshell_cups, "acid-lake": lime_lake,

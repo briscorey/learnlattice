@@ -176,6 +176,6 @@ All four are on one page, with student papers and teacher copies: [the chemistry
 - **Short of time:** teach weeks 1, 2, 3 and 5, then the test. That is a unit of about five weeks. Leave out questions 10 to 12 of the test if you also skip the indicators investigation.
 - **Grade 7 classes:** do the Criterion B and C tasks in groups, with the first section completed together. Use the Epsom salt version of Make a Salt, which needs no acid.
 - **Grade 9 classes:** use week 1 as a short check, start the worksheets at silver and add the gold sheets.
-- **Grade 10 classes:** add the [moles worksheets](/worksheets/science/chemistry/moles/) for concentration and titrations.
+- **Grade 10 classes:** add the [moles worksheets](/worksheets/science/chemistry/moles/) for concentration, or teach the [moles unit](/sequences/moles-unit/) first.
 - **With the reactions unit:** the [chemical reactions unit](/sequences/reactions-unit/) has a short acids week. If you teach both units, leave that week out and use the time for rusting.
 - **Multilingual learners:** the [word bank](/eal/acids-and-alkalis/) has pictures, simple meanings and read-aloud. *Salt*, *base* and *neutral* have a different everyday meaning.

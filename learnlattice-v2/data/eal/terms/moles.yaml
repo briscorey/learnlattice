@@ -1,0 +1,421 @@
+# Moles: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the moles generator, the Mole Explorer, the baking soda lesson, the mole comic and the four moles papers. Translations need native-speaker review (review: true).
+
+- id: mole-unit
+  term: mole
+  pos: noun
+  tier: 3
+  def: "A number of particles: 6.02 × 10²³. The short form is mol."
+  example: "One mole of carbon has a mass of 12 g."
+  family: [moles, mol]
+  confusion: "A mole is also a small animal that lives under the ground."
+  picture: ml-mole
+  zh_hans: "摩尔"
+  zh_hant: "莫耳"
+  ko: "몰"
+  ja: "モル"
+  review: true
+
+- id: relative-atomic-mass
+  term: relative atomic mass
+  pos: phrase
+  tier: 3
+  def: "A number that tells you how heavy an atom is."
+  example: "The relative atomic mass of iron is 56."
+  family: [atomic mass]
+  picture: ml-ar
+  zh_hans: "相对原子质量"
+  zh_hant: "原子量"
+  ko: "원자량"
+  ja: "原子量"
+  review: true
+
+- id: relative-formula-mass
+  term: relative formula mass
+  pos: phrase
+  tier: 3
+  def: "The relative atomic masses of all the atoms in a formula, added together."
+  example: "The relative formula mass of water is 18."
+  family: [formula mass]
+  picture: ml-mr
+  zh_hans: "式量"
+  zh_hant: "式量"
+  ko: "화학식량"
+  ja: "式量"
+  review: true
+
+- id: molar-mass
+  term: molar mass
+  pos: phrase
+  tier: 3
+  def: "The mass of one mole, in g/mol."
+  example: "The molar mass of water is 18 g/mol."
+  picture: ml-molar
+  zh_hans: "摩尔质量"
+  zh_hant: "莫耳質量"
+  ko: "몰 질량"
+  ja: "モル質量"
+  review: true
+
+- id: avogadro-constant
+  term: Avogadro constant
+  pos: phrase
+  tier: 3
+  def: "The number of particles in one mole: 6.02 × 10²³."
+  example: "Multiply the moles by the Avogadro constant."
+  picture: ml-avo
+  zh_hans: "阿伏加德罗常数"
+  zh_hant: "亞佛加厥常數"
+  ko: "아보가드로 상수"
+  ja: "アボガドロ定数"
+  review: true
+
+- id: chemical-formula
+  term: chemical formula
+  pos: phrase
+  tier: 3
+  def: "Letters and numbers that show the atoms in a substance."
+  example: "The chemical formula of water is H₂O."
+  family: [formula, formulas]
+  picture: ml-form
+  zh_hans: "化学式"
+  zh_hant: "化學式"
+  ko: "화학식"
+  ja: "化学式"
+  review: true
+
+- id: balanced-equation
+  term: balanced equation
+  pos: phrase
+  tier: 3
+  def: "An equation with the same number of each atom on both sides."
+  example: "A balanced equation shows the ratio of the moles."
+  family: [balance an equation]
+  picture: ml-baleq
+  zh_hans: "配平的化学方程式"
+  zh_hant: "平衡的化學方程式"
+  ko: "균형 잡힌 화학 반응식"
+  ja: "係数の合った化学反応式"
+  review: true
+
+- id: mole-ratio
+  term: mole ratio
+  pos: phrase
+  tier: 3
+  def: "The numbers in front of the formulas in an equation."
+  example: "The mole ratio of hydrogen to oxygen is 2 : 1."
+  family: [ratio]
+  picture: ml-ratio
+  zh_hans: "摩尔比"
+  zh_hant: "莫耳比"
+  ko: "몰비"
+  ja: "モル比"
+  review: true
+
+- id: limiting-reactant
+  term: limiting reactant
+  pos: phrase
+  tier: 3
+  def: "The reactant that runs out first. It decides how much product forms."
+  example: "Iron is the limiting reactant, so the reaction stops."
+  family: [limit]
+  picture: ml-limit
+  zh_hans: "限量反应物"
+  zh_hant: "限量試劑"
+  ko: "한계 반응물"
+  ja: "制限反応物"
+  review: true
+
+- id: in-excess
+  term: in excess
+  pos: phrase
+  tier: 3
+  def: "More than you need, so that some is left over."
+  example: "The sulfur is in excess."
+  family: [excess]
+  picture: ml-excess
+  zh_hans: "过量的"
+  zh_hant: "過量的"
+  ko: "과량의"
+  ja: "過剰の"
+  review: true
+
+- id: theoretical-yield
+  term: theoretical yield
+  pos: phrase
+  tier: 3
+  def: "The most product that you could make."
+  example: "The theoretical yield is 10 g."
+  family: [yield]
+  picture: ml-theo
+  zh_hans: "理论产量"
+  zh_hant: "理論產量"
+  ko: "이론적 수득량"
+  ja: "理論収量"
+  review: true
+
+- id: percentage-yield
+  term: percentage yield
+  pos: phrase
+  tier: 3
+  def: "What you made ÷ the most you could make × 100."
+  example: "We made 8 g of 10 g, so the percentage yield is 80%."
+  family: [yield]
+  confusion: "On the road, yield means: let other cars go first."
+  picture: ml-yield
+  zh_hans: "产率"
+  zh_hant: "產率"
+  ko: "수득률"
+  ja: "収率"
+  review: true
+
+- id: empirical-formula
+  term: empirical formula
+  pos: phrase
+  tier: 3
+  def: "The simplest whole-number ratio of the atoms in a compound."
+  example: "The empirical formula of glucose is CH₂O."
+  picture: ml-emp
+  zh_hans: "实验式"
+  zh_hant: "實驗式"
+  ko: "실험식"
+  ja: "組成式"
+  review: true
+
+- id: percentage-by-mass
+  term: percentage by mass
+  pos: phrase
+  tier: 3
+  def: "How much of the mass comes from one element, as a percentage."
+  example: "The percentage by mass of nitrogen is 35%."
+  picture: ml-pc
+  zh_hans: "质量分数"
+  zh_hant: "質量百分率"
+  ko: "질량 백분율"
+  ja: "質量パーセント"
+  review: true
+
+- id: concentration-moles
+  term: concentration
+  pos: noun
+  tier: 3
+  def: "The number of moles in each dm³ of a solution."
+  example: "The concentration of the acid is 0.5 mol/dm³."
+  family: [concentrated]
+  confusion: "In everyday English, concentration means thinking hard about one thing."
+  picture: ml-conc
+  zh_hans: "浓度"
+  zh_hant: "濃度"
+  ko: "농도"
+  ja: "濃度"
+  review: true
+
+- id: cubic-decimetre
+  term: cubic decimetre
+  pos: phrase
+  tier: 3
+  def: "A volume of 1000 cm³, the same as one litre. We write dm³."
+  example: "One cubic decimetre is a box of 10 cm on each side."
+  family: [dm³, litre]
+  picture: ml-dm
+  zh_hans: "立方分米"
+  zh_hant: "立方公寸"
+  ko: "세제곱데시미터"
+  ja: "立方デシメートル"
+  review: true
+
+- id: molar-volume
+  term: molar volume
+  pos: phrase
+  tier: 3
+  def: "The volume of one mole of a gas. At room temperature it is 24 dm³."
+  example: "The molar volume is the same for every gas."
+  family: [gas volume]
+  picture: ml-vol
+  zh_hans: "摩尔体积"
+  zh_hant: "莫耳體積"
+  ko: "몰 부피"
+  ja: "モル体積"
+  review: true
+
+- id: compound-moles
+  term: compound
+  pos: noun
+  tier: 2
+  def: "A substance with atoms of two or more elements joined together."
+  example: "Water is a compound of hydrogen and oxygen."
+  family: [compounds]
+  picture: ml-comp
+  zh_hans: "化合物"
+  zh_hant: "化合物"
+  ko: "화합물"
+  ja: "化合物"
+  review: true
+
+- id: decompose
+  term: decompose
+  pos: verb
+  tier: 2
+  def: "Break into simpler substances."
+  example: "Baking soda will decompose when it is hot."
+  family: [decomposition]
+  picture: ml-dec
+  zh_hans: "分解"
+  zh_hant: "分解"
+  ko: "분해되다"
+  ja: "分解する"
+  review: true
+
+- id: crucible
+  term: crucible
+  pos: noun
+  tier: 2
+  def: "A small pot that can get very hot."
+  example: "Weigh the empty crucible first."
+  family: [crucibles]
+  picture: ml-cruc
+  zh_hans: "坩埚"
+  zh_hant: "坩堝"
+  ko: "도가니"
+  ja: "るつぼ"
+  review: true
+
+- id: fertiliser
+  term: fertiliser
+  pos: noun
+  tier: 2
+  def: "A substance that gives plants what they need to grow."
+  example: "The farmer puts fertiliser on the field."
+  family: [fertilisers, fertilizer]
+  picture: ml-fert
+  zh_hans: "肥料"
+  zh_hant: "肥料"
+  ko: "비료"
+  ja: "肥料"
+  review: true
+
+- id: convert-units
+  term: convert
+  pos: verb
+  tier: 2
+  def: "Change from one unit to another."
+  example: "Convert the volume from cm³ to dm³ first."
+  family: [conversion]
+  picture: ml-conv
+  zh_hans: "换算"
+  zh_hant: "換算"
+  ko: "변환하다"
+  ja: "換算する"
+  review: true
+
+- id: constant-moles
+  term: constant
+  pos: adjective
+  tier: 2
+  def: "Staying the same."
+  example: "Heat the powder until its mass is constant."
+  family: [constantly]
+  picture: ml-const
+  zh_hans: "不变的"
+  zh_hant: "不變的"
+  ko: "일정한"
+  ja: "一定の"
+  review: true
+
+- id: calculate-moles
+  term: calculate
+  pos: verb
+  tier: 2
+  def: "Use numbers to find an answer."
+  example: "Calculate the number of moles."
+  family: [calculation, calculator]
+  picture: ml-calc
+  zh_hans: "计算"
+  zh_hant: "計算"
+  ko: "계산하다"
+  ja: "計算する"
+  review: true
+
+- id: dozen
+  term: dozen
+  pos: noun
+  tier: 1
+  def: "A group of 12."
+  example: "A dozen eggs is 12 eggs."
+  family: [dozens]
+  picture: ml-dozen
+  zh_hans: "一打"
+  zh_hant: "一打"
+  ko: "한 다스"
+  ja: "ダース"
+  review: true
+
+- id: weigh
+  term: weigh
+  pos: verb
+  tier: 1
+  def: "Find the mass of something with a balance."
+  example: "Weigh the powder two times."
+  family: [weight, weighed]
+  picture: ml-weigh
+  zh_hans: "称"
+  zh_hant: "秤"
+  ko: "무게를 재다"
+  ja: "量る"
+  review: true
+
+- id: gram
+  term: gram
+  pos: noun
+  tier: 1
+  def: "A small unit of mass. A paper clip is about one gram."
+  example: "A gram of iron is a very small piece."
+  family: [grams, g]
+  picture: ml-gram
+  zh_hans: "克"
+  zh_hant: "克"
+  ko: "그램"
+  ja: "グラム"
+  review: true
+
+- id: run-out
+  term: run out
+  pos: verb
+  tier: 1
+  def: "Be used up, so that nothing is left."
+  example: "The bread will run out first."
+  family: [runs out, ran out]
+  picture: ml-out
+  zh_hans: "用完"
+  zh_hant: "用完"
+  ko: "다 떨어지다"
+  ja: "なくなる"
+  review: true
+
+- id: left-over
+  term: left over
+  pos: phrase
+  tier: 1
+  def: "Still there at the end, because it was not needed."
+  example: "Two slices of cheese are left over."
+  family: [leftovers]
+  picture: ml-left
+  zh_hans: "剩下的"
+  zh_hant: "剩下的"
+  ko: "남은"
+  ja: "残った"
+  review: true
+
+- id: count-moles
+  term: count
+  pos: verb
+  tier: 1
+  def: "Find how many there are."
+  example: "We cannot count atoms one by one."
+  family: [counted, counting]
+  picture: ml-count
+  zh_hans: "数"
+  zh_hant: "數"
+  ko: "세다"
+  ja: "数える"
+  review: true

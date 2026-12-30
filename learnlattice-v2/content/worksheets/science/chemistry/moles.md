@@ -10,6 +10,7 @@ skill: "moles"
 online_url: "/worksheets/science/chemistry/moles/online/"
 promise: "New questions every click, from the relative formula mass of Ca(OH)₂ to the limiting reactant when iron meets sulfur, the relative atomic masses printed on each question, every equation balanced, with an answer key and worked solutions that go one step at a time."
 grades: "Grades 9–10"
+topics: ["Relative formula mass", "Moles and mass", "Particles", "Concentration", "Percentage and formula", "Gas volumes", "Reacting masses", "Limiting reactant", "Percentage yield"]
 math: false
 # The worked examples and common mistakes below were drafted for the owner to check before launch.
 owner_review: true
@@ -25,6 +26,15 @@ curriculum:
   - label: "Levels"
     value: "Bronze relative formula mass (brackets too), n = m ÷ M and m = n × M; silver moles and particles, concentration with cm³ to dm³, percentage by mass, gas volume at r.t.p.; gold reacting masses and limiting reactants (IGCSE Extended, GCSE Higher), percentage yield and empirical formulae (IGCSE Extended)"
 related:
+  - title: "Moles unit"
+    url: "/sequences/moles-unit/"
+    note: "Seven weeks in teaching order, Grades 9–10"
+  - title: "Mole Explorer"
+    url: "/interactives/moles.html"
+    note: "Interactive: weigh one mole, then find what runs out"
+  - title: "Reacting masses, step by step"
+    url: "/worked-examples/reacting-masses.html"
+    note: "Worked examples: grams to moles to grams"
   - title: "Balancing equations generator"
     url: "/worksheets/science/chemistry/balancing-equations/"
     note: "The step before reacting masses"
@@ -146,6 +156,8 @@ A compound contains 11.2 g of iron and 4.8 g of oxygen. Find its empirical formu
 - **Make it real.** Weigh out 0.1 mol of a few safe solids, such as 5.85 g of table salt and 8.4 g of baking soda, and line them up: the same number of moles, different masses.
 
 ## FAQ
+
+**Can I choose the topics?** Yes. Pick the level first, then untick the topics you do not want. Bronze has two topics, silver has four and gold has four. The code on the sheet remembers your choice.
 
 **Which questions are Extended or Higher?** Gold questions carry a label. Reacting masses, limiting reactants and yields worked out from an equation say "Extended · Higher" (IGCSE Extended and GCSE Higher). Empirical formulae, and yields where the theoretical yield is given, say "Extended". In Cambridge IGCSE every calculation with moles is for Extended students, so a Core class needs only the relative formula mass questions.
 

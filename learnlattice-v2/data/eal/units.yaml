@@ -311,3 +311,21 @@
     - { label: "Trigonometry worksheet generator", url: "/worksheets/geometry/trigonometry/" }
     - { label: "Not Only Squares (Criterion B)", url: "/resources/not-only-squares-criterion-b/" }
     - { label: "A Ramp for Everyone (Criterion D)", url: "/resources/a-ramp-for-everyone-criterion-d/" }
+
+- id: moles
+  title: Moles
+  subject: Science
+  grades: [9, 10]
+  colour: "#6A34B0"
+  icon: "⚖️"
+  summary: "Words for counting particles by weighing: mole, molar mass, limiting reactant, yield and concentration."
+  big_idea: "A mole is a number. When we know the mass of one mole, we can count particles with a balance."
+  links:
+    - { label: "Moles unit (Grades 9 to 10)", url: "/sequences/moles-unit/" }
+    - { label: "The Baking Soda Mystery: which equation is true?", url: "/resources/the-baking-soda-mystery/" }
+    - { label: "Comic: Does a mole of everything weigh the same?", url: "/comics/does-a-mole-of-everything-weigh-the-same/" }
+    - { label: "Moles worksheet generator", url: "/worksheets/science/chemistry/moles/" }
+    - { label: "The Moles Test (Criterion A)", url: "/resources/the-moles-test-criterion-a/" }
+    - { label: "The Fizz Limit (Criterion B)", url: "/resources/the-fizz-limit-criterion-b/" }
+    - { label: "The Formula in the Fire (Criterion C)", url: "/resources/the-formula-in-the-fire-criterion-c/" }
+    - { label: "Bread From the Air (Criterion D)", url: "/resources/bread-from-the-air-criterion-d/" }

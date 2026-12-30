@@ -217,7 +217,7 @@
         "gen_branches": ["Physics"]
       - "key": "chemistry"
         "label": "Chemistry"
-        "subtitle": "Particles and atoms, mixtures and separation, reactions, acids and alkalis"
+        "subtitle": "Particles and atoms, mixtures and separation, moles, reactions, acids and alkalis"
         "colour": "b-chemistry"
         "wash": "pink"
         "see_all": ["/subjects/chemistry/"]
@@ -229,7 +229,8 @@
           - {"key": "particles", "label": "Particles and states of matter", "match": 'particle|states? of matter|heating curve|ice to steam|melt|boil|diffusion|dissolv|gas pressure|kinetic|densit|sunrise drink'}
           - {"key": "atoms", "label": "Atoms and the periodic table", "gen_topics": ["Particles and atoms"], "match": 'atom|periodic|element|proton|electron|group 1|flame test|fireworks|\bions?\b'}
           - {"key": "mixtures", "label": "Mixtures and separation", "gen_topics": ["Separating mixtures"], "match": 'mixture|separat|filter|chromatograph|clean water|water quality|ink\b|who wrote|solution|crystal|distil'}
-          - {"key": "reactions", "label": "Chemical reactions", "gen_topics": ["Reactions", "Moles"], "match": 'reaction|react|rust|combust|fuel|stove|petrol|conservation of mass|mass go|exotherm|endotherm|cold pack|equation|electroly|plating|splitting water|displacement|candle|metal|chemical change|packaging|classifier'}
+          - {"key": "moles", "label": "Moles", "gen_topics": ["Moles"], "match": '\bmoles?\b|fizz limit|baking soda|formula in the fire|bread from the air'}
+          - {"key": "reactions", "label": "Chemical reactions", "gen_topics": ["Reactions"], "match": 'reaction|react|rust|combust|fuel|stove|petrol|conservation of mass|mass go|exotherm|endotherm|cold pack|equation|electroly|plating|splitting water|displacement|candle|metal|chemical change|packaging|classifier'}
           - {"key": "acids", "label": "Acids and alkalis", "gen_topics": ["Acids and bases"], "match": 'make a salt|eggshell|tablet test|lime for the lakes|acid|alkali|\bbases?\b|\bph\b|indicator|neutralis|antacid|indigestion|cabbage|mystery powders'}
         "disciplines": ["Chemistry"]
         "lab_prefix": ["Chemistry"]

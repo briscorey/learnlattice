@@ -29,6 +29,12 @@ averages-and-graphs-test-criterion-a:
   student_pages: 6
   teacher_kb: 167
   teacher_pages: 3
+bread-from-the-air-criterion-d:
+  source: bf4ef2d14cca66e7
+  student_kb: 196
+  student_pages: 7
+  teacher_kb: 150
+  teacher_pages: 3
 bus-or-tram-criterion-d:
   source: 405437c5a394b398
   student_kb: 184
@@ -377,6 +383,18 @@ the-fish-tank-criterion-c:
   student_pages: 5
   teacher_kb: 161
   teacher_pages: 3
+the-fizz-limit-criterion-b:
+  source: 21e22b51454b46dd
+  student_kb: 174
+  student_pages: 7
+  teacher_kb: 141
+  teacher_pages: 3
+the-formula-in-the-fire-criterion-c:
+  source: 8df608cd53f3b0f3
+  student_kb: 196
+  student_pages: 7
+  teacher_kb: 159
+  teacher_pages: 3
 the-fountain-criterion-c:
   source: 544ada4456f72473
   student_kb: 219
@@ -401,6 +419,12 @@ the-mobile-phone-plan-problem:
   student_pages: 7
   teacher_kb: 184
   teacher_pages: 5
+the-moles-test-criterion-a:
+  source: 0b8500bb5f1166c9
+  student_kb: 201
+  student_pages: 6
+  teacher_kb: 158
+  teacher_pages: 3
 the-outdoor-film-night-criterion-d:
   source: 7105bf55b4c2ad88
   student_kb: 194

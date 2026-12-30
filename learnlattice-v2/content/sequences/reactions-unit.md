@@ -182,5 +182,6 @@ All four are on one page, with student papers and teacher copies: [the chemistry
 - **Grade 7 classes:** in week 3, do Parts A and B of the bricks lesson and leave the worksheets. Use word equations after that. In week 6, do the virtual lab and the Rusting Race, and leave out the Criterion C task.
 - **Grade 9 classes:** for Criterion D, use [Is E10 Petrol Greener?](/resources/is-e10-petrol-greener-criterion-d/) It begins with the [energy from fuels lab](/labs/fuels/).
 - **Grade 10 classes:** add [Plating With Copper](/resources/copper-plating-electrolysis-criterion-c/) for Criterion C, the [exam-style investigation on rates](/resources/rates-of-reaction-exam-style-investigation/) and the [moles worksheets](/worksheets/science/chemistry/moles/).
+- **Grade 10 classes:** the [moles unit](/sequences/moles-unit/) comes next. It turns the balanced equations of this unit into grams.
 - **More on acids:** the [acids and alkalis unit](/sequences/acids-unit/) gives seven weeks to the topic of week 7. If your class takes both units, leave out week 7 here and the acids questions on the test.
 - **Multilingual learners:** the [chemical reactions word bank](/eal/chemical-reactions/) and the [acids and alkalis word bank](/eal/acids-and-alkalis/) have pictures, simple meanings and read-aloud. Every lab has four key words with a picture.

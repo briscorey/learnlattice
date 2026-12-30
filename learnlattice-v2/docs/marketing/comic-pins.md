@@ -212,3 +212,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-double-the-angle-make-double-the-height/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-double-the-angle-make-double-the-height
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: If you double the angle, you double the height.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Does a Mole of Everything Weigh the Same? A Chemistry Comic (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: One mole of anything has the same mass.](../../static/img/pins/comics/does-a-mole-of-everything-weigh-the-same.jpg)
+
+- **Title** (76/100): Does a Mole of Everything Weigh the Same? A Chemistry Comic (Free Printable)
+- **Description** (285/500): Zib puts one mole of carbon and one mole of iron on a balance and gets a surprise. A short comic about the mole for Grades 9 and 10. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “One mole of anything has the same mass.”
+- **Link:** https://learnlattice.org/comics/does-a-mole-of-everything-weigh-the-same/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-mole-of-everything-weigh-the-same
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: One mole of anything has the same mass.
+- **Boards:** Free science and maths comics for middle school; Middle school science
