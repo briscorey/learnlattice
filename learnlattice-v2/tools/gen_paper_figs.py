@@ -1571,6 +1571,19 @@ def bc_tubes():
     return svg(570, 294, b)
 
 
+def bc_cups():
+    """Four mystery samples: two pale ones that look the same, one dark and one yellow, with their volumes."""
+    b = '<path d="M10 226H630" stroke-width="3"/>'
+    for i, (n, v, f, c) in enumerate(((1, "640 mL", .80, "#FBF3B0"), (2, "45 mL", .16, "#B9740F"), (3, "410 mL", .62, "#FBF3B0"), (4, "120 mL", .30, "#F7E06E"))):
+        x = 84 + i * 157
+        w = lambda y: 34 + (226 - y) * .1
+        y = 222 - f * 130
+        b += '<path d="M%g %gH%gL%g 222H%gz" fill="%s" stroke-width="1.8"/>' % (x - w(y), y, x + w(y), x + 34, x - 34, c)
+        b += '<path d="M%g 78L%g 224H%gL%g 78"/><path d="M%g 78H%g" stroke-width="2"/>' % (x - 49, x - 34, x + 34, x + 49, x - 49, x + 49)
+        b += rect(x - 50, 22, 100, 34, "#fff", 8, 'stroke-width="2"') + text(x, 46, "sample %d" % n, 19, weight=700) + text(x, 256, v, 21, weight=700)
+    return svg(640, 272, b)
+
+
 def bc_arc():
     """The reflex when a foot stands on a thorn: A sensory, B relay, C motor."""
     b = rect(410, 14, 176, 116, "#F7E7EE", 26) + text(498, 36, "spinal cord", 18, weight=700)
@@ -1758,7 +1771,7 @@ def cl_choices():
 
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
-    "bc-tubes": bc_tubes, "bc-arc": bc_arc, "bc-path": bc_path, "bc-meter": bc_meter, "bc-day": bc_day, "bc-race": bc_race, "bc-caffeine": bc_caffeine,
+    "bc-tubes": bc_tubes, "bc-cups": bc_cups, "bc-arc": bc_arc, "bc-path": bc_path, "bc-meter": bc_meter, "bc-day": bc_day, "bc-race": bc_race, "bc-caffeine": bc_caffeine,
     "wv-sound": wv_sound, "wv-tray": wv_tray, "wv-whale": wv_whale, "wv-graph": wv_graph, "wv-shallow": wv_shallow, "wv-concert": wv_concert,
     "ml-soda": ml_soda, "ml-fire": ml_fire, "ml-fizz": ml_fizz, "ml-cabin": ml_cabin, "ml-bread": ml_bread,
     "tr-halves": tr_halves, "tr-strips": tr_strips, "tr-moons": tr_moons, "tr-ramp": tr_ramp, "tr-turn": tr_turn, "tr-clinometer": tr_clinometer, "tr-building": tr_building,

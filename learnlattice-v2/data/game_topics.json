@@ -1234,10 +1234,10 @@
    "Reflexes and reactions",
    "Nerves and synapses",
    "Blood sugar",
-   "Body temperature",
+   "Temperature and water",
    "Hormones and balance"
   ],
-  "n": 70,
+  "n": 80,
   "makers": 0,
   "words": [
    {
@@ -1354,25 +1354,25 @@
     "x": "With two opposite signals, the body can correct every change."
    },
    {
-    "c": "Body temperature",
+    "c": "Temperature and water",
     "l": 1,
-    "q": "What does your skin make when you are too hot?",
-    "a": "Sweat",
-    "x": "Sweat evaporates and cools the skin."
+    "q": "You are very cold. Why do you shiver?",
+    "a": "Moving muscles make warmth",
+    "x": "Shivering muscles use energy, and this warms the body."
    },
    {
-    "c": "Body temperature",
+    "c": "Temperature and water",
     "l": 2,
-    "q": "Why does a fan cool you, although the air is not colder?",
-    "a": "It moves damp air away from the skin",
-    "x": "In dry, moving air, sweat evaporates faster."
+    "q": "What does the hormone ADH tell the kidneys?",
+    "a": "Take more water back",
+    "x": "The brain sends more ADH when the body has too little water."
    },
    {
-    "c": "Body temperature",
+    "c": "Temperature and water",
     "l": 3,
-    "q": "Two towns are at 34 °C. Town X is dry and town Y is humid. Where is sport more dangerous?",
-    "a": "In town Y, because sweat evaporates slowly",
-    "x": "Sweat that drips off does not cool the body."
+    "q": "A runner wears a plastic cape on a hot, sunny day. Why is this a bad idea?",
+    "a": "The air under it becomes humid",
+    "x": "Sweat cannot evaporate there, and the muscles make a lot of warmth."
    },
    {
     "c": "Hormones and balance",

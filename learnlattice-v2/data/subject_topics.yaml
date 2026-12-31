@@ -248,7 +248,7 @@
           "assess": "/resources/salt-in-the-fields-criterion-d/"  # Summative Task, score 100, G7-8, D (Dead or Alive is the subject pick)
         "subtopics":
           - {"key": "cells", "label": "Cells and living things", "gen_topics": ["Cells"], "match": 'cell|microscop|magnif|osmosis|mitosis|alive|living'}
-          - {"key": "body", "label": "Body systems and health", "match": 'body|heart|breath|exercise|nutrition|food tests?|lunchbox|sugar|digest|disease|bacteria|superbug|antibiotic|enzyme|catalase|respiration|yeast|microorganism|sweat|reflex|homeosta|control loops|energy drink|goalkeeper'}
+          - {"key": "body", "label": "Body systems and health", "match": 'body|heart|breath|exercise|nutrition|food tests?|lunchbox|sugar|digest|disease|bacteria|superbug|antibiotic|enzyme|catalase|respiration|yeast|microorganism|sweat|reflex|homeosta|control loops|energy drink|goalkeeper|kidney|mystery samples'}
           - {"key": "plants", "label": "Plants and photosynthesis", "match": 'plant|photosynth|seed race|seeds after|germinat'}
           - {"key": "genetics", "label": "Genetics and evolution", "gen_topics": ["Genetics"], "match": 'genet|genome|inherit|punnett|evolution|natural selection|adapt|beaks|moths|parents|\bpea\b'}
           - {"key": "ecosystems", "label": "Ecosystems", "match": 'ecolog|ecosystem|habitat|food web|population|quadrat|biodivers|decompos|schoolyard|heat island|salt in the fields|human impact|before and after|invisible thread|otters'}
