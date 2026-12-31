@@ -105,7 +105,7 @@
           - {"key": "fractions", "label": "Fractions", "match": 'fraction'}
           - {"key": "decimals", "label": "Decimals", "match": 'decimal|0\.999'}
           - {"key": "percentages", "label": "Percentages", "match": 'percent|%'}
-          - {"key": "ratio", "label": "Ratio and proportion", "gen_topics": ["Ratio"], "match": 'ratio|proportion|recipe|paint|photo|music|\bscale'}
+          - {"key": "ratio", "label": "Ratio and proportion", "gen_topics": ["Ratio"], "match": 'ratio|proportion|recipe|paint|photo|music|\bscale|currency|party drink|keeps its shape|adding the same'}
         "math_topic": ["Fractions", "Fractions & Ratios"]
         "gen_topics": ["Fractions, decimals and percentages", "Ratio"]
       - "key": "algebra"

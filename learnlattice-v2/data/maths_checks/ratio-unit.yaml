@@ -1,0 +1,289 @@
+# Ratio and proportion unit (December 2026): the answers of the test, the paper folding task, the unit page and the comic.
+- page: resources/ratio-test-criterion-a
+  what: "Simplest form of 4 : 6"
+  compute: "4//math.gcd(4,6)"
+  fmt: "d"
+  expect: "2"
+  contains: ["2 : 3. Follow through"]
+- page: resources/ratio-test-criterion-a
+  what: "Water for 3 cups of rice"
+  compute: "3*2"
+  fmt: "d"
+  expect: "6"
+  contains: ["3 cups of rice need 6 cups of water"]
+- page: resources/ratio-test-criterion-a
+  what: "Rice for 10 cups of water"
+  compute: "10//2"
+  fmt: "d"
+  expect: "5"
+  contains: ["10 cups of water go with 5 cups of rice"]
+- page: resources/ratio-test-criterion-a
+  what: "Students for each teacher"
+  compute: "30//3"
+  fmt: "d"
+  expect: "10"
+  contains: ["30 ÷ 3 = 10 students"]
+- page: resources/ratio-test-criterion-a
+  what: "18 : 24"
+  compute: "18//math.gcd(18,24)"
+  fmt: "d"
+  expect: "3"
+  contains: ["to get 3 : 4"]
+- page: resources/ratio-test-criterion-a
+  what: "Sam"
+  compute: "40//8*3"
+  fmt: "d"
+  expect: "15"
+  contains: ["Sam gets €15 and Eva gets €25"]
+- page: resources/ratio-test-criterion-a
+  what: "Eva"
+  compute: "40//8*5"
+  fmt: "d"
+  expect: "25"
+  contains: ["Eva gets €25"]
+- page: resources/ratio-test-criterion-a
+  what: "Pasta for 10"
+  compute: "300*10//4"
+  fmt: "d"
+  expect: "750"
+  contains: ["75 × 10 = 750 g"]
+- page: resources/ratio-test-criterion-a
+  what: "Map to real"
+  compute: "7*5"
+  fmt: "d"
+  expect: "35"
+  contains: ["7 × 5 = 35 km"]
+- page: resources/ratio-test-criterion-a
+  what: "Real to map"
+  compute: "40//5"
+  fmt: "d"
+  expect: "8"
+  contains: ["40 ÷ 5 = 8 cm"]
+- page: resources/ratio-test-criterion-a
+  what: "Toy boat"
+  compute: "200//50"
+  fmt: "d"
+  expect: "4"
+  contains: ["50 cm : 200 cm = 1 : 4"]
+- page: resources/ratio-test-criterion-a
+  what: "Yellow paint"
+  compute: "15*2//5"
+  fmt: "d"
+  expect: "6"
+  contains: ["she needs 6 litres of yellow"]
+- page: resources/ratio-test-criterion-a
+  what: "Green paint"
+  compute: "15+15*2//5"
+  fmt: "d"
+  expect: "21"
+  contains: ["15 + 6 = 21 litres"]
+- page: resources/ratio-test-criterion-a
+  what: "Stickers for Ana"
+  compute: "18//(7-4)*4"
+  fmt: "d"
+  expect: "24"
+  contains: ["4 × 6 = 24 stickers"]
+- page: resources/ratio-test-criterion-a
+  what: "Six yoghurts"
+  compute: "2.70/6"
+  fmt: ".2f"
+  expect: "0.45"
+  contains: ["€2.70 ÷ 6 = €0.45"]
+- page: resources/ratio-test-criterion-a
+  what: "Four yoghurts"
+  compute: "1.88/4"
+  fmt: ".2f"
+  expect: "0.47"
+  contains: ["€1.88 ÷ 4 = €0.47"]
+- page: resources/ratio-test-criterion-a
+  what: "Twelve from sixes"
+  compute: "2.70*2"
+  fmt: ".2f"
+  expect: "5.40"
+  contains: ["€5.40 and €5.64"]
+- page: resources/ratio-test-criterion-a
+  what: "Twelve from fours"
+  compute: "1.88*3"
+  fmt: ".2f"
+  expect: "5.64"
+  contains: ["€5.40 and €5.64"]
+- page: resources/ratio-test-criterion-a
+  what: "Copy 20 : 25"
+  compute: "20//math.gcd(20,25)"
+  fmt: "d"
+  expect: "4"
+  contains: ["20 : 25 = 4 : 5"]
+- page: resources/ratio-test-criterion-a
+  what: "Correct height"
+  compute: "15*2"
+  fmt: "d"
+  expect: "30"
+  contains: ["15 × 2 = 30 cm"]
+- page: resources/ratio-test-criterion-a
+  what: "Syrup in the bowl"
+  compute: "1000//5+1000//2"
+  fmt: "d"
+  expect: "700"
+  contains: ["200 + 500 = 700 ml"]
+- page: resources/ratio-test-criterion-a
+  what: "Water in the bowl"
+  compute: "1000*4//5+1000//2"
+  fmt: "d"
+  expect: "1300"
+  contains: ["800 + 500 = 1300 ml"]
+- page: resources/ratio-test-criterion-a
+  what: "Simplest ratio in the bowl"
+  compute: "700//math.gcd(700,1300)"
+  fmt: "d"
+  expect: "7"
+  contains: ["700 : 1300 = 7 : 13"]
+- page: resources/ratio-test-criterion-a
+  what: "Quick check: marbles"
+  compute: "12//(5-2)*2"
+  fmt: "d"
+  expect: "8"
+  contains: ["Ana gets 8"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet P, one fold"
+  compute: "160/120"
+  fmt: ".2f"
+  expect: "1.33"
+  contains: ["| 1 | 160 | 120 | 1.33 |"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet P, three folds"
+  compute: "80/60"
+  fmt: ".2f"
+  expect: "1.33"
+  contains: ["| 3 | 80 | 60 | 1.33 |"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet P, four folds"
+  compute: "60/40"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["| 4 | 60 | 40 | 1.5 |"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Product for sheet P"
+  compute: "(240/160)*(160/120)"
+  fmt: ".0f"
+  expect: "2"
+  contains: ["240/160 × 160/120 = 240/120 = 2"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet R prediction"
+  compute: "2/(200/160)"
+  fmt: ".1f"
+  expect: "1.6"
+  contains: ["2 ÷ 1.25 = 1.6"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet R check"
+  compute: "160/100"
+  fmt: ".1f"
+  expect: "1.6"
+  contains: ["160 ÷ 100 = 1.6"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Example 1.9 prediction"
+  compute: "2/1.9"
+  fmt: ".2f"
+  expect: "1.05"
+  contains: ["2 ÷ 1.9 = 1.05"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Example 1.9 check"
+  compute: "100/95"
+  fmt: ".2f"
+  expect: "1.05"
+  contains: ["100 ÷ 95 = 1.05"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "A4"
+  compute: "297/210"
+  fmt: ".2f"
+  expect: "1.41"
+  contains: ["297 ÷ 210 = 1.41"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "A4 folded once"
+  compute: "210/148.5"
+  fmt: ".2f"
+  expect: "1.41"
+  contains: ["210 ÷ 148.5 = 1.41"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "A4 folded twice"
+  compute: "148.5/105"
+  fmt: ".2f"
+  expect: "1.41"
+  contains: ["148.5 ÷ 105 = 1.41"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "1.41 squared"
+  compute: "1.41*1.41"
+  fmt: ".4f"
+  expect: "1.9881"
+  contains: ["1.41 × 1.41 = 1.9881"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "1.42 squared"
+  compute: "1.42*1.42"
+  fmt: ".4f"
+  expect: "2.0164"
+  contains: ["1.42 × 1.42 = 2.0164"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet S wrong prediction"
+  compute: "2/3"
+  fmt: ".2f"
+  expect: "0.67"
+  contains: ["2 ÷ 3 = 0.67"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet S fold"
+  compute: "150/100"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["150 mm by 100 mm, and its shape number is 1.5"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Sheet T in three"
+  compute: "160/(240/3)"
+  fmt: ".0f"
+  expect: "2"
+  contains: ["160 mm by 80 mm, so the shape number is 2"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Test for three parts"
+  compute: "100/(200/3)"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["100 mm by 66.7 mm, which gives 1.5"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Letter paper"
+  compute: "11/8.5"
+  fmt: ".2f"
+  expect: "1.29"
+  contains: ["1.29 and 1.55"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Letter paper folded"
+  compute: "8.5/5.5"
+  fmt: ".2f"
+  expect: "1.55"
+  contains: ["1.29 and 1.55"]
+- page: resources/the-paper-that-keeps-its-shape
+  what: "Rounded product"
+  compute: "1.5*1.33"
+  fmt: ".3f"
+  expect: "1.995"
+  contains: ["students get 1.995"]
+- page: sequences/ratio-unit
+  what: "Taxi 10 km"
+  compute: "3+2*10"
+  fmt: "d"
+  expect: "23"
+  contains: ["€23 and €13"]
+- page: sequences/ratio-unit
+  what: "Taxi 5 km"
+  compute: "3+2*5"
+  fmt: "d"
+  expect: "13"
+  contains: ["€23 and €13"]
+- page: comics/does-adding-the-same-keep-the-taste
+  what: "Water for each lemon"
+  compute: "9/6"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["1.5 cups of water"]
+- page: comics/does-adding-the-same-keep-the-taste
+  what: "Water still needed"
+  compute: "6*4-9"
+  fmt: "d"
+  expect: "15"
+  contains: ["24 − 9 = 15"]

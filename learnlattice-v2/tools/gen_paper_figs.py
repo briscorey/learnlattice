@@ -1845,6 +1845,50 @@ def cl_choices():
     return svg(680, 274, b)
 
 
+def ratio_counters():
+    """Ten counters in two rows: 4 red (R) and 6 blue (B)."""
+    b = ""
+    for i, c in enumerate("RBBRBBRBRB"):
+        x, y = 40 + i % 5 * 58, 38 + i // 5 * 58
+        b += '<circle cx="%g" cy="%g" r="23" fill="%s"/>' % (x, y, "#F9C9C0" if c == "R" else "#CFE6F5") + text(x, y + 8, c, 22, weight=700)
+    return svg(312, 136, b)
+
+
+def ratio_photo():
+    """A photo 10 cm wide and 15 cm high, and the empty frame of the larger copy."""
+    def pic(x, y, w, h):
+        return (rect(x, y, w, h, "#E3EEF8") + '<path d="M%g %gQ%g %g %g %gT%g %gV%gH%gZ" fill="#CFE8BF"/>' % (x, y + h * .72, x + w * .25, y + h * .55, x + w * .5, y + h * .7, x + w, y + h * .66, y + h, x)
+                + '<circle cx="%g" cy="%g" r="%g" fill="#FBE3AE"/>' % (x + w * .7, y + h * .25, w * .14))
+    b = pic(70, 62, 90, 135) + text(115, 222, "10 cm", 19) + text(60, 136, "15 cm", 19, "end")
+    b += '<path d="M190 130H246M236 121l12 9l-12 9"/>'
+    b += rect(276, 24, 128, 173, "#fff", 0, 'stroke-dasharray="8 7"') + text(340, 118, "?", 40, weight=700) + text(340, 222, "Mia's copy", 19)
+    return svg(430, 236, b)
+
+
+def ratio_jugs():
+    """Two full jugs of 1 litre: syrup and water 1 : 4 and 1 : 1. The syrup is drawn as if it had not mixed yet."""
+    def jug(x, parts, syrup, name, line):
+        b, h = "", 120
+        for i in range(parts):
+            y = 150 - (i + 1) * h / parts
+            b += rect(x, y, 100, h / parts, "#F4A9B8" if i < syrup else "#DDF0FA", 0, 'stroke-width="1.4"')
+        b += '<path d="M%g 20V146q0 8 8 8h84q8 0 8 -8V20M%g 46h16q14 0 14 14v44q0 14 -14 14h-16"/>' % (x, x + 100)
+        return b + text(x + 50, 182, name, 20, weight=700) + text(x + 50, 206, line, 18)
+    b = jug(60, 5, 1, "Jug P: 1 litre", "syrup : water = 1 : 4") + jug(290, 2, 1, "Jug Q: 1 litre", "syrup : water = 1 : 1")
+    return svg(450, 218, b)
+
+
+def fold_sheet():
+    """A sheet folded in half across its long side: the short side becomes the new long side."""
+    b = rect(40, 40, 180, 120, "#EFE6FB") + '<path d="M130 40V160" stroke-dasharray="8 7"/>'
+    b += text(130, 28, "long side", 19) + text(30, 106, "short", 19, "end").replace('x="30"', 'x="34"') + ""
+    b += '<path d="M196 76Q130 20 68 76M66 62l1 16l15 -4" stroke="#A6155B"/>'
+    b += '<path d="M250 100H300M290 91l12 9l-12 9"/>'
+    b += rect(340, 40, 90, 120, "#EFE6FB") + '<path d="M340 40V160" stroke-width="5"/>'
+    b += text(444, 94, "new", 19, "start") + text(444, 118, "long side", 19, "start") + text(385, 184, "new short side", 19) + text(130, 184, "Fold here, in the middle", 19)
+    return svg(540, 200, '<g transform="translate(14 0)">' + b + "</g>")
+
+
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
@@ -1888,6 +1932,7 @@ FIGS = {
     "percent-jacket": lambda: percent_bar(60, "€%g", (0, 10, 20, 50, 100), blanks=(10, 20, 50)),
     "percent-build": lambda: percent_bar(120, "%g g", (0, 10, 35, 100), 35, [(5, "12 g"), (15, "12 g"), (25, "12 g"), (32.5, "6 g")]),
     "balance-numbers": big_small, "balance-spare": spare_oxygen,
+    "ratio-counters": ratio_counters, "ratio-photo": ratio_photo, "ratio-jugs": ratio_jugs, "fold-sheet": fold_sheet,
     **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),
 }

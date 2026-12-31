@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Ratio: Worked Examples, Step by Step | LearnLattice</title>
+<meta name="description" content="Ratio worked examples, one step at a time: simplest form with units, sharing money, a known difference and a recipe for more people. Free, no login.">
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head-->
+<link rel="stylesheet" href="/css/worked-example.css?v=82f9e06b09">
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap we we--orange">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-orange" aria-hidden="true" focusable="false"><use href="/icons/v/ratio.svg?v=0ff4b7f19a#ratio"></use></svg>
+<div><p class="lls-kicker">Worked example &middot; Ratio</p><h1 class="lls-title">Ratio, Step by Step</h1><p class="lls-lead">Four problems with boxes to look at, from two ropes to a pile of pancakes.</p></div>
+</header>
+<div class="we-ex"><div class="prob"><div class="prob-l">Your problem</div><div class="prob-t" id="pt"></div><div id="pic"></div></div><div class="pg" id="pg"></div><div class="steps" id="ss" aria-live="polite"></div><button class="btn" id="btn" onclick="next()">Show next step</button><div class="nav" id="nav"></div></div>
+<script>
+function tx(x,y,t,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||18)+'" font-weight="700" fill="currentColor">'+t+'</text>'}
+function box(h,H){return '<svg viewBox="0 0 536 '+H+'" style="display:block;width:100%;max-width:536px;margin:14px auto 0;font-family:var(--font)" aria-hidden="true">'+h+'</svg>'}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||3.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+var Y='#F5C842',B='#A6CBEE',K='#F2A9C6',G='#B9E0C2';
+function bx(x,y,n,w,c,t){var h='';for(var i=0;i<n;i++)h+='<rect x="'+(x+i*w)+'" y="'+y+'" width="'+w+'" height="36" fill="'+c+'" stroke="currentColor" stroke-width="2.6"/>'+(t?'<text x="'+(x+i*w+w/2)+'" y="'+(y+24)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2A2E">'+t+'</text>':'');return h}
+function tl(x,y,t,z){return tx(x,y,t,z).replace('"middle"','"start"')}
+function rope(){return box(tl(20,26,'short rope: 40 cm')+ln('M24 48H164',Y,15)+ln('M24 48H164','#8A6200',2.4,' stroke-dasharray="6 8"')+tl(20,92,'long rope: 1.2 m')+ln('M24 114H444',B,15)+ln('M24 114H444','#1F5C8F',2.4,' stroke-dasharray="6 8"'),136)}
+function shr(){return box(tl(20,38,'Ada')+bx(80,14,4,46,K,'?')+tl(20,92,'Ben')+bx(80,68,5,46,B,'?')+tx(434,56,'€45',30)+tx(434,82,'in total',16),118)}
+function dif(){return box(tl(20,38,'Kim')+bx(80,14,5,46,K)+tl(20,92,'Lee')+bx(80,68,3,46,B)+ln('M221 68v8H307v-8','#D63A3F',3.4)+tl(322,100,'14 more stickers',18)+ln('M264 78v14H314','#D63A3F',2.4),118)}
+function rcp(){var e=function(x){return '<ellipse cx="'+x+'" cy="78" rx="15" ry="19" fill="#FBE3C8" stroke="currentColor" stroke-width="2.6"/>'},m=function(x){return '<circle cx="'+x+'" cy="30" r="7" fill="'+G+'" stroke="currentColor" stroke-width="2"/><path d="M'+(x-10)+' 54q0 -15 10 -15t10 15z" fill="'+G+'" stroke="currentColor" stroke-width="2"/>'},h='',i;for(i=0;i<4;i++)h+=m(40+i*26);for(i=0;i<10;i++)h+=m(290+i*25);return box(h+'<path d="M40 64h52l8 34H32z" fill="'+Y+'" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>'+e(132)+e(168)+tx(66,122,'200 g')+tx(150,122,'2 eggs')+tx(400,98,'?',36)+ln('M206 60H256M246 50l11 10l-11 10','currentColor',3.4),130)}
+var P=[
+{t:"A short rope is 40 cm long. A long rope is 1.2 m long. Write the ratio of short to long in its simplest form.",g:rope(),s:[
+{t:"Use the same unit",e:"One length is in cm and the other is in m. Change the metres.",m:"1.2 m = 120 cm"},
+{t:"Write the ratio in order",e:"The question says short to long, so the short rope comes first.",m:"40 : 120"},
+{t:"Divide both parts by the same number",e:"40 goes into both numbers.",m:"40 ÷ 40 : 120 ÷ 40 = <span class='hl'>1 : 3</span>"},
+{t:"Check with the picture",e:"The long rope is three times as long as the short one.",m:"40 × 3 = 120 ✓"}
+]},
+{t:"Ada and Ben share €45 in the ratio 4 : 5. How much does each person get?",g:shr(),s:[
+{t:"Count all the parts",e:"Draw 4 boxes for Ada and 5 boxes for Ben.",m:"4 + 5 = 9 parts"},
+{t:"Find one part",e:"All 9 boxes together are €45.",m:"45 ÷ 9 = <span class='hl'>€5</span>"},
+{t:"Find Ada's money",e:"She has 4 boxes.",m:"4 × 5 = <span class='hl'>€20</span>"},
+{t:"Find Ben's money",e:"He has 5 boxes.",m:"5 × 5 = <span class='hl'>€25</span>"},
+{t:"Check the total",e:"The two amounts must make €45 again.",m:"20 + 25 = 45 ✓"}
+]},
+{t:"Kim and Lee share some stickers in the ratio 5 : 3. Kim gets 14 more than Lee. How many stickers does each person get?",g:dif(),s:[
+{t:"Read the question again",e:"14 is not the total. It is how many more Kim gets.",m:"14 ÷ 8 ✗"},
+{t:"Find the difference in parts",e:"Kim has 5 boxes and Lee has 3.",m:"5 − 3 = 2 parts"},
+{t:"Find one part",e:"The 2 extra boxes hold 14 stickers.",m:"14 ÷ 2 = <span class='hl'>7 stickers</span>"},
+{t:"Find both amounts",e:"Multiply the boxes by 7.",m:"Kim: 5 × 7 = <span class='hl'>35</span>, Lee: 3 × 7 = <span class='hl'>21</span>"},
+{t:"Check the difference",e:"Kim must have 14 more.",m:"35 − 21 = 14 ✓"}
+]},
+{t:"A pancake recipe for 4 people uses 200 g of flour and 2 eggs. How much do you need for 10 people?",g:rcp(),s:[
+{t:"A common mistake",e:"10 is 6 more than 4, so some students add 6 g. That is one small spoon of flour for six more people.",m:"200 + 6 = 206 g ✗"},
+{t:"Find the amount for one person",e:"Divide by the number of people in the recipe.",m:"200 ÷ 4 = <span class='hl'>50 g</span>"},
+{t:"Find the amount for 10 people",e:"Now multiply by the new number of people.",m:"50 × 10 = <span class='hl'>500 g</span>"},
+{t:"Do the same for the eggs",e:"Half an egg for each person is fine, because we do not stop here.",m:"2 ÷ 4 = 0.5 and 0.5 × 10 = <span class='hl'>5 eggs</span>"},
+{t:"Check the ratio",e:"The flour and the eggs must have the same ratio as before.",m:"200 : 2 = 100 : 1<br>500 : 5 = 100 : 1 ✓"}
+]}
+];
+var ci=0,ri=0;
+function load(i){ci=i;ri=0;document.getElementById('pt').textContent=P[i].t;document.getElementById('pic').innerHTML=P[i].g;var s=P[i].s,c=document.getElementById('ss');c.innerHTML='';s.forEach(function(st,j){var d=document.createElement('div');d.className='step';d.id='s'+j;d.innerHTML='<div class="step-h"><div class="step-n">'+(j+1)+'</div><div class="step-t">'+st.t+'</div></div><div class="step-b"><div class="step-e">'+st.e+'</div><div class="step-m">'+st.m+'</div></div>';c.appendChild(d)});var p=document.getElementById('pg');p.innerHTML='';s.forEach(function(){var d=document.createElement('div');d.className='dot';p.appendChild(d)});var n=document.getElementById('nav');n.innerHTML='';P.forEach(function(pr,j){var b=document.createElement('button');b.className=j===i?'on':'';b.textContent='Problem '+(j+1);b.onclick=function(){load(j)};n.appendChild(b)});document.getElementById('btn').textContent='Show next step';document.getElementById('btn').className='btn';document.getElementById('btn').onclick=next}
+function next(){var s=P[ci].s;if(ri>=s.length)return;document.getElementById('s'+ri).classList.add('on','cur');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('cur');document.querySelectorAll('.dot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='✓ Complete';b.className='btn done';b.onclick=function(){load((ci+1)%P.length)}}}
+load(0);
+</script></div>
+</main>
+<!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

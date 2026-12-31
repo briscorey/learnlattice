@@ -169,6 +169,8 @@ const teacher = [
   ['quadratics unit', '/sequences/quadratics-unit/', 1],
   ['trigonometry unit', '/sequences/trigonometry-unit/', 1],
   ['probability unit', '/sequences/probability-unit/', 1],
+  ['ratio unit', '/sequences/ratio-unit/', 1],
+  ['ratio test', '/resources/ratio-test-criterion-a/', 3],
   ['tree diagrams worksheet', '/worksheets/statistics/tree-diagrams/', 1],
   ['conditional probability test', '/resources/chance-test-criterion-a/', 3],
   ['clinometer', '/resources/how-tall-is-your-school-clinometer/', 1],

@@ -281,6 +281,20 @@
     - { label: "Comic: Does a beep always mean a thief?", url: "/comics/does-a-beep-always-mean-a-thief/" }
     - { label: "The Chance Test (Criterion A)", url: "/resources/chance-test-criterion-a/" }
     - { label: "The Orange Grove (Criterion D)", url: "/resources/the-orange-grove-criterion-d/" }
+- id: ratio
+  title: Ratio and proportion
+  subject: Mathematics
+  grades: [6, 7, 8]
+  colour: "#C2571A"
+  icon: "🍋"
+  summary: "Words for recipes, shares, maps and prices: for every, part, simplest form, scale and best buy."
+  big_idea: "A ratio compares amounts. Multiply or divide both parts by the same number, and the ratio stays the same."
+  links:
+    - { label: "Ratio and proportion unit (Grades 6 to 7)", url: "/sequences/ratio-unit/" }
+    - { label: "Ratio worksheet generator", url: "/worksheets/number/ratio/" }
+    - { label: "Comic: Does adding the same keep the taste?", url: "/comics/does-adding-the-same-keep-the-taste/" }
+    - { label: "The Paper That Keeps Its Shape (Criterion B)", url: "/resources/the-paper-that-keeps-its-shape/" }
+    - { label: "The Ratio Test (Criterion A)", url: "/resources/ratio-test-criterion-a/" }
 - id: transformations
   title: Transformations
   subject: Mathematics

@@ -34,6 +34,9 @@ pages:
   pandemic-math-modeling-disease-transmission: sequences
   population-prediction-idu: sequences
   ratio-recipe-investigation: ratio
+  the-paper-that-keeps-its-shape: ratio
+  the-party-drink-criterion-c: ratio
+  currency-exchange-for-a-trip: ratio
   reading-climate-data-idu: graph-reading
   scaling-the-solar-system-idu: ratio
   speed-distance-time-investigation: graph-reading

@@ -46,7 +46,7 @@
       "tone": "p"
       "items":
         - {"url": "/unit-planning/", "label": "Unit planning"}
-        - {"url": "/sequences/", "label": "Teaching sequences", "note": "including full units on [algebra](/sequences/algebra-unit/), [fractions](/sequences/fractions-unit/), [data](/sequences/statistics-unit/), [transformations](/sequences/transformations-unit/), [quadratics](/sequences/quadratics-unit/), [trigonometry](/sequences/trigonometry-unit/) and [probability](/sequences/probability-unit/)"}
+        - {"url": "/sequences/", "label": "Teaching sequences", "note": "including full units on [algebra](/sequences/algebra-unit/), [fractions](/sequences/fractions-unit/), [ratio](/sequences/ratio-unit/), [data](/sequences/statistics-unit/), [transformations](/sequences/transformations-unit/), [quadratics](/sequences/quadratics-unit/), [trigonometry](/sequences/trigonometry-unit/) and [probability](/sequences/probability-unit/)"}
         - {"url": "/year-levels/", "label": "Year levels", "note": "everything for one grade"}
         - {"url": "/concept-map/", "label": "Concept map"}
     - "title": "Also useful"

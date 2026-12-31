@@ -431,6 +431,7 @@ pages:
 - {page: "resources/quiet-the-sea-criterion-d", type: task, score: 86, missing: [samples, hook, lab, words]}
 - {page: "resources/rates-of-reaction-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/ratio-recipe-investigation", type: task, score: 84, missing: [samples, rubric, words, kit]}
+- {page: "resources/ratio-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/reaction-rates-and-collision-theory-lab", type: task, score: 100, missing: []}
 - {page: "resources/reading-climate-data-idu", type: idu, score: 45, missing: [assess, lessons, pack, summary, visual]}
 - {page: "resources/reading-every-babys-genome-criterion-d", type: task, score: 100, missing: []}
@@ -501,6 +502,7 @@ pages:
 - {page: "resources/the-orange-grove-criterion-d", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/the-outdoor-film-night-criterion-d", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/the-paper-bridge-challenge", type: task, score: 87, missing: [samples, words, lab]}
+- {page: "resources/the-paper-that-keeps-its-shape", type: task, score: 96, missing: [hook, words]}
 - {page: "resources/the-party-drink-criterion-c", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/the-pendulum-clock-challenge", type: task, score: 100, missing: []}
 - {page: "resources/the-pendulum-question", type: task, score: 33, missing: [pack, rubric, samples, summary, visual]}

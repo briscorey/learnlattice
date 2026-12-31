@@ -1,7 +1,7 @@
 ---
 title: "Grade 6 Maths Assessments: Criteria A, B, C and D"
-description: "Four free Grade 6 maths assessments for MYP Year 1, one for each criterion: fractions, patterns, ratio and area. Print the student paper, mark with the teacher copy, or edit the Word version."
-lede: "A garden, a party, a drink and a reading corner: one paper for each criterion. Print the student paper, mark with the teacher copy, or change it in Word. Everything is free."
+description: "Five free Grade 6 maths assessments for MYP Year 1, at least one for each criterion: fractions, patterns, ratio and area. Print the student paper, mark with the teacher copy, or edit the Word version."
+lede: "A garden, two mixed jugs, a party, a drink and a reading corner: at least one paper for each criterion. Print the student paper, mark with the teacher copy, or change it in Word. Everything is free."
 url: "/assessment/grade-6-maths/"
 layout: "paper-set"
 set: "grade-6-maths"
@@ -12,11 +12,12 @@ date: 2026-12-27
 
 ## How to use the set
 
-You don't need all four. Choose the criterion you are reporting on and the topic your class has finished.
+You don't need them all. Choose the criterion you are reporting on and the topic your class has finished.
 
 | Paper | Students need to know | Time |
 |---|---|---|
 | A: The Class Garden | Fractions, decimals, percentages and ratio | 50 minutes |
+| A: The Ratio Test | Equal ratios, sharing, recipes, a map scale and best buys | 50 minutes |
 | B: The Party Tables | How to continue a pattern and write a rule | 50 minutes |
 | C: The Party Drink | Ratio, equivalent fractions and percentages | 50 minutes |
 | D: The Reading Corner | Area, perimeter, scale drawings and angles | 60 minutes |
@@ -25,7 +26,7 @@ You don't need all four. Choose the criterion you are reporting on and the topic
 
 ### Is Criterion C different in MYP Year 1?
 
-A little. Year 1 looks at four things: language, forms, reasoning and order. Moving between forms comes in from Year 3. The rubrics on all four papers are written for Year 1.
+A little. Year 1 looks at four things: language, forms, reasoning and order. Moving between forms comes in from Year 3. The rubrics are written for Year 1. The Ratio Test is for Grades 6 and 7, so its rubric fits both years.
 
 ### Does it fit Grade 6 classes in the US?
 
@@ -37,7 +38,7 @@ Each paper has marks for every question, and a box for each part on the front pa
 
 ### Is there a unit to go with them?
 
-Yes, for The Class Garden and The Party Drink. Both are in the [fractions, decimals and percentages unit](/sequences/fractions-unit/), in teaching order.
+Yes, there are two. The Class Garden and The Party Drink are in the [fractions, decimals and percentages unit](/sequences/fractions-unit/). The Ratio Test and The Party Drink are in the [ratio and proportion unit](/sequences/ratio-unit/).
 
 ### Is there a second version?
 

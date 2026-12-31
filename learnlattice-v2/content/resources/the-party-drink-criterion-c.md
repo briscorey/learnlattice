@@ -5,7 +5,7 @@ description: "A print-ready MYP Criterion C task for Grade 6. Students show the 
 hook: "Two party drinks, two recipes. Which one tastes more of orange, and can you explain it so clearly that a stranger agrees?"
 subjects:
   - "Mathematics"
-math_topic: "Number"
+math_topic: "Fractions"
 year_levels:
   - "Grade 6"
   - "MYP Year 1"

@@ -275,6 +275,12 @@ quiet-the-sea-criterion-d:
   student_pages: 7
   teacher_kb: 145
   teacher_pages: 3
+ratio-test-criterion-a:
+  source: c3f6f63eafdc535e
+  student_kb: 197
+  student_pages: 5
+  teacher_kb: 160
+  teacher_pages: 3
 reading-every-babys-genome-criterion-d:
   source: 36f275aea95bc19c
   student_kb: 228
@@ -491,6 +497,12 @@ the-outdoor-film-night-criterion-d:
   student_pages: 7
   teacher_kb: 146
   teacher_pages: 3
+the-paper-that-keeps-its-shape:
+  source: 1a3cae6e9d2a5535
+  student_kb: 168
+  student_pages: 6
+  teacher_kb: 174
+  teacher_pages: 4
 the-party-drink-criterion-c:
   source: e9d3071658dad566
   student_kb: 223
