@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Space Numbers: Worked Examples, Step by Step | LearnLattice</title>
+<meta name="description" content="Space worked examples, one step at a time: a scale model, the time that light needs, weight on Mars and your age in Mars years. Free, no login.">
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head-->
+<link rel="stylesheet" href="/css/worked-example.css?v=82f9e06b09">
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap we we--purple">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-indigo" aria-hidden="true" focusable="false"><use href="/icons/v/planet.svg?v=015f47ba8b#planet"></use></svg>
+<div><p class="lls-kicker">Worked example &middot; Space</p><h1 class="lls-title">Space Numbers</h1><p class="lls-lead">Four problems, from the distance to the Sun to your next birthday on Mars.</p></div>
+</header>
+<div class="we-ex"><div class="prob"><div class="prob-l">Your problem</div><div class="prob-t" id="pt"></div><div id="pic"></div></div><div class="pg" id="pg"></div><div class="steps" id="ss" aria-live="polite"></div><button class="btn" id="btn" onclick="next()">Show next step</button><div class="nav" id="nav"></div></div>
+<script>
+function tx(x,y,t,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||18)+'" font-weight="700" fill="currentColor">'+t+'</text>'}
+function box(h,H){return '<svg viewBox="0 0 536 '+H+'" style="display:block;width:100%;max-width:536px;margin:14px auto 0;font-family:var(--font)" aria-hidden="true">'+h+'</svg>'}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||3.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+var Y='#F5C842',B='#6FB7E9',M='#E07A4F';
+function ci_(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="currentColor" stroke-width="2.6"/>'}
+function mod(){return box(ci_(70,62,42,Y)+tx(70,68,'14 cm',17).replace('currentColor','#1F2A2E')+ln('M122 62H470',0,2.6,' stroke-dasharray="7 7"')+ci_(480,62,5,B)+tx(480,40,'Earth: ?')+tx(300,48,'how far?',20)+tx(70,130,'the Sun'),140)}
+function lig(){return box(ci_(54,62,34,Y)+ln('M98 62H436M424 52l13 10l-13 10','#D98A00',4.4)+ci_(474,62,18,M)+tx(262,48,'228,000,000 km',20)+tx(54,122,'Sun')+tx(474,108,'Mars')+tx(262,92,'300,000 km every second',16),132)}
+function wei(){var bag=function(x,c,t,u){return '<path d="M'+(x-56)+' 118H'+(x+56)+'" stroke="'+c+'" stroke-width="9" stroke-linecap="round"/><path d="M'+(x-13)+' 42q0 -20 13 -20t13 20" fill="none" stroke="currentColor" stroke-width="5"/><rect x="'+(x-30)+'" y="40" width="60" height="72" rx="13" fill="#F2A9C6" stroke="currentColor" stroke-width="2.6"/><rect x="'+(x-18)+'" y="74" width="36" height="26" rx="6" fill="#fff" stroke="currentColor" stroke-width="2.4"/><text x="'+x+'" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2A2E">6 kg</text>'+tx(x,146,t)+tx(x+104,84,u)};return box(bag(120,B,'on Earth','9.8 N each kg')+bag(370,M,'on Mars','3.7 N each kg'),156)}
+function age(){var y=function(x,r,c,t,u){return '<circle cx="'+x+'" cy="78" r="'+r+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="6 6"/>'+ci_(x,78,11,Y)+ci_(x+r,78,8,c)+tx(x,166,t)+tx(x+r+62,84,u,17)};return box(y(110,40,B,'one year on Earth','365 days')+y(350,64,M,'one year on Mars','687 days'),176)}
+var P=[
+{t:"In a model, the Sun is a ball 14 cm wide. The real Sun is about 1,400,000 km wide. Earth is about 12,800 km wide and 150,000,000 km from the Sun. How wide is Earth in the model, and how far away is it?",g:mod(),s:[
+{t:"Find what 1 cm means",e:"14 cm in the model is 1,400,000 km in real life.",m:"1,400,000 ÷ 14 = <span class='hl'>100,000 km for 1 cm</span>"},
+{t:"Make Earth smaller",e:"Divide the real width by 100,000.",m:"12,800 ÷ 100,000 = 0.128 cm = <span class='hl'>about 1.3 mm</span>"},
+{t:"Find the distance",e:"Use the same scale for the distance.",m:"150,000,000 ÷ 100,000 = 1,500 cm = <span class='hl'>15 m</span>"},
+{t:"Imagine it",e:"The Sun is as large as a bowl. Earth is a grain of sand on the other side of two classrooms.",m:"1.3 mm wide, 15 m away"}
+]},
+{t:"Mars is 228,000,000 km from the Sun. Light travels 300,000 km every second. How long does sunlight need to reach Mars?",g:lig(),s:[
+{t:"Choose the rule",e:"You know the distance and the speed.",m:"time = distance ÷ speed"},
+{t:"Put the numbers in",e:"Take away the same number of zeros from both numbers, to make it shorter.",m:"228,000,000 ÷ 300,000 = 2,280 ÷ 3 = <span class='hl'>760 seconds</span>"},
+{t:"Change to minutes",e:"One minute has 60 seconds.",m:"760 ÷ 60 = <span class='hl'>12.7 minutes</span>"},
+{t:"Check with Earth",e:"Sunlight needs about 8 minutes to reach Earth. Mars is further away, so the answer must be larger.",m:"12.7 > 8 ✓"}
+]},
+{t:"A backpack has a mass of 6 kg. What are its mass and its weight on Mars?",g:wei(),s:[
+{t:"Start with the mass",e:"The books in the bag do not change on the way to Mars.",m:"mass = <span class='hl'>6 kg</span>"},
+{t:"Know what weight means",e:"Weight is the force of gravity. It depends on the planet.",m:"weight = mass × gravity"},
+{t:"Find the weight on Mars",e:"Each kilogram weighs 3.7 N there.",m:"6 × 3.7 = <span class='hl'>22.2 N</span>"},
+{t:"Compare with Earth",e:"The bag feels much lighter, but it has the same mass.",m:"6 × 9.8 = 58.8 N on Earth"}
+]},
+{t:"Noor is 13 years old today. One year on Mars is 687 Earth days. How old is she in Mars years?",g:age(),s:[
+{t:"Find her age in days",e:"One Earth year has 365 days. We leave out the extra days of leap years.",m:"13 × 365 = <span class='hl'>4,745 days</span>"},
+{t:"Divide by a Mars year",e:"How many times does 687 go into 4,745?",m:"4,745 ÷ 687 = <span class='hl'>6.9 Mars years</span>"},
+{t:"Does it make sense?",e:"A year on Mars is nearly twice as long, so she must be about half as old.",m:"13 ÷ 2 = 6.5, close to 6.9 ✓"},
+{t:"When is her next birthday?",e:"She has had 6 Mars birthdays. Number 7 comes after 7 × 687 days.",m:"4,809 − 4,745 = <span class='hl'>in 64 days</span>"}
+]}
+];
+var ci=0,ri=0;
+function load(i){ci=i;ri=0;document.getElementById('pt').textContent=P[i].t;document.getElementById('pic').innerHTML=P[i].g;var s=P[i].s,c=document.getElementById('ss');c.innerHTML='';s.forEach(function(st,j){var d=document.createElement('div');d.className='step';d.id='s'+j;d.innerHTML='<div class="step-h"><div class="step-n">'+(j+1)+'</div><div class="step-t">'+st.t+'</div></div><div class="step-b"><div class="step-e">'+st.e+'</div><div class="step-m">'+st.m+'</div></div>';c.appendChild(d)});var p=document.getElementById('pg');p.innerHTML='';s.forEach(function(){var d=document.createElement('div');d.className='dot';p.appendChild(d)});var n=document.getElementById('nav');n.innerHTML='';P.forEach(function(pr,j){var b=document.createElement('button');b.className=j===i?'on':'';b.textContent='Problem '+(j+1);b.onclick=function(){load(j)};n.appendChild(b)});document.getElementById('btn').textContent='Show next step';document.getElementById('btn').className='btn';document.getElementById('btn').onclick=next}
+function next(){var s=P[ci].s;if(ri>=s.length)return;document.getElementById('s'+ri).classList.add('on','cur');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('cur');document.querySelectorAll('.dot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='✓ Complete';b.className='btn done';b.onclick=function(){load((ci+1)%P.length)}}}
+load(0);
+</script></div>
+</main>
+<!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

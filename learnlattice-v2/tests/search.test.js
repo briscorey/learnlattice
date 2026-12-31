@@ -152,6 +152,8 @@ const teacher = [
   ['compressing gases syringe', '/resources/the-squash-test/', 2],
   ['can you filter salt water', '/comics/can-a-filter-take-the-salt-out-of-the-sea/', 2],
   ['ecosystems unit', '/sequences/ecosystems-unit/', 1],
+  ['space unit', '/sequences/space-unit/', 1],
+  ['space test', '/resources/space-test-criterion-a/', 3],
   ['10 percent rule activity', '/resources/the-leaky-food-chain/', 2],
   ['predator and prey comic', '/comics/are-rabbits-better-off-without-foxes/', 2],
   ['greenhouse effect experiment', '/resources/two-bottles-and-a-lamp/', 2],

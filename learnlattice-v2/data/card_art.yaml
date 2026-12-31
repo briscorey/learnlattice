@@ -203,6 +203,7 @@ pages:
   seeds-after-the-flood: biology--bacterium-petri-seedling
   simple-machines-investigation: physics--force-spring-weight
   slower-streets-speed-limit-criterion-d: physics--stopwatch-force-balance
+  space-test-criterion-a: space--planet-moon-phases-checklist
   speed-distance-time-investigation: physics--force-spring-weight
   stretching-a-spring-criterion-c: physics--force-spring-weight
   summative-criterion-a-class-garden-fractions: maths--flower-fraction-tree
@@ -266,6 +267,7 @@ pages:
   the-pendulum-clock-challenge: physics--pendulum-stopwatch-force
   the-pendulum-question: physics--pendulum-stopwatch-magnet
   the-pizza-problem: geometry--ratio-map-sigma
+  the-planet-that-breaks-the-pattern-criterion-c: space--planet-thermometer-scatter
   the-population-crash: ecology--bee-tree-bird
   the-power-of-doubling: algebra--percent-calculator-layers
   the-reaction-time-experiment: statistics--histogram-chart-clipboard

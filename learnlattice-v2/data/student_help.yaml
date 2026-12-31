@@ -1,4 +1,4 @@
-# The 31 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# The 32 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
 # the #link (/students/help/#algebra). `next`: two places to go after it.
 maths:
   - k: negative-numbers
@@ -191,3 +191,9 @@ science:
     next:
       - {t: "Ecosystem numbers step by step", u: /worked-examples/ecosystem-numbers.html}
       - {t: "Web Keeper game", u: /resources/ecosystem-architect-game/}
+  - k: space
+    t: "Space"
+    icon: planet
+    next:
+      - {t: "Space numbers step by step", u: /worked-examples/space-numbers.html}
+      - {t: "Moon Post game", u: /games/moon-post/}

@@ -292,3 +292,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-adding-the-same-keep-the-taste/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-adding-the-same-keep-the-taste
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Add the same to both parts, and the ratio stays the same.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Is It Earth's Shadow on the Moon? A Comic About Moon Phases (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The dark part of the Moon is the shadow of Earth.](../../static/img/pins/comics/is-it-earths-shadow-on-the-moon.jpg)
+
+- **Title** (76/100): Is It Earth's Shadow on the Moon? A Comic About Moon Phases (Free Printable)
+- **Description** (320/500): Zib sees a crescent Moon and thinks that Earth's shadow is eating it. An orange and a lamp show what really happens. A short science comic for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “The dark part of the Moon is the shadow of Earth.”
+- **Link:** https://learnlattice.org/comics/is-it-earths-shadow-on-the-moon/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-it-earths-shadow-on-the-moon
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The dark part of the Moon is the shadow of Earth.
+- **Boards:** Free science and maths comics for middle school; Middle school science
