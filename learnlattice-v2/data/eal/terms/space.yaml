@@ -1,0 +1,433 @@
+# Space: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Sky Explorer, the Moon and seasons comics, the Moon phases lab and the space papers. Translations need native-speaker review (review: true).
+
+- id: earth-planet
+  term: Earth
+  pos: noun
+  tier: 1
+  def: "The planet that we live on."
+  example: "Earth goes round the Sun."
+  confusion: "With a small letter, earth means soil."
+  picture: sp-earth
+  zh_hans: "地球"
+  zh_hant: "地球"
+  ko: "지구"
+  ja: "地球"
+  review: true
+
+- id: sun-star
+  term: Sun
+  pos: noun
+  tier: 1
+  def: "The star nearest to us. It gives us light and heat."
+  example: "The Sun is much larger than Earth."
+  family: [sunlight, solar]
+  picture: sp-sun
+  zh_hans: "太阳"
+  zh_hant: "太陽"
+  ko: "태양"
+  ja: "太陽"
+  review: true
+
+- id: moon-space
+  term: moon
+  pos: noun
+  tier: 1
+  def: "A round object that goes round a planet."
+  example: "Mars has two moons."
+  family: [Moon, lunar]
+  picture: sp-moon
+  zh_hans: "月亮，卫星"
+  zh_hant: "月亮，衛星"
+  ko: "달, 위성"
+  ja: "月、衛星"
+  review: true
+
+- id: planet-space
+  term: planet
+  pos: noun
+  tier: 1
+  def: "A large round object that goes round a star."
+  example: "Venus is the hottest planet."
+  family: [planets, planetary]
+  picture: sp-planet
+  zh_hans: "行星"
+  zh_hant: "行星"
+  ko: "행성"
+  ja: "惑星"
+  review: true
+
+- id: star-space
+  term: star
+  pos: noun
+  tier: 1
+  def: "A huge ball of hot gas that makes its own light."
+  example: "The Sun is a star."
+  family: [stars]
+  confusion: "A film star is a famous actor."
+  picture: sp-star
+  zh_hans: "恒星"
+  zh_hant: "恆星"
+  ko: "별"
+  ja: "恒星"
+  review: true
+
+- id: solar-system
+  term: solar system
+  pos: phrase
+  tier: 2
+  def: "The Sun and everything that goes round it."
+  example: "There are eight planets in the solar system."
+  picture: sp-solar
+  zh_hans: "太阳系"
+  zh_hant: "太陽系"
+  ko: "태양계"
+  ja: "太陽系"
+  review: true
+
+- id: orbit-space
+  term: orbit
+  pos: noun
+  tier: 2
+  def: "The path of one object round another object in space."
+  example: "Earth stays in its orbit."
+  family: [orbits, orbiting]
+  picture: sp-orbit
+  zh_hans: "轨道"
+  zh_hant: "軌道"
+  ko: "궤도"
+  ja: "軌道"
+  review: true
+
+- id: spin-earth
+  term: spin
+  pos: verb
+  tier: 1
+  def: "Turn round and round on one point."
+  example: "Earth spins once a day."
+  family: [spins, spinning, rotate]
+  confusion: "Earth spins on its axis and orbits the Sun. These are two movements."
+  picture: sp-spin
+  zh_hans: "自转"
+  zh_hant: "自轉"
+  ko: "자전하다"
+  ja: "自転する"
+  review: true
+
+- id: axis-earth
+  term: axis
+  pos: noun
+  tier: 2
+  def: "The line through the middle of Earth that it spins around."
+  example: "The axis goes through both poles."
+  confusion: "On a graph, an axis is a line with numbers."
+  picture: sp-axis
+  zh_hans: "地轴"
+  zh_hant: "地軸"
+  ko: "자전축"
+  ja: "地軸"
+  review: true
+
+- id: tilt-earth
+  term: tilt
+  pos: noun
+  tier: 2
+  def: "How much something leans to one side."
+  example: "The tilt of Earth is 23.4°."
+  family: [tilted, lean]
+  picture: sp-tilt
+  zh_hans: "倾斜"
+  zh_hant: "傾斜"
+  ko: "기울기"
+  ja: "傾き"
+  review: true
+
+- id: pole-earth
+  term: pole
+  pos: noun
+  tier: 2
+  def: "The point at the top or the bottom of Earth."
+  example: "The North Pole leans towards the Sun in June."
+  family: [poles, polar]
+  confusion: "A pole is also a long stick. Magnets have poles too."
+  picture: sp-pole
+  zh_hans: "极点"
+  zh_hant: "極點"
+  ko: "극"
+  ja: "極"
+  review: true
+
+- id: equator-earth
+  term: equator
+  pos: noun
+  tier: 2
+  def: "The line round the middle of Earth."
+  example: "It is warm near the equator."
+  picture: sp-equator
+  zh_hans: "赤道"
+  zh_hant: "赤道"
+  ko: "적도"
+  ja: "赤道"
+  review: true
+
+- id: hemisphere-earth
+  term: hemisphere
+  pos: noun
+  tier: 3
+  def: "One half of Earth, north or south of the equator."
+  example: "It is summer in the southern hemisphere."
+  family: [hemispheres]
+  picture: sp-hemi
+  zh_hans: "半球"
+  zh_hant: "半球"
+  ko: "반구"
+  ja: "半球"
+  review: true
+
+- id: day-earth
+  term: day
+  pos: noun
+  tier: 1
+  def: "The time that Earth needs to spin once. It is 24 hours."
+  example: "One day on Earth is 24 hours."
+  family: [days]
+  confusion: "Day also means the time when it is light."
+  picture: sp-day
+  zh_hans: "天，日"
+  zh_hant: "天，日"
+  ko: "하루"
+  ja: "１日"
+  review: true
+
+- id: night-earth
+  term: night
+  pos: noun
+  tier: 1
+  def: "The time when our side of Earth is dark."
+  example: "At night we can see the stars."
+  picture: sp-night
+  zh_hans: "夜晚"
+  zh_hant: "夜晚"
+  ko: "밤"
+  ja: "夜"
+  review: true
+
+- id: year-earth
+  term: year
+  pos: noun
+  tier: 1
+  def: "The time that a planet needs to go round its star once."
+  example: "One year on Mars is 687 days."
+  family: [years]
+  picture: sp-year
+  zh_hans: "年"
+  zh_hant: "年"
+  ko: "년"
+  ja: "１年"
+  review: true
+
+- id: month-moon
+  term: month
+  pos: noun
+  tier: 1
+  def: "About the time from one new moon to the next."
+  example: "The Moon goes round Earth once a month."
+  family: [months]
+  picture: sp-month
+  zh_hans: "月（一个月）"
+  zh_hant: "月（一個月）"
+  ko: "한 달"
+  ja: "ひと月"
+  review: true
+
+- id: season-earth
+  term: season
+  pos: noun
+  tier: 1
+  def: "One of the four parts of a year, such as winter."
+  example: "The tilt gives us each season."
+  family: [seasons, seasonal]
+  picture: sp-season
+  zh_hans: "季节"
+  zh_hant: "季節"
+  ko: "계절"
+  ja: "季節"
+  review: true
+
+- id: sunrise
+  term: sunrise
+  pos: noun
+  tier: 1
+  def: "The time when the Sun comes up."
+  example: "The sunrise is early in summer."
+  family: [sunset]
+  picture: sp-rise
+  zh_hans: "日出"
+  zh_hant: "日出"
+  ko: "일출"
+  ja: "日の出"
+  review: true
+
+- id: daylight
+  term: daylight
+  pos: noun
+  tier: 2
+  def: "The light of the day."
+  example: "There are 16 hours of daylight in June."
+  picture: sp-daylight
+  zh_hans: "白昼"
+  zh_hant: "白晝"
+  ko: "낮의 햇빛"
+  ja: "日中の光"
+  review: true
+
+- id: phase-moon
+  term: phase
+  pos: noun
+  tier: 3
+  def: "The shape of the bright part of the Moon that we see."
+  example: "The phase of the Moon changes each night."
+  family: [phases]
+  picture: sp-phase
+  zh_hans: "月相"
+  zh_hant: "月相"
+  ko: "달의 위상"
+  ja: "月の満ち欠け"
+  review: true
+
+- id: new-moon
+  term: new moon
+  pos: phrase
+  tier: 2
+  def: "The time when the bright half points away from us."
+  example: "We cannot see the new moon."
+  picture: sp-new
+  zh_hans: "新月"
+  zh_hant: "新月"
+  ko: "삭"
+  ja: "新月"
+  review: true
+
+- id: crescent-moon
+  term: crescent
+  pos: noun
+  tier: 3
+  def: "A thin curved shape."
+  example: "Tonight the Moon is a crescent."
+  picture: sp-cres
+  zh_hans: "月牙"
+  zh_hant: "月牙"
+  ko: "초승달 모양"
+  ja: "三日月形"
+  review: true
+
+- id: full-moon
+  term: full moon
+  pos: phrase
+  tier: 2
+  def: "The time when we see all of the bright half."
+  example: "The full moon looks like a circle."
+  picture: sp-full
+  zh_hans: "满月"
+  zh_hant: "滿月"
+  ko: "보름달"
+  ja: "満月"
+  review: true
+
+- id: shadow-space
+  term: shadow
+  pos: noun
+  tier: 1
+  def: "A dark place where something stops the light."
+  example: "The shadow of Earth falls on the Moon."
+  family: [shadows]
+  picture: sp-shadow
+  zh_hans: "影子"
+  zh_hant: "影子"
+  ko: "그림자"
+  ja: "影"
+  review: true
+
+- id: eclipse
+  term: eclipse
+  pos: noun
+  tier: 3
+  def: "The time when one object in space hides the light from another."
+  example: "We saw an eclipse of the Moon."
+  family: [eclipses]
+  picture: sp-ecl
+  zh_hans: "（日、月）食"
+  zh_hant: "（日、月）食"
+  ko: "식"
+  ja: "食"
+  review: true
+
+- id: gravity-space
+  term: gravity
+  pos: noun
+  tier: 2
+  def: "The force that pulls objects towards each other."
+  example: "Gravity keeps the Moon near Earth."
+  picture: sp-grav
+  zh_hans: "引力"
+  zh_hant: "引力"
+  ko: "중력"
+  ja: "重力"
+  review: true
+
+- id: weight-space
+  term: weight
+  pos: noun
+  tier: 2
+  def: "The force of gravity on an object, in newtons."
+  example: "Your weight is smaller on the Moon."
+  family: [weigh, mass]
+  confusion: "In shops, weight means mass, in kilograms."
+  picture: sp-weight
+  zh_hans: "重力（重量）"
+  zh_hant: "重力（重量）"
+  ko: "무게"
+  ja: "重さ（重力）"
+  review: true
+
+- id: crater
+  term: crater
+  pos: noun
+  tier: 3
+  def: "A round hole that a rock from space makes."
+  example: "The Moon has many craters."
+  family: [craters]
+  picture: sp-crater
+  zh_hans: "陨石坑"
+  zh_hant: "隕石坑"
+  ko: "크레이터"
+  ja: "クレーター"
+  review: true
+
+- id: asteroid
+  term: asteroid
+  pos: noun
+  tier: 3
+  def: "A large piece of rock that goes round the Sun."
+  example: "An asteroid is smaller than a planet."
+  family: [asteroids]
+  picture: sp-ast
+  zh_hans: "小行星"
+  zh_hant: "小行星"
+  ko: "소행성"
+  ja: "小惑星"
+  review: true
+
+- id: telescope
+  term: telescope
+  pos: noun
+  tier: 2
+  def: "A tool that makes things far away look larger."
+  example: "Look at Saturn through a telescope."
+  family: [telescopes]
+  picture: sp-tel
+  zh_hans: "望远镜"
+  zh_hant: "望遠鏡"
+  ko: "망원경"
+  ja: "望遠鏡"
+  review: true

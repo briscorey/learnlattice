@@ -1,0 +1,113 @@
+# Space unit (December 2026): the answers of The Space Test and The Planet That Breaks the Pattern.
+- page: resources/space-test-criterion-a
+  what: "Weight on the Moon"
+  compute: "80*1.6"
+  fmt: ".0f"
+  expect: "128"
+  contains: ["80 × 1.6 = 128 N"]
+- page: resources/space-test-criterion-a
+  what: "Quick check weight"
+  compute: "10*1.6"
+  fmt: ".0f"
+  expect: "16"
+  contains: ["10 × 1.6 = 16 N"]
+- page: resources/space-test-criterion-a
+  what: "Light time in seconds"
+  compute: "150000000/300000"
+  fmt: ".0f"
+  expect: "500"
+  contains: ["= 500 seconds"]
+- page: resources/space-test-criterion-a
+  what: "Light time in minutes"
+  compute: "500/60"
+  fmt: ".1f"
+  expect: "8.3"
+  contains: ["500 ÷ 60 = 8.3 minutes"]
+- page: resources/space-test-criterion-a
+  what: "Gravity at the station"
+  compute: "8.7/9.8"
+  fmt: ".2f"
+  expect: "0.89"
+  contains: ["8.7 ÷ 9.8 = 0.89"]
+- page: resources/space-test-criterion-a
+  what: "Gravity at 400 km from the inverse square law"
+  compute: "9.8*(6371/6771)**2"
+  fmt: ".1f"
+  expect: "8.7"
+  contains: ["8.7 N at the station"]
+- page: resources/space-test-criterion-a
+  what: "Year of Ceres from the third law, to the nearest ten days"
+  compute: "round(365.25*(414/149.6)**1.5, -1)"
+  fmt: ",.0f"
+  expect: "1,680"
+  contains: ["about 1,680 days"]
+- page: resources/space-test-criterion-a
+  what: "One night on Kora"
+  compute: "400/2"
+  fmt: ".0f"
+  expect: "200"
+  contains: ["about 200 hours"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Mean at 20 cm"
+  compute: "(12.1+11.8+12.4)/3"
+  fmt: ".1f"
+  expect: "12.1"
+  contains: ["÷ 3 = 12.1 °C"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Mean at 40 cm"
+  compute: "(5.0+5.3+4.9)/3"
+  fmt: ".1f"
+  expect: "5.1"
+  contains: ["| 40 | 5.1 |"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Mean at 60 cm"
+  compute: "(2.9+2.7)/2"
+  fmt: ".1f"
+  expect: "2.8"
+  contains: ["(2.9 + 2.7) ÷ 2 = 2.8 °C"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Mean at 80 cm"
+  compute: "(1.8+1.6+1.7)/3"
+  fmt: ".1f"
+  expect: "1.7"
+  contains: ["| 80 | 1.7 |"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Mean at 60 cm with the anomaly"
+  compute: "(2.9+2.7+6.1)/3"
+  fmt: ".1f"
+  expect: "3.9"
+  contains: ["11.7 ÷ 3 = 3.9 °C"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Fall from 20 to 40 cm"
+  compute: "12.1-5.1"
+  fmt: ".1f"
+  expect: "7.0"
+  contains: ["by 7.0 °C from 20 cm to 40 cm"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Fall from 60 to 80 cm"
+  compute: "2.8-1.7"
+  fmt: ".1f"
+  expect: "1.1"
+  contains: ["by 1.1 °C from 60 cm to 80 cm"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Largest range without the anomaly"
+  compute: "max(12.4-11.8,5.3-4.9,2.9-2.7,1.8-1.6)"
+  fmt: ".1f"
+  expect: "0.6"
+  contains: ["never more than 0.6 °C apart"]
+- page: resources/the-planet-that-breaks-the-pattern-criterion-c
+  what: "Venus and Mercury"
+  compute: "464-167"
+  fmt: "d"
+  expect: "297"
+  contains: ["297 °C higher than on Mercury"]
+- page: sequences/space-unit
+  what: "Light time tile"
+  compute: "150000000/300000"
+  fmt: ".0f"
+  expect: "500"
+- page: sequences/space-unit
+  what: "Bag on Mars tile"
+  compute: "6*3.7"
+  fmt: ".0f"
+  expect: "22"

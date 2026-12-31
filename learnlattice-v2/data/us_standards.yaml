@@ -113,7 +113,8 @@ groups:
       - {code: "MS-LS3-2", say: "Model why children differ from their parents", also: "genetics heredity punnett", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes], comics: [is-the-dominant-gene-the-most-common]}
       - {code: "MS-LS4-4", say: "Explain why some traits help survival", also: "natural selection evolution", labs: [natural-selection]}
       - {code: "MS-LS4-6", say: "Use numbers to show natural selection over time", also: "evolution", labs: [natural-selection]}
-      - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases], games: [moon-post], comics: [why-is-summer-hot]}
+      - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases], games: [moon-post], comics: [why-is-summer-hot, is-it-earths-shadow-on-the-moon]}
+      - {code: "MS-ESS1-2", say: "Explain what gravity does in the solar system", also: "orbits weight mass", labs: [planet-weight]}
       - {code: "MS-ESS1-3", say: "Compare sizes and distances in the solar system", sheets: [space-scale]}
       - {code: "MS-ESS2-1", say: "Model how rocks change", also: "rock cycle", labs: [crystals], games: [rock-road]}
       - {code: "MS-ESS3-5", say: "Ask what has made the world warmer", also: "climate change greenhouse", comics: [does-one-cold-day-end-global-warming]}

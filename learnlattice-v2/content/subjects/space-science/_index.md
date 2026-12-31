@@ -8,3 +8,5 @@ shelf_topic: "earth-space"
 shelf_subs: ["solar", "stars"]
 seo_title: "MYP Space Science Lessons: Moon, Planets and Stars"
 ---
+
+Want the lessons in order? [Space](/sequences/space-unit/) is a free seven-week unit for Grades 6–8: day and night, the seasons, the Moon, craters, planets and gravity, with tasks for Criteria A to D.

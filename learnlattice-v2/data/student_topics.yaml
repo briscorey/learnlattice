@@ -28,7 +28,7 @@ science:
   - {id: reactions, t: "Chemical reactions", icon: flask, colour: alg, see: {help: chemical-reactions}, words: chemical-reactions, example: balancing-equations, labs: [reaction-rates, conservation-of-mass, rusting, reactivity], practise: balancing-equations, check: {url: /games/reaction-bench/, t: "Reaction Bench game"}}
   - {id: density, t: "Density", icon: scales, colour: sk, see: {help: density}, example: calculating-density, labs: [density], practise: density, check: {quick: density}}
   - {id: earth, t: "Earth", icon: volcano, colour: frac, see: {help: plate-tectonics}, labs: [crystals], check: {url: /resources/earth-science-review-g6/, t: "Grade 6 Earth review"}}
-  - {id: space, t: "Space", icon: planet, colour: alg, labs: [moon-phases, planet-weight], practise: space-scale, check: {url: /games/moon-post/, t: "Moon Post game"}}
+  - {id: space, t: "Space", icon: planet, colour: alg, see: {help: space}, words: space, example: space-numbers, labs: [moon-phases, planet-weight], practise: space-scale, check: {url: /games/moon-post/, t: "Moon Post game"}}
 maths:
   - {id: negatives, t: "Negative numbers", icon: number-line, colour: num, see: {help: negative-numbers}, practise: negative-numbers, check: {url: /games/deep-dive/, t: "Deep Dive game"}}
   - {id: fractions, t: "Fractions", icon: fraction, colour: frac, see: {help: fractions}, words: fractions-decimals-percentages, practise: fractions, check: {quick: fractions}}

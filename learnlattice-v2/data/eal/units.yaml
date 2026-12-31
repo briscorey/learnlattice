@@ -295,6 +295,20 @@
     - { label: "Comic: Does adding the same keep the taste?", url: "/comics/does-adding-the-same-keep-the-taste/" }
     - { label: "The Paper That Keeps Its Shape (Criterion B)", url: "/resources/the-paper-that-keeps-its-shape/" }
     - { label: "The Ratio Test (Criterion A)", url: "/resources/ratio-test-criterion-a/" }
+- id: space
+  title: Space
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#5B6CD6"
+  icon: "🪐"
+  summary: "Words for the sky: spin, orbit, tilt, season, phase, eclipse and gravity."
+  big_idea: "Earth, the Moon and the planets move all the time, and their movement explains what we see in the sky."
+  links:
+    - { label: "Space unit (Grades 6 to 8)", url: "/sequences/space-unit/" }
+    - { label: "Comic: Is it Earth's shadow on the Moon?", url: "/comics/is-it-earths-shadow-on-the-moon/" }
+    - { label: "Comic: Why is summer hot?", url: "/comics/why-is-summer-hot/" }
+    - { label: "Phases of the Moon lab", url: "/labs/moon-phases/" }
+    - { label: "The Space Test (Criterion A)", url: "/resources/space-test-criterion-a/" }
 - id: transformations
   title: Transformations
   subject: Mathematics

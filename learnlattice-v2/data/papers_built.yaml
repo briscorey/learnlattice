@@ -311,6 +311,12 @@ slower-streets-speed-limit-criterion-d:
   student_pages: 6
   teacher_kb: 153
   teacher_pages: 3
+space-test-criterion-a:
+  source: 46af838a1f9be7eb
+  student_kb: 213
+  student_pages: 5
+  teacher_kb: 159
+  teacher_pages: 3
 stretching-a-spring-criterion-c:
   source: b92a9226dfa6c3d9
   student_kb: 223
@@ -508,6 +514,12 @@ the-party-drink-criterion-c:
   student_kb: 223
   student_pages: 5
   teacher_kb: 165
+  teacher_pages: 3
+the-planet-that-breaks-the-pattern-criterion-c:
+  source: cd24cac1ef435210
+  student_kb: 203
+  student_pages: 7
+  teacher_kb: 153
   teacher_pages: 3
 the-robot-race-forces-challenge:
   source: 46bcd1d5b4b46aec

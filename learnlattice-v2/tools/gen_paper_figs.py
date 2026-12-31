@@ -1889,6 +1889,38 @@ def fold_sheet():
     return svg(540, 200, '<g transform="translate(14 0)">' + b + "</g>")
 
 
+def half_ball(x, y, r, light, dark):
+    """A ball in sunlight from the left."""
+    return '<circle cx="%g" cy="%g" r="%g" fill="%s"/><path d="M%g %gA%g %g 0 0 0 %g %gZ" fill="%s"/><circle cx="%g" cy="%g" r="%g"/>' % (x, y, r, dark, x, y - r, r, r, x, y + r, light, x, y, r)
+
+
+def sp_day_night():
+    """Earth from the side, sunlight from the left, A on the light side and B on the dark side."""
+    b = text(74, 24, "sunlight", 19) + sunlight(20, (52, 90, 128, 166), 128) + half_ball(256, 109, 78, "#FFFFFF", "#9AA6AD")
+    for x, x2, s in ((178, 204, "A"), (334, 362, "B")):
+        b += '<circle cx="%g" cy="109" r="5" fill="%s"/>' % (x, INK) + text(x2, 117, s, 24, weight=700)
+    return svg(400, 214, b + text(256, 208, "Earth", 19))
+
+
+def sp_no_eclipse():
+    """From the side: Earth's shadow to the right, the tilted path of the Moon, and a full moon above the shadow."""
+    b = text(74, 40, "sunlight", 19) + sunlight(20, (66, 104, 142, 180), 128)
+    b += '<path d="M300 89L560 107V139L300 157Z" fill="#C5CCD0" stroke="none"/>' + text(478, 130, "shadow of Earth", 18)
+    b += '<path d="M196 164L484 64" stroke-dasharray="8 7"/>' + half_ball(300, 123, 34, "#FFFFFF", "#9AA6AD") + half_ball(446, 77, 13, "#FFFFFF", "#9AA6AD")
+    return svg(640, 204, b + text(300, 184, "Earth", 19) + text(436, 50, "full moon", 19) + text(494, 66, "path of the Moon", 17, "start"))
+
+
+def sp_lamp_line():
+    """A lamp and four thermometers on black card at 20, 40, 60 and 80 cm."""
+    b = '<path d="M20 168H600" stroke-width="3"/><path d="M52 168V96M30 168H74" stroke-width="5"/><circle cx="52" cy="78" r="24" fill="#FBE3AE"/>'
+    b += "".join('<path d="M%g %gL%g %g" stroke-width="2"/>' % (52 + 32 * math.cos(math.radians(a)), 78 + 32 * math.sin(math.radians(a)), 52 + 44 * math.cos(math.radians(a)), 78 + 44 * math.sin(math.radians(a))) for a in range(-150, 60, 30))
+    for i in range(4):
+        x = 52 + 132 * (i + 1)
+        b += rect(x - 26, 156, 52, 12, "#4A555B") + '<path d="M%g 150V76q0 -7 7 -7t7 7V150" fill="#fff"/><circle cx="%g" cy="146" r="11" fill="#E8A79B"/><path d="M%g 140V%g" stroke="#C0503C" stroke-width="5"/>' % (x - 7, x, x, (92, 112, 120, 125)[i])
+        b += text(x, 196, "%d cm" % (20 * (i + 1)), 19)
+    return svg(620, 210, b + text(52, 196, "lamp", 19))
+
+
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
@@ -1932,6 +1964,7 @@ FIGS = {
     "percent-jacket": lambda: percent_bar(60, "€%g", (0, 10, 20, 50, 100), blanks=(10, 20, 50)),
     "percent-build": lambda: percent_bar(120, "%g g", (0, 10, 35, 100), 35, [(5, "12 g"), (15, "12 g"), (25, "12 g"), (32.5, "6 g")]),
     "balance-numbers": big_small, "balance-spare": spare_oxygen,
+    "sp-day-night": sp_day_night, "sp-no-eclipse": sp_no_eclipse, "sp-lamp-line": sp_lamp_line,
     "ratio-counters": ratio_counters, "ratio-photo": ratio_photo, "ratio-jugs": ratio_jugs, "fold-sheet": fold_sheet,
     **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),
