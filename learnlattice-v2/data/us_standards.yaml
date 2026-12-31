@@ -124,7 +124,7 @@ groups:
       - {code: "HS-PS2-1", say: "Use data to link force, mass and acceleration", also: "newton second law", sheets: [forces], labs: [newtons-second-law]}
       - {code: "HS-PS3-1", say: "Calculate how energy changes in a system", sheets: [energy]}
       - {code: "HS-PS4-1", say: "Use wave speed, frequency and wavelength", sheets: [waves], labs: [refraction], games: [wave-match], comics: [does-a-louder-shout-travel-faster]}
-      - {code: "HS-LS1-3", say: "Investigate how the body keeps itself in balance", also: "homeostasis feedback", labs: [heart-rate]}
+      - {code: "HS-LS1-3", say: "Investigate how the body keeps itself in balance", also: "homeostasis feedback insulin nervous system", labs: [heart-rate], comics: [does-your-brain-pull-your-hand-away]}
       - {code: "HS-LS3-3", say: "Use probability to explain how traits are shared out", also: "genetics heredity", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes], comics: [is-the-dominant-gene-the-most-common]}
       - {code: "HS-LS4-3", say: "Use statistics to show a helpful trait spreading", also: "evolution natural selection", labs: [natural-selection]}
 no_code:

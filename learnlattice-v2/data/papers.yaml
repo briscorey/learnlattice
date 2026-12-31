@@ -114,6 +114,17 @@ sets:
       - {criterion: B, slug: granite-or-basalt-cooling-crystals-challenge, topic: "Rocks and crystals"}
       - {criterion: C, slug: the-rock-shaker-criterion-c, topic: "Weathering"}
       - {criterion: D, slug: nudging-an-asteroid-criterion-d, topic: "Asteroids"}
+  body-control:
+    order: 10
+    title: "Body control"
+    subject: science
+    grades: "Grades 9–10"
+    url: /assessment/body-control/
+    papers:
+      - {criterion: A, slug: the-body-control-test-criterion-a}
+      - {criterion: B, slug: the-distracted-goalkeeper-criterion-b}
+      - {criterion: C, slug: the-sugar-curve-criterion-c}
+      - {criterion: D, slug: the-energy-drink-law-criterion-d}
   chemistry:
     order: 1
     title: "Chemistry"
@@ -805,4 +816,31 @@ pages:
     strands: ["Science and problem", "Implications", "Science words", "Sources"]
     need: "Pen and calculator."
     space: {1: "lines 8", 2: "blank 3.6", 3: "blank 5.5", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
+    break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]
+  the-body-control-test-criterion-a:
+    set: body-control
+    score: parts
+    need: "Pen, pencil and calculator."
+    space: {1: "lines 3", 2: line, 3: line, 4: line, 5: "table 0.8", 6: "blank 2.2", 7: "lines 4", 8: "lines 5", 9: line, 10: line, 11: "lines 3", 12: "lines 3", 13: "lines 5", 14: "blank 3 + lines 7", 15: "lines 9"}
+    break: ["Useful Facts", "Part 3", "Part 4"]
+  the-distracted-goalkeeper-criterion-b:
+    set: body-control
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 6", 2: "lines 4", 3: "lines 4", 4: "lines 6", 5: "lines 4", 6: "blank 4.5", 7: "table 2.6", 8: "lines 7", 9: "lines 3", 10: "lines 13", 11: "blank 5", 12: "blank 6.5", 13: "table 1.9 4"}
+    break: ["The Situation", "Part A", "Part B", "Part C", "Part D"]
+  the-sugar-curve-criterion-c:
+    set: body-control
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "table5 0;30;60;90;120;150;180|Time (min);Mean blood sugar (mmol/L) + blank 3 + lines 2", 3: "grid 14", 4: line, 5: "lines 8", 6: "lines 9", 7: "lines 4", 8: "lines 9", 9: "lines 9", 10: "lines 9"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  the-energy-drink-law-criterion-d:
+    set: body-control
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 8", 2: "blank 3.6", 3: "blank 4 + lines 3", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
     break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]

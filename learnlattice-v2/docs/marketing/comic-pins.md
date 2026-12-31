@@ -232,3 +232,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-a-louder-shout-travel-faster/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-louder-shout-travel-faster
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: If you shout louder, the sound travels faster.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Does Your Brain Pull Your Hand Away? A Reflex Comic (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The brain gives every order in the body.](../../static/img/pins/comics/does-your-brain-pull-your-hand-away.jpg)
+
+- **Title** (68/100): Does Your Brain Pull Your Hand Away? A Reflex Comic (Free Printable)
+- **Description** (293/500): Zib touches a cactus, and the hand is gone before it hurts. A short comic about reflexes, the spinal cord and the brain for Grades 8 to 10. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “The brain gives every order in the body.”
+- **Link:** https://learnlattice.org/comics/does-your-brain-pull-your-hand-away/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-your-brain-pull-your-hand-away
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The brain gives every order in the body.
+- **Boards:** Free science and maths comics for middle school; Middle school science

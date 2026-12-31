@@ -1,0 +1,48 @@
+# Body control unit: the sweat practical and the four papers (December 2026)
+- page: resources/why-sweat-works
+  what: "Q6"
+  compute: "(45-38.5, 45-31, 45-37.9)"
+  fmt: "A: 45.0 − 38.5 = {0[0]:.1f} °C. B: 45.0 − 31.0 = {0[1]:.1f} °C. C: 45.0 − 37.9 = {0[2]:.1f} °C."
+  expect: "A: 45.0 − 38.5 = 6.5 °C. B: 45.0 − 31.0 = 14.0 °C. C: 45.0 − 37.9 = 7.1 °C."
+  contains: ["14.0 ÷ 6.5 = 2.2 times"]
+- page: resources/the-distracted-goalkeeper-criterion-b
+  what: "The table"
+  compute: "[(2*d/100/9.8)**.5 for d in (5,10,15,20,25,30)]"
+  fmt: "| Reaction time (s) | {0[0]:.2f} | {0[1]:.2f} | {0[2]:.2f} | {0[3]:.2f} | {0[4]:.2f} | {0[5]:.2f} |"
+  expect: "| Reaction time (s) | 0.10 | 0.14 | 0.17 | 0.20 | 0.23 | 0.25 |"
+- page: resources/the-distracted-goalkeeper-criterion-b
+  what: "Q6"
+  compute: "0.40-0.20"
+  fmt: "0.40 − 0.20 = {0:.2f} s. This is a catch at 20 cm."
+  expect: "0.40 − 0.20 = 0.20 s. This is a catch at 20 cm."
+- page: resources/the-sugar-curve-criterion-c
+  what: "Means"
+  compute: "[(4.8+5.1+4.8)/3,(7.9+8.2+8.2)/3,(7.0+7.3+7.3)/3,(6.0+6.2)/2,(5.4+5.7+5.4)/3,(4.9+5.2+4.9)/3,(4.7+5.0+5.0)/3]"
+  fmt: "| Mean (mmol/L) | {0[0]:.1f} | {0[1]:.1f} | {0[2]:.1f} | {0[3]:.1f} | {0[4]:.1f} | {0[5]:.1f} | {0[6]:.1f} |"
+  expect: "| Mean (mmol/L) | 4.9 | 8.1 | 7.2 | 6.1 | 5.5 | 5.0 | 4.9 |"
+- page: resources/the-sugar-curve-criterion-c
+  what: "The anomaly"
+  compute: "(6.0+9.1+6.2, (6.0+9.1+6.2)/3)"
+  fmt: "{0[0]:.1f} ÷ 3 = {0[1]:.1f} mmol/L"
+  expect: "21.3 ÷ 3 = 7.1 mmol/L"
+  contains: ["which is 6.6 above the start value"]
+- page: resources/the-body-control-test-criterion-a
+  what: "Q6"
+  compute: "0.9/60"
+  fmt: "0.9 ÷ 60 (1 mark) = {0:.3f} s"
+  expect: "0.9 ÷ 60 (1 mark) = 0.015 s"
+- page: resources/the-body-control-test-criterion-a
+  what: "Q14"
+  compute: "(1.2/60, 1.5/60, 1.5/60+0.15)"
+  fmt: "Reflex: 1.2 ÷ 60 = {0[0]:.3f} s. Catch: 1.5 ÷ 60 = {0[1]:.3f} s, and with the brain {0[2]:.3f} s."
+  expect: "Reflex: 1.2 ÷ 60 = 0.020 s. Catch: 1.5 ÷ 60 = 0.025 s, and with the brain 0.175 s."
+- page: resources/the-energy-drink-law-criterion-d
+  what: "Q2"
+  compute: "(3*50, 160/50)"
+  fmt: "3 × 50 = {0[0]:.0f} mg in one day. The can has 160 mg, so one can is a little above the level (160 ÷ 50 = {0[1]:.1f} mg for each kg)."
+  expect: "3 × 50 = 150 mg in one day. The can has 160 mg, so one can is a little above the level (160 ÷ 50 = 3.2 mg for each kg)."
+- page: resources/the-energy-drink-law-criterion-d
+  what: "Q3"
+  compute: "(160/2, 160/4)"
+  fmt: "at 20:00: 160 ÷ 2 = {0[0]:.0f} mg. At midnight: 80 ÷ 2 = {0[1]:.0f} mg."
+  expect: "at 20:00: 160 ÷ 2 = 80 mg. At midnight: 80 ÷ 2 = 40 mg."
