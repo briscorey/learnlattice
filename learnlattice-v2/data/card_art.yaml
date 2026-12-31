@@ -7,6 +7,7 @@ pages:
   adding-fractions-with-paper-strips: maths--fraction-pie-abacus
   after-the-coal-criterion-d: earth--plug-wind-clipboard
   algebra-test-criterion-a: algebra--variable-x-equals-checklist
+  area-test-criterion-a: geometry--shapes-ruler-checklist
   averages-and-graphs-test-criterion-a: statistics--histogram-pie-checklist
   balancing-equations-with-bricks: chemistry--flame-flask-balance
   bread-from-the-air-criterion-d: chemistry--seedling-molecule-globe
@@ -244,6 +245,7 @@ pages:
   the-fizz-limit-criterion-b: chemistry--flask-graph-checklist
   the-formula-in-the-fire-criterion-c: chemistry--fire-triangle-balance-graph
   the-fountain-criterion-c: algebra--parabola-drop-pencil
+  the-goat-and-the-shed-criterion-c: geometry--compass-draw-circle-pi-chat
   the-growing-squares: algebra--sequence-dots-brackets
   the-hand-bacteria-experiment: biology--bacterium-petri-microscope
   the-heat-island-effect: science--thermometer-flame-cloud

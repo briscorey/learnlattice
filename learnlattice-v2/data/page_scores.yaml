@@ -248,6 +248,7 @@ pages:
 - {page: "resources/adding-fractions-with-paper-strips", type: task, score: 99, missing: [words]}
 - {page: "resources/after-the-coal-criterion-d", type: task, score: 84, missing: [samples, hook, pins, lab, words]}
 - {page: "resources/algebra-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
+- {page: "resources/area-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/averages-and-graphs-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/balancing-equations-with-bricks", type: task, score: 98, missing: [lab, words]}
 - {page: "resources/bread-from-the-air-criterion-d", type: task, score: 83, missing: [samples, hook, pins, lab, words]}
@@ -485,6 +486,7 @@ pages:
 - {page: "resources/the-fizz-limit-criterion-b", type: task, score: 83, missing: [samples, hook, pins, words, lab]}
 - {page: "resources/the-formula-in-the-fire-criterion-c", type: task, score: 85, missing: [samples, hook, words, lab]}
 - {page: "resources/the-fountain-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
+- {page: "resources/the-goat-and-the-shed-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-growing-squares", type: thinking, score: 46, missing: [answers, pack, summary, visual, words]}
 - {page: "resources/the-hand-bacteria-experiment", type: task, score: 84, missing: [samples, sheet, words, lab]}
 - {page: "resources/the-heat-island-effect", type: task, score: 34, missing: [pack, rubric, samples, sheet, summary]}

@@ -1,0 +1,421 @@
+# Area, perimeter and circles: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Area Explorer, the fence comic, the area and circles generators and the area papers. Translations need native-speaker review (review: true).
+
+- id: perimeter-shape
+  term: perimeter
+  pos: noun
+  tier: 3
+  def: "The distance all the way round a flat shape."
+  example: "The perimeter of the field is 24 m."
+  picture: ar-perim
+  zh_hans: "周长"
+  zh_hant: "周長"
+  ko: "둘레"
+  ja: "周の長さ"
+  review: true
+
+- id: area-shape
+  term: area
+  pos: noun
+  tier: 2
+  def: "How much flat space is inside a shape."
+  example: "The area of the field is 36 m²."
+  family: [areas]
+  confusion: "An area is also a part of a town."
+  picture: ar-area
+  zh_hans: "面积"
+  zh_hant: "面積"
+  ko: "넓이"
+  ja: "面積"
+  review: true
+
+- id: volume-solid
+  term: volume
+  pos: noun
+  tier: 2
+  def: "How much space a solid shape takes up."
+  example: "The volume of the box is 60 cm³."
+  confusion: "The volume of a phone is how loud it is."
+  picture: ar-vol
+  zh_hans: "体积"
+  zh_hant: "體積"
+  ko: "부피"
+  ja: "体積"
+  review: true
+
+- id: length-shape
+  term: length
+  pos: noun
+  tier: 1
+  def: "How long something is."
+  example: "The length of the room is 5 m."
+  family: [long, lengths]
+  picture: ar-len
+  zh_hans: "长"
+  zh_hant: "長"
+  ko: "길이"
+  ja: "長さ"
+  review: true
+
+- id: width-shape
+  term: width
+  pos: noun
+  tier: 1
+  def: "How wide something is, from side to side."
+  example: "The width of the door is 80 cm."
+  family: [wide]
+  picture: ar-wid
+  zh_hans: "宽"
+  zh_hant: "寬"
+  ko: "너비"
+  ja: "はば"
+  review: true
+
+- id: height-shape
+  term: height
+  pos: noun
+  tier: 1
+  def: "How high something is, straight up from the base."
+  example: "The height of the triangle is 5 cm."
+  family: [high]
+  confusion: "The height is at 90° to the base. It is not the slanted side."
+  picture: ar-hei
+  zh_hans: "高"
+  zh_hant: "高"
+  ko: "높이"
+  ja: "高さ"
+  review: true
+
+- id: base-shape
+  term: base
+  pos: noun
+  tier: 2
+  def: "The side or the face at the bottom of a shape."
+  example: "The base of the triangle is 8 cm."
+  picture: ar-base
+  zh_hans: "底"
+  zh_hant: "底"
+  ko: "밑변"
+  ja: "底辺"
+  review: true
+
+- id: side-shape
+  term: side
+  pos: noun
+  tier: 1
+  def: "One of the straight lines round a flat shape."
+  example: "A square has four equal sides."
+  family: [sides]
+  picture: ar-side
+  zh_hans: "边"
+  zh_hant: "邊"
+  ko: "변"
+  ja: "辺"
+  review: true
+
+- id: rectangle-shape
+  term: rectangle
+  pos: noun
+  tier: 1
+  def: "A shape with four sides and four corners of 90°."
+  example: "The rectangle is 6 cm by 4 cm."
+  family: [rectangles, rectangular]
+  picture: ar-rect
+  zh_hans: "长方形"
+  zh_hant: "長方形"
+  ko: "직사각형"
+  ja: "長方形"
+  review: true
+
+- id: square-shape
+  term: square
+  pos: noun
+  tier: 1
+  def: "A rectangle with four equal sides."
+  example: "Each side of the square is 5 cm."
+  family: [squares]
+  confusion: "To square a number means to multiply it by itself."
+  picture: ar-sq
+  zh_hans: "正方形"
+  zh_hant: "正方形"
+  ko: "정사각형"
+  ja: "正方形"
+  review: true
+
+- id: triangle-shape
+  term: triangle
+  pos: noun
+  tier: 1
+  def: "A shape with three sides."
+  example: "This triangle has a base of 10 cm."
+  family: [triangles]
+  picture: ar-tri
+  zh_hans: "三角形"
+  zh_hant: "三角形"
+  ko: "삼각형"
+  ja: "三角形"
+  review: true
+
+- id: parallelogram-shape
+  term: parallelogram
+  pos: noun
+  tier: 3
+  def: "A shape with four sides, where opposite sides are parallel."
+  example: "Cut the parallelogram and move the piece."
+  picture: ar-para
+  zh_hans: "平行四边形"
+  zh_hant: "平行四邊形"
+  ko: "평행사변형"
+  ja: "平行四辺形"
+  review: true
+
+- id: trapezium-shape
+  term: trapezium
+  pos: noun
+  tier: 3
+  def: "A shape with four sides and one pair of parallel sides."
+  example: "The trapezium has parallel sides of 4 cm and 8 cm."
+  family: [trapezoid, trapezia]
+  confusion: "In the US, people say trapezoid."
+  picture: ar-trap
+  zh_hans: "梯形"
+  zh_hant: "梯形"
+  ko: "사다리꼴"
+  ja: "台形"
+  review: true
+
+- id: compound-shape
+  term: compound shape
+  pos: phrase
+  tier: 3
+  def: "A shape made from two or more simple shapes."
+  example: "Cut the compound shape into two rectangles."
+  family: [L-shape, joined shape]
+  picture: ar-comp
+  zh_hans: "组合图形"
+  zh_hant: "組合圖形"
+  ko: "복합도형"
+  ja: "複合図形"
+  review: true
+
+- id: slanted-side
+  term: slanted
+  pos: adjective
+  tier: 2
+  def: "Not straight up and not flat."
+  example: "The slanted side is longer than the height."
+  family: [slant]
+  picture: ar-slant
+  zh_hans: "倾斜的"
+  zh_hant: "傾斜的"
+  ko: "비스듬한"
+  ja: "ななめの"
+  review: true
+
+- id: square-metre
+  term: square metre
+  pos: phrase
+  tier: 2
+  def: "The area of a square with sides of 1 m."
+  example: "One square metre is 1 m by 1 m."
+  family: [m², square centimetre]
+  picture: ar-sqm
+  zh_hans: "平方米"
+  zh_hant: "平方公尺"
+  ko: "제곱미터"
+  ja: "平方メートル"
+  review: true
+
+- id: cubic-centimetre
+  term: cubic centimetre
+  pos: phrase
+  tier: 3
+  def: "The volume of a cube with sides of 1 cm."
+  example: "Each cube is one cubic centimetre."
+  family: [cm³]
+  picture: ar-cub
+  zh_hans: "立方厘米"
+  zh_hant: "立方公分"
+  ko: "세제곱센티미터"
+  ja: "立方センチメートル"
+  review: true
+
+- id: circle-shape
+  term: circle
+  pos: noun
+  tier: 1
+  def: "A round shape. Every point on the edge is equally far from the centre."
+  example: "Draw a circle with a compass."
+  family: [circles, circular]
+  picture: ar-circ
+  zh_hans: "圆"
+  zh_hant: "圓"
+  ko: "원"
+  ja: "円"
+  review: true
+
+- id: radius-circle
+  term: radius
+  pos: noun
+  tier: 3
+  def: "The distance from the centre of a circle to its edge."
+  example: "The radius of the wheel is 30 cm."
+  family: [radii]
+  picture: ar-rad
+  zh_hans: "半径"
+  zh_hant: "半徑"
+  ko: "반지름"
+  ja: "半径"
+  review: true
+
+- id: diameter-circle
+  term: diameter
+  pos: noun
+  tier: 3
+  def: "The distance across a circle through the centre."
+  example: "The diameter is twice the radius."
+  family: [diameters]
+  picture: ar-dia
+  zh_hans: "直径"
+  zh_hant: "直徑"
+  ko: "지름"
+  ja: "直径"
+  review: true
+
+- id: circumference-circle
+  term: circumference
+  pos: noun
+  tier: 3
+  def: "The distance round a circle."
+  example: "The circumference is a little more than three diameters."
+  picture: ar-cfer
+  zh_hans: "圆周"
+  zh_hant: "圓周"
+  ko: "원둘레"
+  ja: "円周"
+  review: true
+
+- id: pi-circle
+  term: pi
+  pos: noun
+  tier: 3
+  def: "The number that you get from circumference ÷ diameter. It is about 3.14."
+  example: "Multiply the diameter by pi."
+  family: [π]
+  picture: ar-pi
+  zh_hans: "圆周率"
+  zh_hant: "圓周率"
+  ko: "원주율"
+  ja: "円周率"
+  review: true
+
+- id: semicircle-shape
+  term: semicircle
+  pos: noun
+  tier: 3
+  def: "Half of a circle."
+  example: "The window has a semicircle at the top."
+  picture: ar-semi
+  zh_hans: "半圆"
+  zh_hant: "半圓"
+  ko: "반원"
+  ja: "半円"
+  review: true
+
+- id: cuboid-solid
+  term: cuboid
+  pos: noun
+  tier: 3
+  def: "A solid shape like a box, with six flat faces."
+  example: "A brick is a cuboid."
+  family: [box, rectangular prism]
+  picture: ar-cubo
+  zh_hans: "长方体"
+  zh_hant: "長方體"
+  ko: "직육면체"
+  ja: "直方体"
+  review: true
+
+- id: cylinder-solid
+  term: cylinder
+  pos: noun
+  tier: 3
+  def: "A solid shape like a tin, with a circle at each end."
+  example: "The tin is a cylinder."
+  family: [cylinders]
+  picture: ar-cyl
+  zh_hans: "圆柱"
+  zh_hant: "圓柱"
+  ko: "원기둥"
+  ja: "円柱"
+  review: true
+
+- id: layer-solid
+  term: layer
+  pos: noun
+  tier: 2
+  def: "One flat part that lies on top of another part."
+  example: "The box has five layers of cubes."
+  family: [layers]
+  picture: ar-layer
+  zh_hans: "层"
+  zh_hant: "層"
+  ko: "층"
+  ja: "層"
+  review: true
+
+- id: fence-round
+  term: fence
+  pos: noun
+  tier: 1
+  def: "A wall of wood or wire round a field."
+  example: "We need 24 m of fence."
+  family: [fences]
+  picture: ar-fence
+  zh_hans: "围栏"
+  zh_hant: "圍欄"
+  ko: "울타리"
+  ja: "さく"
+  review: true
+
+- id: tile-floor
+  term: tile
+  pos: noun
+  tier: 2
+  def: "A flat square piece that covers a floor or a wall."
+  example: "Twelve tiles cover the floor."
+  family: [tiles]
+  picture: ar-tile
+  zh_hans: "瓷砖"
+  zh_hant: "瓷磚"
+  ko: "타일"
+  ja: "タイル"
+  review: true
+
+- id: cover-surface
+  term: cover
+  pos: verb
+  tier: 1
+  def: "Lie on all of something, with no gaps."
+  example: "The carpet covers the floor."
+  family: [covers]
+  picture: ar-cover
+  zh_hans: "覆盖"
+  zh_hant: "覆蓋"
+  ko: "덮다"
+  ja: "おおう"
+  review: true
+
+- id: fit-inside
+  term: fit
+  pos: verb
+  tier: 1
+  def: "Have the right size to go in a place."
+  example: "How many cubes fit in the box?"
+  family: [fits]
+  picture: ar-fit
+  zh_hans: "放得下"
+  zh_hant: "放得下"
+  ko: "들어맞다"
+  ja: "ぴったり入る"
+  review: true

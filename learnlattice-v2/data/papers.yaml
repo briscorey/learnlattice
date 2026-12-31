@@ -183,6 +183,7 @@ sets:
     papers:
       - {criterion: A, slug: summative-criterion-a-fractions-decimals-percentages, topic: "Fractions and percentages"}
       - {criterion: A, slug: averages-and-graphs-test-criterion-a, topic: "Averages and graphs"}
+      - {criterion: A, slug: area-test-criterion-a, topic: "Area and perimeter"}
       - {criterion: B, slug: which-fractions-terminate, topic: "Terminating decimals"}
       - {criterion: B, slug: the-paper-that-keeps-its-shape, topic: "Ratio"}
       - {criterion: C, slug: summative-criterion-c-screen-time-data, topic: "Statistics"}
@@ -198,6 +199,7 @@ sets:
       - {criterion: A, slug: transformations-test-criterion-a, topic: "Transformations"}
       - {criterion: B, slug: the-scaling-investigation, topic: "Scale factor"}
       - {criterion: C, slug: the-hot-chocolate-stall-criterion-c, topic: "Scatter graphs"}
+      - {criterion: C, slug: the-goat-and-the-shed-criterion-c, topic: "Circles"}
       - {criterion: D, slug: summative-criterion-d-mural-paint-order, topic: "Proportion"}
       - {criterion: D, slug: one-logo-three-sizes-criterion-d, topic: "Enlargement"}
   probability:
@@ -927,3 +929,15 @@ pages:
     need: "Pen, pencil, ruler and calculator."
     space: {1: "lines 4", 2: "blank 6.5", 3: "grid 14", 4: "lines 8", 5: "lines 5", 6: "lines 7", 7: "lines 8", 8: "lines 5", 9: "lines 11", 10: "lines 10"}
     break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  area-test-criterion-a:
+    set: grade-7-maths
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    beside: [ar-grid]
+    space: {1: line, 2: line, 3: none, 4: none, 5: line, 6: line, 7: line, 8: "work 2", 9: "work 2.4", 10: "work 2.4", 11: "work 2.4", 12: "work 3.4", 13: "work 3.2", 14: "work 1.8", 15: "blank 4.4", 16: "blank 7.4"}
+  the-goat-and-the-shed-criterion-c:
+    set: grade-8-maths
+    score: parts
+    need: "Pen, pencil, ruler, compass and calculator."
+    beside: [goat-field, goat-corner]
+    space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 3", 6: "blank 8", 7: line, 8: "lines 2", 9: "work 1.4", 10: "blank 6.4", 11: "blank 5.4", 12: "blank 2", 13: "blank 14.6"}

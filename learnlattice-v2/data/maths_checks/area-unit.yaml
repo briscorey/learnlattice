@@ -1,0 +1,157 @@
+# Area, perimeter and circles unit (December 2026): the answers of the test, the goat task and the comic.
+- page: resources/area-test-criterion-a
+  what: "Triangle"
+  compute: "10*7/2"
+  fmt: ".0f"
+  expect: "35"
+  contains: ["÷ 2 = 35 cm²"]
+- page: resources/area-test-criterion-a
+  what: "Parallelogram"
+  compute: "9*4"
+  fmt: "d"
+  expect: "36"
+  contains: ["9 × 4 = 36 cm²"]
+- page: resources/area-test-criterion-a
+  what: "Parallelogram perimeter"
+  compute: "2*(9+5)"
+  fmt: "d"
+  expect: "28"
+  contains: ["9 + 5 + 9 + 5 = 28 cm"]
+- page: resources/area-test-criterion-a
+  what: "Rectangle length"
+  compute: "40//5"
+  fmt: "d"
+  expect: "8"
+  contains: ["40 ÷ 5 = 8 cm"]
+- page: resources/area-test-criterion-a
+  what: "Rectangle perimeter"
+  compute: "2*(8+5)"
+  fmt: "d"
+  expect: "26"
+  contains: ["2 × (8 + 5) = 26 cm"]
+- page: resources/area-test-criterion-a
+  what: "Tiles"
+  compute: "(300//50)*(200//50)"
+  fmt: "d"
+  expect: "24"
+  contains: ["6 × 4 = 24 tiles"]
+- page: resources/area-test-criterion-a
+  what: "L-shape area"
+  compute: "10*8-4*3"
+  fmt: "d"
+  expect: "68"
+  contains: ["80 − 12 = 68 cm²"]
+- page: resources/area-test-criterion-a
+  what: "L-shape in two rectangles"
+  compute: "6*8+4*5"
+  fmt: "d"
+  expect: "68"
+  contains: ["6 × 8 + 4 × 5 = 68"]
+- page: resources/area-test-criterion-a
+  what: "L-shape perimeter"
+  compute: "10+5+4+3+6+8"
+  fmt: "d"
+  expect: "36"
+  contains: ["10 + 5 + 4 + 3 + 6 + 8 = 36 cm"]
+- page: resources/area-test-criterion-a
+  what: "Frame"
+  compute: "40*30-30*20"
+  fmt: "d"
+  expect: "600"
+  contains: ["1200 − 600 = 600 cm²"]
+- page: resources/area-test-criterion-a
+  what: "Trapezium"
+  compute: "(6+10)*5/2"
+  fmt: ".0f"
+  expect: "40"
+  contains: ["÷ 2 = 40 cm²"]
+- page: resources/area-test-criterion-a
+  what: "Cut corner"
+  compute: "10*8-2*2"
+  fmt: "d"
+  expect: "76"
+  contains: ["80 − 4 = 76 cm²"]
+- page: resources/area-test-criterion-a
+  what: "Cut corner perimeter"
+  compute: "8+6+2+2+10+8"
+  fmt: "d"
+  expect: "36"
+  contains: ["is still 36 cm"]
+- page: resources/area-test-criterion-a
+  what: "Best field at the wall"
+  compute: "max(w*(20-2*w) for w in range(1,10))"
+  fmt: "d"
+  expect: "50"
+  contains: ["with an area of 50 m²"]
+- page: resources/area-test-criterion-a
+  what: "Square at the wall"
+  compute: "(20/3)**2"
+  fmt: ".0f"
+  expect: "44"
+  contains: ["about 44 m²"]
+- page: resources/area-test-criterion-a
+  what: "Quick check: triangle"
+  compute: "12*5/2"
+  fmt: ".0f"
+  expect: "30"
+  contains: ["12 × 5 ÷ 2 = 30 cm²"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "Area for 2 m"
+  compute: "math.pi*4"
+  fmt: ".1f"
+  expect: "12.6"
+  contains: ["12.6, 28.3 and 50.3"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "Area for 3 m"
+  compute: "math.pi*9"
+  fmt: ".1f"
+  expect: "28.3"
+  contains: ["12.6, 28.3 and 50.3"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "Area for 4 m"
+  compute: "math.pi*16"
+  fmt: ".1f"
+  expect: "50.3"
+  contains: ["12.6, 28.3 and 50.3"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "Half circle"
+  compute: "math.pi*4.5"
+  fmt: ".1f"
+  expect: "14.1"
+  contains: ["14.1 m²"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "Large corner"
+  compute: "math.pi*12"
+  fmt: ".1f"
+  expect: "37.7"
+  contains: ["about 37.7"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "P with the small quarter"
+  compute: "(0.75*16+0.25*(4-3)**2)"
+  fmt: ".2f"
+  expect: "12.25"
+  contains: ["12π + 0.25π = 12.25π"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "P in square metres"
+  compute: "math.pi*12.25"
+  fmt: ".1f"
+  expect: "38.5"
+  contains: ["about 38.5 m²"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "Q with two small quarters"
+  compute: "(0.5*16+2*0.25*(4-2.5)**2)"
+  fmt: ".3f"
+  expect: "9.125"
+  contains: ["8π + 2 × 0.5625π = 9.125π"]
+- page: resources/the-goat-and-the-shed-criterion-c
+  what: "Q in square metres"
+  compute: "math.pi*9.125"
+  fmt: ".1f"
+  expect: "28.7"
+  contains: ["about 28.7 m²"]
+- page: comics/same-fence-same-field
+  what: "Round field"
+  compute: "math.pi*(24/(2*math.pi))**2"
+  fmt: ".0f"
+  expect: "46"
+  contains: ["about 46 m²"]

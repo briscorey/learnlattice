@@ -26,7 +26,7 @@ groups:
       - {code: "6.EE.A.2c", say: "Put numbers into an expression and evaluate it", also: "substitution evaluating expressions", sheets: [substitution]}
       - {code: "6.EE.A.3", say: "Write equal expressions", also: "combining like terms distributive property factoring", sheets: [simplifying-expressions, factorising], games: [tile-garden]}
       - {code: "6.EE.B.7", say: "Solve one-step equations", sheets: [solving-equations], games: [tip-the-scale]}
-      - {code: "6.G.A.1", say: "Find the area of triangles, quadrilaterals and joined shapes", also: "trapezoid parallelogram perimeter", sheets: [area-and-perimeter], games: [tiny-town]}
+      - {code: "6.G.A.1", say: "Find the area of triangles, quadrilaterals and joined shapes", also: "trapezoid parallelogram perimeter", sheets: [area-and-perimeter], games: [tiny-town], comics: [same-fence-same-field]}
       - {code: "6.SP.B.5c", say: "Find the mean and the median", also: "mode range measures of center", sheets: [averages], games: [level-up-towers], comics: [is-the-average-what-most-people-have]}
   - id: g7
     label: "Grade 7 math"
