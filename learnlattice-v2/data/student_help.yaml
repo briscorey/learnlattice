@@ -189,5 +189,5 @@ science:
     t: "Food Webs"
     icon: leaf
     next:
-      - {t: "Cell City", u: /resources/cell-explorer-game/}
-      - {t: "The Invisible Thread", u: /resources/the-invisible-thread-ecology-investigation/}
+      - {t: "Ecosystem numbers step by step", u: /worked-examples/ecosystem-numbers.html}
+      - {t: "Web Keeper game", u: /resources/ecosystem-architect-game/}

@@ -180,12 +180,15 @@
 - id: ecosystems
   title: Ecosystems
   subject: Science
-  grades: [6, 7]
+  grades: [6, 7, 8]
   colour: "#3F8F3A"
   icon: "🌳"
   summary: "Words for habitats, food chains and sampling with quadrats, such as producer, consumer and biodiversity."
   big_idea: "Living things in an ecosystem depend on each other and on their surroundings, so a change to one affects many."
   links:
+    - { label: "Ecosystems unit (Grades 6 to 8)", url: "/sequences/ecosystems-unit/" }
+    - { label: "The Leaky Food Chain (practical)", url: "/resources/the-leaky-food-chain/" }
+    - { label: "Comic: Are rabbits better off without foxes?", url: "/comics/are-rabbits-better-off-without-foxes/" }
     - { label: "Quadrats lab", url: "/labs/quadrats/" }
     - { label: "What lives in our schoolyard?", url: "/resources/grade-6-schoolyard-ecosystem-investigation/" }
     - { label: "Biodiversity in two habitats", url: "/resources/investigating-biodiversity-in-two-habitats/" }

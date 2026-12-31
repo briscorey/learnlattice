@@ -1,0 +1,21 @@
+# Ecosystems unit: the water relay (December 2026)
+- page: resources/the-leaky-food-chain
+  what: "Q3"
+  compute: "(1000/10, 100/10, 1000*0.9, 100*0.9, 1000-10)"
+  fmt: "Grass 1000 mL, vole {0[0]:.0f} mL, owl {0[1]:.0f} mL. The bucket has {0[2]:.0f} + {0[3]:.0f} = {0[4]:.0f} mL."
+  expect: "Grass 1000 mL, vole 100 mL, owl 10 mL. The bucket has 900 + 90 = 990 mL."
+- page: resources/the-leaky-food-chain
+  what: "Q6"
+  compute: "(95/1000*100, 10/95*100)"
+  fmt: "Grass: 95 ÷ 1000 = {0[0]:.1f}%. Vole: 10 ÷ 95 = {0[1]:.1f}%."
+  expect: "Grass: 95 ÷ 1000 = 9.5%. Vole: 10 ÷ 95 = 10.5%."
+- page: resources/the-leaky-food-chain
+  what: "Q7"
+  compute: "(200000/10, 200000/100, 20000/40, 2000/400)"
+  fmt: "The meadow can feed 20,000 ÷ 40 = {0[2]:.0f} voles and {0[1]:.0f} ÷ 400 = {0[3]:.0f} owls."
+  expect: "The meadow can feed 20,000 ÷ 40 = 500 voles and 2000 ÷ 400 = 5 owls."
+- page: resources/the-leaky-food-chain
+  what: "Q8"
+  compute: "(10000/10, 1000/10)"
+  fmt: "10,000 ÷ 10 = {0[0]:.0f} units. People who eat the chickens: 1000 ÷ 10 = {0[1]:.0f} units."
+  expect: "10,000 ÷ 10 = 1000 units. People who eat the chickens: 1000 ÷ 10 = 100 units."

@@ -1617,6 +1617,23 @@ def pb_grove():
     return svg(640, 216, b)
 
 
+def eco_leaky():
+    """The leaky food chain: a full jug for the grass, then two jugs with a question mark, and a bucket under each arrow."""
+    b = ""
+    for i, (n, v, h) in enumerate((("grass", "1000 mL", 104), ("vole", "?", 0), ("owl", "?", 0))):
+        x = 92 + i * 228
+        if h:
+            b += '<path d="M%g %gH%gV160Q%g 168 %g 168H%gQ%g 168 %g 160z" fill="#A6CBEE" stroke-width="1.8"/>' % (x - 42, 168 - h, x + 42, x + 42, x + 34, x - 34, x - 42, x - 42)
+        b += '<path d="M%g 46V160Q%g 170 %g 170H%gQ%g 170 %g 160V46M%g 46L%g 38"/><path d="M%g 74h22q12 0 12 14v34q0 14 -12 14h-22"/>' % (x - 44, x - 44, x - 34, x + 34, x + 44, x + 44, x - 44, x - 56, x + 44)
+        b += text(x, 126 if h else 128, v, 18 if h else 40, weight=700) + text(x, 200, n, 21, weight=700)
+        if i < 2:
+            a = x + 136
+            b += '<path d="M%g 84H%gm-13 -10l13 10l-13 10" stroke-width="4"/>' % (a - 40, a + 34) + text(a - 3, 62, "one tenth", 17)
+            b += '<path d="M%g 100V152m-8 -10l8 10l8 -10" stroke-width="3"/>' % (a - 3)
+            b += '<path d="M%g 164H%gL%g 214H%gz" fill="#F6D9A6"/>' % (a - 32, a + 26, a + 19, a - 25) + text(a - 3, 236, "the rest", 17)
+    return svg(640, 250, b)
+
+
 def bc_cups():
     """Four mystery samples: two pale ones that look the same, one dark and one yellow, with their volumes."""
     b = '<path d="M10 226H630" stroke-width="3"/>'
@@ -1835,7 +1852,7 @@ FIGS = {
     "circle-parts": circle_parts, "cylinder-tin": cylinder_tin, "garden-semicircle": garden_semicircle,
     "tennis-tube": tennis_tube, "paper-tubes": paper_tubes, "scaling-boxes": scaling_boxes,
     "eco-worn-field": worn_field,
-    "eco-pond-web": pond_web,
+    "eco-pond-web": pond_web, "eco-leaky": eco_leaky,
     "class-garden": class_garden,
     "party-drink": party_drink,
     "short-cut-park": short_cut_park,

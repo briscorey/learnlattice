@@ -262,3 +262,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-a-beep-always-mean-a-thief/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-beep-always-mean-a-thief
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A 90% alarm is right 90% of the time.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Are Rabbits Better Off Without Foxes? A Food Web Comic (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Without predators, all the other animals have a better life.](../../static/img/pins/comics/are-rabbits-better-off-without-foxes.jpg)
+
+- **Title** (71/100): Are Rabbits Better Off Without Foxes? A Food Web Comic (Free Printable)
+- **Description** (318/500): Zib builds a fence to keep the fox out. The rabbits are happy, until the grass is gone. A short science comic about food webs for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Without predators, all the other animals have a better life.”
+- **Link:** https://learnlattice.org/comics/are-rabbits-better-off-without-foxes/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=are-rabbits-better-off-without-foxes
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Without predators, all the other animals have a better life.
+- **Boards:** Free science and maths comics for middle school; Middle school science

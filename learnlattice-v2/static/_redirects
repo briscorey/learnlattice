@@ -64,6 +64,8 @@
 # Legacy static explainers (files deleted): one hop to the indexable page that links the matching tool
 /understand/algebra.html /worksheets/algebra/solving-equations/ 301
 /understand/algebra /worksheets/algebra/solving-equations/ 301
+/understand/food-webs.html /interactives/food-webs.html 301
+/understand/food-webs /interactives/food-webs.html 301
 /understand/fractions.html /resources/understand-fractions-decimals-and-percentages/ 301
 /understand/fractions /resources/understand-fractions-decimals-and-percentages/ 301
 /understand/graph-reading.html /worksheets/algebra/straight-line-graphs/ 301

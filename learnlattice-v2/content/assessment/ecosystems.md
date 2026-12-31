@@ -43,4 +43,4 @@ Yes, because the pages are public. For a test that must be unseen, change the nu
 
 ### Where can students practise first?
 
-The game [Web Keeper](/resources/ecosystem-architect-game/) and the [ecosystems words with pictures](/eal/ecosystems/) are good places to start.
+The game [Web Keeper](/resources/ecosystem-architect-game/) and the [ecosystems words with pictures](/eal/ecosystems/) are good places to start. The [Ecosystems unit](/sequences/ecosystems-unit/) puts the four papers into seven weeks of lessons.
