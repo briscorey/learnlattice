@@ -272,3 +272,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/are-rabbits-better-off-without-foxes/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=are-rabbits-better-off-without-foxes
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Without predators, all the other animals have a better life.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Can a Filter Take the Salt Out of the Sea? A Mixtures Comic (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: If the water is clear, the filter has cleaned it.](../../static/img/pins/comics/can-a-filter-take-the-salt-out-of-the-sea.jpg)
+
+- **Title** (76/100): Can a Filter Take the Salt Out of the Sea? A Mixtures Comic (Free Printable)
+- **Description** (313/500): Zib is thirsty on an island and builds a filter. The sea water comes out clear, but one drop tells the truth. A short science comic for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “If the water is clear, the filter has cleaned it.”
+- **Link:** https://learnlattice.org/comics/can-a-filter-take-the-salt-out-of-the-sea/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=can-a-filter-take-the-salt-out-of-the-sea
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: If the water is clear, the filter has cleaned it.
+- **Boards:** Free science and maths comics for middle school; Middle school science

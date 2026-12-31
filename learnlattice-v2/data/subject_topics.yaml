@@ -226,9 +226,9 @@
           "practise": "/worksheets/science/chemistry/atomic-structure/"  # generator, G7-9 (Separating mixtures is the subject pick)
           "assess": "/resources/acids-bases-and-neutralisation-investigation/"  # Investigation Pack, score 100, G6-8, B+C (owner_review)
         "subtopics":
-          - {"key": "particles", "label": "Particles and states of matter", "match": 'particle|states? of matter|heating curve|ice to steam|melt|boil|diffusion|dissolv|gas pressure|kinetic|densit|sunrise drink'}
+          - {"key": "particles", "label": "Particles and states of matter", "match": 'particle|states? of matter|heating curve|ice to steam|melt|boil|diffusion|dissolv|gas pressure|kinetic|densit|sunrise drink|squash'}
           - {"key": "atoms", "label": "Atoms and the periodic table", "gen_topics": ["Particles and atoms"], "match": 'atom|periodic|element|proton|electron|group 1|flame test|fireworks|\bions?\b'}
-          - {"key": "mixtures", "label": "Mixtures and separation", "gen_topics": ["Separating mixtures"], "match": 'mixture|separat|filter|chromatograph|clean water|water quality|ink\b|who wrote|solution|crystal|distil'}
+          - {"key": "mixtures", "label": "Mixtures and separation", "gen_topics": ["Separating mixtures"], "match": 'mixture|separat|filter|chromatograph|clean water|water quality|ink\b|who wrote|solution|crystal|distil|salt out of the sea'}
           - {"key": "moles", "label": "Moles", "gen_topics": ["Moles"], "match": '\bmoles?\b|fizz limit|baking soda|formula in the fire|bread from the air'}
           - {"key": "reactions", "label": "Chemical reactions", "gen_topics": ["Reactions"], "match": 'reaction|react|rust|combust|fuel|stove|petrol|conservation of mass|mass go|exotherm|endotherm|cold pack|equation|electroly|plating|splitting water|displacement|candle|metal|chemical change|packaging|classifier'}
           - {"key": "acids", "label": "Acids and alkalis", "gen_topics": ["Acids and bases"], "match": 'make a salt|eggshell|tablet test|lime for the lakes|acid|alkali|\bbases?\b|\bph\b|indicator|neutralis|antacid|indigestion|cabbage|mystery powders'}
