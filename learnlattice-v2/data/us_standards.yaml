@@ -113,6 +113,7 @@ groups:
       - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases], games: [moon-post], comics: [why-is-summer-hot]}
       - {code: "MS-ESS1-3", say: "Compare sizes and distances in the solar system", sheets: [space-scale]}
       - {code: "MS-ESS2-1", say: "Model how rocks change", also: "rock cycle", labs: [crystals], games: [rock-road]}
+      - {code: "MS-ESS3-5", say: "Ask what has made the world warmer", also: "climate change greenhouse", comics: [does-one-cold-day-end-global-warming]}
       - {code: "MS-ETS1-3", say: "Test designs and combine the best parts", also: "engineering design", labs: [water-filter]}
   - id: hs-sci
     label: "High school science"
@@ -124,6 +125,7 @@ groups:
       - {code: "HS-PS2-1", say: "Use data to link force, mass and acceleration", also: "newton second law", sheets: [forces], labs: [newtons-second-law]}
       - {code: "HS-PS3-1", say: "Calculate how energy changes in a system", sheets: [energy]}
       - {code: "HS-PS4-1", say: "Use wave speed, frequency and wavelength", sheets: [waves], labs: [refraction], games: [wave-match], comics: [does-a-louder-shout-travel-faster]}
+      - {code: "HS-ESS3-5", say: "Use climate data to see how fast the Earth is warming", also: "climate change greenhouse", comics: [does-one-cold-day-end-global-warming]}
       - {code: "HS-LS1-3", say: "Investigate how the body keeps itself in balance", also: "homeostasis feedback insulin nervous system", labs: [heart-rate], comics: [does-your-brain-pull-your-hand-away]}
       - {code: "HS-LS3-3", say: "Use probability to explain how traits are shared out", also: "genetics heredity", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes], comics: [is-the-dominant-gene-the-most-common]}
       - {code: "HS-LS4-3", say: "Use statistics to show a helpful trait spreading", also: "evolution natural selection", labs: [natural-selection]}

@@ -364,3 +364,20 @@
     - { label: "The Distracted Goalkeeper (Criterion B)", url: "/resources/the-distracted-goalkeeper-criterion-b/" }
     - { label: "The Sugar Curve (Criterion C)", url: "/resources/the-sugar-curve-criterion-c/" }
     - { label: "The Energy Drink Law (Criterion D)", url: "/resources/the-energy-drink-law-criterion-d/" }
+
+- id: climate
+  title: Energy and Climate
+  subject: Science
+  grades: [8, 9, 10]
+  colour: "#0F5C63"
+  icon: "🌍"
+  summary: "Words for climate and energy: greenhouse gas, energy balance, emissions, renewable and sea level."
+  big_idea: "The Earth stays at one temperature when energy in and energy out are equal. Greenhouse gases change this balance."
+  links:
+    - { label: "Energy and Climate unit (Grades 9 to 10)", url: "/sequences/climate-unit/" }
+    - { label: "Two Bottles and a Lamp (practical)", url: "/resources/two-bottles-and-a-lamp/" }
+    - { label: "Comic: Does one cold day end global warming?", url: "/comics/does-one-cold-day-end-global-warming/" }
+    - { label: "The Climate Test (Criterion A)", url: "/resources/the-climate-test-criterion-a/" }
+    - { label: "The Cool Roof (Criterion B)", url: "/resources/the-cool-roof-criterion-b/" }
+    - { label: "Ice on Land, Ice at Sea (Criterion C)", url: "/resources/ice-on-land-ice-at-sea-criterion-c/" }
+    - { label: "After the Coal (Criterion D)", url: "/resources/after-the-coal-criterion-d/" }

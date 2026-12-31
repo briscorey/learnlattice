@@ -242,3 +242,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-your-brain-pull-your-hand-away/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-your-brain-pull-your-hand-away
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The brain gives every order in the body.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Does One Cold Day End Global Warming? A Climate Comic (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: A cold day shows that the Earth is not getting warmer.](../../static/img/pins/comics/does-one-cold-day-end-global-warming.jpg)
+
+- **Title** (70/100): Does One Cold Day End Global Warming? A Climate Comic (Free Printable)
+- **Description** (293/500): It snows, and Zib says that global warming is over. A short comic about weather, climate and long records for Grades 7 to 10. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “A cold day shows that the Earth is not getting warmer.”
+- **Link:** https://learnlattice.org/comics/does-one-cold-day-end-global-warming/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-one-cold-day-end-global-warming
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: A cold day shows that the Earth is not getting warmer.
+- **Boards:** Free science and maths comics for middle school; Middle school science

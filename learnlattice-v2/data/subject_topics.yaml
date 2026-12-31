@@ -269,7 +269,7 @@
         "subtopics":
           - {"key": "rocks", "label": "Rocks and minerals", "match": 'rock|granite|basalt|crystal|volcano|mineral'}
           - {"key": "tectonics", "label": "Plate tectonics and earthquakes", "match": 'tecton|earthquake|seafloor|crust|continental|plate'}
-          - {"key": "climate", "label": "Weather and climate", "match": 'climate|season|weather|atmospher'}
+          - {"key": "climate", "label": "Weather and climate", "match": 'climate|season|weather|atmospher|two bottles and a lamp|cool roof|ice on land|after the coal|global warming'}
           - {"key": "solar", "label": "Earth, Moon and the solar system", "gen_topics": ["Space"], "match": 'moon|solar system|planet|crater|orbit|satellite|weight|in space'}
           - {"key": "stars", "label": "Stars and the universe", "match": '\bstars?\b|starlight|light-year|parallax|universe|galax|exoplanet|habitable|life on other'}
         "disciplines": ["Earth Science", "Space Science"]

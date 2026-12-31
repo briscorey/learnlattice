@@ -1662,7 +1662,102 @@ def bc_caffeine():
     return svg(680, 276, b)
 
 
+CL_T = {1960: -0.02, 1961: 0.06, 1962: 0.03, 1963: 0.05, 1964: -0.2, 1965: -0.11, 1966: -0.06, 1967: -0.02, 1968: -0.08, 1969: 0.05, 1970: 0.03, 1971: -0.08, 1972: 0.01, 1973: 0.16, 1974: -0.07, 1975: -0.01, 1976: -0.1, 1977: 0.18, 1978: 0.07, 1979: 0.16, 1980: 0.26, 1981: 0.32, 1982: 0.14, 1983: 0.32, 1984: 0.16, 1985: 0.12, 1986: 0.18, 1987: 0.32, 1988: 0.39, 1989: 0.27, 1990: 0.45, 1991: 0.41, 1992: 0.22, 1993: 0.23, 1994: 0.31, 1995: 0.45, 1996: 0.33, 1997: 0.47, 1998: 0.61, 1999: 0.38, 2000: 0.4, 2001: 0.54, 2002: 0.63, 2003: 0.62, 2004: 0.54, 2005: 0.68, 2006: 0.64, 2007: 0.67, 2008: 0.55, 2009: 0.66, 2010: 0.73, 2011: 0.61, 2012: 0.65, 2013: 0.68, 2014: 0.75, 2015: 0.9, 2016: 1.01, 2017: 0.92, 2018: 0.85, 2019: 0.98, 2020: 1.01, 2021: 0.85, 2022: 0.89, 2023: 1.17, 2024: 1.28, 2025: 1.19}
+
+
+def cl_sun(x, y, r=24, ray=12):
+    return '<circle cx="%g" cy="%g" r="%g" fill="#FBD34D"/>' % (x, y, r) + "".join('<path d="M%.1f %.1fL%.1f %.1f" stroke-width="3.2"/>' % (x + (r + 7) * math.cos(a), y + (r + 7) * math.sin(a), x + (r + 7 + ray) * math.cos(a), y + (r + 7 + ray) * math.sin(a)) for a in [math.radians(45 * k) for k in range(8)])
+
+
+def cl_go(d, x, y, a, col=INK, w=4):
+    """A path d with an arrow head at (x, y); a is the direction in degrees."""
+    h = [(x - 13 * math.cos(math.radians(a + s)), y - 13 * math.sin(math.radians(a + s))) for s in (-32, 32)]
+    return '<path d="%s" stroke="%s" stroke-width="%g"/><path d="M%.1f %.1fL%g %gL%.1f %.1f" stroke="%s" stroke-width="%g"/>' % (d, col, w, h[0][0], h[0][1], x, y, h[1][0], h[1][1], col, w)
+
+
+def cl_bottles():
+    """Two black bottles under one lamp; bottle B has a clear coat."""
+    b = '<path d="M20 252H560" stroke-width="3"/><path d="M290 14V44" stroke-width="5"/><path d="M262 44H318L340 84H240z" fill="#D9DEE1"/><path d="M268 84a22 16 0 0 0 44 0z" fill="#FBD34D"/>'
+    b += "".join('<path d="M%g %gL%g %g" stroke="#D08A2E" stroke-width="2.6" stroke-dasharray="7 6"/>' % p for p in ((258, 106, 196, 160), (274, 112, 236, 180), (322, 106, 384, 160), (306, 112, 344, 180)))
+    for x, coat in ((140, 0), (440, 1)):
+        if coat:
+            b += '<path d="M%g 250V130Q%g 96 %g 84V66H%gV84Q%g 96 %g 130V250z" fill="#EAF4FB" stroke-dasharray="8 6"/>' % (x - 58, x - 58, x - 26, x + 26, x + 58, x + 58)
+        b += '<path d="M%g 250V146Q%g 122 %g 112V96H%gV112Q%g 122 %g 146V250z" fill="#4A5358"/>' % (x - 36, x - 36, x - 13, x + 13, x + 36, x + 36)
+        b += rect(x - 5, 44, 10, 66, "#fff", 5) + '<path d="M%g 106V%g" stroke="#E05A4B" stroke-width="5"/>' % (x, 78 - 14 * coat)
+        b += text(x + (80 if coat else -82), 74, "B" if coat else "A", 26, weight=700) + text(x, 278, "with a clear coat" if coat else "open", 19, weight=700)
+    return svg(580, 290, b)
+
+
+def cl_roof():
+    """The same sunlight on a dark grey roof (20% back) and on a white roof (80% back)."""
+    b = '<path d="M10 236H630" stroke-width="3"/>' + cl_sun(320, 46)
+    for x, col, back, name in ((170, "#6B757B", 20, "dark grey"), (470, "#fff", 80, "white")):
+        b += rect(x - 78, 160, 156, 76, "#FBE9D8") + '<path d="M%g 164L%g 108L%g 164z" fill="%s"/>' % (x - 96, x, x + 96, col) + rect(x - 14, 190, 28, 46, "#A6CBEE")
+        s = 1 if x < 320 else -1
+        b += cl_go("M%g 62L%g 122" % (x + s * 92, x + s * 34), x + s * 34, 122, 90 + s * 44, "#D08A2E", 5)
+        b += cl_go("M%g 116L%g 52" % (x - s * 24, x - s * 72), x - s * 72, 52, -90 - s * 37, "#D08A2E", 2.4 if back == 20 else 7)
+        b += text(x - s * 96, 44, "%d%% back" % back, 19, weight=700) + text(x, 262, name, 20, weight=700)
+    return svg(640, 274, b)
+
+
+def cl_ice():
+    """Two trays: ice cubes on a stone, and the same ice cubes afloat."""
+    cube = lambda x, y, r=0: '<path d="M%g %gh26v26h-26z" fill="#EAF6FD" transform="rotate(%g %g %g)"/>' % (x, y, r, x + 13, y + 13)
+    b = ""
+    for x0, land in ((16, 1), (324, 0)):
+        b += rect(x0 + 3, 136, 278, 72, "#A9D3F2", 0, 'stroke="none"')
+        if land:
+            b += '<path d="M%g 208L%g 118Q%g 104 %g 106L%g 104Q%g 106 %g 122L%g 208z" fill="#B9A08A"/>' % (x0 + 90, x0 + 104, x0 + 112, x0 + 130, x0 + 196, x0 + 212, x0 + 218, x0 + 236)
+            b += cube(x0 + 120, 80, -4) + cube(x0 + 150, 78, 3) + cube(x0 + 180, 79, -2) + cube(x0 + 136, 52, 5) + cube(x0 + 166, 51, -5)
+        else:
+            b += cube(x0 + 66, 128, -6) + cube(x0 + 106, 129, 5) + cube(x0 + 146, 128, -3) + cube(x0 + 186, 129, 8) + cube(x0 + 226, 128, -7)
+        b += '<path d="M%g 136H%g" stroke="#1F6FB2" stroke-width="3"/>' % (x0 + 3, x0 + (92 if land else 281)) + ('<path d="M%g 136H%g" stroke="#1F6FB2" stroke-width="3"/>' % (x0 + 222, x0 + 281) if land else "")
+        b += '<path d="M%g 92V212H%gV92" stroke-width="4"/>' % (x0, x0 + 284) + rect(x0 + 16, 86, 22, 122, "#FBF3DF") + "".join('<path d="M%g %gh%g" stroke-width="1.6"/>' % (x0 + 16, 98 + 11 * k, 13 if k % 2 else 8) for k in range(10))
+        b += text(x0 + 142, 242, "land tray" if land else "sea tray", 20, weight=700)
+    return svg(626, 254, b)
+
+
+def cl_energy():
+    """Energy to and from the Earth: A sunlight in, B reflected, C infrared to space, D infrared back."""
+    b = rect(0, 0, 640, 96, "#E9EDF6", 0, 'stroke="none"') + rect(0, 96, 640, 150, "#DCEFFB", 0, 'stroke="none"') + '<path d="M0 262Q320 226 640 262V300H0z" fill="#CBE8C6"/>'
+    b += cl_sun(56, 48, 26) + text(560, 30, "space", 19, weight=700) + text(590, 200, "air", 19, weight=700) + text(320, 288, "ground", 19, weight=700)
+    b += '<path d="M232 150a19 19 0 0 1 6 -37a27 27 0 0 1 50 2a18 18 0 0 1 6 35z" fill="#fff"/>'
+    b += cl_go("M92 74L180 246", 180, 246, 63, "#C98512", 7) + cl_go("M100 62L252 106L330 24", 330, 24, -47, "#C98512", 4)
+    wig = lambda x, y1, y2, s: "M%g %g" % (x, y1) + "".join("q%g %g 0 %g" % ((11 if k % 2 else -11), (y2 - y1) / 16, (y2 - y1) / 8) for k in range(8))
+    b += cl_go(wig(410, 240, 40, 1), 410, 38, -90, "#A92B1E", 4) + cl_go(wig(500, 128, 240, 1), 500, 242, 90, "#A92B1E", 4)
+    b += label(140, 168, 104, 184, "A") + label(300, 58, 352, 66, "B") + label(410, 96, 448, 84, "C") + label(500, 176, 540, 160, "D")
+    return svg(640, 300, b)
+
+
+def cl_record():
+    """The temperature of the Earth each year from 1960 to 2025 (NASA GISTEMP v4, against 1951 to 1980)."""
+    X = lambda y: 74 + (y - 1960) * 8.2
+    Y = lambda v: 226 - (v + .2) * 126
+    b = "".join('<path d="M74 %gH616" stroke="#D5DCDF" stroke-width="1.4"/>' % Y(v / 10) + text(64, Y(v / 10) + 6, ("%.1f" % (v / 10)).replace("-", "−"), 17, "end") for v in range(-2, 15, 2))
+    b += "".join('<path d="M%g %gV%g" stroke="#D5DCDF" stroke-width="1.4"/>' % (X(y), Y(1.4), Y(-.2)) + text(X(y), 248, str(y), 17) for y in range(1960, 2030, 10))
+    b += '<path d="M74 %gV%gH616"/><path d="M74 %gH616" stroke-width="1.8" stroke-dasharray="6 5"/>' % (Y(1.4), Y(-.2), Y(0))
+    b += '<path d="M%s" stroke="#8FB9DC" stroke-width="2.4"/>' % "L".join("%.1f %.1f" % (X(y), Y(v)) for y, v in CL_T.items())
+    b += "".join('<circle cx="%.1f" cy="%.1f" r="4" fill="#C0392B" stroke-width="1.2"/>' % (X(y), Y(v)) for y, v in CL_T.items())
+    b += text(340, 272, "year", 18) + '<text x="20" y="138" %s font-size="17" text-anchor="middle" fill="%s" stroke="none" transform="rotate(-90 20 138)">warmer than 1951–1980 (°C)</text>' % (F, INK)
+    return svg(630, 282, b)
+
+
+def cl_choices():
+    """An old coal power station in the middle and four choices around it."""
+    b = '<path d="M10 236H670" stroke-width="3"/>'
+    b += '<path d="M270 236L280 92H312L320 236z" fill="#D9DEE1"/><path d="M280 116H314M278 140H315" stroke="#A92B1E" stroke-width="7"/>' + rect(320, 164, 104, 72, "#C9A58A") + rect(340, 182, 22, 20, "#FBE27D") + rect(380, 182, 22, 20, "#FBE27D")
+    b += '<path d="M296 82q-12 -20 10 -28q-8 -24 20 -26q10 -18 32 -8q26 -6 26 16q18 10 2 24q-10 14 -28 6q-16 14 -30 2q-10 16 -32 14z" fill="#9AA5AB"/>' + text(346, 262, "old: coal", 19, weight=700)
+    turb = lambda x, y, h: '<path d="M%g %gV%g" stroke-width="5"/>' % (x, y, y - h) + "".join('<path d="M%g %gL%.1f %.1f" stroke-width="6"/>' % (x, y - h, x + 34 * math.cos(math.radians(a)), y - h + 34 * math.sin(math.radians(a))) for a in (-80, 40, 160)) + '<circle cx="%g" cy="%g" r="5" fill="#fff"/>' % (x, y - h)
+    b += turb(48, 236, 96) + turb(100, 236, 70) + text(72, 262, "wind", 19, weight=700)
+    b += '<path d="M146 214L172 160H242L216 214z" fill="#4C7FB8"/><path d="M155 196H225M163 178H234M190 160L164 214M216 160L190 214" stroke="#fff" stroke-width="2"/><path d="M182 214V236"/>' + rect(222, 206, 34, 30, "#9BD6A4", 3) + '<path d="M232 206v-6h14v6M234 221h10M239 216v10" stroke-width="2.2"/>' + text(196, 262, "solar + battery", 17, weight=700)
+    b += rect(448, 180, 66, 56, "#DCE6EA") + '<path d="M500 180V126H514V180"/><path d="M480 224q-14 -12 0 -30q14 18 0 30z" fill="#5AAEE8"/>' + text(482, 262, "gas", 19, weight=700)
+    b += '<path d="M546 236Q568 190 556 136H612Q600 190 622 236z" fill="#EEF1F2"/><path d="M556 136h56" stroke-width="3.6"/><path d="M566 126q-6 -14 10 -16q4 -14 20 -6q14 2 6 20" fill="#fff"/>' + '<path d="M628 236V208a18 18 0 0 1 36 0V236z" fill="#FBE27D"/>' + text(604, 262, "nuclear", 19, weight=700)
+    b += "".join(text(x, y, "?", 34, weight=700, fill="#A92B1E") for x, y in ((74, 96), (196, 140), (466, 160), (644, 172)))
+    return svg(680, 274, b)
+
+
 FIGS = {
+    "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "bc-tubes": bc_tubes, "bc-arc": bc_arc, "bc-path": bc_path, "bc-meter": bc_meter, "bc-day": bc_day, "bc-race": bc_race, "bc-caffeine": bc_caffeine,
     "wv-sound": wv_sound, "wv-tray": wv_tray, "wv-whale": wv_whale, "wv-graph": wv_graph, "wv-shallow": wv_shallow, "wv-concert": wv_concert,
     "ml-soda": ml_soda, "ml-fire": ml_fire, "ml-fizz": ml_fizz, "ml-cabin": ml_cabin, "ml-bread": ml_bread,
