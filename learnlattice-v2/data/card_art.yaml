@@ -28,6 +28,7 @@ pages:
   can-you-find-a-planet: space--planet-star-telescope
   cat-family-trees-dominant-recessive: biology--dna-footprint-dice-pair
   catalase-and-temperature-criterion-c: biology--thermometer-flame-graph
+  catch-the-speed-of-sound: physics--sound-wave-stopwatch
   catching-the-picture-criterion-c: physics--lens-graph-ruler
   cell-explorer-game: biology--plant-cell-microscope-cell
   cell-systems-and-microscopy-inquiry: biology--plant-cell-microscope-cell
@@ -182,6 +183,7 @@ pages:
   probability-lab-game: statistics--dice-pair-spinner-histogram
   probability-test-criterion-a: statistics--spinner-dice-checklist
   quadratics-test-criterion-a: algebra--parabola-brackets-checklist
+  quiet-the-sea-criterion-d: physics--fish-sound-globe
   rates-of-reaction-exam-style-investigation: chemistry--flame-flask-histogram
   ratio-recipe-investigation: maths--fraction-pie-ratio
   reaction-rates-and-collision-theory-lab: chemistry--flame-flask-testtube
@@ -267,6 +269,8 @@ pages:
   the-sugar-detectives-criterion-d: biology--cup-testtube-checklist
   the-sunrise-drink-diffusion-challenge: chemistry--particles-molecule-checklist
   the-tablet-test-criterion-b: chemistry--pipette-balance-checklist
+  the-tray-tsunami-criterion-b: physics--wave-ruler-checklist
+  the-waves-test-criterion-a: physics--wave-megaphone-checklist
   the-weighing-puzzle: algebra--layers-graph-balance
   the-wind-farm-on-the-hill-criterion-d: physics--wind-balance-bolt
   thirsty-cells-osmosis-challenge: biology--plant-cell-microscope-cell

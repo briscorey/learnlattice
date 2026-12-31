@@ -1446,7 +1446,107 @@ def ml_bread():
     return svg(634, 218, b)
 
 
+def man(x, y, s=1, fill="#F7B267", arms=""):
+    """A small person: head, body and legs, feet at (x, y)."""
+    return '<g transform="translate(%g %g) scale(%g)"><path d="M-7 -30L-10 0M7 -30L10 0" stroke-width="4"/><path d="M-13 -30Q-13 -62 0 -62T13 -30z" fill="%s"/><circle cx="0" cy="-74" r="12" fill="#FBE3AE"/>%s</g>' % (x, y, s, fill, arms)
+
+
+def wv_sound():
+    """Two methods for the speed of sound: see and hear a clap at 100 m; clap with the echo from a wall at 75 m."""
+    clap = '<path d="M-11 -52L-22 -76L-12 -96M11 -52L22 -76L12 -96" stroke-width="4"/>' + rect(-15, -116, 11, 26, "#C98F5A", 2) + rect(4, -116, 11, 26, "#C98F5A", 2)
+    watch = '<path d="M-10 -50L-26 -44" stroke-width="4"/><circle cx="-32" cy="-44" r="9" fill="#fff"/><path d="M-32 -44v-6M-32 -53v-4" stroke-width="1.8"/>'
+    ground = lambda y: '<path d="M10 %dH610" stroke-width="2"/>' % y
+    go = lambda x1, x2, y, d="": '<path d="M%g %gH%gm%g -8l%g 8l%g 8" stroke="#1F6FB2" stroke-width="3" %s/>' % (x1, y, x2, -9 if x2 > x1 else 9, 9 if x2 > x1 else -9, -9 if x2 > x1 else 9, d)
+    b = text(14, 28, "Method 1", 20, "start", 700) + ground(176) + man(70, 176, 1, "#F7B267", clap) + man(550, 176, 1, "#9CCBF0", watch)
+    b += go(110, 494, 84, 'stroke-dasharray="1 7"') + text(300, 72, "see it: light arrives at once", 17) + go(110, 494, 128) + text(300, 118, "hear it: the sound is late", 17) + arrow(70, 196, 550, 196) + text(310, 218, "100 m", 18, weight=700)
+    b += text(14, 262, "Method 2", 20, "start", 700) + ground(410) + man(70, 410, 1, "#F7B267", clap) + man(120, 410, .94, "#9CCBF0", watch.replace("-26", "26").replace("-32", "32").replace("L-26", "L26").replace("M-10 -50L26", "M10 -50L26"))
+    b += rect(560, 262, 40, 148, "#F1C3B0") + "".join('<path d="M560 %dH600M%d %dv18" stroke-width="1.4"/>' % (y, 574 if (y // 18) % 2 else 588, y) for y in range(280, 400, 18))
+    b += go(180, 546, 306) + text(362, 296, "sound", 17) + go(546, 180, 352, 'stroke-dasharray="8 6"') + text(362, 342, "echo", 17) + arrow(70, 430, 560, 430) + text(315, 452, "75 m", 18, weight=700)
+    return svg(620, 462, b)
+
+
+def wv_tray():
+    """A tray of water: lift one end on a block, pull the block away, and a wave crosses it and comes back."""
+    b = '<path d="M36 128H280" stroke-width="2"/><g transform="rotate(-5 40 126)"><path d="M40 78V126H260V78" stroke-width="3.4"/></g>'
+    b += '<path d="M39 104L258 104L260 107L40 125z" fill="#A9CDEB" stroke="none"/><path d="M38 104H258" stroke="#1F6FB2" stroke-width="3"/>' + rect(236, 110, 26, 18, "#C98F5A") + text(150, 160, "1. lift one end", 18, weight=700)
+    b += '<path d="M330 128H590" stroke-width="2"/><path d="M344 128V100Q372 74 402 100T464 101H564V128z" fill="#A9CDEB" stroke="none"/><path d="M344 100Q372 74 402 100T464 101H564" stroke="#1F6FB2" stroke-width="3"/><path d="M344 78V128H564V78" stroke-width="3.4"/>'
+    b += '<path d="M412 84H520m-9 -7l9 7l-9 7" stroke-width="2.8"/>' + rect(572, 62, 14, 66, "#FBE3AE", 2) + "".join('<path d="M572 %dh%d" stroke-width="1.4"/>' % (y, 8 if k % 2 else 5) for k, y in enumerate(range(70, 126, 8))) + text(454, 160, "2. let it down fast", 18, weight=700)
+    return svg(640, 172, b)
+
+
+def wv_whale():
+    """A ship makes noise at the surface; below it a killer whale sends clicks to a fish and hears the echo."""
+    b = rect(0, 70, 620, 210, "#DCEEF9", 0, 'stroke="none"') + '<polyline points="%s" stroke="#1F6FB2" stroke-width="2.4"/>' % sine(0, 621, 70, 4, 62)
+    b += '<path d="M330 44H590L566 92H356z" fill="#F4B6A6"/><path d="M356 44V26H392V44M400 44V30H436V44M444 44V22H480V44" fill="#FBE3AE"/><path d="M540 44V14H568V44" fill="#fff"/><circle cx="354" cy="98" r="7" fill="#D9DEE1"/>'
+    for r in (26, 46, 66):
+        a, c = math.radians(50), math.radians(165)
+        b += '<path d="M%.1f %.1fA%d %d 0 0 1 %.1f %.1f" stroke="#A92B1E" stroke-width="3"/>' % (354 + r * math.cos(a), 98 + r * math.sin(a), r, r, 354 + r * math.cos(c), 98 + r * math.sin(c))
+    b += text(424, 150, "noise", 19, "start", 700, fill="#A92B1E")
+    b += '<path d="M36 214Q20 190 8 188Q14 206 24 218Q12 230 8 246Q24 240 40 224Q90 252 150 240Q190 232 204 212Q196 190 160 184L150 158Q136 166 130 184Q80 186 36 214z" fill="#3A464C"/><path d="M204 212Q190 236 150 240Q110 246 76 234Q120 236 150 222Q176 210 204 212z" fill="#fff"/><path d="M160 200q12 -8 22 -2q-8 8 -22 2z" fill="#fff" stroke="none"/><circle cx="188" cy="207" r="2.4" fill="#fff" stroke="none"/>'
+    b += '<path d="M222 204H470m-10 -8l10 8l-10 8" stroke="#1F6FB2" stroke-width="3"/><path d="M470 228H222m10 -8l-10 8l10 8" stroke="#1F6FB2" stroke-width="3" stroke-dasharray="8 6"/>' + text(340, 194, "clicks", 18, weight=700) + text(340, 252, "echo", 18, weight=700)
+    b += '<path d="M494 216q26 -24 58 0q-32 24 -58 0zM552 216l20 -14v28z" fill="#F6AC80"/><circle cx="508" cy="212" r="2.6" fill="%s" stroke="none"/>' % INK
+    return svg(620, 280, b)
+
+
+def wv_graph():
+    """Displacement against distance: amplitude 3 cm, wavelength 40 cm, first crest at 10 cm."""
+    x0, y0, dx, dy = 78, 118, 4.6, 24
+    b = "".join('<path d="M%g %gV%g" stroke="#C9D2D6" stroke-width="1.4"/>' % (x0 + d * dx, y0 - 4 * dy, y0 + 4 * dy) for d in range(0, 101, 10))
+    b += "".join('<path d="M%g %gH%g" stroke="#C9D2D6" stroke-width="1.4"/>' % (x0, y0 - v * dy, x0 + 100 * dx) for v in range(-4, 5))
+    b += '<path d="M%g %gV%gM%g %gH%g" stroke-width="2.4"/>' % (x0, y0 - 4 * dy, y0 + 4 * dy, x0, y0, x0 + 100 * dx)
+    b += '<polyline points="%s" stroke="#1F6FB2" stroke-width="4"/>' % sine(x0, x0 + 100 * dx, y0, 3 * dy, 40 * dx)
+    b += "".join(text(x0 - 9, y0 - v * dy + 6, str(v).replace("-", "−"), 16, "end") for v in (-4, -2, 0, 2, 4)) + "".join(text(x0 + d * dx, y0 + 4 * dy + 20, str(d), 16) for d in range(0, 101, 20))
+    b += text(x0 + 50 * dx, y0 + 4 * dy + 44, "distance (cm)", 18) + '<g transform="translate(22 %g) rotate(-90)">%s</g>' % (y0, text(0, 0, "height (cm)", 18))
+    return svg(560, 266, b)
+
+
+def wv_shallow():
+    """Straight water waves cross from deep to shallow water at an angle: speeds 32 and 20 cm/s, so the wavelengths are 4.0 and 2.5 cm (11 units per cm)."""
+    X, W, H, l1 = 300, 600, 220, 44.0
+    l2, i = l1 * 20 / 32, math.radians(40)
+    r = math.asin(math.sin(i) * 20 / 32)
+    b = rect(0, 0, X, H, "#B9D7EF", 0, 'stroke="none"') + rect(X, 0, W - X, H, "#E3F1FB", 0, 'stroke="none"')
+    ky = math.sin(i) / l1
+
+    def fronts(kx, a, z):
+        out = ""
+        for n in range(-12, 30):
+            p = []
+            for x in (a, z):  # n = kx (x - X) + ky y
+                y = (n + .5 - kx * (x - X)) / ky
+                p.append((x, y))
+            for y in (0, H):
+                x = (n + .5 - ky * y) / kx + X
+                p.append((x, y))
+            q = sorted(set((round(x, 1), round(y, 1)) for x, y in p if a - .1 <= x <= z + .1 and -.1 <= y <= H + .1))
+            if len(q) > 1:
+                out += '<path d="M%g %gL%g %g" stroke="#1F6FB2" stroke-width="3"/>' % (q[0] + q[-1])
+        return out
+    b += fronts(math.cos(i) / l1, 0, X) + fronts(math.cos(r) / l2, X, W) + '<path d="M%d 0V%d" stroke-width="3" stroke-dasharray="9 6"/>' % (X, H)
+
+    def go(x, y, a, n):
+        ux, uy = math.cos(a), math.sin(a)
+        ex, ey = x + ux * n, y + uy * n
+        return '<path d="M%.1f %.1fL%.1f %.1fM%.1f %.1fL%.1f %.1fL%.1f %.1f" stroke="#A92B1E" stroke-width="5"/>' % (x, y, ex, ey, ex - 14 * ux - 9 * uy, ey - 14 * uy + 9 * ux, ex, ey, ex - 14 * ux + 9 * uy, ey - 14 * uy - 9 * ux)
+    b += go(118, 48, i, 110) + go(372, 100, r, 110)
+    for x, t in ((78, "deep water"), (512, "shallow water")):
+        b += rect(x - 66, 186, 132, 27, "#fff", 6, 'stroke-width="1.6"') + text(x, 206, t, 18, weight=700)
+    return svg(W, H, b)
+
+
+def wv_concert():
+    """A stage with speakers, a crowd and a delay tower 170 m away; a cable joins them."""
+    spk = lambda x, y, k=1: rect(x, y, 26 * k, 52 * k, "#5B666B", 3) + '<circle cx="%g" cy="%g" r="%g" fill="#D9DEE1"/><circle cx="%g" cy="%g" r="%g" fill="#D9DEE1"/>' % (x + 13 * k, y + 15 * k, 8 * k, x + 13 * k, y + 37 * k, 10 * k)
+    b = '<path d="M8 184H632" stroke-width="2.4"/>' + rect(20, 150, 142, 34, "#E9A66B") + '<path d="M14 58L91 26L168 58z" fill="#F3A8C4"/><path d="M24 58V150M158 58V150" stroke-width="3.4"/>' + man(66, 150, .8, "#C2A8EF") + man(106, 150, .8, "#9BD6A4") + spk(132, 96)
+    b += '<path d="M488 184L500 66H540L552 184M497 104L545 136M543 104L494 136" stroke-width="3"/>' + spk(506, 34, 1.1)
+    b += "".join(man(x, 184, .5, c) for x, c in zip(list(range(206, 470, 33)) + [578, 606], ["#F7B267", "#9CCBF0", "#FBE27D", "#9BD6A4", "#C2A8EF", "#F3A8C4"] * 3))
+    b += "".join('<path d="M%g %gA%d %d 0 0 1 %g %g" stroke="#1F6FB2" stroke-width="3"/>' % (164 + r * .8, 118 - r * .6, r, r, 164 + r * .8, 118 + r * .6) for r in (18, 34, 50)) + text(262, 112, "sound: 340 m/s", 18, "start")
+    b += '<path d="M150 184V200H520V184" stroke="#A92B1E" stroke-width="2.6"/>' + text(336, 219, "cable: the signal arrives almost at once", 17, fill="#A92B1E") + arrow(145, 240, 520, 240) + text(336, 262, "170 m", 19, weight=700) + text(91, 18, "stage", 18, weight=700) + text(523, 24, "tower", 18, weight=700)
+    return svg(640, 272, b)
+
+
 FIGS = {
+    "wv-sound": wv_sound, "wv-tray": wv_tray, "wv-whale": wv_whale, "wv-graph": wv_graph, "wv-shallow": wv_shallow, "wv-concert": wv_concert,
     "ml-soda": ml_soda, "ml-fire": ml_fire, "ml-fizz": ml_fizz, "ml-cabin": ml_cabin, "ml-bread": ml_bread,
     "tr-halves": tr_halves, "tr-strips": tr_strips, "tr-moons": tr_moons, "tr-ramp": tr_ramp, "tr-turn": tr_turn, "tr-clinometer": tr_clinometer, "tr-building": tr_building,
     "qd-corner": qd_corner, "qd-words": qd_words, "qd-fountain": qd_fountain, "qd-arch": qd_arch,

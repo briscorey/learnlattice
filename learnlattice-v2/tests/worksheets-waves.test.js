@@ -291,9 +291,16 @@ require(path.join(DIR, 'units.js'));
 for (const lv of L.LEVELS) for (let k = 0; k < 30; k++) for (const qq of L.sheet(SK, { seed: 'UNIT' + k, level: lv, n: 12 }).questions)
   ok(qq.unitGuard === true && qq.check(qq.answerText).correct, `units: ${qq.answerText} rejected online`);
 
+// ── topics: the page lists the same names, a chosen topic stays on the sheet and in its code ──
+const front = fs.readFileSync(path.join(__dirname, '../content/worksheets/science/physics/waves.md'), 'utf8').match(/^topics: (\[.*\])$/m);
+ok(front && JSON.stringify(JSON.parse(front[1])) === JSON.stringify(SK.topics.map(t => t.name)), 'topics: the page lists other names than the skill');
+const KT = { A: '1', L: '1', T: '2', fg: '2', fT: '2', Tf: '2', v: '3', vg: '3', l: '3', f: '3', cv: '4', ed: '5', et: '5', em: '6', gap: '6', ef: '6', md: '7', nv: '8', vn: '8', sn: '8', sr: '8', ca: '9', cn: '9' };
+for (const [level, all] of [['bronze', '123'], ['silver', '3456'], ['gold', '36789']]) for (const mix of all) for (let s = 0; s < 15; s++) for (const sh of L.sheets(SK, { seed: 'TOP' + s, level, n: 20, v: 2, mix }))
+  ok(sh.code.endsWith('-' + mix) && sh.questions.every(q => KT[q.k] === mix) && new Set(sh.questions.map(q => q.text)).size === 20, `topics: ${sh.code} repeats a question or holds another topic`);
+
 // ── 5. small, private, offline ──
 const src = fs.readFileSync(path.join(DIR, 'waves.js'), 'utf8'), bytes = Buffer.byteLength(src);
-ok(bytes <= 37 * 1024, `size: waves.js is ${bytes} bytes (budget 37 KB: seventeen kinds of question, seven kinds of drawing, its own reader for standard form and units)`);
+ok(bytes <= 37 * 1024, `size: waves.js is ${bytes} bytes (budget 37 KB: seventeen kinds of question, nine topics, seven kinds of drawing, its own reader for standard form and units)`);
 for (const bad of ['localStorage', 'sessionStorage', 'document.cookie', 'fetch(', 'XMLHttpRequest', 'sendBeacon', 'indexedDB', 'http://', 'https://', 'eval(', 'new Function'])
   ok(!src.includes(bad), `privacy: the skill code uses ${bad}`);
 

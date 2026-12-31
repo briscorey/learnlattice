@@ -1,0 +1,78 @@
+# Waves unit: the speed of sound practical and the three new waves papers (December 2026)
+- page: resources/catch-the-speed-of-sound
+  what: "Method 1"
+  compute: "(100/0.28, 100/0.42, 100/0.12)"
+  fmt: "100 ÷ 0.28 = {0[0]:.0f} m/s. Lowest: 100 ÷ 0.42 = {0[1]:.0f} m/s. Highest: 100 ÷ 0.12 = {0[2]:.0f} m/s."
+  expect: "100 ÷ 0.28 = 357 m/s. Lowest: 100 ÷ 0.42 = 238 m/s. Highest: 100 ÷ 0.12 = 833 m/s."
+  contains: ["mean 1.40 ÷ 5 = 0.28 s"]
+- page: resources/catch-the-speed-of-sound
+  what: "Method 2"
+  compute: "(150/0.44, 150/0.445, 150/0.435)"
+  fmt: "150 ÷ 0.44 = {0[0]:.0f} m/s. Lowest: 150 ÷ 0.445 = {0[1]:.0f} m/s. Highest: 150 ÷ 0.435 = {0[2]:.0f} m/s."
+  expect: "150 ÷ 0.44 = 341 m/s. Lowest: 150 ÷ 0.445 = 337 m/s. Highest: 150 ÷ 0.435 = 345 m/s."
+- page: resources/catch-the-speed-of-sound
+  what: "Temperature"
+  compute: "(331+0.6*5, 331+0.6*30)"
+  fmt: "At 5 °C the speed is about {0[0]:.0f} m/s, and at 30 °C it is about {0[1]:.0f} m/s."
+  expect: "At 5 °C the speed is about 334 m/s, and at 30 °C it is about 349 m/s."
+- page: resources/the-tray-tsunami-criterion-b
+  what: "Prediction"
+  compute: "(2*31, 4*40, 160/62, 160/31)"
+  fmt: "2 × 31 = {0[0]:.0f} cm/s. Four lengths are 4 × 40 = {0[1]:.0f} cm, and 160 ÷ 62 = {0[2]:.1f} s."
+  expect: "2 × 31 = 62 cm/s. Four lengths are 4 × 40 = 160 cm, and 160 ÷ 62 = 2.6 s."
+  contains: ["160 ÷ 31 = 5.2 s"]
+- page: resources/the-tray-tsunami-criterion-b
+  what: "The formula"
+  compute: "((9.8*4000)**.5, (9.8*1000)**.5, (9.8*250)**.5)"
+  fmt: "At 4000 m this is {0[0]:.0f} m/s, at 1000 m it is {0[1]:.0f} m/s and at 250 m it is {0[2]:.0f} m/s"
+  expect: "At 4000 m this is 198 m/s, at 1000 m it is 99 m/s and at 250 m it is 49 m/s"
+  contains: ["31 cm/s at 1 cm and 63 cm/s at 4 cm"]
+- page: resources/quiet-the-sea-criterion-d
+  what: "Q2"
+  compute: "(1500*0.10, 1500*0.10/2)"
+  fmt: "1500 × 0.10 = {0[0]:.0f} m there and back, so the salmon is 150 ÷ 2 = {0[1]:.0f} m away."
+  expect: "1500 × 0.10 = 150 m there and back, so the salmon is 150 ÷ 2 = 75 m away."
+- page: resources/quiet-the-sea-criterion-d
+  what: "Q3"
+  compute: "(30/31, 30/31*60, 30/20*60)"
+  fmt: "30 ÷ 31 = {0[0]:.2f} h, about {0[1]:.0f} minutes. At 20 km/h: 30 ÷ 20 = 1.5 h, or {0[2]:.0f} minutes."
+  expect: "30 ÷ 31 = 0.97 h, about 58 minutes. At 20 km/h: 30 ÷ 20 = 1.5 h, or 90 minutes."
+  contains: ["loses about 32 minutes"]
+- page: resources/quiet-the-sea-criterion-d
+  what: "Decibels"
+  compute: "(1-10**-0.25)*100"
+  fmt: "2.5 dB less means that about {0:.0f}% of the intensity is gone"
+  expect: "2.5 dB less means that about 44% of the intensity is gone"
+- page: resources/the-waves-test-criterion-a
+  what: "Q6 and Q7"
+  compute: "(2.5*1.2, 1/4)"
+  fmt: "2.5 × 1.2 (1 mark) = {0[0]:.1f} m/s"
+  expect: "2.5 × 1.2 (1 mark) = 3.0 m/s"
+  contains: ["1 ÷ 4 = 0.25 s"]
+- page: resources/the-waves-test-criterion-a
+  what: "Q8"
+  compute: "340/680"
+  fmt: "340 ÷ 680 (1 mark) = {0:.1f} m"
+  expect: "340 ÷ 680 (1 mark) = 0.5 m"
+- page: resources/the-waves-test-criterion-a
+  what: "Q9"
+  compute: "340*4.5"
+  fmt: "340 × 4.5 (1 mark) = {0:.0f} m"
+  expect: "340 × 4.5 (1 mark) = 1530 m"
+- page: resources/the-waves-test-criterion-a
+  what: "Q10 and Q11"
+  compute: "(32/4, 20/8)"
+  fmt: "32 ÷ 4.0 (1 mark) = {0[0]:.0f} Hz"
+  expect: "32 ÷ 4.0 (1 mark) = 8 Hz"
+  contains: ["20 ÷ 8 = 2.5 cm"]
+- page: resources/the-waves-test-criterion-a
+  what: "Q13"
+  compute: "(1500*0.00008, 1500*0.00008/2*100)"
+  fmt: "{0[0]:.2f} ÷ 2 = 0.06 m = {0[1]:.0f} cm"
+  expect: "0.12 ÷ 2 = 0.06 m = 6 cm"
+- page: resources/the-waves-test-criterion-a
+  what: "Q14 and Q15"
+  compute: "(3e18/2e9/1e9, 170/340)"
+  fmt: "3 × 10¹⁸ ÷ (2 × 10⁹) = {0[0]:.1f} × 10⁹ times as high"
+  expect: "3 × 10¹⁸ ÷ (2 × 10⁹) = 1.5 × 10⁹ times as high"
+  contains: ["170 ÷ 340 = 0.5 s"]

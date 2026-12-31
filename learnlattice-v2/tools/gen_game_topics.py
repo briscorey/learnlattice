@@ -4,7 +4,7 @@ python3 tools/gen_game_topics.py [--check]     Run node tools/gen_game_data.js f
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(ROOT + "/data/game_topics.json", encoding="utf-8")); check = "--check" in sys.argv
-G = {"quadratics": "9–10", "moles": "9–10", "trigonometry": "9–10", "pythagoras": "8–9", "genetics": "8–10", "atoms": "7–10", "reactions": "7–10", "graphs": "7–9", "brackets": "7–9", "equations": "6–9", "expressions": "6–8", "light": "7–9", "waves": "7–9", "density": "7–9", "acids": "7–9", "electricity": "7–9", "energy": "7–9", "transformations": "7–9", "probability": "7–9", "sequences": "6–9"}
+G = {"quadratics": "9–10", "moles": "9–10", "trigonometry": "9–10", "pythagoras": "8–9", "genetics": "8–10", "atoms": "7–10", "reactions": "7–10", "graphs": "7–9", "brackets": "7–9", "equations": "6–9", "expressions": "6–8", "light": "7–9", "waves": "7–10", "density": "7–9", "acids": "7–9", "electricity": "7–9", "energy": "7–9", "transformations": "7–9", "probability": "7–9", "sequences": "6–9"}
 # the words people search for, where the short name in the games is not one of them; the rest of the names in Title Case for Google
 SEARCH = {"earth": "Rocks and Plate Tectonics", "averages": "Mean, Median and Mode", "particles": "States of Matter", "life": "Body Systems and Life Processes"}
 def cased(n): return " ".join(w if w in ("and", "of", "with") else w[:1].upper() + w[1:] for w in n.split(" "))

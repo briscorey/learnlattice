@@ -210,7 +210,7 @@
           - {"key": "forces", "label": "Forces and motion", "gen_topics": ["Motion"], "match": 'force|motion|speed|friction|newton|gravity|falling|feather|pendulum|ramp|spring|machine|lift|bridge|egg drop|robot race|bouncing|accelerat|kinematic|body in motion'}
           - {"key": "energy", "label": "Energy and heat", "gen_topics": ["Energy"], "match": 'energy|heat|insulat|thermal|hot\b|warm|cold|streaming'}
           - {"key": "electricity", "label": "Electricity and magnetism", "gen_topics": ["Electricity"], "match": 'electric|circuit|resistance of a wire|ohm|magnet|current|voltage'}
-          - {"key": "waves", "label": "Waves, light and sound", "match": 'wave|light|sound|refract|reflect|shadow|optic|music|noise|oscillo|frequency|aquarium'}
+          - {"key": "waves", "label": "Waves, light and sound", "match": 'wave|light|sound|refract|reflect|shadow|optic|music|noise|oscillo|frequency|aquarium|tsunami|quiet the sea'}
           - {"key": "density", "label": "Density and pressure", "gen_topics": ["Density"], "match": 'densit|float|sink|pressure|ears pop|bike pump'}
         "disciplines": ["Physics"]
         "lab_prefix": ["Physics"]
