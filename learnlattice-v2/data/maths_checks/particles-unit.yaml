@@ -1,0 +1,21 @@
+# Particles and mixtures unit: the squash test (December 2026)
+- page: resources/the-squash-test
+  what: "Table"
+  compute: "[20*101/(101+31*m) for m in range(5)]"
+  fmt: "| 4 | {0[4]:.1f} | 20.0 |"
+  expect: "| 4 | 9.0 | 20.0 |"
+- page: resources/the-squash-test
+  what: "Table, 1 to 3 kg"
+  compute: "[20*101/(101+31*m) for m in range(5)]"
+  fmt: "| 2 | {0[2]:.1f} | 20.0 |"
+  expect: "| 2 | 12.4 | 20.0 |"
+- page: resources/the-squash-test
+  what: "Q6"
+  compute: "(20.0-15.3, 10.4-9.0)"
+  fmt: "First bag: 20.0 − 15.3 = {0[0]:.1f} mL. Fourth bag: 10.4 − 9.0 = {0[1]:.1f} mL."
+  expect: "First bag: 20.0 − 15.3 = 4.7 mL. Fourth bag: 10.4 − 9.0 = 1.4 mL."
+- page: resources/the-squash-test
+  what: "Q7"
+  compute: "20*101/(101+31*5)"
+  fmt: "About {0:.0f} mL."
+  expect: "About 8 mL."

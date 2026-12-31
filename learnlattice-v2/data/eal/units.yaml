@@ -10,6 +10,8 @@
   summary: "Words for getting each substance back out of a mixture, such as iron, sand and salt."
   big_idea: "Substances in a mixture keep their own properties, so we can use those differences to separate them."
   links:
+    - { label: "Particles and Mixtures unit (Grades 6 to 7)", url: "/sequences/particles-unit/" }
+    - { label: "Comic: Can a filter take the salt out of the sea?", url: "/comics/can-a-filter-take-the-salt-out-of-the-sea/" }
     - { label: "Separating mixtures lab", url: "/labs/separating-mixtures/" }
     - { label: "Iron, sand and salt companion lab", url: "/resources/grade-6-mixtures-and-separation-companion-lab/" }
 
@@ -22,6 +24,8 @@
   summary: "Words for solids, liquids and gases, and how moving particles explain melting, boiling and spreading."
   big_idea: "Everything is made of tiny moving particles, and how they are arranged and move decides the state."
   links:
+    - { label: "Particles and Mixtures unit (Grades 6 to 7)", url: "/sequences/particles-unit/" }
+    - { label: "The Squash Test (practical)", url: "/resources/the-squash-test/" }
     - { label: "Diffusion lab", url: "/labs/diffusion/" }
     - { label: "Heating curve lab", url: "/labs/heating-curve/" }
     - { label: "State Shifter game", url: "/resources/particle-party-game/" }

@@ -92,7 +92,7 @@ groups:
     set: "NGSS"
     rows:
       - {code: "MS-PS1-2", say: "Use properties to decide if a chemical reaction happened", also: "chemical change physical change acids bases salts", sheets: [acids-and-alkalis], labs: [rusting, reactivity], comics: [are-all-acids-dangerous]}
-      - {code: "MS-PS1-4", say: "Model what particles do when a substance is heated or cooled", also: "states of matter phases kinetic", labs: [heating-curve, diffusion], games: [state-shifter]}
+      - {code: "MS-PS1-4", say: "Model what particles do when a substance is heated or cooled", also: "states of matter phases kinetic", labs: [heating-curve, diffusion], games: [state-shifter], comics: [where-did-the-sugar-go]}
       - {code: "MS-PS1-5", say: "Show that atoms, and so mass, are not lost in a reaction", also: "conservation of mass", labs: [conservation-of-mass], games: [reaction-bench], comics: [does-fire-destroy-things]}
       - {code: "MS-PS1-6", say: "Design something that heats or cools with a chemical reaction", also: "exothermic endothermic", labs: [exo-endo]}
       - {code: "MS-PS2-2", say: "Investigate how forces and mass change motion", also: "newton second law friction", labs: [newtons-second-law, ramp, friction], games: [force-lander], comics: [do-moving-things-need-a-push]}

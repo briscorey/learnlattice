@@ -159,7 +159,7 @@ science:
     icon: particles
     next:
       - {t: "State Shifter game", u: /resources/particle-party-game/}
-      - {t: "Disappearing Candle", u: /resources/the-disappearing-candle-chemistry-investigation/}
+      - {t: "Mixture numbers step by step", u: /worked-examples/mixture-numbers.html}
   - k: ph-scale
     t: "pH Scale"
     icon: pipette

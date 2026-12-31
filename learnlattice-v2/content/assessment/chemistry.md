@@ -36,7 +36,7 @@ Each test has four parts of 8 marks. Each part matches a pair of levels, so the 
 
 ### Is there a unit to go with them?
 
-Yes, for three of the topics. The [chemical reactions unit](/sequences/reactions-unit/), the [acids and alkalis unit](/sequences/acids-unit/) and the [moles unit](/sequences/moles-unit/) each use their own four papers, in teaching order.
+Yes. The [particles and mixtures unit](/sequences/particles-unit/), the [chemical reactions unit](/sequences/reactions-unit/), the [acids and alkalis unit](/sequences/acids-unit/) and the [moles unit](/sequences/moles-unit/) each use their own four papers, in teaching order.
 
 ### Do they work outside the MYP?
 

@@ -1617,6 +1617,19 @@ def pb_grove():
     return svg(640, 216, b)
 
 
+def mix_squash():
+    """The squash test: 20 mL of air, 20 mL of water and a block of wood, each with a push."""
+    b = ""
+    for i, (n, c) in enumerate((("air", "#fff"), ("water", "#A6CBEE"))):
+        x = 40 + i * 226
+        b += rect(x, 70, 150, 52, "#fff", 6) + rect(x + 3, 73, 104, 46, c, 3, 'stroke="none"') + rect(x - 14, 86, 14, 20, "#C3CBCF", 3)
+        b += rect(x + 108, 72, 9, 48, "#5B6B75", 2, 'stroke-width="1.6"') + rect(x + 117, 90, 44, 12, "#C3CBCF", 2, 'stroke-width="1.8"') + rect(x + 160, 76, 9, 40, "#C3CBCF", 3, 'stroke-width="1.8"')
+        b += '<path d="M%g 52H%gm12 -9l-13 9l13 9" stroke-width="4.4"/>' % (x + 182, x + 136) + text(x + 54, 103, "20 mL", 19, weight=700) + text(x + 74, 156, n, 21, weight=700)
+    b += rect(520, 62, 74, 68, "#E3B982", 5) + '<path d="M530 80q28 -8 54 0M530 98q26 8 54 0M530 116q28 -7 54 0" stroke-width="1.8"/>' + text(557, 156, "wood", 21, weight=700)
+    b += '<path d="M640 96H608m12 -9l-13 9l13 9M474 96H506m-12 -9l13 9l-13 9" stroke-width="4.4"/>'
+    return svg(650, 172, b)
+
+
 def eco_leaky():
     """The leaky food chain: a full jug for the grass, then two jugs with a question mark, and a bucket under each arrow."""
     b = ""
@@ -1852,7 +1865,7 @@ FIGS = {
     "circle-parts": circle_parts, "cylinder-tin": cylinder_tin, "garden-semicircle": garden_semicircle,
     "tennis-tube": tennis_tube, "paper-tubes": paper_tubes, "scaling-boxes": scaling_boxes,
     "eco-worn-field": worn_field,
-    "eco-pond-web": pond_web, "eco-leaky": eco_leaky,
+    "eco-pond-web": pond_web, "eco-leaky": eco_leaky, "mix-squash": mix_squash,
     "class-garden": class_garden,
     "party-drink": party_drink,
     "short-cut-park": short_cut_park,
