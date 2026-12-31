@@ -174,4 +174,5 @@ All four are on one page, with student papers and teacher copies: [the light ass
 - **Short of time:** keep weeks 2, 3, 5 and 6 and the test. That is about four weeks.
 - **Grade 7 classes:** use bronze first, and give the Criterion C task as a class activity.
 - **Grade 9 classes:** add gold every week, and calculate the refractive index in the refraction lab.
+- **What comes next:** the [waves and sound unit](/sequences/waves-unit/) for Grades 9–10 has the wave equation, echoes and the whole spectrum.
 - **Multilingual learners:** the [light word bank](/eal/light/) has pictures, simple meanings and read-aloud. Every lab has four key words with a picture.

@@ -251,6 +251,12 @@ quadratics-test-criterion-a:
   student_pages: 5
   teacher_kb: 166
   teacher_pages: 3
+quiet-the-sea-criterion-d:
+  source: 7a0df043e22f5235
+  student_kb: 189
+  student_pages: 7
+  teacher_kb: 145
+  teacher_pages: 3
 reading-every-babys-genome-criterion-d:
   source: 36f275aea95bc19c
   student_kb: 228
@@ -264,7 +270,7 @@ resistance-of-a-wire-criterion-c:
   teacher_kb: 217
   teacher_pages: 6
 ripples-in-a-tank-criterion-c:
-  source: c3ea7a27b64813f1
+  source: 3a5d0687367d3659
   student_kb: 203
   student_pages: 7
   teacher_kb: 154
@@ -484,6 +490,18 @@ the-tablet-test-criterion-b:
   student_kb: 174
   student_pages: 7
   teacher_kb: 140
+  teacher_pages: 3
+the-tray-tsunami-criterion-b:
+  source: 0c60c345dfbb1d00
+  student_kb: 179
+  student_pages: 7
+  teacher_kb: 145
+  teacher_pages: 3
+the-waves-test-criterion-a:
+  source: d75ce855ac0c6146
+  student_kb: 213
+  student_pages: 6
+  teacher_kb: 162
   teacher_pages: 3
 the-wind-farm-on-the-hill-criterion-d:
   source: be706eeedc1feeaa

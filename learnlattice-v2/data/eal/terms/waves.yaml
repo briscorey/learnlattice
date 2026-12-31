@@ -1,0 +1,427 @@
+# Waves: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the waves generator, the Wave Explorer, the speed of sound lesson, the echo comic and the waves papers. Translations need native-speaker review (review: true).
+
+- id: wave-physics
+  term: wave
+  pos: noun
+  tier: 2
+  def: "A movement that carries energy from one place to another."
+  example: "A wave passed under the boat."
+  family: [waves]
+  confusion: "You can also wave to a friend with your hand."
+  picture: wv-wave
+  zh_hans: "波"
+  zh_hant: "波"
+  ko: "파동"
+  ja: "波"
+  review: true
+
+- id: amplitude
+  term: amplitude
+  pos: noun
+  tier: 3
+  def: "The height of a wave from the middle line to the top."
+  example: "The amplitude of the wave is 3 cm."
+  confusion: "It is not the height from the lowest point to the highest point."
+  picture: wv-amp
+  zh_hans: "振幅"
+  zh_hant: "振幅"
+  ko: "진폭"
+  ja: "振幅"
+  review: true
+
+- id: wavelength-waves
+  term: wavelength
+  pos: noun
+  tier: 3
+  def: "The length of one complete wave."
+  example: "The wavelength is 4 m."
+  family: [wavelengths]
+  picture: wv-len
+  zh_hans: "波长"
+  zh_hant: "波長"
+  ko: "파장"
+  ja: "波長"
+  review: true
+
+- id: frequency-waves
+  term: frequency
+  pos: noun
+  tier: 3
+  def: "The number of waves each second."
+  example: "The frequency of the note is 440 Hz."
+  family: [frequencies, frequent]
+  confusion: "In statistics, frequency means how many times something happens."
+  picture: wv-freq
+  zh_hans: "频率"
+  zh_hant: "頻率"
+  ko: "진동수"
+  ja: "振動数"
+  review: true
+
+- id: period-waves
+  term: period
+  pos: noun
+  tier: 2
+  def: "The time for one complete wave."
+  example: "The period of the wave is 0.5 s."
+  family: [periods]
+  confusion: "At school, a period is also one lesson."
+  picture: wv-per
+  zh_hans: "周期"
+  zh_hant: "週期"
+  ko: "주기"
+  ja: "周期"
+  review: true
+
+- id: hertz
+  term: hertz
+  pos: noun
+  tier: 3
+  def: "The unit of frequency. One hertz (Hz) is one wave each second."
+  example: "The rope moves at 2 hertz."
+  family: [Hz, kilohertz, megahertz]
+  picture: wv-hz
+  zh_hans: "赫兹"
+  zh_hant: "赫茲"
+  ko: "헤르츠"
+  ja: "ヘルツ"
+  review: true
+
+- id: crest
+  term: crest
+  pos: noun
+  tier: 3
+  def: "The highest point of a wave."
+  example: "The crest of the wave is 3 cm high."
+  family: [crests, peak]
+  picture: wv-crest
+  zh_hans: "波峰"
+  zh_hant: "波峰"
+  ko: "마루"
+  ja: "山"
+  review: true
+
+- id: trough
+  term: trough
+  pos: noun
+  tier: 3
+  def: "The lowest point of a wave."
+  example: "The boat went down into the trough."
+  family: [troughs]
+  picture: wv-trough
+  zh_hans: "波谷"
+  zh_hant: "波谷"
+  ko: "골"
+  ja: "谷"
+  review: true
+
+- id: wave-speed
+  term: wave speed
+  pos: phrase
+  tier: 3
+  def: "How far a wave travels each second."
+  example: "The wave speed is frequency times wavelength."
+  family: [speed of a wave]
+  picture: wv-speed
+  zh_hans: "波速"
+  zh_hant: "波速"
+  ko: "파동의 속력"
+  ja: "波の速さ"
+  review: true
+
+- id: transverse-wave
+  term: transverse
+  pos: adjective
+  tier: 3
+  def: "Things move at 90° to the direction that the wave travels."
+  example: "Light is a transverse wave."
+  family: [transverse wave]
+  picture: wv-trans
+  zh_hans: "横波的"
+  zh_hant: "橫波的"
+  ko: "횡파의"
+  ja: "横波の"
+  review: true
+
+- id: longitudinal-wave
+  term: longitudinal
+  pos: adjective
+  tier: 3
+  def: "Things move forwards and backwards along the direction that the wave travels."
+  example: "Sound in air is a longitudinal wave."
+  family: [longitudinal wave]
+  picture: wv-long
+  zh_hans: "纵波的"
+  zh_hant: "縱波的"
+  ko: "종파의"
+  ja: "縦波の"
+  review: true
+
+- id: compression-waves
+  term: compression
+  pos: noun
+  tier: 3
+  def: "A part of a sound wave where the particles are close together."
+  example: "A compression moves through the air."
+  family: [compress, compressions]
+  picture: wv-comp
+  zh_hans: "密部"
+  zh_hant: "密部"
+  ko: "밀한 부분"
+  ja: "密部"
+  review: true
+
+- id: rarefaction-waves
+  term: rarefaction
+  pos: noun
+  tier: 3
+  def: "A part of a sound wave where the particles are far apart."
+  example: "A rarefaction comes after each compression."
+  family: [rarefactions]
+  picture: wv-rare
+  zh_hans: "疏部"
+  zh_hant: "疏部"
+  ko: "소한 부분"
+  ja: "疎部"
+  review: true
+
+- id: echo-waves
+  term: echo
+  pos: noun
+  tier: 2
+  def: "A sound that comes back from a surface."
+  example: "The echo came back after 2 seconds."
+  family: [echoes]
+  picture: wv-echo
+  zh_hans: "回声"
+  zh_hant: "回聲"
+  ko: "메아리"
+  ja: "こだま"
+  review: true
+
+- id: ultrasound
+  term: ultrasound
+  pos: noun
+  tier: 3
+  def: "Sound that is too high for people to hear."
+  example: "A doctor uses ultrasound to see a baby."
+  family: [ultrasonic]
+  picture: wv-ultra
+  zh_hans: "超声波"
+  zh_hant: "超音波"
+  ko: "초음파"
+  ja: "超音波"
+  review: true
+
+- id: wave-boundary
+  term: boundary
+  pos: noun
+  tier: 2
+  def: "The line where two materials meet."
+  example: "The wave turns at the boundary."
+  family: [boundaries]
+  picture: wv-bound
+  zh_hans: "界面"
+  zh_hant: "介面"
+  ko: "경계면"
+  ja: "境界面"
+  review: true
+
+- id: refraction-waves
+  term: refraction
+  pos: noun
+  tier: 3
+  def: "A change of direction when a wave changes speed."
+  example: "Refraction happens when waves reach shallow water."
+  family: [refract, refracted]
+  confusion: "Reflection is different: the wave comes back."
+  picture: wv-refr
+  zh_hans: "折射"
+  zh_hant: "折射"
+  ko: "굴절"
+  ja: "屈折"
+  review: true
+
+- id: electromagnetic-wave
+  term: electromagnetic wave
+  pos: phrase
+  tier: 3
+  def: "A wave, such as light or radio, that can travel through empty space."
+  example: "An X-ray is an electromagnetic wave."
+  family: [electromagnetic waves, spectrum]
+  picture: wv-em
+  zh_hans: "电磁波"
+  zh_hant: "電磁波"
+  ko: "전자기파"
+  ja: "電磁波"
+  review: true
+
+- id: vacuum-waves
+  term: vacuum
+  pos: noun
+  tier: 2
+  def: "A space with no particles in it."
+  example: "Sound cannot travel through a vacuum."
+  confusion: "A vacuum cleaner is a machine that cleans the floor."
+  picture: wv-vac
+  zh_hans: "真空"
+  zh_hant: "真空"
+  ko: "진공"
+  ja: "真空"
+  review: true
+
+- id: radiation-waves
+  term: radiation
+  pos: noun
+  tier: 2
+  def: "Energy that travels out from a source, as waves or tiny particles."
+  example: "Light and X-rays are radiation."
+  family: [radiate]
+  confusion: "Not all radiation is dangerous. Light is radiation too."
+  picture: wv-rad
+  zh_hans: "辐射"
+  zh_hant: "輻射"
+  ko: "복사"
+  ja: "放射"
+  review: true
+
+- id: signal
+  term: signal
+  pos: noun
+  tier: 2
+  def: "A message that is sent with waves."
+  example: "The phone sends a signal to the tower."
+  family: [signals]
+  picture: wv-sig
+  zh_hans: "信号"
+  zh_hant: "訊號"
+  ko: "신호"
+  ja: "信号"
+  review: true
+
+- id: deep-water
+  term: deep
+  pos: adjective
+  tier: 1
+  def: "A long way from the top to the bottom."
+  example: "The water is deep here."
+  family: [depth, deeper]
+  picture: wv-deep
+  zh_hans: "深的"
+  zh_hant: "深的"
+  ko: "깊은"
+  ja: "深い"
+  review: true
+
+- id: shallow-water
+  term: shallow
+  pos: adjective
+  tier: 1
+  def: "Not far from the top to the bottom."
+  example: "Waves slow down in shallow water."
+  family: [shallower]
+  picture: wv-shal
+  zh_hans: "浅的"
+  zh_hant: "淺的"
+  ko: "얕은"
+  ja: "浅い"
+  review: true
+
+- id: loud-sound
+  term: loud
+  pos: adjective
+  tier: 1
+  def: "Easy to hear, with a large amplitude."
+  example: "A loud sound is not a faster sound."
+  family: [louder, loudness]
+  picture: wv-loud
+  zh_hans: "响亮的"
+  zh_hant: "響亮的"
+  ko: "큰 (소리)"
+  ja: "大きい（音）"
+  review: true
+
+- id: quiet-sound
+  term: quiet
+  pos: adjective
+  tier: 1
+  def: "Hard to hear, with a small amplitude."
+  example: "The whale needs a quiet sea."
+  family: [quieter]
+  picture: wv-quiet
+  zh_hans: "安静的"
+  zh_hant: "安靜的"
+  ko: "조용한"
+  ja: "静かな"
+  review: true
+
+- id: surface-waves
+  term: surface
+  pos: noun
+  tier: 1
+  def: "The top or the outside of something."
+  example: "The leaf floats on the surface."
+  family: [surfaces]
+  picture: wv-surf
+  zh_hans: "表面"
+  zh_hant: "表面"
+  ko: "표면"
+  ja: "表面"
+  review: true
+
+- id: distance-waves
+  term: distance
+  pos: noun
+  tier: 1
+  def: "How far it is from one place to another."
+  example: "The distance to the wall is 75 m."
+  family: [distances, distant]
+  picture: wv-dist
+  zh_hans: "距离"
+  zh_hant: "距離"
+  ko: "거리"
+  ja: "距離"
+  review: true
+
+- id: reach
+  term: reach
+  pos: verb
+  tier: 1
+  def: "Arrive at a place."
+  example: "The sound needs 0.3 s to reach you."
+  family: [reaches, reached]
+  picture: wv-reach
+  zh_hans: "到达"
+  zh_hant: "到達"
+  ko: "도달하다"
+  ja: "達する"
+  review: true
+
+- id: slow-down
+  term: slow down
+  pos: verb
+  tier: 1
+  def: "Move with less speed than before."
+  example: "Waves slow down near the beach."
+  family: [slows down, slower]
+  picture: wv-slow
+  zh_hans: "减速"
+  zh_hant: "減速"
+  ko: "느려지다"
+  ja: "遅くなる"
+  review: true
+
+- id: predict-waves
+  term: predict
+  pos: verb
+  tier: 1
+  def: "Say what you think will happen, with a reason."
+  example: "Predict the speed before you measure it."
+  family: [prediction]
+  picture: wv-pred
+  zh_hans: "预测"
+  zh_hant: "預測"
+  ko: "예측하다"
+  ja: "予想する"
+  review: true

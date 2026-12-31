@@ -107,6 +107,7 @@ card_art:
   subject: physics
   icons: [wave, graph, ruler]
 pack_docx: /downloads/packs/ripples-in-a-tank-criterion-c.docx
+eal_units: ["waves"]
 ---
 
 ## Why This Task Works
@@ -236,7 +237,7 @@ Worked example: 5 Hz, (30.4 + 29.8 + 30.1) ÷ 3 = 30.1 cm. One wave is 30.1 ÷ 5
 
 ## Teaching Notes
 
-**Where it fits.** Use it after frequency and wavelength. Students do not need to know the equation, because the paper gives it.
+**Where it fits.** Week 3 of the [waves unit](/sequences/waves-unit/). Use it after frequency and wavelength. Students do not need to know the equation, because the paper gives it.
 
 **In a real tank.** The speed of small ripples changes a little with the frequency, and it depends on the depth. The numbers here are simpler, so that the main idea is clear. If your class has its own data, let them use it, and expect the speeds to be less equal.
 

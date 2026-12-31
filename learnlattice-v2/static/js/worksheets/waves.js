@@ -1,6 +1,4 @@
-/* Skill (Science, Physics, Grades 8–10): wave calculations. Bronze graph reading, f = 1 ÷ T, v = f × λ; silver v = fλ
- rearranged, prefixes, echoes, the EM spectrum; gold light in standard form, a new medium (same frequency), refractive
- index (Extended), critical angle (Extended). 3 s.f. where not exact, angles 1 d.p. Tests: tests/worksheets-waves.test.js */
+/* Skill (Physics, Grades 8–10): wave calculations, nine topics. 3 s.f. where not exact, angles 1 d.p. Tests: tests/worksheets-waves.test.js */
 (()=>{
 'use strict';
 var L=typeof module!=='undefined'&&module.exports?require('./engine.js'):window.LLWS;
@@ -11,10 +9,10 @@ const toH=t=>String(t).replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(a,b)=>'
 const grp=s=>s.split('.')[0].length>4?s.replace(/^\d+/,m=>m.replace(/\B(?=(\d{3})+$)/g,'\u00a0')):s;
 // '2.5' or '6.2 × 10¹⁴' -> number
 const num=s=>{var p=String(s).split(' × 10');return +(p[0]+(p[1]?'e'+unsup(p[1]):''));};
-// a calculator reading for a step: up to 5 significant figures, … when cut short, standard form when very big or small
+// a calculator reading: up to 5 s.f., … when cut short
 function sh(v){v=cl(v);var e=lg(v),S=e>=5||e<-3,m=S?cl(v/P10(e)):v,k=S?4:Math.max(0,4-e),t=Math.floor(m*P10(k)*(1+1e-11))/P10(k);
   return (ab(t-m)<1e-9*m?grp(String(m)):grp(t.toFixed(k))+'…')+(S?X10(e):'');}
-// the answer as printed: {t: text, r: rounded, s: standard form}; null when too close to a rounding boundary
+// the printed answer {t: text, r: rounded, s: standard form}; null when near a rounding boundary
 function fmt(v,o){
   v=cl(v);var e=lg(v),k,x,q;
   if(o&&o.dp){x=v*10;q=Math.round(x);if(ab(x-Math.floor(x)-.5)<.03) return null;return {t:(q/10).toFixed(1),r:1};}
@@ -29,10 +27,10 @@ const U={m:[1,'m'],cm:[.01,'m','÷ 100','× 100'],mm:[.001,'m','÷ 1000','× 100
 const g=(s,u)=>({s:String(s),u}),G=q=>q.s+(q.u==='°'?'':' ')+q.u,B0=q=>cl(num(q.s)*U[q.u][0]);
 const CS='3.00 × 10⁸',C0=3e8,par=s=>/×/.test(s)?`(${s})`:s,un=u=>u==='°'?u:u?' '+u:'';
 const sinD=a=>Math.sin(a*Math.PI/180),asD=x=>Math.asin(x)*180/Math.PI;
-// ── worked steps: a coloured chip per line; λ blue, f orange, v purple, T, t and angles teal ──
+// worked steps: λ blue, f orange, v purple, T, t and angles teal
 const row=(c,lab,h)=>({k:'el',html:`<span class="wwv-row wwv-k${c}"><span class="wwv-chip">${lab}</span><span class="ws-m wwv-line">${toH(h)}</span></span>`});
 const c_=(c,v)=>`<b class="wwv-c${c}">${v}</b>`,CO={m:'l',Hz:'f','m/s':'v',s:'t'};
-// ── the electromagnetic spectrum, longest wavelength first; the lower edge of each part, in m ──
+// the spectrum, longest first; the lower edge of each part, in m
 const EM=['radio waves','microwaves','infrared','visible light','ultraviolet','X-rays','gamma rays'],EDGE=[1,1e-3,7e-7,4e-7,1e-8,1e-11],EDL=['1 m','1 mm','700 nm','400 nm','10 nm','0.01 nm'];
 const band=v=>{for(var i=0;i<6;i++) if(v>EDGE[i]) return i;return 6;};
 const range=i=>i===0?'longer than 1 m':i===6?'shorter than 0.01 nm':`between ${EDL[i]} and ${EDL[i-1]}`;
@@ -47,9 +45,9 @@ function arr(x1,y1,x2,y2,c,both){
   return `<path class="ar ${c}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}${hd(x2,y2,a)}${both?hd(x1,y1,a+Math.PI):''}"/>`;
 }
 const curve=(x0,x1,f,c,n)=>{var p=[],i;n=n||80;for(i=0;i<=n;i++){var x=x0+(x1-x0)*i/n;p.push(x.toFixed(1)+' '+f(x).toFixed(2));}return `<path class="w ${c||''}" d="M${p.join('L')}"/>`;};
-// sound from x = a to b: lines bunched into a compression every w, the first at c
+// sound: a compression every w, the first at c
 const sound=(a,b,w,c,y,h,d)=>{var o='',u;for(u=a;u<=b;u+=d){var x=u-w*.12*Math.sin(2*Math.PI*(u-c)/w);if(x>=a&&x<=b) o+=ln(x,y-h,x,y+h,'pt');}return o;};
-// a labelled wave. o: {m: medium class, l: label over one wavelength (or period), b: [bottom labels], hue}
+// a labelled wave. o: {m: medium, l: label, b: [bottom labels], hue}
 function wave(o){
   var b='',w=68,y=58,s=o.m==='s',H=108,x1=s?43:29,cc=o.hue?'h-'+o.hue:'m-'+o.m;
   if(s) b+=sound(8,206,w,43,59,19,3.6);
@@ -106,7 +104,7 @@ function ladder(a,b,base){
   R.forEach((u,i)=>{var x=4+i*58,on=u===a||u===b;s+=`<rect class="lb${on?' on':''}" x="${x}" y="24" width="40" height="24" rx="7"/>`+tx(x+20,41,u,'l'+(u===a?' tf':u===b?' tl':''));if(i<3) s+=arr(x+41,36,x+56,36,'ag')+tx(x+49,18,'× 1000','n');});
   return svg(222,54,s,'ld');
 }
-// two media, the wavelengths in the true ratio r. o: {r, a, b: names, t: [top labels], v: [speeds], hue, m}
+// two media, wavelengths in the true ratio r
 function two(o){
   var w1=o.r<1?56:100/o.r,w2=w1*o.r,k=2*Math.PI,M=118,cc=o.hue?'h-'+o.hue:'m-'+o.m;
   var b=`<rect class="m1" x="2" y="22" width="${M-2}" height="68"/><rect class="m2 ${o.m==='w'?'m2w':''}" x="${M}" y="22" width="118" height="68"/>`;
@@ -115,7 +113,7 @@ function two(o){
   o.t.forEach((t,i)=>{if(t) b+=tx(i?178:60,15,t,'tl');});o.v.forEach((t,i)=>{b+=tx(i?178:60,106,t,'tv');});
   return svg(236,112,b,'tw');
 }
-// a ray at a boundary, angles true. o: {i, r (degrees), a, b: names, li, lr, c: critical angle (ray from below)}
+// a ray at a boundary, angles true; c: critical angle
 function rays(o){
   var X=104,Y=66,R=62,p=(d,s,t)=>[X+s*R*Math.sin(d*Math.PI/180),Y+t*R*Math.cos(d*Math.PI/180)];
   var arc=(d,s,t,c)=>`<path class="ac ${c}" d="M${X} ${Y+t*26}A26 26 0 0 ${s*t>0?0:1} ${(X+s*26*Math.sin(d*Math.PI/180)).toFixed(1)} ${(Y+t*26*Math.cos(d*Math.PI/180)).toFixed(1)}"/>`;
@@ -204,7 +202,7 @@ function make(z){
   q.check=y=>(W===null?check:word)(q,y);
   return q;
 }
-// ── the answer checkers: a part of the spectrum, or a number (plain or standard form) with an optional unit ──
+// answer checkers: a part of the spectrum, or a number with an optional unit
 const WD=[/^(radio|radiowaves?)$/,/^microwaves?$/,/^(infrared|ir)(waves?|radiation|light)?$/,/^(visible|visiblelight|light|visiblespectrum)$/,/^(ultraviolet|uv)(waves?|radiation|light)?$/,/^x(rays?|radiation)?$/,/^(gamma|γ)(rays?|radiation|waves?)?$/];
 function word(q,s0){
   var s=String(s0==null?'':s0).toLowerCase().replace(/[^a-zγ]/g,''),i=WD.findIndex(r=>r.test(s));
@@ -257,7 +255,7 @@ function mark(q,v,mt,e){
   return no('wrong','Look again. '+q.hint);
 }
 // ── contexts ──
-// graphs: [distance, time]; units and the size of one square, drawing, frequencies, speed limits
+// graphs: [distance, time]
 const GD=[[{n:'a wave on a rope at one moment',y:'cm',yd:['1','2','5'],x:'m',xd:['0.1','0.2','0.5'],m:'r',f:N_('0.5 2 2.5 4 5'),v:[1,12]},
   {n:'water waves in a ripple tank at one moment',y:'mm',yd:['0.5','1'],x:'cm',xd:['0.5','1'],m:'w',f:N_('4 5 8 10'),v:[.15,.45]},
   {n:'waves at sea at one moment',y:'m',yd:['0.2','0.5'],x:'m',xd:['5','10'],m:'w',f:['0.1','0.125','0.2'],v:[4,12]}],
@@ -283,7 +281,7 @@ const SC={sea:[0,t=>`A ship sends a pulse of sound down to the seabed. The echo 
 const MAT=[['water','1.33','2.26'],['ice','1.31','2.29'],['ethanol','1.36','2.21'],['olive oil','1.47','2.04'],['acrylic plastic','1.49','2.01'],['crown glass','1.52','1.97'],['flint glass','1.62','1.85'],['diamond','2.42','1.24']];
 const EMV=N_('3m 10m 25m 200m 1.5km 250m|3cm 5mm 2cm 8mm 5cm 1.5cm|0.05mm 0.01mm 10µm 950nm 1500nm 850nm|450nm 480nm 530nm 580nm 620nm 650nm|50nm 100nm 200nm 250nm 300nm 350nm|0.05nm 0.1nm 0.5nm 1nm 2nm 5nm|0.001nm 0.002nm 0.005nm 0.004nm','|');
 const NM=['A radio wave','A microwave','An infrared wave','','An ultraviolet wave','An X-ray','A gamma ray'];
-const W_=(w,mk)=>({w,make:mk}),dec=(r,a,b)=>(r.int(a*10,b*10)/10).toFixed(1).replace('.0','');
+const W_=(t,w,make)=>({t:''+t,w,make}),dec=(r,a,b)=>(r.int(a*10,b*10)/10).toFixed(1).replace('.0','');
 function gr(r,k,t){var c=r.int(0,GD[t].length-1),D=GD[t][c],N=r.pick([10,10,12]),z={k,t,c,N,w:r.pick(N===10?[4,5,8]:[4,6,8]),a:r.pick([2,3,3,4]),p:r.int(0,2),xd:r.pick(D.xd),yd:r.pick(D.yd)};
   if(k==='vg'){z.f=g(r.pick(D.f),'Hz');var v=B0(z.f)*z.w*+z.xd*U[D.x][0];if(v<D.v[0]||v>D.v[1]) return null;}return z;}
 const LU=v=>v>=.5?'m':v>=.01?'cm':'mm',FU=v=>v>=1e9?'GHz':v>=1e6?'MHz':v>=1e3?'kHz':'Hz';
@@ -294,29 +292,29 @@ const vf=(k,LS)=>r=>{var x=r.pick(LS),q=g(pk(r,x[2]),x[1]),v=x[0][2],y=num(v)/B0
 const PT=[0,1,2,3,3,4,5,5],GE=(k,i,q,o,h)=>Object.assign({k,m:'e',n:NM[i],v:CS,q,u:k==='l'?'m':'Hz',o:o?{std:1}:null},h&&HL(h));
 var levels={
   bronze:{label:'Bronze',templates:[
-    W_(2,r=>gr(r,'A',r.int(0,1))),W_(2,r=>gr(r,'L',0)),W_(1.5,r=>gr(r,'T',1)),W_(1.5,r=>gr(r,'fg',1)),
-    W_(1.5,r=>{var c=r.int(0,3);return {k:'fT',c,q:Q_(pk(r,CT[c][2]))};}),W_(1,r=>{var c=r.int(0,3);return {k:'Tf',c,q:g(pk(r,CT[c][3]),'Hz')};}),
-    W_(3,r=>{var x=r.pick(WF),p=N_(r.pick(N_(x[3],'|')),':');return {k:'v',n:x[0],m:x[1],f:g(pk(r,p[0]),'Hz'),l:g(pk(r,p[1]),x[2])};}),
-    W_(1.5,r=>gr(r,'vg',0))
+    W_(1,2,r=>gr(r,'A',r.int(0,1))),W_(1,2,r=>gr(r,'L',0)),W_(2,1.5,r=>gr(r,'T',1)),W_(2,1.5,r=>gr(r,'fg',1)),
+    W_(2,1.5,r=>{var c=r.int(0,3);return {k:'fT',c,q:Q_(pk(r,CT[c][2]))};}),W_(2,1,r=>{var c=r.int(0,3);return {k:'Tf',c,q:g(pk(r,CT[c][3]),'Hz')};}),
+    W_(3,3,r=>{var x=r.pick(WF),p=N_(r.pick(N_(x[3],'|')),':');return {k:'v',n:x[0],m:x[1],f:g(pk(r,p[0]),'Hz'),l:g(pk(r,p[1]),x[2])};}),
+    W_(3,1.5,r=>gr(r,'vg',0))
   ]},
   silver:{label:'Silver',templates:[
-    W_(3,vf('l',LQ)),W_(3,vf('f',FQ)),
-    W_(1.5,r=>{var c=r.int(0,5),x=[['kHz','Hz',30],['GHz','Hz',20],['MHz','Hz',99]][c];return {k:'cv',q:x?g(dec(r,1,x[2]),x[0]):c===3?g(r.int(5,99)*10,'nm'):c===4?g(X(r,1.1,9.9,-7),'m'):g(X(r,1.1,9.9,r.int(7,8)),'Hz'),u:x?x[1]:['m','nm','MHz'][c-3]};}),
-    W_(2.5,r=>{var s=pk(r,'sea sea cliff cliff bat');return {k:'ed',s,t:s==='sea'?g(dec(r,.2,6),'s'):s==='cliff'?g(dec(r,.3,2.5),'s'):g(r.int(4,30),'ms')};}),
-    W_(1,r=>{var s=pk(r,'sea sea cliff bat');return {k:'et',s,d:String(s==='sea'?r.int(4,60)*75:s==='cliff'?r.int(3,20)*17:dec(r,1.7,5.1)),u:s==='bat'?'ms':'s'};}),
-    W_(2,r=>({k:'em',q:Q_(pk(r,r.pick(EMV)))})),
-    W_(1,r=>{var i=r.int(0,6);return {k:'gap',i,e:i%6?'':r.pick(i?['shortest wavelength','highest frequency']:['longest wavelength','lowest frequency'])};})
+    W_(3,3,vf('l',LQ)),W_(3,3,vf('f',FQ)),
+    W_(4,1.5,r=>{var c=r.int(0,5),x=[['kHz','Hz',30],['GHz','Hz',20],['MHz','Hz',99]][c];return {k:'cv',q:x?g(dec(r,1,x[2]),x[0]):c===3?g(r.int(5,99)*10,'nm'):c===4?g(X(r,1.1,9.9,-7),'m'):g(X(r,1.1,9.9,r.int(7,8)),'Hz'),u:x?x[1]:['m','nm','MHz'][c-3]};}),
+    W_(5,2.5,r=>{var s=pk(r,'sea sea cliff cliff bat');return {k:'ed',s,t:s==='sea'?g(dec(r,.2,6),'s'):s==='cliff'?g(dec(r,.3,2.5),'s'):g(r.int(4,30),'ms')};}),
+    W_(5,1,r=>{var s=pk(r,'sea sea cliff bat');return {k:'et',s,d:String(s==='sea'?r.int(4,60)*75:s==='cliff'?r.int(3,20)*17:dec(r,1.7,5.1)),u:s==='bat'?'ms':'s'};}),
+    W_(6,2,r=>({k:'em',q:Q_(pk(r,r.pick(EMV)))})),
+    W_(6,1,r=>{var i=r.int(0,6);return {k:'gap',i,e:i%6?'':r.pick(i?['shortest wavelength','highest frequency']:['longest wavelength','lowest frequency'])};})
   ]},
   gold:{label:'Gold',templates:[
-    W_(2,r=>{var i=r.pick(PT),q=g(X(r,i===3?4.4:1,i===3?7.4:9.9,[7,r.int(9,10),13,14,15,r.int(17,18)][i]),'Hz'),l=C0/B0(q)*1e9,h=i===3&&HUE[[620,590,570,495,450,400].findIndex(e=>l>e)];return GE('l',i,q,i>1,h&&h[0]);}),
-    W_(2,r=>{var i=r.pick(PT),h=r.pick(HUE);return GE('f',i,[()=>g(dec(r,1.5,95),'m'),()=>g(dec(r,1.1,9.5),'cm'),()=>g(dec(r,1.1,50),'µm'),()=>g(r.pick(h[1]),'nm'),()=>g(r.int(5,38)*10,'nm'),()=>g(pk(r,'0.05 0.07 0.12 0.15 0.2 0.25 0.4 0.6 0.8 1.2 1.5 2.4'),'nm')][i](),1,i===3&&h[0]);}),
-    W_(1.5,r=>{var i=r.int(0,6),e=[7,10,12,14,15,17,20][i];return {k:'ef',q:g(X(r,i===3?4.5:1.1,i===3?7.3:i?9.8:2.9,e+(i%4===1||i===3?0:i===4?0:r.int(0,1))),'Hz')};}),
-    W_(2,r=>{var c=r(),h=r.pick(HUE),m=r.pick(MAT),v;if(c<.6) return {k:'md',n:`A beam of ${h[0]} light has`,a:'air',b:m[0],l1:g(r.pick(h[1]),'nm'),v1:CS,v2:v8(m[2]),hue:h[0]};
+    W_(3,2,r=>{var i=r.pick(PT),q=g(X(r,i===3?4.4:1,i===3?7.4:9.9,[7,r.int(9,10),13,14,15,r.int(17,18)][i]),'Hz'),l=C0/B0(q)*1e9,h=i===3&&HUE[[620,590,570,495,450,400].findIndex(e=>l>e)];return GE('l',i,q,i>1,h&&h[0]);}),
+    W_(3,2,r=>{var i=r.pick(PT),h=r.pick(HUE);return GE('f',i,[()=>g(dec(r,1.5,95),'m'),()=>g(dec(r,1.1,9.5),'cm'),()=>g(dec(r,1.1,50),'µm'),()=>g(r.pick(h[1]),'nm'),()=>g(r.int(5,38)*10,'nm'),()=>g(pk(r,'0.05 0.07 0.12 0.15 0.2 0.25 0.4 0.6 0.8 1.2 1.5 2.4'),'nm')][i](),1,i===3&&h[0]);}),
+    W_(6,1.5,r=>{var i=r.int(0,6),e=[7,10,12,14,15,17,20][i];return {k:'ef',q:g(X(r,i===3?4.5:1.1,i===3?7.3:i?9.8:2.9,e+(i%4===1||i===3?0:i===4?0:r.int(0,1))),'Hz')};}),
+    W_(7,2,r=>{var c=r(),h=r.pick(HUE),m=r.pick(MAT),v;if(c<.6) return {k:'md',n:`A beam of ${h[0]} light has`,a:'air',b:m[0],l1:g(r.pick(h[1]),'nm'),v1:CS,v2:v8(m[2]),hue:h[0]};
       if(c<.75) return {k:'md',n:'A sound wave has',a:'air',b:'water',l1:g(pk(r,'0.2 0.25 0.34 0.4 0.5 0.68 0.8 1.2 1.7'),'m'),v1:'340',v2:'1500',m:'s'};
       v=N_(pk(r,'0.3:0.2 0.4:0.25 0.36:0.24 0.32:0.2 0.25:0.2'),':');return {k:'md',pl:1,n:'Water waves have',a:'deep water',b:'shallow water',l1:g(pk(r,'2 2.4 3 4 4.5 5 6'),'cm'),v1:v[0],v2:v[1],m:'w'};}),
-    W_(1,r=>{var m=mat(r,.5);return {k:'nv',a:m[0],v:v8(m[2])};}),W_(1,r=>{var m=mat(r,.5);return {k:'vn',a:m[0],n:m[1]};}),
-    W_(1.5,r=>{var m=mat(r,.5),i=pk(r,ANG);return {k:'sn',a:m[0],i,r:asD(sinD(+i)/+m[1]).toFixed(1),w:m[3]?0:m[1]};}),W_(1.5,r=>{var m=mat(r,.6);return {k:'sr',a:m[0],n:m[1],i:pk(r,ANG)};}),
-    W_(.8,r=>{var m=mat(r,.5);return {k:'ca',a:m[0],n:m[1]};}),W_(.7,r=>{var m=mat(r,.4);return {k:'cn',a:m[0],c:asD(1/+m[1]).toFixed(1),w:m[3]?0:m[1]};})
+    W_(8,1,r=>{var m=mat(r,.5);return {k:'nv',a:m[0],v:v8(m[2])};}),W_(8,1,r=>{var m=mat(r,.5);return {k:'vn',a:m[0],n:m[1]};}),
+    W_(8,1.5,r=>{var m=mat(r,.5),i=pk(r,ANG);return {k:'sn',a:m[0],i,r:asD(sinD(+i)/+m[1]).toFixed(1),w:m[3]?0:m[1]};}),W_(8,1.5,r=>{var m=mat(r,.6);return {k:'sr',a:m[0],n:m[1],i:pk(r,ANG)};}),
+    W_(9,.8,r=>{var m=mat(r,.5);return {k:'ca',a:m[0],n:m[1]};}),W_(9,.7,r=>{var m=mat(r,.4);return {k:'cn',a:m[0],c:asD(1/+m[1]).toFixed(1),w:m[3]?0:m[1]};})
   ]}
 };
 L.register({
@@ -327,6 +325,7 @@ L.register({
   instruction:{bronze:'Amplitude: rest line to crest. Wavelength λ and period T: one crest to the next. f = 1 ÷ T and v = f × λ, with T in seconds and λ in metres.',
     silver:'λ = v ÷ f and f = v ÷ λ: change kHz, MHz, GHz, cm, mm and nm first. An echo travels there and back: distance = speed × time ÷ 2.',
     gold:'A new medium changes the speed and wavelength, never the frequency. n = c ÷ v and n = sin i ÷ sin r; sin C = 1 ÷ n (all Extended). Set your calculator to degrees.'},
+  topics:[['Wave graphs','Amplitude: rest line to crest. Wavelength: crest to crest.'],['Period and frequency','f = 1 ÷ T, with T in seconds.'],['The wave equation',{bronze:'v = f × λ.',silver:'λ = v ÷ f and f = v ÷ λ.',gold:'c = 3.00 × 10⁸ m/s. λ = c ÷ f and f = c ÷ λ.'}],['Units','Each step of the ladder is × 1000.'],['Echoes','There and back: distance = speed × time ÷ 2.'],['Electromagnetic spectrum','Long waves have a low frequency.'],['A new medium','The frequency stays the same.'],['Refractive index','n = c ÷ v = sin i ÷ sin r.'],['Critical angle','sin C = 1 ÷ n.']].map(x=>({name:x[0],line:x[1]})),
   levels,
   make:(z,level)=>z&&make(z,level)
 });

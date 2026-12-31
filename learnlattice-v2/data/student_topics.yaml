@@ -14,7 +14,7 @@ science:
   - {id: forces, t: "Forces", icon: force, colour: num, see: {help: forces}, words: forces-and-motion, labs: [friction, spring, newtons-second-law, ramp], practise: speed-distance-time, check: {quick: forces}}
   - {id: electricity, t: "Electricity", icon: circuit, colour: frac, see: {help: circuits}, words: electricity-and-magnetism, labs: [circuits, resistance, electromagnet], practise: electricity, check: {url: /resources/circuit-challenge-game/, t: "Circuit Rescue game"}}
   - {id: energy, t: "Energy", icon: bolt, colour: frac, see: {help: energy}, labs: [bouncing-ball, insulation, fuels], practise: energy, check: {quick: energy}}
-  - {id: waves, t: "Waves and sound", icon: wave, colour: num, see: {help: waves}, labs: [sound-waves], practise: waves, check: {url: /games/wave-match/, t: "Wave Match game"}}
+  - {id: waves, t: "Waves and sound", icon: wave, colour: num, see: {help: waves}, words: waves, example: wave-equation, labs: [sound-waves], practise: waves, check: {url: /games/wave-match/, t: "Wave Match game"}}
   - {id: cells, t: "Cells", icon: cell, colour: geo, see: {help: cells}, words: cells, labs: [microscope, osmosis], practise: magnification, check: {quick: cells}}
   - {id: life, t: "Life processes", icon: heart-organ, colour: stat, words: life-processes, labs: [photosynthesis, heart-rate, yeast, enzymes], check: {url: /games/blood-run/, t: "Blood Run game"}}
   - {id: ecosystems, t: "Ecosystems", icon: leaf, colour: geo, see: {help: food-webs}, words: ecosystems, labs: [quadrats], check: {quick: ecology}}

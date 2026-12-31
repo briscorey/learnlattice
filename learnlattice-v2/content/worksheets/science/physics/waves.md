@@ -4,9 +4,10 @@ seo_title: "Wave Calculations Worksheet Generator: v = fλ (Free, Answers)"
 description: "Free wave calculations worksheet generator for Grades 8–10 physics: read amplitude, wavelength and period from graphs drawn to scale, f = 1 ÷ T, v = f × λ and its rearrangements with kHz, MHz, GHz, cm and nm, echoes and sonar, the electromagnetic spectrum, the speed of light in standard form and refractive index, with bronze, silver and gold levels, an answer key, colourful worked solutions and an online mode that marks as students type."
 seo_description: "Free wave equation worksheet generator for Grades 8–10: wave graphs, v = fλ, echoes, the electromagnetic spectrum and refractive index, with solutions."
 date: 2026-12-22
-checked: 2026-12-22
+checked: 2026-12-31
 url: "/worksheets/science/physics/waves/"
 skill: "waves"
+topics: ["Wave graphs", "Period and frequency", "The wave equation", "Units", "Echoes", "Electromagnetic spectrum", "A new medium", "Refractive index", "Critical angle"]
 online_url: "/worksheets/science/physics/waves/online/"
 promise: "New questions every click, from the amplitude of a wave on a rope to the frequency of green light, each one drawn: graphs to scale, sound as compressions, echoes off the seabed, rays at their true angles. Every sheet has an answer key and worked solutions."
 grades: "Grades 8–10"
@@ -25,6 +26,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze amplitude, wavelength and period from displacement–distance and displacement–time graphs, f = 1 ÷ T and T = 1 ÷ f, v = f × λ; silver λ = v ÷ f and f = v ÷ λ with kHz, MHz, GHz, cm and mm, unit conversions with nm, echoes and sonar, the electromagnetic spectrum; gold (Grade 10) the speed of light in standard form, a wave entering a new medium, refractive index and the critical angle (both marked Extended)"
 related:
+  - title: "Waves unit (Grades 9–10)"
+    url: "/sequences/waves-unit/"
+    note: "Seven weeks in teaching order"
+  - title: "Wave Explorer"
+    url: "/interactives/wave-explorer.html"
+    note: "Graphs, shallow water and the spectrum"
   - title: "Sound Waves on an Oscilloscope"
     url: "/labs/sound-waves/"
     note: "Virtual lab: read periods, calculate frequencies"

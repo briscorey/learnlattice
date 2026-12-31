@@ -329,3 +329,21 @@
     - { label: "The Fizz Limit (Criterion B)", url: "/resources/the-fizz-limit-criterion-b/" }
     - { label: "The Formula in the Fire (Criterion C)", url: "/resources/the-formula-in-the-fire-criterion-c/" }
     - { label: "Bread From the Air (Criterion D)", url: "/resources/bread-from-the-air-criterion-d/" }
+
+- id: waves
+  title: Waves and Sound
+  subject: Science
+  grades: [8, 9, 10]
+  colour: "#1F6FB2"
+  icon: "🌊"
+  summary: "Words for waves in water, sound and light: amplitude, wavelength, frequency, echo and refraction."
+  big_idea: "A wave carries energy from one place to another. The things that it passes through stay near the same place."
+  links:
+    - { label: "Waves unit (Grades 9 to 10)", url: "/sequences/waves-unit/" }
+    - { label: "Catch the Speed of Sound (practical)", url: "/resources/catch-the-speed-of-sound/" }
+    - { label: "Comic: Does a louder shout travel faster?", url: "/comics/does-a-louder-shout-travel-faster/" }
+    - { label: "Waves worksheet generator", url: "/worksheets/science/physics/waves/" }
+    - { label: "The Waves Test (Criterion A)", url: "/resources/the-waves-test-criterion-a/" }
+    - { label: "The Tray Tsunami (Criterion B)", url: "/resources/the-tray-tsunami-criterion-b/" }
+    - { label: "Ripples in a Tank (Criterion C)", url: "/resources/ripples-in-a-tank-criterion-c/" }
+    - { label: "Quiet the Sea (Criterion D)", url: "/resources/quiet-the-sea-criterion-d/" }

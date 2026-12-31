@@ -82,12 +82,16 @@ sets:
     subject: science
     grades: "Grades 6–10"
     url: /assessment/energy-and-waves/
-    papers:       # two Criterion B papers, so each paper has a topic of its own
-      - {criterion: A, slug: energy-and-waves-test-criterion-a, topic: "Energy and waves"}
-      - {criterion: B, slug: keep-it-hot-insulation-challenge, topic: "Insulation"}
-      - {criterion: B, slug: the-little-wind-turbine-criterion-b, topic: "Wind turbines"}
-      - {criterion: C, slug: ripples-in-a-tank-criterion-c, topic: "Water waves"}
-      - {criterion: D, slug: the-wind-farm-on-the-hill-criterion-d, topic: "Wind power"}
+    groups: true  # two topics: the page shows one heading and four small cards for each
+    papers:
+      - {criterion: A, slug: energy-and-waves-test-criterion-a, topic: "Energy"}
+      - {criterion: B, slug: keep-it-hot-insulation-challenge, topic: "Energy"}
+      - {criterion: B, slug: the-little-wind-turbine-criterion-b, topic: "Energy"}
+      - {criterion: D, slug: the-wind-farm-on-the-hill-criterion-d, topic: "Energy"}
+      - {criterion: A, slug: the-waves-test-criterion-a, topic: "Waves and sound"}
+      - {criterion: B, slug: the-tray-tsunami-criterion-b, topic: "Waves and sound"}
+      - {criterion: C, slug: ripples-in-a-tank-criterion-c, topic: "Waves and sound"}
+      - {criterion: D, slug: quiet-the-sea-criterion-d, topic: "Waves and sound"}
   electricity:
     order: 8
     title: "Electricity and magnets"
@@ -781,4 +785,24 @@ pages:
     strands: ["Science and problem", "Implications", "Science words", "Sources"]
     need: "Pen and calculator."
     space: {1: "lines 6", 2: "blank 6.5", 3: "lines 6", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
+    break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]
+  the-waves-test-criterion-a:
+    set: energy
+    score: parts
+    need: "Pen, pencil and calculator."
+    space: {1: "lines 2", 2: "table 0.8", 3: "lines 2", 4: "lines 2", 5: line, 6: "blank 2.2", 7: "blank 1.5", 8: "blank 2.2", 9: "lines 2 + blank 2.2", 10: "blank 2.4", 11: "blank 2.8", 12: "lines 4", 13: "blank 2.6", 14: "lines 9", 15: "blank 3 + lines 7"}
+    break: ["Useful Equations and Speeds", "Part 3", "Part 4"]
+  the-tray-tsunami-criterion-b:
+    set: energy
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 6", 2: "lines 4", 3: "lines 4", 4: "lines 6", 5: "lines 3", 6: "blank 5.5", 7: "table 2.6", 8: "lines 7", 9: "lines 3", 10: "lines 13", 11: "blank 5", 12: "blank 6.5", 13: "table 1.9 4"}
+    break: ["The Situation", "Part A", "Part B", "Part C", "Part D"]
+  quiet-the-sea-criterion-d:
+    set: energy
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 8", 2: "blank 3.6", 3: "blank 5.5", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
     break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]

@@ -707,15 +707,15 @@
   "subject": "science",
   "icon": "wave",
   "tone": "teal",
-  "grades": "6 to 9",
+  "grades": "6 to 10",
   "cats": [
    "Describing waves",
    "Wave speed",
    "How sound travels",
    "Pitch and loudness",
-   "Hearing and using sound"
+   "Using waves"
   ],
-  "n": 70,
+  "n": 87,
   "makers": 0,
   "words": [
    {
@@ -778,16 +778,16 @@
    {
     "c": "Describing waves",
     "l": 2,
-    "q": "A toy duck floats on a pond. Small waves pass under it. How does the duck move?",
-    "a": "Mostly up and down",
-    "x": "The water moves up and down as the wave passes, and the duck moves with it."
+    "q": "A graph shows the height of a wave and the time. What can you read from crest to crest?",
+    "a": "The period",
+    "x": "Always look at the label on the horizontal axis first."
    },
    {
     "c": "Describing waves",
     "l": 3,
-    "q": "You shake a rope with bigger movements, but at the same rate. What changes?",
-    "a": "Only the amplitude",
-    "x": "Bigger movements give taller waves, and more energy."
+    "q": "A wave goes from deep to shallow water and slows down. What stays the same?",
+    "a": "Its frequency",
+    "x": "The same number of waves arrives and leaves each second."
    },
    {
     "c": "Wave speed",
@@ -806,9 +806,9 @@
    {
     "c": "Wave speed",
     "l": 3,
-    "q": "The frequency of a sound in air doubles. What happens to its wavelength?",
-    "a": "It halves",
-    "x": "Speed = frequency × wavelength is fixed, so double one means half the other."
+    "q": "A wave in deep water: 40 cm/s and 5 cm long. In shallow water: 24 cm/s. How long is it there?",
+    "a": "3 cm",
+    "x": "The frequency is 40 ÷ 5 = 8 Hz, and 24 ÷ 8 = 3 cm."
    },
    {
     "c": "How sound travels",
@@ -820,9 +820,9 @@
    {
     "c": "How sound travels",
     "l": 2,
-    "q": "You put your ear on a long metal fence. A friend taps it far away. What do you hear first?",
-    "a": "The tap through the metal",
-    "x": "Sound travels many times faster in metal than in air."
+    "q": "On a hot day, sound in air is a little faster. Why?",
+    "a": "The particles move faster",
+    "x": "Faster particles pass the push on sooner."
    },
    {
     "c": "How sound travels",
@@ -841,37 +841,37 @@
    {
     "c": "Pitch and loudness",
     "l": 2,
-    "q": "You turn down the volume of a song. What happens to the sound waves?",
-    "a": "The amplitude gets smaller",
-    "x": "A quieter sound has a smaller amplitude and the same pitch."
+    "q": "One wave on the screen is 4 squares wide. 1 square = 1 ms. What is the frequency?",
+    "a": "250 Hz",
+    "x": "The period is 4 ms = 0.004 s, and 1 ÷ 0.004 = 250 Hz."
    },
    {
     "c": "Pitch and loudness",
     "l": 3,
-    "q": "Note P: 200 Hz, wave height 4 mm. Note Q: 400 Hz, wave height 2 mm. How does Q sound next to P?",
-    "a": "Higher and quieter",
-    "x": "A bigger frequency gives a higher pitch, and a smaller amplitude gives a quieter sound."
+    "q": "Two notes: 170 Hz and 340 Hz. Compare their wavelengths in air.",
+    "a": "The low note is twice as long",
+    "x": "340 ÷ 170 = 2 m and 340 ÷ 340 = 1 m."
    },
    {
-    "c": "Hearing and using sound",
+    "c": "Using waves",
     "l": 1,
     "q": "How do bats find insects in the dark?",
     "a": "They listen for echoes",
     "x": "Bats send out ultrasound and use the echoes. This is echolocation."
    },
    {
-    "c": "Hearing and using sound",
+    "c": "Using waves",
     "l": 2,
-    "q": "How does an ultrasound scan make a picture of the inside of the body?",
-    "a": "It uses echoes from inside",
-    "x": "Sound reflects where one tissue meets another, and a computer uses the echo times."
+    "q": "What does the cochlea in the ear do?",
+    "a": "Turns vibrations into signals",
+    "x": "Tiny hairs in the cochlea make electrical signals that go to the brain."
    },
    {
-    "c": "Hearing and using sound",
+    "c": "Using waves",
     "l": 3,
-    "q": "A bat hears its echo after 0.02 s. Sound goes at 340 m/s. How far away is the moth?",
-    "a": "3.4 m",
-    "x": "340 × 0.02 = 6.8 m there and back, so the moth is 3.4 m away."
+    "q": "Ships make noise under water. Why is this a problem for whales?",
+    "a": "It can hide the echoes they need",
+    "x": "Many whales find food and each other with sound."
    }
   ]
  },
