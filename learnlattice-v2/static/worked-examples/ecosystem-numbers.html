@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Ecosystem Numbers: Worked Examples, Step by Step | LearnLattice</title>
+<meta name="description" content="Ecosystem worked examples, one step at a time: energy in a food chain, what a caterpillar does with its food, quadrats and a population. Free, no login.">
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head-->
+<link rel="stylesheet" href="/css/worked-example.css?v=82f9e06b09">
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap we we--green">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-teal" aria-hidden="true" focusable="false"><use href="/icons/v/leaf.svg?v=a3eeb74ac5#leaf"></use></svg>
+<div><p class="lls-kicker">Worked example &middot; Ecosystems</p><h1 class="lls-title">Ecosystem Numbers</h1><p class="lls-lead">Four calculations that ecologists use, from an owl to a field of daisies.</p></div>
+</header>
+<div class="we-ex"><div class="prob"><div class="prob-l">Your problem</div><div class="prob-t" id="pt"></div><div id="pic"></div></div><div class="pg" id="pg"></div><div class="steps" id="ss" aria-live="polite"></div><button class="btn" id="btn" onclick="next()">Show next step</button><div class="nav" id="nav"></div></div>
+<script>
+function tx(x,y,t,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||18)+'" font-weight="700" fill="currentColor">'+t+'</text>'}
+function box(h,H){return '<svg viewBox="0 0 536 '+H+'" style="display:block;width:100%;max-width:536px;margin:14px auto 0;font-family:var(--font)" aria-hidden="true">'+h+'</svg>'}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||3.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function chain(){var s='',x=20;[['grass','8000','#8CCB7A',220],['voles','?','#F6C982',22],['owls','?','#F2A27E',4]].forEach(function(p,i){var c=[130,320,470][i];s+='<rect x="'+(c-p[3]/2)+'" y="24" width="'+p[3]+'" height="50" rx="'+(i<2?6:1)+'" fill="'+p[2]+'" stroke="currentColor" stroke-width="2.6"/>'+tx(c,98,p[0]+': '+p[1])});return box(s+ln('M252 49H292m-11 -8l11 8l-11 8','#2E9A5B',4)+ln('M344 49H452m-11 -8l11 8l-11 8','#2E9A5B',4)+tx(272,34,'10%',15)+tx(398,34,'10%',15),110)}
+function cat(){return box('<rect x="20" y="26" width="75" height="52" fill="#8CCB7A" stroke="currentColor" stroke-width="2.6"/><rect x="95" y="26" width="223" height="52" fill="#F2A27E" stroke="currentColor" stroke-width="2.6"/><rect x="318" y="26" width="198" height="52" fill="#D9C2AC" stroke="currentColor" stroke-width="2.6"/><text x="57" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2A2E">30</text><text x="206" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2A2E">90</text><text x="417" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2A2E">?</text>'+tx(57,102,'stored')+tx(206,102,'heat')+tx(417,102,'droppings')+tx(268,18,'200 units in the leaves',16),114)}
+function quad(){var s='',n=[4,6,3,7,5],P=[[.25,.3],[.7,.25],[.3,.72],[.74,.7],[.5,.5],[.18,.5],[.84,.48]];n.forEach(function(k,i){var x=22+i*102;s+='<rect x="'+x+'" y="14" width="84" height="84" rx="3" fill="#D9F2C4" stroke="currentColor" stroke-width="2.6"/>';for(var j=0;j<k;j++)s+='<circle cx="'+(x+P[j][0]*84)+'" cy="'+(14+P[j][1]*84)+'" r="8" fill="#fff" stroke="#1F2A2E" stroke-width="2"/><circle cx="'+(x+P[j][0]*84)+'" cy="'+(14+P[j][1]*84)+'" r="3" fill="#F5C842"/>'});return box(s+tx(268,124,'each square: 0.5 m by 0.5 m',16),136)}
+function rab(){return box(ln('M60 14V120H510',0,2.6)+ln('M70 96H150C210 96 230 26 290 26C350 26 380 102 440 102H500','#A65A2A',5)+'<circle cx="110" cy="96" r="7" fill="#F2A27E" stroke="currentColor" stroke-width="2.4"/><circle cx="290" cy="26" r="7" fill="#F2A27E" stroke="currentColor" stroke-width="2.4"/><circle cx="460" cy="102" r="7" fill="#F2A27E" stroke="currentColor" stroke-width="2.4"/>'+tx(110,82,'80')+tx(330,32,'200')+tx(460,88,'60')+tx(110,144,'with foxes',16)+tx(290,144,'2 years later',16)+tx(460,144,'4 years later',16),156)}
+var P=[
+{t:"The grass in a small meadow stores 8000 units of energy. About 10% is passed on at each step. How much reaches the voles, and how much reaches the owls that eat them?",g:chain(),s:[
+{t:"Start with the producer",e:"Grass makes its own food from light. It is at the start of the chain.",m:"grass: 8000 units"},
+{t:"Take 10% for the voles",e:"10% is one tenth, so divide by 10.",m:"8000 ÷ 10 = <span class='hl'>800 units</span>"},
+{t:"Take 10% again for the owls",e:"Use the energy of the voles now, not the energy of the grass.",m:"800 ÷ 10 = <span class='hl'>80 units</span>"},
+{t:"Compare the owls with the grass",e:"Two steps of one tenth make one hundredth.",m:"80 ÷ 8000 × 100 = 1%"},
+{t:"A common mistake",e:"Some students take 10% and then 20% of the grass. But each animal gets energy only from the one that it eats.",m:"8000 × 0.20 = 1600 ✗"}
+]},
+{t:"A caterpillar eats leaves with 200 units of energy. It stores 30 units in its body, and 90 units leave as heat. The rest is in its droppings. How much is that, and what percentage can a bird get?",g:cat(),s:[
+{t:"Add what you know",e:"Stored energy and heat.",m:"30 + 90 = 120 units"},
+{t:"Find the rest",e:"All the parts together must make 200.",m:"200 − 120 = <span class='hl'>80 units in the droppings</span>"},
+{t:"What can a bird get?",e:"Only the energy that is stored in the body.",m:"30 ÷ 200 × 100 = <span class='hl'>15%</span>"},
+{t:"Where does the 80 go?",e:"Bacteria and fungi in the soil use the droppings. They are decomposers.",m:"nothing is destroyed"}
+]},
+{t:"Students put five quadrats at random on a field of 300 m². They count 4, 6, 3, 7 and 5 daisies. Each quadrat is 0.5 m by 0.5 m. Estimate the number of daisies on the field.",g:quad(),s:[
+{t:"Find the mean",e:"Add the counts and divide by the number of quadrats.",m:"(4 + 6 + 3 + 7 + 5) ÷ 5 = 25 ÷ 5 = <span class='hl'>5 daisies</span>"},
+{t:"Find the area of one quadrat",e:"Multiply the sides.",m:"0.5 × 0.5 = 0.25 m²"},
+{t:"How many quadrats fit on the field?",e:"Divide the field by the area of one quadrat.",m:"300 ÷ 0.25 = 1200"},
+{t:"Multiply",e:"Every quadrat has about 5 daisies.",m:"5 × 1200 = <span class='hl'>6000 daisies</span>"},
+{t:"How sure are we?",e:"Five quadrats cover only a very small part of the field. With 20 quadrats, the estimate would be better.",m:"about 6000, not exactly 6000"}
+]},
+{t:"A meadow has 80 rabbits. The foxes disappear. Two years later there are 200 rabbits, and after four years there are 60. Find the two changes in percent.",g:rab(),s:[
+{t:"Find the first change",e:"From 80 to 200.",m:"200 − 80 = 120 more rabbits"},
+{t:"Write it in percent",e:"Compare with the start of this change, 80.",m:"120 ÷ 80 × 100 = <span class='hl'>150% more</span>"},
+{t:"Find the second change",e:"From 200 to 60.",m:"200 − 60 = 140 fewer rabbits"},
+{t:"Write it in percent",e:"Now the start is 200, not 80.",m:"140 ÷ 200 × 100 = <span class='hl'>70% fewer</span>"},
+{t:"Explain it",e:"200 rabbits eat the grass faster than it grows. Then there is not enough food for all of them.",m:"more rabbits → less grass → fewer rabbits"}
+]}
+];
+var ci=0,ri=0;
+function load(i){ci=i;ri=0;document.getElementById('pt').textContent=P[i].t;document.getElementById('pic').innerHTML=P[i].g;var s=P[i].s,c=document.getElementById('ss');c.innerHTML='';s.forEach(function(st,j){var d=document.createElement('div');d.className='step';d.id='s'+j;d.innerHTML='<div class="step-h"><div class="step-n">'+(j+1)+'</div><div class="step-t">'+st.t+'</div></div><div class="step-b"><div class="step-e">'+st.e+'</div><div class="step-m">'+st.m+'</div></div>';c.appendChild(d)});var p=document.getElementById('pg');p.innerHTML='';s.forEach(function(){var d=document.createElement('div');d.className='dot';p.appendChild(d)});var n=document.getElementById('nav');n.innerHTML='';P.forEach(function(pr,j){var b=document.createElement('button');b.className=j===i?'on':'';b.textContent='Problem '+(j+1);b.onclick=function(){load(j)};n.appendChild(b)});document.getElementById('btn').textContent='Show next step';document.getElementById('btn').className='btn';document.getElementById('btn').onclick=next}
+function next(){var s=P[ci].s;if(ri>=s.length)return;document.getElementById('s'+ri).classList.add('on','cur');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('cur');document.querySelectorAll('.dot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='✓ Complete';b.className='btn done';b.onclick=function(){load((ci+1)%P.length)}}}
+load(0);
+</script></div>
+</main>
+<!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

@@ -488,6 +488,7 @@ pages:
 - {page: "resources/the-heat-island-effect", type: task, score: 34, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-hot-chocolate-stall-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-invisible-thread-ecology-investigation", type: task, score: 49, missing: [pack, samples, summary, visual, marking]}
+- {page: "resources/the-leaky-food-chain", type: task, score: 97, missing: [lab, words]}
 - {page: "resources/the-little-wind-turbine-criterion-b", type: task, score: 84, missing: [samples, hook, words, lab]}
 - {page: "resources/the-mathematics-of-gerrymandering", type: task, score: 36, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-million-dollar-question-number-sense", type: task, score: 98, missing: [words]}

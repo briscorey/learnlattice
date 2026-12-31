@@ -111,6 +111,7 @@
         - {"url": "/sequences/forces-unit/", "label": "Full forces unit", "note": "eight weeks in teaching order, Grades 7–9"}
         - {"url": "/sequences/electricity-unit/", "label": "Full electricity unit", "note": "seven weeks in teaching order, Grades 7–9"}
         - {"url": "/sequences/waves-unit/", "label": "Full waves and sound unit", "note": "seven weeks in teaching order, Grades 9–10"}
+        - {"url": "/sequences/ecosystems-unit/", "label": "Full ecosystems unit", "note": "seven weeks in teaching order, Grades 6–8"}
         - {"url": "/sequences/cells-unit/", "label": "Full cells unit", "note": "seven weeks in teaching order, Grades 7–9"}
         - {"url": "/sequences/genetics-unit/", "label": "Full genetics unit", "note": "seven weeks in teaching order, Grades 8–10"}
         - {"url": "/sequences/body-control-unit/", "label": "Full body control unit", "note": "eight weeks in teaching order, Grades 9–10"}
