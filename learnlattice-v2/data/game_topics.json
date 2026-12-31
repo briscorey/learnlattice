@@ -6600,6 +6600,180 @@
    }
   ]
  },
+ "combined-probability": {
+  "id": "combined-probability",
+  "name": "Trees and given that",
+  "subject": "maths",
+  "icon": "dice",
+  "tone": "purple",
+  "grades": "9 to 10",
+  "cats": [
+   "Tree diagrams",
+   "Two picks",
+   "At least one",
+   "Venn diagrams, tables",
+   "Given that"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "tree diagram",
+    "d": "A drawing with branches that shows what can happen step by step."
+   },
+   {
+    "t": "branch",
+    "d": "One line in this kind of drawing, with a probability on it."
+   },
+   {
+    "t": "independent",
+    "d": "One event does not change the chance of the other."
+   },
+   {
+    "t": "at least one",
+    "d": "One or more."
+   },
+   {
+    "t": "Venn diagram",
+    "d": "Two circles that show who is in which group."
+   },
+   {
+    "t": "overlap",
+    "d": "The part that belongs to both circles."
+   },
+   {
+    "t": "neither",
+    "d": "Not the first one and not the second one."
+   },
+   {
+    "t": "given that",
+    "d": "You already know this, so the group gets smaller."
+   },
+   {
+    "t": "two-way table",
+    "d": "Rows and columns that sort people in two ways."
+   },
+   {
+    "t": "false alarm",
+    "d": "A warning when nothing happened."
+   },
+   {
+    "t": "false positive",
+    "d": "The test says yes, but the true answer is no."
+   },
+   {
+    "t": "outcome",
+    "d": "One possible result."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Tree diagrams",
+    "l": 1,
+    "q": "What do the branches from one point of a tree diagram add up to?",
+    "a": "1",
+    "x": "The branches show everything that can happen next."
+   },
+   {
+    "c": "Tree diagrams",
+    "l": 2,
+    "q": "Two events are independent. What does this mean?",
+    "a": "One does not change the chance of the other",
+    "x": "Two spins of a spinner are independent."
+   },
+   {
+    "c": "Tree diagrams",
+    "l": 3,
+    "q": "P(A) = 0.4 and P(B) = 0.5. P(A and B) = 0.2. Are A and B independent?",
+    "a": "Yes, because 0.4 × 0.5 = 0.2",
+    "x": "For independent events, P(A and B) = P(A) × P(B)."
+   },
+   {
+    "c": "Two picks",
+    "l": 1,
+    "q": "A bag has 7 counters. You take one and keep it. How many are left for the second pick?",
+    "a": "6",
+    "x": "The second pick is out of 6."
+   },
+   {
+    "c": "Two picks",
+    "l": 2,
+    "q": "A box has 6 pens: 2 red and 4 blue. You take two and keep them. What is P(both red)?",
+    "a": "<span class=\"llg-fr\"><span>1</span><span>15</span></span>",
+    "x": "2/6 × 1/5 = 2/30 = 1/15."
+   },
+   {
+    "c": "Two picks",
+    "l": 3,
+    "q": "A bag has 1000 red and 1000 blue counters. You take two. Does it matter if you put the first one back?",
+    "a": "Nearly nothing changes",
+    "x": "999/1999 is very close to 1000/2000."
+   },
+   {
+    "c": "At least one",
+    "l": 1,
+    "q": "You toss three coins. What does “at least one head” mean?",
+    "a": "1, 2 or 3 heads",
+    "x": "At least one means one or more."
+   },
+   {
+    "c": "At least one",
+    "l": 2,
+    "q": "A player scores with 0.5 in each of 3 shots. What is P(at least one goal)?",
+    "a": "0.875",
+    "x": "1 − 0.5 × 0.5 × 0.5 = 1 − 0.125."
+   },
+   {
+    "c": "At least one",
+    "l": 3,
+    "q": "Three friends each forget a key with 0.2. Independent. What is P(nobody forgets)?",
+    "a": "0.512",
+    "x": "0.8 × 0.8 × 0.8 = 0.512."
+   },
+   {
+    "c": "Venn diagrams, tables",
+    "l": 1,
+    "q": "Where do you start when you fill a Venn diagram?",
+    "a": "In the overlap",
+    "x": "Then take the overlap away from each circle."
+   },
+   {
+    "c": "Venn diagrams, tables",
+    "l": 2,
+    "q": "20 students: 12 like tea, 10 like milk, 5 like both. How many like neither?",
+    "a": "3",
+    "x": "7 + 5 + 5 = 17 are in the circles, and 20 − 17 = 3."
+   },
+   {
+    "c": "Venn diagrams, tables",
+    "l": 3,
+    "q": "P(A) = 0.5, P(B) = 0.4, P(A and B) = 0.1. What is P(A or B or both)?",
+    "a": "0.8",
+    "x": "0.5 + 0.4 − 0.1 = 0.8."
+   },
+   {
+    "c": "Given that",
+    "l": 1,
+    "q": "A test says “ill”, but the tree is healthy. What is this called?",
+    "a": "A false positive",
+    "x": "Positive means that the test says “yes”."
+   },
+   {
+    "c": "Given that",
+    "l": 2,
+    "q": "All frogs are animals. P(animal, given frog) = 1. What about P(frog, given animal)?",
+    "a": "It is very small",
+    "x": "The two questions sound alike, but they start from different groups."
+   },
+   {
+    "c": "Given that",
+    "l": 3,
+    "q": "A test finds 90% of the ill trees. Why is a positive tree not ill with 90%?",
+    "a": "Healthy trees can be positive too",
+    "x": "If healthy trees are common, there are many false positives."
+   }
+  ]
+ },
  "quadratics": {
   "id": "quadratics",
   "name": "Quadratics",

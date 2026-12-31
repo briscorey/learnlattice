@@ -1,0 +1,91 @@
+/* Probability tree diagrams generator (/worksheets/statistics/tree-diagrams/ and its online page). Loaded only there,
+   after worksheet-generator.css. The trees in the questions and worked solutions (static/js/worksheets/tree-diagrams.js)
+   and the animated hero (layouts/partials/worksheets/visual-tree-diagrams.html). Every number and name is printed in ink
+   and the paths that count are thicker, so a sheet printed in black and white still works. */
+:root{--td-ink:#1F2A2E;--td-mute:#5C6366;--td-a:#2E7A4C;--td-s:#1F6FB2;--td-o:#C0186A;--td-paper:#fff;--td-line:#8C999D;--td-on:#1F7A4D}
+html.dark .ws-preview--online{--td-ink:#E8EEF4;--td-mute:#A9B4BC;--td-a:#8FD1A8;--td-s:#8CBDEB;--td-o:#F39AC4;--td-paper:#1e293b;--td-line:#7D8B99;--td-on:#6FD39B}
+.wtd-ra{--k:var(--td-a)}.wtd-rs{--k:var(--td-s)}.wtd-ro{--k:var(--td-o)}
+
+/* ── question ── */
+.wtd-q{display:block;white-space:normal;line-height:1.45}
+.wtd-pic{display:block;margin:.35em 0 .25em}
+.wtd-ask{display:block;font-weight:700;margin-top:.1em}
+.wtd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wtd-a,.ws-key .wtd-a{color:var(--td-a);font-weight:700}
+.wtd-al{display:none}
+.ws-qs:has(.wtd-q){grid-auto-rows:auto}
+.ws-qs li:has(.wtd-q){position:relative;padding-bottom:2.3em}
+.ws-qs li:has(.wtd-q) .ws-line{border-bottom:0;min-height:1.6em}
+.ws-qs .wtd-al{display:flex;align-items:baseline;gap:.35em;position:absolute;right:0;bottom:.45em;font:600 .8em 'Atkinson Hyperlegible',sans-serif;color:var(--td-mute)}
+.ws-qs .wtd-al::after{content:"";width:7em;border-bottom:1.5px solid #9AA5A8}
+
+/* ── tree (main.css caps every svg at max-width:100vw !important, so sizes are set with width) ── */
+.wtd-tree{display:block;width:min(100%,300px);height:auto;overflow:visible;font:700 14px 'Atkinson Hyperlegible',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wtd-vis .wtd-tree{width:min(100%,340px)}
+.wtd-b{fill:none;stroke:var(--td-line);stroke-width:2;stroke-linecap:round}
+.wtd-b.wtd-on{stroke:var(--td-on);stroke-width:4}
+.wtd-n{fill:var(--td-ink)}
+.wtd-n.wtd-on{fill:var(--td-a)}
+.wtd-p{fill:var(--td-s);text-anchor:middle;font-size:13px;stroke:var(--td-paper);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.wtd-p.wtd-gap{fill:var(--td-o);font-size:16px}
+.wtd-e{fill:var(--td-mute);font-size:13px}
+.wtd-e.wtd-on{fill:var(--td-o)}
+.wtd-box{fill:var(--td-paper);stroke:#B9C3C6;stroke-width:1.3}
+
+/* ── worked solutions: a chip per step ── */
+.ws-sols ul:has(.wtd-row){padding-left:1.1em;gap:.32em}
+.wtd-row{display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:baseline;column-gap:.55em}
+.wtd-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;background:color-mix(in srgb,var(--k,#5C6366) 14%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.dark .ws-preview--online .wtd-chip{background:color-mix(in srgb,var(--k) 22%,#1e293b)}
+.wtd-line{white-space:normal}
+.wtd-line b{color:var(--td-o)}
+.wtd-vis,.wtd-fin{display:block}
+.wtd-fin .ws-m{font-size:1.08em;font-weight:700}
+.wtd-fin .wtd-v{padding:0 .3em;border-radius:.35em;background:#DFF3E6;color:#2E7A4C}
+.ws-oq .wtd-q{white-space:normal}
+
+/* ── hero: a bag with 3 red and 2 blue counters, two picks without putting back ── */
+.wtdh{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--b:#C0186A;--g:#1F7A4D;--l:#8C999D;--p:#1F6FB2;position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(192,24,106,.2);box-shadow:0 10px 30px rgba(192,24,106,.12)}
+html.dark .wtdh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--b:#F39AC4;--g:#6FD39B;--l:#7D8B99;--p:#8CBDEB;border-color:#334155;box-shadow:none}
+.wtdh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
+.wtdh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:color-mix(in srgb,var(--b) 13%,transparent);padding:5px 9px;border-radius:999px}
+.wtdh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}
+.wtdh-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible;font:700 15px 'Atkinson Hyperlegible',sans-serif}
+.wtdh-svg text{fill:var(--ink)}
+.wtdh-svg .wtdh-p{fill:var(--p);text-anchor:middle}
+.wtdh-svg .wtdh-e{fill:var(--ink)}
+.wtdh-b{fill:none;stroke:var(--l);stroke-width:2.6;stroke-linecap:round}
+.wtdh-on{fill:none;stroke:var(--g);stroke-width:6;stroke-linecap:round}
+.wtdh-r{fill:#F0838A;stroke:#1F2A2E;stroke-width:2}
+.wtdh-u{fill:#7DB6EA;stroke:#1F2A2E;stroke-width:2}
+.wtdh-bag{fill:#FFF1DC;stroke:#1F2A2E;stroke-width:2.4;stroke-linejoin:round}
+.wtdh-svg .wtdh-eq{font:700 20px 'Fraunces',Georgia,serif;text-anchor:middle}
+.wtdh-svg .wtdh-ans{fill:var(--b)}
+.wtdh-cap{min-height:2.9em;margin:2px 2px 8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wtdh-k{display:inline-block;color:#fff;border-radius:999px;padding:0 .5em;margin-right:.25em;font-family:'Fraunces',Georgia,serif;background:var(--b)}
+html.dark .wtdh-k{color:#141c26}
+.wtdh-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wtdh-btn{font:600 14px/1 'Atkinson Hyperlegible',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--mh-line,#D5DCDD);background:transparent;color:var(--ink);cursor:pointer}
+.wtdh-btn:hover{border-color:var(--b)}
+.wtdh-btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wtdh-btn--go{margin-left:auto;background:var(--b);border-color:var(--b);color:#fff}
+html.dark .wtdh-btn--go{color:#141c26}
+.wtdh:not(.wtdh-js) [data-cap]:not([data-cap="4"]){display:none}
+.wtdh-js [data-at]{opacity:0;transition:opacity .45s ease}
+.wtdh-js .on{opacity:1}
+.wtdh-js [data-cap]{display:none}
+.wtdh-js [data-cap].on{display:inline}
+.wtdh-nt *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.wtdh *{transition:none!important;animation:none!important}}
+
+/* ── print ── */
+@media print{
+  .wtdh{display:none}
+  #ws-print-root .ws-qs li:has(.wtd-q){padding-bottom:16pt}
+  #ws-print-root .wtd-tree{width:min(100%,62mm)}
+  #ws-print-root .wtd-vis .wtd-tree{width:min(100%,68mm)}
+  #ws-print-root .wtd-chip,#ws-print-root .wtd-tree{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── Pinterest pins (tools/gen_pins.py renders .pin pages with this stylesheet): the question runs on in one paragraph ── */
+.pin .qa .wtd-q,.pin .qa .wtd-ask{display:inline}

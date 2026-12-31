@@ -1571,6 +1571,52 @@ def bc_tubes():
     return svg(570, 294, b)
 
 
+def pb_tree(names1, names2, one, two, w=600):
+    """A tree diagram: names on the first and second branches, one = 2 numbers, two = 4 numbers ('' is an empty box, a letter is a lettered box)."""
+    b, Y1, Y2 = "", (54, 162), (26, 82, 134, 190)
+
+    def lab(x, y, s):
+        if s == "" or (len(s) == 1 and s.isalpha()):
+            return rect(x - 27, y - 16, 54, 32, "#fff", 6, 'stroke-width="2"') + (text(x, y + 7, s, 20, weight=700, fill="#A92B1E") if s else "")
+        return rect(x - 27, y - 15, 54, 30, "#fff", 6, 'stroke="none"') + text(x, y + 7, s, 20, weight=700, fill="#1A5E98")
+    for i, n in enumerate(names1):
+        b += '<path d="M24 108L%d %d"/>' % (222, Y1[i])
+        for j, m in enumerate(names2):
+            b += '<path d="M%d %dL%d %d"/>' % (234 + len(n) * 12, Y1[i], 452, Y2[i * 2 + j]) + text(462, Y2[i * 2 + j] + 7, m, 21, "start", 700)
+        b += text(230, Y1[i] + 7, n, 21, "start", 700)
+    b += "".join(lab(118, (82, 134)[i], s) for i, s in enumerate(one)) + "".join(lab(366, (36, 72, 144, 180)[i], s) for i, s in enumerate(two))
+    return svg(w, 212, b)
+
+
+def pb_venn():
+    """30 students: music only 9, both 6, sport only 10, neither 5."""
+    b = rect(4, 4, 432, 186, "#fff", 14) + '<circle cx="176" cy="106" r="74" fill="#CFE6F5" fill-opacity=".75"/><circle cx="266" cy="106" r="74" fill="#FAD3E2" fill-opacity=".62"/>'
+    b += "".join(text(x, y, s, 26, weight=700) for x, y, s in ((140, 115, "9"), (221, 115, "6"), (302, 115, "10"), (406, 178, "5"))) + text(60, 40, "Music", 21, weight=700) + text(382, 40, "Sport", 21, weight=700)
+    return svg(440, 194, b)
+
+
+def pb_dog():
+    """A dog smells a row of bags at an airport. It barks at one of them."""
+    b = '<path d="M8 214H632" stroke-width="3"/>' + rect(196, 158, 436, 20, "#C3CBCF", 10) + "".join('<circle cx="%d" cy="188" r="7" fill="#5B6B75"/>' % x for x in range(214, 628, 45))
+    for i, c in enumerate(("#F7B267", "#A6CBEE", "#ADDCB9", "#CDB6F1", "#FBE27D")):
+        x = 216 + i * 84
+        b += '<path d="M%d 96v-13q0 -7 7 -7h16q7 0 7 7v13" stroke-width="3.4"/>' % (x + 17) + rect(x, 96, 64, 62, c, 9) + '<path d="M%d 97V157M%d 97V157" stroke-width="2"/>' % (x + 15, x + 49)
+    b += '<path d="M42 204V160Q28 150 30 128Q22 116 18 98" stroke-width="5"/><path d="M34 128Q40 112 62 112H112Q120 82 142 74L148 56L160 74Q184 80 192 98Q194 110 178 112H164Q156 132 146 146V206H132V160Q100 166 74 158L70 206H54V160Q34 152 34 128z" fill="#E3B071"/><circle cx="160" cy="88" r="3.6" fill="#1F2A2E"/><circle cx="190" cy="99" r="5" fill="#1F2A2E"/><path d="M112 112Q120 126 134 122" stroke="#A92B1E" stroke-width="7"/>'
+    b += '<path d="M210 60l-14 14M228 44l-4 20" stroke="#A92B1E" stroke-width="4"/>' + text(290, 50, "Woof!", 26, weight=700, fill="#A92B1E")
+    return svg(640, 222, b)
+
+
+def pb_grove():
+    """An orange grove: healthy trees and one ill tree, a person with a quick test strip."""
+    def tree(x, y, s, ill=False):
+        o = '<g transform="translate(%g %g) scale(%g)"><path d="M-7 0V-40H7V0z" fill="#B98A5A"/><path d="M0 -122C34 -122 54 -98 48 -72C58 -48 34 -30 0 -34C-34 -30 -58 -48 -48 -72C-54 -98 -34 -122 0 -122z" fill="%s"/>' % (x, y, s, "#D9C36A" if ill else "#8FCB8F")
+        return o + "".join('<circle cx="%d" cy="%d" r="8" fill="%s" stroke-width="2"/>' % (a, b, "#A99A52" if ill else "#F59A3C") for a, b in ((-22, -88), (12, -100), (26, -70), (-8, -62), (-30, -58))) + "</g>"
+    b = '<path d="M0 176Q160 164 320 172T640 168V214H0z" fill="#E7F0D8"/>' + tree(70, 182, 1.02) + tree(186, 176, .92) + tree(302, 184, 1.04, True) + tree(496, 178, .9) + tree(588, 186, .88)
+    b += man(406, 202, 1.18, "#A6CBEE", '<path d="M-12 -52L-40 -66" stroke-width="4"/><path d="M-44 -78h14v22h-14z" fill="#fff" stroke-width="2"/><path d="M-41 -72h8M-41 -66h8" stroke="#A92B1E" stroke-width="2.4"/>')
+    b += text(302, 38, "ill", 21, weight=700, fill="#A92B1E") + text(424, 54, "quick test", 19, weight=700)
+    return svg(640, 216, b)
+
+
 def bc_cups():
     """Four mystery samples: two pale ones that look the same, one dark and one yellow, with their volumes."""
     b = '<path d="M10 226H630" stroke-width="3"/>'
@@ -1771,6 +1817,7 @@ def cl_choices():
 
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
+    "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
     "bc-tubes": bc_tubes, "bc-cups": bc_cups, "bc-arc": bc_arc, "bc-path": bc_path, "bc-meter": bc_meter, "bc-day": bc_day, "bc-race": bc_race, "bc-caffeine": bc_caffeine,
     "wv-sound": wv_sound, "wv-tray": wv_tray, "wv-whale": wv_whale, "wv-graph": wv_graph, "wv-shallow": wv_shallow, "wv-concert": wv_concert,
     "ml-soda": ml_soda, "ml-fire": ml_fire, "ml-fizz": ml_fizz, "ml-cabin": ml_cabin, "ml-bread": ml_bread,

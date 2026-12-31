@@ -752,6 +752,21 @@
    },
    "url": "/worksheets/geometry/transformations/"
   },
+  "tree-diagrams": {
+   "pins": {
+    "tree-diagrams-1.png": {
+     "bytes": 81989,
+     "model": "e5bb7c107cc901cf",
+     "png": "8e626cc8cdf06767"
+    },
+    "tree-diagrams-2.png": {
+     "bytes": 74141,
+     "model": "7c41c4d4516c0968",
+     "png": "50f59deee333bc56"
+    }
+   },
+   "url": "/worksheets/statistics/tree-diagrams/"
+  },
   "trigonometry": {
    "pins": {
     "trigonometry-1.png": {

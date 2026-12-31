@@ -1,0 +1,49 @@
+{{- /* worksheets/visual-tree-diagrams.html: the animated diagram at the top of the tree diagrams page.
+   A bag with 3 red and 2 blue counters. You take one, keep it and take a second one: the second branches are out of 4.
+   Two paths give different colours: 3/5 × 2/4 + 2/5 × 3/4 = 12/20 = 3/5. Five steps, about 5 s. Inline SVG + CSS
+   (static/css/ws-tree-diagrams.css) + a few lines of JS, no libraries. Plays once when it scrolls into view, then
+   Replay / Back / Next. Without JS, and with prefers-reduced-motion, it shows the finished still frame. */ -}}
+<figure class="wtdh ws-vis" id="wtdh" data-step="4" aria-labelledby="wtdh-t">
+  <figcaption class="wtdh-head"><span class="wtdh-kind">Tree diagram</span><b id="wtdh-t">Multiply along a path, add the paths</b></figcaption>
+  <svg class="wtdh-svg" viewBox="0 0 412 268" role="img" aria-labelledby="wtdh-alt">
+    <title id="wtdh-alt">A bag with 3 red and 2 blue counters and a tree diagram. First pick: red 3/5, blue 2/5. The counter is kept. After red: red 2/4, blue 2/4. After blue: red 3/4, blue 1/4. Two paths have different colours: 3/5 × 2/4 = 6/20 and 2/5 × 3/4 = 6/20. Together they make 12/20 = 3/5.</title>
+    <g aria-hidden="true"><path class="wtdh-bag" d="M14 84Q6 104 6 128Q6 160 42 160Q78 160 78 128Q78 104 70 84Q56 90 42 88Q28 90 14 84z"/><circle class="wtdh-r" cx="26" cy="144" r="11"/><circle class="wtdh-r" cx="50" cy="146" r="11"/><circle class="wtdh-r" cx="42" cy="122" r="11"/><circle class="wtdh-u" cx="62" cy="128" r="11"/><circle class="wtdh-u" cx="22" cy="118" r="11"/><g data-at="1"><path class="wtdh-b" d="M84 120L150 66"/><path class="wtdh-b" d="M84 120L150 176"/><circle class="wtdh-r" cx="163" cy="62" r="11"/><circle class="wtdh-u" cx="163" cy="180" r="11"/><text class="wtdh-p" x="106" y="82">3/5</text><text class="wtdh-p" x="106" y="170">2/5</text></g><g data-at="2"><path class="wtdh-b" d="M176 62L248 30"/><circle class="wtdh-r" cx="261" cy="30" r="11"/><path class="wtdh-b" d="M176 62L248 94"/><circle class="wtdh-u" cx="261" cy="94" r="11"/><path class="wtdh-b" d="M176 180L248 148"/><circle class="wtdh-r" cx="261" cy="148" r="11"/><path class="wtdh-b" d="M176 180L248 212"/><circle class="wtdh-u" cx="261" cy="212" r="11"/><text class="wtdh-p" x="212" y="36">2/4</text><text class="wtdh-p" x="212" y="98">2/4</text><text class="wtdh-p" x="212" y="154">3/4</text><text class="wtdh-p" x="212" y="216">1/4</text></g><g data-at="3"><path class="wtdh-on" d="M84 120L150 66"/><path class="wtdh-on" d="M176 62L248 94"/><path class="wtdh-on" d="M84 120L150 176"/><path class="wtdh-on" d="M176 180L248 148"/><text class="wtdh-e" x="282" y="99">3/5 × 2/4 = 6/20</text><text class="wtdh-e" x="282" y="153">2/5 × 3/4 = 6/20</text></g><text class="wtdh-eq" data-at="4" x="210" y="256">6/20 + 6/20 = 12/20 =&#160;<tspan class="wtdh-ans">3/5</tspan></text></g>
+  </svg>
+  <p class="wtdh-cap" aria-live="polite">
+    <span data-cap="0"><b class="wtdh-k">bag</b> 3 red and 2 blue counters. You take one, keep it and take a second one.</span>
+    <span data-cap="1"><b class="wtdh-k">first</b> 3 of the 5 counters are red and 2 are blue. The two branches add up to 1.</span>
+    <span data-cap="2"><b class="wtdh-k">second</b> Now only 4 counters are left. The numbers depend on the first pick.</span>
+    <span data-cap="3"><b class="wtdh-k">paths</b> Two paths have different colours. Multiply along each one.</span>
+    <span data-cap="4"><b class="wtdh-k">add</b> Add the two paths: the probability of two different colours is <b>3/5</b>.</span>
+  </p>
+  <div class="wtdh-btns" hidden>
+    <button type="button" class="wtdh-btn" data-wtdh-back aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="wtdh-btn" data-wtdh-next aria-label="Next step">Next &rarr;</button>
+    <button type="button" class="wtdh-btn wtdh-btn--go" data-wtdh-play>&#x21bb; Replay</button>
+  </div>
+</figure>
+<script>
+(function(){
+  var f=document.getElementById('wtdh');if(!f||f.wsv)return;f.wsv=1;
+  var n=5,step=n-1,timer=null,played=false,els=f.querySelectorAll('[data-at]'),caps=f.querySelectorAll('[data-cap]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(s){
+    step=Math.max(0,Math.min(n-1,s));
+    for(var i=0;i<els.length;i++)els[i].classList.toggle('on',+els[i].getAttribute('data-at')<=step);
+    for(var j=0;j<caps.length;j++)caps[j].classList.toggle('on',+caps[j].getAttribute('data-cap')===step);
+    f.setAttribute('data-step',step);
+  }
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function play(){stop();played=true;if(reduce){show(n-1);return;}
+    f.classList.add('wtdh-nt');show(0);void f.offsetWidth;f.classList.remove('wtdh-nt');
+    (function tick(){timer=setTimeout(function(){if(step<n-1){show(step+1);tick();}else timer=null;},step?1100:900);})();}
+  f.classList.add('wtdh-js');f.querySelector('.wtdh-btns').hidden=false;show(n-1);
+  f.querySelector('[data-wtdh-play]').addEventListener('click',play);
+  f.querySelector('[data-wtdh-next]').addEventListener('click',function(){stop();show(step+1);});
+  f.querySelector('[data-wtdh-back]').addEventListener('click',function(){stop();show(step-1);});
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!played){io.disconnect();play();}});},{threshold:0.5});
+    io.observe(f);
+  }
+})();
+</script>

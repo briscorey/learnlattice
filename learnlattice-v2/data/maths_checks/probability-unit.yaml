@@ -1,0 +1,67 @@
+# Probability unit, Grades 9-10: The Chance Test and The Orange Grove (December 2026)
+- page: resources/chance-test-criterion-a
+  what: "Q2"
+  compute: "0.6*0.6"
+  fmt: "0.6 × 0.6 (1 mark) = {0:.2f} (1 mark)."
+  expect: "0.6 × 0.6 (1 mark) = 0.36 (1 mark)."
+- page: resources/chance-test-criterion-a
+  what: "Q6"
+  compute: "str(Fraction(5,8)**2)"
+  fmt: "5/8 × 5/8 (1 mark) = {0} (1 mark)."
+  expect: "5/8 × 5/8 (1 mark) = 25/64 (1 mark)."
+- page: resources/chance-test-criterion-a
+  what: "Q8"
+  compute: "str(Fraction(5,8)*Fraction(3,7)+Fraction(3,8)*Fraction(5,7))"
+  fmt: "= 30/56 = {0} (1 mark)."
+  expect: "= 30/56 = 15/28 (1 mark)."
+- page: resources/chance-test-criterion-a
+  what: "Q10"
+  compute: "(0.7**4, 1-0.7**4)"
+  fmt: "0.7 × 0.7 × 0.7 × 0.7 = {0[0]:.4f} (1 mark). At least one: 1 − 0.2401 = {0[1]:.4f}"
+  expect: "0.7 × 0.7 × 0.7 × 0.7 = 0.2401 (1 mark). At least one: 1 − 0.2401 = 0.7599"
+- page: resources/chance-test-criterion-a
+  what: "Q11"
+  compute: "(30/200, 18/120)"
+  fmt: "30/200 = {0[0]:.2f} (1 mark). Given train: 18/120 = {0[1]:.2f} (1 mark)."
+  expect: "30/200 = 0.15 (1 mark). Given train: 18/120 = 0.15 (1 mark)."
+- page: resources/chance-test-criterion-a
+  what: "Q12"
+  compute: "2*0.7*0.3"
+  fmt: "0.7 × 0.3 + 0.3 × 0.7 = {0:.2f} (1 mark)."
+  expect: "0.7 × 0.3 + 0.3 × 0.7 = 0.42 (1 mark)."
+- page: resources/chance-test-criterion-a
+  what: "Q13"
+  compute: "(9900*4//100, 95+396, 95/491)"
+  fmt: "4% of 9900 = {0[0]} other bags (1 mark).\n- So it barks at 95 + 396 = {0[1]} bags, and 95/491 = {0[2]:.3f}"
+  expect: "4% of 9900 = 396 other bags (1 mark).\n- So it barks at 95 + 396 = 491 bags, and 95/491 = 0.193"
+- page: resources/chance-test-criterion-a
+  what: "Q14"
+  compute: "[r for r in range(7) if r*(r-1)==12][0]"
+  fmt: "4 × 3 = 12, so {0} pens are red"
+  expect: "4 × 3 = 12, so 4 pens are red"
+- page: resources/the-orange-grove-criterion-d
+  what: "Q4"
+  compute: "(90+190, 90/280)"
+  fmt: "In total, 90 + 190 = {0[0]} trees are positive. 90/280 = {0[1]:.2f}"
+  expect: "In total, 90 + 190 = 280 trees are positive. 90/280 = 0.32"
+- page: resources/the-orange-grove-criterion-d
+  what: "Q5"
+  compute: "(2000*2, 280*150, 10*600, 4000+42000+6000)"
+  fmt: "2000 × 2 = €{0[0]}. Trees cut down 280 × 150 = €{0[1]:,}. Ill trees that stay 10 × 600 = €{0[2]}. Total €{0[3]:,}."
+  expect: "2000 × 2 = €4000. Trees cut down 280 × 150 = €42,000. Ill trees that stay 10 × 600 = €6000. Total €52,000."
+- page: resources/the-orange-grove-criterion-d
+  what: "Q6 plan 2"
+  compute: "(4000+280*20, 90*150, 4000+280*20+90*150+6000)"
+  fmt: "€4000 + 280 × 20 = €{0[0]} | 90 × 150 = €{0[1]:,} | 10 × 600 = €6000 | €{0[2]:,} |"
+  expect: "€4000 + 280 × 20 = €9600 | 90 × 150 = €13,500 | 10 × 600 = €6000 | €29,100 |"
+- page: resources/the-orange-grove-criterion-d
+  what: "Q6 plan 3"
+  compute: "(2000*20, 100*150, 55000)"
+  fmt: "2000 × 20 = €{0[0]:,} | 100 × 150 = €{0[1]:,} | €0 | €{0[2]:,} |"
+  expect: "2000 × 20 = €40,000 | 100 × 150 = €15,000 | €0 | €55,000 |"
+- page: resources/the-orange-grove-criterion-d
+  what: "Q8"
+  compute: "(4000+840*150+80*600 == 178000, 4000+840*20+720*150+80*600 == 176800, 40000+800*150)"
+  fmt: "€{0[2]:,}"
+  expect: "€160,000"
+  contains: ["| €178,000 |", "| €176,800 |", "| €160,000 |", "840 × 150 = €126,000", "720 × 150 = €108,000", "80 × 600 = €48,000", "800 × 150 = €120,000"]

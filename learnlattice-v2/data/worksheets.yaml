@@ -764,3 +764,17 @@ skills:
     blurb: "The pH scale, indicators, naming salts, word equations and neutralisation, with a choice of topics, then factors of 10, formulas from ions and titration calculations."
     sample: "sulfuric acid + zinc oxide → zinc sulfate + water"
     levels: ["Read pH, indicators, name the salt", "Two indicators, choose the acid, metals and carbonates", "Factors of 10, formulas, concentrations"]
+  - id: tree-diagrams
+    title: Probability tree diagrams
+    short: "Tree diagrams"
+    status: live
+    url: /worksheets/statistics/tree-diagrams/
+    branch: Statistics and probability
+    topic: Probability
+    icon: tree
+    job: "draw and use tree diagrams"
+    grades: "Grades 8–10"
+    tags: ["MYP Years 3–5", "GCSE", "Common Core 7.SP.C.8, HSS-CP.A–B"]
+    blurb: "Finish a tree, multiply along a path, add two paths, \"at least one\", picks with and without putting back, and \"given that\" questions, with every tree drawn in colour."
+    sample: "3 red, 2 blue: P(different) = 3/5"
+    levels: ["Missing branches, one path", "Two paths, at least one, one is gone", "Kept picks, given that, three tries"]

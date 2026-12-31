@@ -200,13 +200,15 @@ sets:
     order: 7
     title: "Probability"
     subject: math
-    grades: "Grades 6–9"
+    grades: "Grades 6–10"
     url: /assessment/probability/
     papers:       # one topic, so each paper has its own label
       - {criterion: A, slug: probability-test-criterion-a, topic: "Probability"}
+      - {criterion: A, slug: chance-test-criterion-a, topic: "Trees and given that"}
       - {criterion: B, slug: is-this-game-fair, topic: "Dice games"}
       - {criterion: C, slug: the-sock-drawer-criterion-c, topic: "Tree diagrams"}
       - {criterion: D, slug: the-outdoor-film-night-criterion-d, topic: "Risk"}
+      - {criterion: D, slug: the-orange-grove-criterion-d, topic: "A test that can be wrong"}
   grade-9-maths:
     order: 5
     title: "Grade 9 maths"
@@ -882,3 +884,16 @@ pages:
     need: "Pen and calculator."
     space: {1: "lines 7", 2: "blank 4.6", 3: "lines 5", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 7"}
     break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]
+  chance-test-criterion-a:
+    set: probability
+    score: parts
+    need: "Pen and calculator."
+    space: {1: "letters A B", 2: "work 1", 3: line, 4: line, 5: "work 1", 6: "work 2", 7: none, 8: "work 2.6", 9: "work 1.8", 10: "work 2.6", 11: "lines 5", 12: "work 2.6", 13: "blank 8", 14: "blank 4.6"}
+    break: ["Part 2", "Part 3", "Part 4"]
+  the-orange-grove-criterion-d:
+    set: probability
+    score: strands
+    strands: ["Identify", "Model", "Solve", "Accuracy", "Makes sense"]
+    need: "Pen and calculator."
+    space: {1: "lines 6", 2: "lines 4", 3: "blank 8", 4: "blank 2.6 + lines 4", 5: "blank 5", 6: "blank 9", 7: "lines 8", 8: "blank 8 + lines 3", 9: "lines 9"}
+    break: ["The Situation", "Part A", "Part B", "Part C", "Part D", "Part E"]

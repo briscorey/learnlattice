@@ -46,7 +46,7 @@ groups:
       - {code: "7.SP.C.5", say: "Use the probability scale from 0 to 1", sheets: [probability], games: [snail-derby]}
       - {code: "7.SP.C.6", say: "Compare what you expect with what happens over many tries", also: "experimental probability", sheets: [probability], comics: [six-must-be-next]}
       - {code: "7.SP.C.7", say: "Find the probability of an event", also: "theoretical probability", sheets: [probability], games: [snail-derby]}
-      - {code: "7.SP.C.8", say: "List all the outcomes of two events", also: "compound events sample space tree diagram", sheets: [probability]}
+      - {code: "7.SP.C.8", say: "List all the outcomes of two events", also: "compound events sample space tree diagram", sheets: [probability, tree-diagrams]}
   - id: g8
     label: "Grade 8 math"
     set: "Common Core"
@@ -82,6 +82,9 @@ groups:
       - {code: "HSF-BF.A.2", say: "Write a rule for an arithmetic sequence", also: "arithmetic sequences explicit formula", sheets: [nth-term], games: [rule-machine]}
       - {code: "HSF-LE.A.1c", say: "Recognise growth or decay by the same percent each time", also: "exponential percents", sheets: [percentage-change]}
       - {code: "HSF-LE.A.4", say: "Use logarithms to solve exponential equations", sheets: [indices-and-logarithms]}
+      - {code: "HSS-CP.A.2", say: "Decide if two events are independent", also: "independent events probability", sheets: [tree-diagrams]}
+      - {code: "HSS-CP.A.3", say: "Find a conditional probability", also: "conditional probability given that", sheets: [two-way-tables, tree-diagrams], comics: [does-a-beep-always-mean-a-thief]}
+      - {code: "HSS-CP.B.8", say: "Multiply probabilities when one event changes the next", also: "dependent events without replacement general multiplication rule", sheets: [tree-diagrams]}
       - {code: "HSG-SRT.C.8", say: "Use sine, cosine, tangent and Pythagoras in right triangles", also: "trigonometry pythagorean theorem sohcahtoa", sheets: [trigonometry, pythagoras], comics: [does-double-the-angle-make-double-the-height]}
       - {code: "HSG-SRT.D.11", say: "Use the law of sines and the law of cosines", also: "trigonometry", sheets: [trigonometry]}
   - id: ms-sci
