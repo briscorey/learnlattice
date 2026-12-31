@@ -1,5 +1,5 @@
 # Body control: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
-# Words match the Body Control Explorer, the sweat practical, the reflex comic and the body control papers. Translations need native-speaker review (review: true).
+# Words match the Body Control Explorer, the Kidney Explorer, the two practicals, the reflex comic and the body control papers. Translations need native-speaker review (review: true).
 
 - id: nervous-system
   term: nervous system
@@ -430,4 +430,61 @@
   zh_hant: "阻擋"
   ko: "막다"
   ja: "ふさぐ"
+  review: true
+
+- id: kidney
+  term: kidney
+  pos: noun
+  tier: 2
+  def: "One of two organs that clean the blood and make urine."
+  example: "The kidneys take water back into the blood."
+  family: [kidneys]
+  picture: bc-kid
+  zh_hans: "肾脏"
+  zh_hant: "腎臟"
+  ko: "신장"
+  ja: "腎臓"
+  review: true
+
+- id: urine
+  term: urine
+  pos: noun
+  tier: 2
+  def: "The yellow liquid that the kidneys make."
+  example: "Dark urine has little water in it."
+  family: [urinate]
+  picture: bc-uri
+  zh_hans: "尿液"
+  zh_hant: "尿液"
+  ko: "소변"
+  ja: "尿"
+  review: true
+
+- id: adh
+  term: ADH
+  pos: noun
+  tier: 3
+  def: "A hormone that tells the kidneys to take more water back."
+  example: "With more ADH, the urine is darker."
+  confusion: "ADH is short for antidiuretic hormone."
+  picture: bc-adh
+  zh_hans: "抗利尿激素"
+  zh_hant: "抗利尿激素"
+  ko: "항이뇨 호르몬"
+  ja: "抗利尿ホルモン"
+  review: true
+
+- id: reabsorb
+  term: take back
+  pos: phrase
+  tier: 2
+  def: "Move something from the tube back into the blood."
+  example: "The kidneys take back nearly all the water."
+  family: [takes back, reabsorb]
+  confusion: "The science word is reabsorb. When you take back words, you say that you were wrong."
+  picture: bc-back
+  zh_hans: "重吸收"
+  zh_hant: "再吸收"
+  ko: "재흡수하다"
+  ja: "再吸収する"
   review: true

@@ -404,6 +404,7 @@ pages:
 - {page: "resources/metal-league-table-reactivity-criterion-c", type: task, score: 100, missing: []}
 - {page: "resources/modelling-taxi-fares", type: task, score: 100, missing: []}
 - {page: "resources/mystery-fireworks-flame-test-challenge", type: task, score: 98, missing: [seo]}
+- {page: "resources/mystery-samples-kidneys", type: task, score: 98, missing: [lab, words]}
 - {page: "resources/natural-selection-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/newtons-second-law-exam-style-investigation", type: task, score: 100, missing: []}
 - {page: "resources/noise-next-to-the-school-criterion-d", type: task, score: 100, missing: []}

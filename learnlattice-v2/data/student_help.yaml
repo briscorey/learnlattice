@@ -134,6 +134,7 @@ science:
     icon: brain
     next:
       - {t: "Control loops step by step", u: /worked-examples/control-loops.html}
+      - {t: "Kidneys and water", u: /interactives/kidneys.html}
       - {t: "Body control words", u: /eal/body-control/}
   - k: wave-explorer
     t: "Wave graphs"

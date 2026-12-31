@@ -45,6 +45,7 @@
   # Worked examples (science): static-tools.html, b "science" (no discipline there; topic chosen here)
   - {"title": "Reacting masses", "url": "/worked-examples/reacting-masses.html", "kind": "worked-example", "subject": "science", "topic": "chemistry", "grades": [9, 10], "score": 60, "date": "2026-12-30"}
   - {"title": "The wave equation", "url": "/worked-examples/wave-equation.html", "kind": "worked-example", "subject": "science", "topic": "physics", "grades": [9, 10], "score": 60, "date": "2026-12-31"}
+  - {"title": "Kidney Explorer", "url": "/interactives/kidneys.html", "kind": "explainer", "subject": "science", "topic": "biology", "grades": [9, 10], "score": 70, "date": "2026-12-31"}
   - {"title": "Climate numbers", "url": "/worked-examples/climate-numbers.html", "kind": "worked-example", "subject": "science", "topic": "earth-space", "grades": [9, 10], "score": 60, "date": "2026-12-31"}
   - {"title": "Climate Explorer", "url": "/interactives/climate.html", "kind": "explainer", "subject": "science", "topic": "earth-space", "grades": [9, 10], "score": 70, "date": "2026-12-31"}
   - {"title": "Control loops in the body", "url": "/worked-examples/control-loops.html", "kind": "worked-example", "subject": "science", "topic": "biology", "grades": [9, 10], "score": 60, "date": "2026-12-31"}

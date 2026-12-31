@@ -354,11 +354,12 @@
   grades: [8, 9, 10]
   colour: "#1B5E3A"
   icon: "🧠"
-  summary: "Words for nerves, hormones and balance: reflex, synapse, insulin, blood sugar and homeostasis."
+  summary: "Words for nerves, hormones, kidneys and balance: reflex, synapse, insulin, urine and homeostasis."
   big_idea: "The body notices every change, decides and answers. This keeps the inside of the body in balance."
   links:
     - { label: "Body Control unit (Grades 9 to 10)", url: "/sequences/body-control-unit/" }
     - { label: "Why Sweat Works (practical)", url: "/resources/why-sweat-works/" }
+    - { label: "Mystery Samples (kidney practical)", url: "/resources/mystery-samples-kidneys/" }
     - { label: "Comic: Does your brain pull your hand away?", url: "/comics/does-your-brain-pull-your-hand-away/" }
     - { label: "The Body Control Test (Criterion A)", url: "/resources/the-body-control-test-criterion-a/" }
     - { label: "The Distracted Goalkeeper (Criterion B)", url: "/resources/the-distracted-goalkeeper-criterion-b/" }

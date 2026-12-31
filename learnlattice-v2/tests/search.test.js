@@ -150,6 +150,7 @@ const teacher = [
   ['greenhouse effect experiment', '/resources/two-bottles-and-a-lamp/', 2],
   ['climate test', '/resources/the-climate-test-criterion-a/', 3],
   ['sweating experiment', '/resources/why-sweat-works/', 2],
+  ['kidney practical', '/resources/mystery-samples-kidneys/', 2],
   ['homeostasis test', '/resources/the-body-control-test-criterion-a/', 3],
   ['acids and alkalis worksheet', '/worksheets/science/chemistry/acids-and-alkalis/', 1],
   ['acids and alkalis test', '/resources/acids-and-alkalis-test-criterion-a/', 3],

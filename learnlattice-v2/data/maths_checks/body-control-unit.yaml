@@ -46,3 +46,18 @@
   compute: "(160/2, 160/4)"
   fmt: "at 20:00: 160 ÷ 2 = {0[0]:.0f} mg. At midnight: 80 ÷ 2 = {0[1]:.0f} mg."
   expect: "at 20:00: 160 ÷ 2 = 80 mg. At midnight: 80 ÷ 2 = 40 mg."
+- page: resources/mystery-samples-kidneys
+  what: "Q4"
+  compute: "100/2**3"
+  fmt: "1/8, which is {0:.1f}%."
+  expect: "1/8, which is 12.5%."
+- page: resources/mystery-samples-kidneys
+  what: "Q6"
+  compute: "(150-1.5, 100*(150-1.5)/150)"
+  fmt: "The tubes take back 150 − 1.5 = {0[0]:.1f} L. 148.5 ÷ 150 = {0[1]:.0f}%."
+  expect: "The tubes take back 150 − 1.5 = 148.5 L. 148.5 ÷ 150 = 99%."
+- page: resources/mystery-samples-kidneys
+  what: "Q7"
+  compute: "(1800/640, 1800/45, 1800/120)"
+  fmt: "1800 ÷ 640 = {0[0]:.1f} mg in each mL. Sample 2: 1800 ÷ 45 = {0[1]:.0f} mg in each mL. Sample 4: 1800 ÷ 120 = {0[2]:.0f} mg in each mL."
+  expect: "1800 ÷ 640 = 2.8 mg in each mL. Sample 2: 1800 ÷ 45 = 40 mg in each mL. Sample 4: 1800 ÷ 120 = 15 mg in each mL."
