@@ -1545,7 +1545,125 @@ def wv_concert():
     return svg(640, 272, b)
 
 
+BC_SKIN = "#F2C9A5"
+
+
+def bc_therm(x, y, h, level):
+    """A thermometer that stands in a tube; level is 0 to 1."""
+    return rect(x - 5, y, 10, h, "#fff", 5) + '<circle cx="%g" cy="%g" r="9" fill="#E05A4B"/>' % (x, y + h) + '<path d="M%g %gV%g" stroke="#E05A4B" stroke-width="5"/>' % (x, y + h - 6, y + h - 8 - level * (h - 24))
+
+
+def bc_tubes():
+    """Three tubes of warm water: dry paper, wet paper, wet paper in a closed bag."""
+    b = ""
+    for i, (n, a, c) in enumerate((("A", "dry paper", "#FBF3DF"), ("B", "wet paper", "#BFE0F7"), ("C", "wet, in a closed bag", "#BFE0F7"))):
+        x = 92 + i * 190
+        if n == "C":
+            b += '<path d="M%g 62C%g 92 %g 120 %g 236Q%g 254 %g 252H%gQ%g 254 %g 236C%g 120 %g 92 %g 62z" fill="#EEF3F5" stroke-dasharray="7 5"/>' % (x - 10, x - 66, x - 70, x - 70, x - 70, x - 52, x + 52, x + 70, x + 70, x + 70, x + 66, x + 10)
+        b += bc_therm(x, 30, 172, .62)
+        b += '<path d="M%g 96V206A30 30 0 0 0 %g 206V96" fill="#FDE3D6" fill-opacity=".55"/><path d="M%g 96H%g"/>' % (x - 30, x + 30, x - 36, x + 36)
+        b += '<path d="M%g 128H%gV206A33 33 0 0 1 %g 206z" fill="%s" fill-opacity=".82"/>' % (x - 33, x + 33, x - 33, c) + '<path d="M%g 140H%gM%g 196H%g" stroke="#A92B1E" stroke-width="3"/>' % (x - 34, x + 34, x - 34, x + 34)
+        if n != "A":
+            b += "".join('<path d="M%g %gq-6 9 0 12q6 -3 0 -12z" fill="#1F6FB2" stroke="none"/>' % (x + dx, y) for dx, y in ((-18, 152), (4, 160), (18, 148), (-6, 178), (16, 180)))
+        if n == "C":
+            b += '<path d="M%g 60H%g" stroke="#1F2A2E" stroke-width="6"/>' % (x - 13, x + 13)
+        b += text(x - 58, 40, n, 26, weight=700) + text(x, 280, a, 18, weight=700)
+    return svg(570, 294, b)
+
+
+def bc_arc():
+    """The reflex when a foot stands on a thorn: A sensory, B relay, C motor."""
+    b = rect(410, 14, 176, 116, "#F7E7EE", 26) + text(498, 36, "spinal cord", 18, weight=700)
+    b += '<path d="M446 84q-2 -26 26 -24q26 2 26 14q0 -12 26 -14q28 -2 26 24q-4 28 -28 22q-20 -6 -24 -6t-24 6q-26 4 -28 -22z" fill="#E9BFD0"/>'
+    b += '<path d="M92 30H172C170 90 168 130 160 166C158 190 176 204 226 210C262 214 270 228 264 240H96C84 226 86 200 90 172C96 130 96 90 92 30z" fill="%s"/>' % BC_SKIN
+    b += '<path d="M112 60C104 90 106 124 116 146C132 124 134 86 126 60z" fill="#E58C84"/>' + text(66, 100, "muscle", 18, "end", 700) + '<path d="M70 95H106" stroke-width="1.8"/>'
+    b += '<path d="M222 266L232 232L242 266z" fill="#5E8C4A"/><path d="M186 268H290" stroke="#5E8C4A" stroke-width="5"/>' + text(300, 262, "thorn", 18, "start", 700)
+    b += '<path d="M232 226C300 226 350 190 410 134C430 116 450 106 480 106" stroke="#1F6FB2" stroke-width="5"/><circle cx="366" cy="152" r="11" fill="#1F6FB2"/><path d="M371 161L377 167" stroke="#1F6FB2" stroke-width="4"/>'
+    b += '<path d="M488 104L514 78" stroke="#2E7A4C" stroke-width="5"/><circle cx="501" cy="91" r="7" fill="#2E7A4C"/>'
+    b += '<path d="M524 72C480 62 440 66 400 62C320 54 220 66 128 98" stroke="#A92B1E" stroke-width="5"/><circle cx="526" cy="72" r="11" fill="#A92B1E"/><path d="M128 98l11 -11M128 98l15 2" stroke="#A92B1E" stroke-width="4"/>'
+    b += label(316, 208, 356, 216, "A") + label(503, 92, 560, 104, "B") + label(300, 62, 300, 26, "C")
+    return svg(620, 284, b)
+
+
+def bc_path():
+    """See the ball, decide in the brain, move the hand: three steps on one line."""
+    b = '<circle cx="46" cy="96" r="24" fill="#fff"/><path d="M46 84l11 8l-4 13h-14l-4 -13z" fill="%s"/><path d="M46 72v12M69 90l-12 2M60 116l-7 -11M32 116l7 -11M23 90l12 2" stroke-width="1.8"/>' % INK
+    b += '<path d="M116 96q34 -34 68 0q-34 34 -68 0z" fill="#fff"/><circle cx="150" cy="96" r="13" fill="#8BC1EE"/><circle cx="150" cy="96" r="5" fill="%s"/>' % INK
+    b += '<path d="M266 98c-8 -20 8 -38 26 -34c6 -14 32 -16 40 -4c18 -6 36 10 30 28c12 10 4 32 -14 32c-6 12 -28 14 -36 4c-16 8 -44 -2 -46 -26z" fill="#F3A8C4"/><path d="M292 64c0 14 10 18 18 18M332 60c-6 12 2 22 12 24M284 104c12 -4 20 2 24 12M348 120c-2 -10 -12 -12 -20 -8" stroke-width="1.8"/>'
+    b += '<path d="M470 66V126" stroke="#E58C84" stroke-width="22"/><path d="M470 60V132" stroke="#A92B1E" stroke-width="1.8" stroke-dasharray="5 4"/>'
+    b += '<path d="M560 130V88q0 -9 8 -9t8 9V66q0 -8 7 -8t7 8V60q0 -8 7 -8t7 8V68q0 -8 7 -8t7 8V108q0 14 -10 22z" fill="%s"/>' % BC_SKIN
+    for x1, x2 in ((78, 108), (194, 254), (384, 446), (494, 548)):
+        b += '<path d="M%g 96H%g" stroke-width="3.4"/><path d="M%g 88L%g 96L%g 104" stroke-width="3.4"/>' % (x1, x2, x2 - 9, x2, x2 - 9)
+    for x, s in ((46, "ball"), (150, "eye sees it"), (314, "brain decides"), (470, "muscle"), (590, "hand moves")):
+        b += text(x, 164, s, 18, weight=700)
+    b += text(224, 76, "nerve", 17, fill="#1F6FB2") + text(415, 76, "nerve", 17, fill="#1F6FB2")
+    return svg(650, 180, b)
+
+
+def bc_meter():
+    """A sweet drink, a drop of blood from a finger and a meter with a value."""
+    b = '<path d="M34 60H104L96 168H42z" fill="#fff"/><path d="M38 92H100L95 166H43z" fill="#F9C27A" stroke="none"/><path d="M78 60L92 22H112" stroke="#A92B1E" stroke-width="5"/>' + text(69, 196, "75 g glucose", 18, weight=700)
+    go = lambda x1, x2: '<path d="M%g 112H%gM%g 103L%g 112L%g 121" stroke-width="3.4"/>' % (x1, x2, x2 - 10, x2, x2 - 10)
+    b += go(128, 188)
+    b += '<path d="M206 98H300q22 0 22 20t-22 20H206z" fill="%s"/><path d="M300 108q14 0 14 10t-14 10" stroke-width="1.8"/><path d="M318 138q-9 14 0 20q10 -5 0 -20z" fill="#D8362A"/>' % BC_SKIN + text(262, 196, "one drop of blood", 18, weight=700)
+    b += go(342, 402)
+    b += rect(420, 46, 128, 118, "#DCE6EA", 16) + rect(436, 62, 96, 52, "#EAF6E3", 6) + text(484, 98, "8.1", 32, weight=700) + '<circle cx="484" cy="138" r="11" fill="#9CCBF0"/>' + rect(470, 164, 28, 14, "#fff") + text(484, 204, "mmol/L", 18, weight=700)
+    return svg(570, 216, b)
+
+
+def bc_day():
+    """The blood sugar of Lena from 8:00 to 13:00."""
+    X = lambda h: 70 + (h - 8) * 100
+    Y = lambda v: 236 - (v - 3) * 36
+    b = "".join('<path d="M%g %gH%g" stroke="#D5DCDF" stroke-width="1.4"/>' % (70, Y(v), X(13)) + text(60, Y(v) + 6, str(v), 17, "end") for v in range(3, 10))
+    b += "".join('<path d="M%g %gV%g" stroke="#D5DCDF" stroke-width="1.4"/>' % (X(8 + q / 4), Y(9), Y(3)) for q in range(1, 21))
+    b += "".join(text(X(h), 256, "%d:00" % h, 17) for h in range(8, 14))
+    b += rect(X(11), Y(9), 100, Y(3) - Y(9), "#CBE8C6", 0, 'fill-opacity=".55" stroke="none"') + text(X(11.5), Y(8.4), "sport", 18, weight=700) + text(X(8) + 6, Y(8.4), "breakfast", 18, "start", 700)
+    b += '<path d="M%g %gV%gH%g"/>' % (X(8), Y(9), Y(3), X(13))
+    pts = [(8, 5.0), (8.2, 5.7), (8.5, 7.3), (8.75, 7.8), (9, 7.4), (9.5, 6.0), (10, 5.15), (10.25, 5.0), (11, 4.95), (11.5, 4.5), (12, 4.2), (12.4, 4.65), (12.75, 4.9), (13, 4.95)]
+    P = [(X(a), Y(v)) for a, v in pts]
+    d = "M%g %g" % P[0]
+    for i in range(len(P) - 1):
+        p0, p1, p2, p3 = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
+        d += "C%.1f %.1f %.1f %.1f %.1f %.1f" % (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1])
+    b += '<path d="%s" stroke="#A92B1E" stroke-width="4"/>' % d + text(320, 280, "time of day", 18) + '<text x="22" y="128" %s font-size="18" text-anchor="middle" fill="%s" stroke="none" transform="rotate(-90 22 128)">blood sugar (mmol/L)</text>' % (F, INK)
+    return svg(596, 290, b)
+
+
+def bc_race():
+    """Two plans for a race on a hot day: a plastic cape, or fans with a mist of water."""
+    def runner(x, y, col):
+        return ('<circle cx="%g" cy="%g" r="13" fill="%s"/>' % (x, y - 84, BC_SKIN) + '<path d="M%g %gL%g %g" stroke="%s" stroke-width="15"/>' % (x - 2, y - 66, x - 8, y - 36, col)
+                + '<path d="M%g %gL%g %gL%g %gM%g %gL%g %gL%g %g" stroke-width="4.4"/>' % (x - 6, y - 32, x + 16, y - 20, x + 8, y, x - 8, y - 32, x - 18, y - 14, x - 38, y - 12)
+                + '<path d="M%g %gL%g %gL%g %gM%g %gL%g %gL%g %g" stroke-width="4.4"/>' % (x, y - 62, x + 16, y - 48, x + 28, y - 58, x - 4, y - 62, x - 22, y - 52, x - 26, y - 38))
+    sun = lambda x: '<circle cx="%g" cy="44" r="17" fill="#FBD34D"/>' % x + "".join('<path d="M%.1f %.1fL%.1f %.1f" stroke-width="3"/>' % (x + 23 * math.cos(a), 44 + 23 * math.sin(a), x + 31 * math.cos(a), 44 + 31 * math.sin(a)) for a in [math.radians(45 * k) for k in range(8)])
+    b = '<path d="M14 190H296M344 190H630" stroke-width="3"/>' + sun(44) + sun(376)
+    b += runner(166, 190, "#9CCBF0") + '<path d="M160 86C188 84 196 104 198 138L204 168H118C126 134 126 96 160 86z" fill="#D9DEE1" fill-opacity=".62"/>' + text(156, 222, "Plan 1: a plastic cape", 19, weight=700)
+    b += runner(458, 190, "#F7B267") + '<path d="M590 190V130" stroke-width="5"/><circle cx="590" cy="100" r="35" fill="#EEF3F5"/>' + "".join('<path d="M590 100q%.1f %.1f %.1f %.1f" stroke-width="7" stroke="#8C99A0"/>' % (18 * math.cos(a) - 8 * math.sin(a), 18 * math.sin(a) + 8 * math.cos(a), 26 * math.cos(a), 26 * math.sin(a)) for a in [math.radians(120 * k + 20) for k in range(3)]) + '<circle cx="590" cy="100" r="5" fill="%s"/>' % INK
+    b += "".join('<path d="M%g %gq-5 8 0 10q5 -2 0 -10z" fill="#1F6FB2" stroke="none"/>' % (x, y) for x, y in ((548, 84), (532, 100), (540, 122), (516, 86), (512, 112), (500, 98), (520, 134), (498, 124), (492, 80), (538, 66), (508, 62)))
+    b += text(488, 222, "Plan 2: fans and a mist of water", 19, weight=700)
+    return svg(644, 236, b)
+
+
+def bc_caffeine():
+    """Two receptors at a synapse: adenosine gives the signal, caffeine blocks it."""
+    def side(x, blocked):
+        b = '<path d="M%g 14C%g 40 %g 56 %g 66Q%g 84 %g 84H%gQ%g 84 %g 66C%g 56 %g 40 %g 14z" fill="#E3EEF8"/>' % (x - 24, x - 30, x - 104, x - 110, x - 112, x - 92, x + 92, x + 112, x + 110, x + 104, x + 30, x + 24)
+        b += '<path d="M%g 236V178Q%g 162 %g 162H%gV186H%gV162H%gQ%g 162 %g 178V236" fill="#FBE9D8"/>' % (x - 112, x - 112, x - 92, x - 25, x + 25, x + 92, x + 112, x + 112)
+        if blocked:
+            b += '<path d="M%g 146H%gV183H%gz" fill="#8A5A3C"/>' % (x - 23, x + 23, x - 23) + "".join('<circle cx="%g" cy="%g" r="10" fill="#8FC7F2"/>' % c for c in ((x - 62, 126), (x + 56, 118), (x + 4, 104)))
+            b += '<path d="M%g 206l22 22m0 -22l-22 22" stroke="#A92B1E" stroke-width="5"/>' % (x - 11) + text(x, 262, "no signal: awake", 19, weight=700)
+        else:
+            b += '<circle cx="%g" cy="172" r="12" fill="#8FC7F2"/>' % x + "".join('<circle cx="%g" cy="%g" r="10" fill="#8FC7F2"/>' % c for c in ((x - 52, 120), (x + 48, 110)))
+            b += '<path d="M%g 196V226M%g 217l9 10l9 -10" stroke="#2E7A4C" stroke-width="5"/>' % (x, x - 9) + text(x, 262, "signal: tired", 19, weight=700)
+        return b
+    b = side(130, False) + side(400, True)
+    b += '<circle cx="556" cy="104" r="10" fill="#8FC7F2"/>' + text(576, 110, "adenosine", 18, "start") + rect(546, 134, 21, 18, "#8A5A3C") + text(576, 150, "caffeine", 18, "start")
+    return svg(680, 276, b)
+
+
 FIGS = {
+    "bc-tubes": bc_tubes, "bc-arc": bc_arc, "bc-path": bc_path, "bc-meter": bc_meter, "bc-day": bc_day, "bc-race": bc_race, "bc-caffeine": bc_caffeine,
     "wv-sound": wv_sound, "wv-tray": wv_tray, "wv-whale": wv_whale, "wv-graph": wv_graph, "wv-shallow": wv_shallow, "wv-concert": wv_concert,
     "ml-soda": ml_soda, "ml-fire": ml_fire, "ml-fizz": ml_fizz, "ml-cabin": ml_cabin, "ml-bread": ml_bread,
     "tr-halves": tr_halves, "tr-strips": tr_strips, "tr-moons": tr_moons, "tr-ramp": tr_ramp, "tr-turn": tr_turn, "tr-clinometer": tr_clinometer, "tr-building": tr_building,

@@ -9,7 +9,7 @@
        Compact format, one array per page:  {"v":3,"p":[[title, url, type, subjects, grades, summary, keywords, exact searches], ...]}
          exact searches: front matter search_terms, lower case, joined by "|": a search for one of them puts the page first
          subjects "Physics|Science"   grades "8|9|10" (Grades 8, 9 and 10; whole numbers, ascending, joined by "|";
-         every grade in data/grades.yaml, including grades not live yet)   summary at most 82 characters
+         every grade in data/grades.yaml, including grades not live yet)   summary at most 76 characters
        v2 (before Dec 2026) joined single digits: "678". static/js/search.js still reads a cached v2 index.
        tools/check_built.py reads the URLs; tests/search.test.js checks the ranking against a built index. */ -}}
 {{- $retired := site.Params.retired_urls | default slice -}}
@@ -120,7 +120,7 @@
     {{- else if hasPrefix $u "/students/" -}}
       {{- $type = "Student tool" }}{{ $kw = $kw | append "students revision" -}}
     {{- end -}}
-    {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | truncate 82 "…" | htmlUnescape -}}
+    {{- $sum := (.Description | default .Summary) | plainify | htmlUnescape | truncate 76 "…" | htmlUnescape -}}
     {{- /* Grades: whole numbers known to data/grades.yaml (all of them, live or soon), ascending, "8|9|10" */ -}}
     {{- $g := slice }}{{ range $grades }}{{ $n := int . }}{{ if and (in $known $n) (not (in $g $n)) }}{{ $g = $g | append $n }}{{ end }}{{ end -}}
     {{- $rows = $rows | append (jsonify (slice (cond (and (eq $sec "games") (isset .Params "topic")) (printf "Review games: %s" (replace .Title " Review Games" "")) .Title) $u $type (delimit (uniq $subj) "|") (delimit (sort $g) "|") $sum (delimit (uniq $kw) " ") (delimit ($p.Params.search_terms | default slice) "|"))) -}}

@@ -1223,6 +1223,180 @@
    }
   ]
  },
+ "body-control": {
+  "id": "body-control",
+  "name": "Body control",
+  "subject": "science",
+  "icon": "brain",
+  "tone": "purple",
+  "grades": "8 to 10",
+  "cats": [
+   "Reflexes and reactions",
+   "Nerves and synapses",
+   "Blood sugar",
+   "Body temperature",
+   "Hormones and balance"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "reflex",
+    "d": "A quick movement that you do not decide."
+   },
+   {
+    "t": "neurone",
+    "d": "One cell that carries electrical signals."
+   },
+   {
+    "t": "synapse",
+    "d": "The small gap between two nerve cells."
+   },
+   {
+    "t": "spinal cord",
+    "d": "The thick bundle of nerves inside your back."
+   },
+   {
+    "t": "brain",
+    "d": "The organ in your head that thinks and decides."
+   },
+   {
+    "t": "reaction time",
+    "d": "How long you need to answer a change."
+   },
+   {
+    "t": "receptor",
+    "d": "A part of a cell that notices a signal."
+   },
+   {
+    "t": "caffeine",
+    "d": "A chemical in coffee and energy drinks that keeps people awake."
+   },
+   {
+    "t": "hormone",
+    "d": "A chemical signal that travels in the blood."
+   },
+   {
+    "t": "insulin",
+    "d": "It brings the blood sugar down."
+   },
+   {
+    "t": "glucagon",
+    "d": "It brings the blood sugar up."
+   },
+   {
+    "t": "pancreas",
+    "d": "The organ that makes insulin."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Reflexes and reactions",
+    "l": 1,
+    "q": "Why do we have reflexes?",
+    "a": "They protect the body",
+    "x": "Reflexes move us away from danger before we can think."
+   },
+   {
+    "c": "Reflexes and reactions",
+    "l": 2,
+    "q": "What is the right order in a reflex?",
+    "a": "sensory, relay, motor",
+    "x": "Skin, spinal cord, muscle: sensory, relay, motor."
+   },
+   {
+    "c": "Reflexes and reactions",
+    "l": 3,
+    "q": "A nerve signal is as fast in a reflex as in a thought. Why is the reflex quicker?",
+    "a": "The path is shorter, with no decision",
+    "x": "Only a few cells take part, and the brain is not one of them."
+   },
+   {
+    "c": "Nerves and synapses",
+    "l": 1,
+    "q": "What is a neurone?",
+    "a": "A nerve cell",
+    "x": "A nerve is a bundle of many long neurones."
+   },
+   {
+    "c": "Nerves and synapses",
+    "l": 2,
+    "q": "What does a receptor do?",
+    "a": "It notices a signal or a change",
+    "x": "Receptors are in the eyes, the ears, the skin and at synapses."
+   },
+   {
+    "c": "Nerves and synapses",
+    "l": 3,
+    "q": "Some nerve cells have a fatty cover, and their signals are up to 120 m/s. Others are near 1 m/s. Why?",
+    "a": "The signal jumps from gap to gap",
+    "x": "The signal moves in jumps along the covered cell."
+   },
+   {
+    "c": "Blood sugar",
+    "l": 1,
+    "q": "What does insulin do to the blood sugar?",
+    "a": "It brings it down",
+    "x": "Insulin helps glucose to go into the cells and the liver."
+   },
+   {
+    "c": "Blood sugar",
+    "l": 2,
+    "q": "A classmate says, “Type 1 diabetes comes from too many sweets.” What is right?",
+    "a": "The immune system causes it, not food",
+    "x": "The immune system attacks the cells that make insulin."
+   },
+   {
+    "c": "Blood sugar",
+    "l": 3,
+    "q": "What do insulin and glucagon do together?",
+    "a": "They pull the level in opposite directions",
+    "x": "With two opposite signals, the body can correct every change."
+   },
+   {
+    "c": "Body temperature",
+    "l": 1,
+    "q": "What does your skin make when you are too hot?",
+    "a": "Sweat",
+    "x": "Sweat evaporates and cools the skin."
+   },
+   {
+    "c": "Body temperature",
+    "l": 2,
+    "q": "Why does a fan cool you, although the air is not colder?",
+    "a": "It moves damp air away from the skin",
+    "x": "In dry, moving air, sweat evaporates faster."
+   },
+   {
+    "c": "Body temperature",
+    "l": 3,
+    "q": "Two towns are at 34 °C. Town X is dry and town Y is humid. Where is sport more dangerous?",
+    "a": "In town Y, because sweat evaporates slowly",
+    "x": "Sweat that drips off does not cool the body."
+   },
+   {
+    "c": "Hormones and balance",
+    "l": 1,
+    "q": "How do hormones travel through the body?",
+    "a": "In the blood",
+    "x": "So a hormone can reach every organ."
+   },
+   {
+    "c": "Hormones and balance",
+    "l": 2,
+    "q": "What does “balance” mean in homeostasis?",
+    "a": "The value moves a little and comes back",
+    "x": "After a meal the blood sugar goes up, and then it comes back."
+   },
+   {
+    "c": "Hormones and balance",
+    "l": 3,
+    "q": "A growing child gets taller for years. Why does the body use a hormone and not a nerve signal?",
+    "a": "It must act for a long time, in many places",
+    "x": "The blood carries growth hormone to all the bones."
+   }
+  ]
+ },
  "ecosystems": {
   "id": "ecosystems",
   "name": "Ecosystems",

@@ -1,4 +1,4 @@
-# The 28 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# The 29 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
 # the #link (/students/help/#algebra). `next`: two places to go after it.
 maths:
   - k: negative-numbers
@@ -123,6 +123,12 @@ science:
     next:
       - {t: "Can You See Sound?", u: /resources/waves-and-sound-investigation/}
       - {t: "Speed, Distance, Time", u: /worked-examples/speed-distance-time.html}
+  - k: body-control
+    t: "Body control"
+    icon: brain
+    next:
+      - {t: "Control loops step by step", u: /worked-examples/control-loops.html}
+      - {t: "Body control words", u: /eal/body-control/}
   - k: wave-explorer
     t: "Wave graphs"
     icon: graph

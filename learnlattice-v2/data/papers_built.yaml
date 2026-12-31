@@ -359,6 +359,12 @@ the-beaver-question-criterion-d:
   student_pages: 6
   teacher_kb: 150
   teacher_pages: 3
+the-body-control-test-criterion-a:
+  source: f6fb0a48d1b71b53
+  student_kb: 220
+  student_pages: 6
+  teacher_kb: 166
+  teacher_pages: 3
 the-carnival-arch-criterion-d:
   source: 7f6d9512fbbebfa9
   student_kb: 190
@@ -377,11 +383,23 @@ the-cost-of-rust-criterion-d:
   student_pages: 7
   teacher_kb: 110
   teacher_pages: 3
+the-distracted-goalkeeper-criterion-b:
+  source: 3231a4afa5c75e20
+  student_kb: 191
+  student_pages: 7
+  teacher_kb: 150
+  teacher_pages: 3
 the-eggshell-test-criterion-c:
   source: 27db299586f62c76
   student_kb: 212
   student_pages: 7
   teacher_kb: 155
+  teacher_pages: 3
+the-energy-drink-law-criterion-d:
+  source: d6714e7c6469dd73
+  student_kb: 197
+  student_pages: 7
+  teacher_kb: 164
   teacher_pages: 3
 the-fish-tank-criterion-c:
   source: 74f20a8075a20a0c
@@ -478,6 +496,12 @@ the-sock-drawer-criterion-c:
   student_kb: 200
   student_pages: 5
   teacher_kb: 167
+  teacher_pages: 3
+the-sugar-curve-criterion-c:
+  source: 7b44fc685d3c5f59
+  student_kb: 214
+  student_pages: 7
+  teacher_kb: 152
   teacher_pages: 3
 the-sunrise-drink-diffusion-challenge:
   source: eb2145fcd0e91c51

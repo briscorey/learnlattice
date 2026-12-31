@@ -13,7 +13,7 @@ refresher: {id: "cells", label: "cells"}
 
 LearnLattice offers free MYP biology resources designed around genuine scientific inquiry. Students do not memorise diagrams: they observe living systems, design experiments and build explanations from evidence.
 
-Two units are ready in teaching order: [cells](/sequences/cells-unit/) and [genetics](/sequences/genetics-unit/). Each takes seven weeks, with virtual labs and printable assessments for Criteria A to D.
+Three units are ready in teaching order: [cells](/sequences/cells-unit/), [genetics](/sequences/genetics-unit/) and [body control](/sequences/body-control-unit/). Each takes seven weeks, with virtual labs and printable assessments for Criteria A to D.
 
 ### Topics Covered
 

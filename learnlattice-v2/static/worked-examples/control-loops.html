@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Control Loops: Homeostasis Worked Examples | LearnLattice</title>
+<meta name="description" content="Body control worked examples, one step at a time: the time of a signal, a slower reaction, blood sugar after a meal and a hot day. Free, no login.">
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head-->
+<link rel="stylesheet" href="/css/worked-example.css?v=82f9e06b09">
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap we we--green">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-green" aria-hidden="true" focusable="false"><use href="/icons/v/brain.svg?v=d0265ba95c#brain"></use></svg>
+<div><p class="lls-kicker">Worked example &middot; Biology</p><h1 class="lls-title">Control Loops</h1><p class="lls-lead">Notice, decide, answer: how the body reacts and how it stays in balance.</p></div>
+</header>
+<div class="we-ex"><div class="prob"><div class="prob-l">Your problem</div><div class="prob-t" id="pt"></div><div id="pic"></div></div><div class="pg" id="pg"></div><div class="steps" id="ss" aria-live="polite"></div><button class="btn" id="btn" onclick="next()">Show next step</button><div class="nav" id="nav"></div></div>
+<script>
+function tx(x,y,t,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||18)+'" font-weight="700" fill="currentColor">'+t+'</text>'}
+function box(h,H){return '<svg viewBox="0 0 536 '+H+'" style="display:block;width:100%;max-width:536px;margin:14px auto 0;font-family:var(--font)" aria-hidden="true">'+h+'</svg>'}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||3.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function chip(x,w,t,c){return '<rect x="'+x+'" y="24" width="'+w+'" height="56" rx="14" fill="'+c+'" stroke="currentColor" stroke-width="2.6"/><text x="'+(x+w/2)+'" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2A2E">'+t+'</text>'}
+function path(){return box(chip(8,104,'eye','#A6CBEE')+chip(216,104,'brain','#F3A8C4')+chip(424,104,'hand','#FBE27D')+ln('M120 52H206m-10 -8l10 8l-10 8M328 52H414m-10 -8l10 8l-10 8')+tx(163,104,'0.3 m')+tx(371,104,'1.2 m')+tx(268,104,'0.15 s')+tx(268,14,'decides',15),116)}
+function bars(){return box(tx(56,42,'quiet')+tx(56,96,'busy')+'<rect x="104" y="20" width="240" height="34" rx="6" fill="#A6CBEE" stroke="currentColor" stroke-width="2.6"/><rect x="104" y="74" width="300" height="34" rx="6" fill="#F6AC80" stroke="currentColor" stroke-width="2.6"/>'+tx(392,43,'0.24 s')+tx(452,97,'0.30 s'),124)}
+function sugar(){return box('<path d="M60 112H510V92H60z" fill="#2E7A4C" fill-opacity=".2"/>'+ln('M60 18V150H510',0,2.6)+ln('M60 112C100 108 116 38 160 34C214 34 230 102 300 110C360 114 430 112 505 112','#C2185B',5)+tx(34,118,'5.0')+tx(34,40,'7.8')+ln('M60 34H160',0,1.8,' stroke-dasharray="5 5"')+tx(84,174,'breakfast',15)+tx(160,174,'45 min',15)+tx(300,174,'2 h 15 min',15)+tx(360,24,'blood sugar (mmol/L)',16),182)}
+function sun(){var b='',k;for(k=0;k<8;k++)b+='M'+(56+30*Math.cos(k*Math.PI/4)).toFixed(1)+' '+(56+30*Math.sin(k*Math.PI/4)).toFixed(1)+'L'+(56+40*Math.cos(k*Math.PI/4)).toFixed(1)+' '+(56+40*Math.sin(k*Math.PI/4)).toFixed(1);return box('<circle cx="56" cy="56" r="22" fill="#FBD34D" stroke="currentColor" stroke-width="2.6"/>'+ln(b)+chip(122,92,'notice','#A6CBEE')+chip(258,92,'decide','#F3A8C4')+chip(394,92,'answer','#A9E2CB')+ln('M220 52H250m-9 -7l9 7l-9 7M356 52H386m-9 -7l9 7l-9 7')+ln('M440 88V112H168V90m-8 9l8 -9l8 9')+tx(304,134,'the change goes back to normal',16),144)}
+var P=[
+{t:"A ball flies at you. The signal goes 0.3 m from your eye to the brain. The brain needs 0.15 s to decide. Then a signal goes 1.2 m to your hand. The nerves carry signals at 60 m/s. How long is it before your hand starts to move?",g:path(),s:[
+{t:"How far does the signal go?",e:"Add the two parts of the way.",m:"0.3 + 1.2 = <span class='hl'>1.5 m</span>"},
+{t:"How long is it in the nerves?",e:"Time is distance divided by speed.",m:"1.5 ÷ 60 = <span class='hl'>0.025 s</span>"},
+{t:"Add the time for the decision",e:"The brain needs 0.15 s.",m:"0.025 + 0.15 = <span class='hl'>0.175 s</span>"},
+{t:"What does it tell you?",e:"Most of the time goes to the decision, not to the way. In a reflex, nobody waits for this decision.",m:"0.15 ÷ 0.175 = 0.86, about 86%"}
+]},
+{t:"Ada catches a ruler. Her mean reaction time is 0.24 s when it is quiet. It is 0.30 s when she counts back from 100. How much slower is she, in percent?",g:bars(),s:[
+{t:"Find the difference",e:"Take the quiet time away from the busy time.",m:"0.30 − 0.24 = <span class='hl'>0.06 s</span>"},
+{t:"Compare it with the start",e:"The start is the quiet time, so divide by 0.24.",m:"0.06 ÷ 0.24 = 0.25"},
+{t:"Write it as a percentage",e:"Multiply by 100.",m:"0.25 × 100 = <span class='hl'>25% slower</span>"},
+{t:"Explain it with the body",e:"The nerves did not get slower. The brain did two jobs, so the decision took longer.",m:"longer decision → longer reaction time"},
+{t:"A common mistake",e:"Some students divide by the new time.",m:"0.06 ÷ 0.30 = 20% ✗"}
+]},
+{t:"Ben does not have diabetes. His blood sugar is 5.0 mmol/L before breakfast. It goes up to 7.8 after 45 minutes and is 5.0 again after 2 hours 15 minutes. Explain the curve as a control loop.",g:sugar(),s:[
+{t:"What changes?",e:"Glucose from the breakfast goes from the gut into the blood.",m:"5.0 → 7.8 mmol/L"},
+{t:"Who notices it?",e:"The pancreas checks the blood all the time.",m:"pancreas: \"too high\""},
+{t:"What is the answer?",e:"The pancreas sends out the hormone insulin. Cells and the liver take glucose out of the blood.",m:"insulin ↑ → <span class='hl'>blood sugar ↓</span>"},
+{t:"How does it stop?",e:"When the level is normal again, the pancreas sends out less insulin. The answer has removed its own reason. This is negative feedback.",m:"7.8 → <span class='hl'>5.0 mmol/L</span>"},
+{t:"What if it goes too low?",e:"The pancreas sends out glucagon. The liver lets glucose go into the blood.",m:"glucagon ↑ → blood sugar ↑"}
+]},
+{t:"It is a hot day and you play football. Your blood reaches 37.8 °C. Explain how your body brings it back to 37 °C.",g:sun(),s:[
+{t:"What changes?",e:"Your muscles make a lot of energy, and the air is hot too.",m:"37.0 → 37.8 °C"},
+{t:"Who notices it?",e:"A part of the brain checks the temperature of the blood.",m:"brain: \"too warm\""},
+{t:"What are the answers?",e:"There are two. The skin makes sweat, and more warm blood flows near the skin.",m:"sweat ↑ and blood flow near the skin ↑"},
+{t:"Why does this cool you?",e:"Sweat evaporates, and this takes energy from the skin. The warm blood gives energy to the air.",m:"energy leaves → <span class='hl'>temperature ↓</span>"},
+{t:"How does it stop?",e:"At 37 °C the brain stops the signal, and the sweating stops. This is negative feedback again.",m:"37.8 → <span class='hl'>37 °C</span>"}
+]}
+];
+var ci=0,ri=0;
+function load(i){ci=i;ri=0;document.getElementById('pt').textContent=P[i].t;document.getElementById('pic').innerHTML=P[i].g;var s=P[i].s,c=document.getElementById('ss');c.innerHTML='';s.forEach(function(st,j){var d=document.createElement('div');d.className='step';d.id='s'+j;d.innerHTML='<div class="step-h"><div class="step-n">'+(j+1)+'</div><div class="step-t">'+st.t+'</div></div><div class="step-b"><div class="step-e">'+st.e+'</div><div class="step-m">'+st.m+'</div></div>';c.appendChild(d)});var p=document.getElementById('pg');p.innerHTML='';s.forEach(function(){var d=document.createElement('div');d.className='dot';p.appendChild(d)});var n=document.getElementById('nav');n.innerHTML='';P.forEach(function(pr,j){var b=document.createElement('button');b.className=j===i?'on':'';b.textContent='Problem '+(j+1);b.onclick=function(){load(j)};n.appendChild(b)});document.getElementById('btn').textContent='Show next step';document.getElementById('btn').className='btn';document.getElementById('btn').onclick=next}
+function next(){var s=P[ci].s;if(ri>=s.length)return;document.getElementById('s'+ri).classList.add('on','cur');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('cur');document.querySelectorAll('.dot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='✓ Complete';b.className='btn done';b.onclick=function(){load((ci+1)%P.length)}}}
+load(0);
+</script></div>
+</main>
+<!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

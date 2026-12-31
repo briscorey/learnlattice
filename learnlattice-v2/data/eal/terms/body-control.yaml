@@ -1,0 +1,433 @@
+# Body control: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Body Control Explorer, the sweat practical, the reflex comic and the body control papers. Translations need native-speaker review (review: true).
+
+- id: nervous-system
+  term: nervous system
+  pos: phrase
+  tier: 3
+  def: "The brain, the spinal cord and all the nerves."
+  example: "The nervous system sends signals through the body."
+  family: [nerves]
+  picture: bc-ns
+  zh_hans: "神经系统"
+  zh_hant: "神經系統"
+  ko: "신경계"
+  ja: "神経系"
+  review: true
+
+- id: nerve-body
+  term: nerve
+  pos: noun
+  tier: 2
+  def: "A bundle of long cells that carries signals."
+  example: "This nerve goes from the hand to the back."
+  family: [nerves, nervous]
+  confusion: "A nervous person is worried. This is a different meaning."
+  picture: bc-nerve
+  zh_hans: "神经"
+  zh_hant: "神經"
+  ko: "신경"
+  ja: "神経"
+  review: true
+
+- id: neurone
+  term: neurone
+  pos: noun
+  tier: 3
+  def: "One nerve cell."
+  example: "A sensory neurone carries a signal to the spinal cord."
+  family: [neurones, neuron]
+  picture: bc-neur
+  zh_hans: "神经元"
+  zh_hant: "神經元"
+  ko: "뉴런"
+  ja: "ニューロン"
+  review: true
+
+- id: brain-body
+  term: brain
+  pos: noun
+  tier: 1
+  def: "The organ in your head that thinks and decides."
+  example: "The brain decides where to put the hands."
+  family: [brains]
+  picture: bc-brain
+  zh_hans: "大脑"
+  zh_hant: "大腦"
+  ko: "뇌"
+  ja: "脳"
+  review: true
+
+- id: spinal-cord
+  term: spinal cord
+  pos: phrase
+  tier: 3
+  def: "The thick bundle of nerves inside your back."
+  example: "The spinal cord sends the order to the muscle."
+  family: [spine]
+  picture: bc-cord
+  zh_hans: "脊髓"
+  zh_hant: "脊髓"
+  ko: "척수"
+  ja: "脊髄"
+  review: true
+
+- id: signal-body
+  term: message
+  pos: noun
+  tier: 1
+  def: "Information that goes from one place to another."
+  example: "The message goes to the brain."
+  family: [messages]
+  picture: bc-msg
+  zh_hans: "信息"
+  zh_hant: "訊息"
+  ko: "메시지"
+  ja: "メッセージ"
+  review: true
+
+- id: reflex
+  term: reflex
+  pos: noun
+  tier: 3
+  def: "A quick movement that you do not decide."
+  example: "Pulling your hand from a thorn is a reflex."
+  family: [reflexes]
+  picture: bc-reflex
+  zh_hans: "反射"
+  zh_hant: "反射"
+  ko: "반사"
+  ja: "反射"
+  review: true
+
+- id: reaction-time
+  term: reaction time
+  pos: phrase
+  tier: 2
+  def: "The time between something that happens and your answer to it."
+  example: "Her reaction time is 0.24 s."
+  family: [react, reaction]
+  confusion: "In chemistry, a reaction makes new substances."
+  picture: bc-rt
+  zh_hans: "反应时间"
+  zh_hant: "反應時間"
+  ko: "반응 시간"
+  ja: "反応時間"
+  review: true
+
+- id: synapse
+  term: synapse
+  pos: noun
+  tier: 3
+  def: "The small gap between two nerve cells."
+  example: "A chemical crosses the synapse."
+  family: [synapses, synaptic]
+  picture: bc-syn
+  zh_hans: "突触"
+  zh_hant: "突觸"
+  ko: "시냅스"
+  ja: "シナプス"
+  review: true
+
+- id: receptor
+  term: receptor
+  pos: noun
+  tier: 3
+  def: "A part of a cell that notices a signal or a change."
+  example: "Caffeine sits in the receptor."
+  family: [receptors, receive]
+  picture: bc-rec
+  zh_hans: "受体"
+  zh_hant: "受體"
+  ko: "수용체"
+  ja: "受容体"
+  review: true
+
+- id: muscle-body
+  term: muscle
+  pos: noun
+  tier: 1
+  def: "A part of the body that pulls to make you move."
+  example: "The muscle pulls the foot away."
+  family: [muscles]
+  picture: bc-mus
+  zh_hans: "肌肉"
+  zh_hant: "肌肉"
+  ko: "근육"
+  ja: "筋肉"
+  review: true
+
+- id: caffeine
+  term: caffeine
+  pos: noun
+  tier: 2
+  def: "A chemical in coffee, tea and energy drinks that keeps people awake."
+  example: "This can has 80 mg of caffeine."
+  picture: bc-caf
+  zh_hans: "咖啡因"
+  zh_hant: "咖啡因"
+  ko: "카페인"
+  ja: "カフェイン"
+  review: true
+
+- id: hormone
+  term: hormone
+  pos: noun
+  tier: 3
+  def: "A chemical signal that travels in the blood."
+  example: "Insulin is a hormone."
+  family: [hormones]
+  picture: bc-horm
+  zh_hans: "激素"
+  zh_hant: "激素"
+  ko: "호르몬"
+  ja: "ホルモン"
+  review: true
+
+- id: homeostasis
+  term: homeostasis
+  pos: noun
+  tier: 3
+  def: "Keeping the inside of the body in balance."
+  example: "Sweating is a part of homeostasis."
+  picture: bc-homeo
+  zh_hans: "体内平衡"
+  zh_hant: "體內平衡"
+  ko: "항상성"
+  ja: "恒常性"
+  review: true
+
+- id: negative-feedback
+  term: negative feedback
+  pos: phrase
+  tier: 3
+  def: "A change starts an answer that brings the value back."
+  example: "A thermostat uses negative feedback."
+  confusion: "It does not mean bad comments from a teacher."
+  picture: bc-feed
+  zh_hans: "负反馈"
+  zh_hant: "負回饋"
+  ko: "음성 피드백"
+  ja: "負のフィードバック"
+  review: true
+
+- id: blood-sugar
+  term: blood sugar
+  pos: phrase
+  tier: 2
+  def: "How much glucose is in the blood."
+  example: "The blood sugar goes up after breakfast."
+  family: [blood glucose]
+  picture: bc-bs
+  zh_hans: "血糖"
+  zh_hant: "血糖"
+  ko: "혈당"
+  ja: "血糖"
+  review: true
+
+- id: insulin
+  term: insulin
+  pos: noun
+  tier: 3
+  def: "A hormone that brings the blood sugar down."
+  example: "The pancreas sends insulin into the blood."
+  picture: bc-ins
+  zh_hans: "胰岛素"
+  zh_hant: "胰島素"
+  ko: "인슐린"
+  ja: "インスリン"
+  review: true
+
+- id: glucagon
+  term: glucagon
+  pos: noun
+  tier: 3
+  def: "A hormone that brings the blood sugar up."
+  example: "Glucagon tells the liver to let glucose out."
+  confusion: "Glucagon, glucose and glycogen look alike. Read the ending."
+  picture: bc-glu
+  zh_hans: "胰高血糖素"
+  zh_hant: "升糖素"
+  ko: "글루카곤"
+  ja: "グルカゴン"
+  review: true
+
+- id: pancreas
+  term: pancreas
+  pos: noun
+  tier: 3
+  def: "The organ that makes insulin and glucagon."
+  example: "The pancreas is behind the stomach."
+  picture: bc-panc
+  zh_hans: "胰腺"
+  zh_hant: "胰臟"
+  ko: "췌장"
+  ja: "すい臓"
+  review: true
+
+- id: liver
+  term: liver
+  pos: noun
+  tier: 2
+  def: "A large organ that stores glucose for later."
+  example: "The liver lets glucose go into the blood."
+  picture: bc-liver
+  zh_hans: "肝脏"
+  zh_hant: "肝臟"
+  ko: "간"
+  ja: "肝臓"
+  review: true
+
+- id: diabetes
+  term: diabetes
+  pos: noun
+  tier: 2
+  def: "A condition in which the body cannot control the blood sugar well."
+  example: "A person with type 1 diabetes needs insulin."
+  family: [diabetic]
+  picture: bc-diab
+  zh_hans: "糖尿病"
+  zh_hant: "糖尿病"
+  ko: "당뇨병"
+  ja: "糖尿病"
+  review: true
+
+- id: body-temperature
+  term: body temperature
+  pos: phrase
+  tier: 2
+  def: "How warm the inside of the body is."
+  example: "Normal body temperature is about 37 °C."
+  picture: bc-bt
+  zh_hans: "体温"
+  zh_hant: "體溫"
+  ko: "체온"
+  ja: "体温"
+  review: true
+
+- id: sweat
+  term: sweat
+  pos: noun
+  tier: 1
+  def: "Water that comes out of the skin when you are hot."
+  example: "Sweat runs down his face."
+  family: [sweats, sweating]
+  picture: bc-sweat
+  zh_hans: "汗"
+  zh_hant: "汗"
+  ko: "땀"
+  ja: "汗"
+  review: true
+
+- id: evaporate-body
+  term: evaporate
+  pos: verb
+  tier: 2
+  def: "Change from a liquid to a gas."
+  example: "The sweat must evaporate to cool the skin."
+  family: [evaporates, evaporation]
+  picture: bc-evap
+  zh_hans: "蒸发"
+  zh_hant: "蒸發"
+  ko: "증발하다"
+  ja: "蒸発する"
+  review: true
+
+- id: humid
+  term: humid
+  pos: adjective
+  tier: 2
+  def: "With a lot of water in the air."
+  example: "Sweat does not help much on a humid day."
+  family: [humidity]
+  picture: bc-humid
+  zh_hans: "潮湿的"
+  zh_hant: "潮濕的"
+  ko: "습한"
+  ja: "湿度が高い"
+  review: true
+
+- id: shiver
+  term: shiver
+  pos: verb
+  tier: 2
+  def: "Shake a little because you are cold."
+  example: "The muscles shiver to make energy."
+  family: [shivers, shivering]
+  picture: bc-shiv
+  zh_hans: "发抖"
+  zh_hant: "發抖"
+  ko: "떨다"
+  ja: "震える"
+  review: true
+
+- id: balance-body
+  term: balance
+  pos: noun
+  tier: 1
+  def: "A state in which things are not too much and not too little."
+  example: "The body keeps its water in balance."
+  family: [balanced]
+  confusion: "Balance is also when you do not fall, for example on one leg."
+  picture: bc-bal
+  zh_hans: "平衡"
+  zh_hant: "平衡"
+  ko: "균형"
+  ja: "つり合い"
+  review: true
+
+- id: notice-body
+  term: notice
+  pos: verb
+  tier: 1
+  def: "See or feel that something is different."
+  example: "The brain notices that the blood is too warm."
+  family: [notices, noticed]
+  picture: bc-not
+  zh_hans: "注意到"
+  zh_hant: "注意到"
+  ko: "알아차리다"
+  ja: "気づく"
+  review: true
+
+- id: normal-body
+  term: normal
+  pos: adjective
+  tier: 1
+  def: "As it usually is."
+  example: "After two hours the level is normal again."
+  family: [normally]
+  picture: bc-norm
+  zh_hans: "正常的"
+  zh_hant: "正常的"
+  ko: "정상적인"
+  ja: "正常な"
+  review: true
+
+- id: distraction
+  term: distraction
+  pos: noun
+  tier: 2
+  def: "Something that takes your attention away."
+  example: "Music can be a distraction."
+  family: [distract, distracted]
+  picture: bc-dis
+  zh_hans: "分心的事物"
+  zh_hant: "分心的事物"
+  ko: "방해 요소"
+  ja: "気を散らすもの"
+  review: true
+
+- id: block-signal
+  term: block
+  pos: verb
+  tier: 2
+  def: "Stop something from going through."
+  example: "Caffeine can block the signal."
+  family: [blocks, blocked]
+  picture: bc-block
+  zh_hans: "阻挡"
+  zh_hant: "阻擋"
+  ko: "막다"
+  ja: "ふさぐ"
+  review: true
