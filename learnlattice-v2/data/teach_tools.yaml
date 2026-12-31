@@ -68,7 +68,8 @@
   - {"title": "Percentages", "url": "/interactives/percentages.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Ratio Explorer", "url": "/interactives/ratio.html", "kind": "explainer", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "score": 70, "date": "2026-12-31"}
   - {"title": "Ratio, step by step", "url": "/worked-examples/ratio.html", "kind": "worked-example", "subject": "mathematics", "topic": "fractions-ratio", "grades": [6, 7], "score": 60, "date": "2026-12-31"}
-  - {"title": "Area and perimeter", "url": "/interactives/area-perimeter.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Area Explorer", "url": "/interactives/area-perimeter.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7, 8], "score": 70, "date": "2026-12-31"}
+  - {"title": "Area and circles, step by step", "url": "/worked-examples/area-and-circles.html", "kind": "worked-example", "subject": "mathematics", "topic": "geometry", "grades": [6, 7, 8], "score": 60, "date": "2026-12-31"}
   - {"title": "Coordinates", "url": "/interactives/coordinates.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [6, 7], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Triangle explorer", "url": "/interactives/triangles.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [8, 9, 10], "score": 70, "date": "2026-12-30"}
   - {"title": "Transformations", "url": "/interactives/transformations.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}

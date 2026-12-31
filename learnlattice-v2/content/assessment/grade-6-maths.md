@@ -38,7 +38,7 @@ Each paper has marks for every question, and a box for each part on the front pa
 
 ### Is there a unit to go with them?
 
-Yes, there are two. The Class Garden and The Party Drink are in the [fractions, decimals and percentages unit](/sequences/fractions-unit/). The Ratio Test and The Party Drink are in the [ratio and proportion unit](/sequences/ratio-unit/).
+Yes, there are three. The Class Garden and The Party Drink are in the [fractions, decimals and percentages unit](/sequences/fractions-unit/). The Ratio Test and The Party Drink are in the [ratio and proportion unit](/sequences/ratio-unit/). The Reading Corner is in the [area, perimeter and circles unit](/sequences/area-unit/).
 
 ### Is there a second version?
 

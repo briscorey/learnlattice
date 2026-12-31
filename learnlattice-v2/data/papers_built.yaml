@@ -29,6 +29,12 @@ algebra-test-criterion-a-b:
   student_pages: 6
   teacher_kb: 163
   teacher_pages: 3
+area-test-criterion-a:
+  source: b6fcc1a862e38764
+  student_kb: 192
+  student_pages: 5
+  teacher_kb: 172
+  teacher_pages: 3
 averages-and-graphs-test-criterion-a:
   source: 247392ea95e0e83e
   student_kb: 213
@@ -466,6 +472,12 @@ the-fountain-criterion-c:
   student_kb: 219
   student_pages: 6
   teacher_kb: 161
+  teacher_pages: 3
+the-goat-and-the-shed-criterion-c:
+  source: 4cc14b7cd08cc255
+  student_kb: 206
+  student_pages: 5
+  teacher_kb: 165
   teacher_pages: 3
 the-hot-chocolate-stall-criterion-c:
   source: 8b70d43eb9382ee2

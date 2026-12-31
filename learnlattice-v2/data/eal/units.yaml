@@ -309,6 +309,20 @@
     - { label: "Comic: Why is summer hot?", url: "/comics/why-is-summer-hot/" }
     - { label: "Phases of the Moon lab", url: "/labs/moon-phases/" }
     - { label: "The Space Test (Criterion A)", url: "/resources/space-test-criterion-a/" }
+- id: area-and-circles
+  title: Area, perimeter and circles
+  subject: Mathematics
+  grades: [6, 7, 8]
+  colour: "#1F7A3D"
+  icon: "📐"
+  summary: "Words for shapes and their size: perimeter, base, height, radius, circumference, volume and layer."
+  big_idea: "We can go round a shape, cover it or fill it. Each one has its own rule and its own unit."
+  links:
+    - { label: "Area, perimeter and circles unit (Grades 6 to 8)", url: "/sequences/area-unit/" }
+    - { label: "Area and perimeter worksheet generator", url: "/worksheets/geometry/area-and-perimeter/" }
+    - { label: "Circles worksheet generator", url: "/worksheets/geometry/circles/" }
+    - { label: "Comic: Same fence, same field?", url: "/comics/same-fence-same-field/" }
+    - { label: "The Goat and the Shed (Criterion C)", url: "/resources/the-goat-and-the-shed-criterion-c/" }
 - id: transformations
   title: Transformations
   subject: Mathematics

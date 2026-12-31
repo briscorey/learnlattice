@@ -1921,6 +1921,59 @@ def sp_lamp_line():
     return svg(620, 210, b + text(52, 196, "lamp", 19))
 
 
+def goat(x, y, s=1.0):
+    """A small goat from the side."""
+    return ('<g transform="translate(%g %g) scale(%g)" stroke-width="2.6"><path d="M-14 8v14M-6 9v13M8 9v13M15 8v14"/><path d="M-20 -4q-6 -8 -8 -3M-20 -4q2 -8 12 -8h16q4 0 7 -5l5 -7q9 -2 14 7q-1 5 -8 5q-2 14 -10 18q-18 7 -32 2q-6 -5 -4 -12z" fill="#fff"/>'
+            '<path d="M20 -24q-2 -9 -10 -10M25 -24q0 -9 -6 -13M31 -12v6"/><circle cx="25" cy="-19" r="1.6" fill="%s" stroke="none"/></g>') % (x, y, s, INK)
+
+
+def ar_grid():
+    """A rectangle of 6 by 4 squares."""
+    b = rect(26, 16, 192, 128, "#E3F3D6")
+    b += "".join('<path d="M%g 16v128" stroke-width="1.4"/>' % (26 + 32 * i) for i in range(1, 6)) + "".join('<path d="M26 %gh192" stroke-width="1.4"/>' % (16 + 32 * i) for i in range(1, 4))
+    return svg(244, 160, b)
+
+
+def ar_tri_para():
+    """A triangle (base 10, height 7, slanted side 8) and a parallelogram (base 9, height 4, slanted side 5)."""
+    b = '<path d="M30 170H230L107.4 30Z" fill="#E3EEF8"/><path d="M107.4 30V170M107.4 158h12v12" stroke-dasharray="none" stroke-width="1.8"/>'
+    b += text(130, 194, "10 cm", 19) + text(116, 128, "7 cm", 19, "start") + text(58, 96, "8 cm", 19, "end")
+    b += '<path d="M296 170H476L536 90H356Z" fill="#FBEBDC"/><path d="M356 90V170M356 158h12v12" stroke-width="1.8"/>'
+    b += text(386, 194, "9 cm", 19) + text(366, 128, "4 cm", 19, "start") + text(318, 122, "5 cm", 19, "end")
+    return svg(560, 206, b)
+
+
+def ar_lshape():
+    """An L-shape in a 10 by 8 rectangle: top 6, right side 5, so the bite is 4 by 3."""
+    b = '<path d="M70 30H190V90H270V190H70Z" fill="#E3EEF8"/>'
+    return svg(330, 220, b + text(170, 212, "10 cm", 19) + text(62, 116, "8 cm", 19, "end") + text(130, 22, "6 cm", 19) + text(278, 146, "5 cm", 19, "start"))
+
+
+def ar_two_fields():
+    """A field with a fence on four sides, and a field next to a wall."""
+    def fence(d):
+        return '<path d="%s" stroke-width="6"/><path d="%s" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>' % (d, d)
+    b = rect(40, 60, 110, 110, "#E3F3D6", 0, 'stroke="none"') + fence("M40 60H150V170H40Z") + text(95, 121, "field", 19)
+    b += rect(230, 34, 300, 26, "#D9C2B4") + text(380, 54, "long wall", 18) + rect(290, 62, 180, 108, "#E3F3D6", 0, 'stroke="none"') + fence("M290 62V170H470V62") + text(380, 122, "field", 19)
+    return svg(560, 204, b + text(95, 196, "fence on 4 sides", 18) + text(380, 196, "fence on 3 sides", 18))
+
+
+def goat_field():
+    b = '<circle cx="150" cy="118" r="98" fill="#E3F3D6" stroke-dasharray="7 6"/><path d="M150 118L214 60" stroke-width="3"/><circle cx="150" cy="118" r="6" fill="%s"/>' % INK
+    return svg(300, 236, b + goat(222, 62, .95) + text(142, 142, "post", 18) + text(170, 80, "rope", 18, "end"))
+
+
+def goat_corner():
+    b = rect(20, 20, 210, 120, "#E8DDD2") + text(112, 86, "large shed", 20) + '<circle cx="230" cy="140" r="7" fill="#fff"/><path d="M234 146L330 190" stroke-width="3"/>'
+    return svg(420, 226, b + goat(350, 186, .95) + text(300, 156, "4 m", 19) + text(218, 172, "ring", 18, "end"))
+
+
+def goat_small_shed():
+    b = rect(80, 50, 200, 120, "#E8DDD2") + text(180, 116, "shed", 20)
+    b += '<circle cx="280" cy="170" r="7" fill="#fff"/><circle cx="180" cy="170" r="7" fill="#fff"/>' + text(294, 194, "P", 22, "start", 700) + text(180, 200, "Q", 22, "middle", 700)
+    return svg(360, 214, b + text(180, 40, "5 m", 19) + text(292, 104, "3 m", 19, "start"))
+
+
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
@@ -1965,6 +2018,8 @@ FIGS = {
     "percent-build": lambda: percent_bar(120, "%g g", (0, 10, 35, 100), 35, [(5, "12 g"), (15, "12 g"), (25, "12 g"), (32.5, "6 g")]),
     "balance-numbers": big_small, "balance-spare": spare_oxygen,
     "sp-day-night": sp_day_night, "sp-no-eclipse": sp_no_eclipse, "sp-lamp-line": sp_lamp_line,
+    "ar-grid": ar_grid, "ar-tri-para": ar_tri_para, "ar-lshape": ar_lshape, "ar-two-fields": ar_two_fields,
+    "goat-field": goat_field, "goat-corner": goat_corner, "goat-small-shed": goat_small_shed,
     "ratio-counters": ratio_counters, "ratio-photo": ratio_photo, "ratio-jugs": ratio_jugs, "fold-sheet": fold_sheet,
     **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),

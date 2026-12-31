@@ -302,3 +302,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/is-it-earths-shadow-on-the-moon/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-it-earths-shadow-on-the-moon
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The dark part of the Moon is the shadow of Earth.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Same Fence, Same Field? A Comic About Area and Perimeter (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Fields with the same fence have the same area.](../../static/img/pins/comics/same-fence-same-field.jpg)
+
+- **Title** (73/100): Same Fence, Same Field? A Comic About Area and Perimeter (Free Printable)
+- **Description** (313/500): Zib and Moss both have 24 m of fence, but Moss has three times as much grass. A short maths comic about area and perimeter for Grades 6 to 8, with sheep. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Fields with the same fence have the same area.”
+- **Link:** https://learnlattice.org/comics/same-fence-same-field/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=same-fence-same-field
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Fields with the same fence have the same area.
+- **Boards:** Free science and maths comics for middle school; Middle school math

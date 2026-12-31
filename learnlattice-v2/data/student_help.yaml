@@ -78,8 +78,8 @@ maths:
     t: "Area & Perimeter"
     icon: shapes
     next:
-      - {t: "Tessellation Explorer", u: /resources/grade-6-tessellation-explorer-investigation/}
-      - {t: "Shape Shift game", u: /resources/transform-game/}
+      - {t: "Area and circles, step by step", u: /worked-examples/area-and-circles.html}
+      - {t: "Practise area and perimeter", u: /worksheets/geometry/area-and-perimeter/online/}
   - k: probability
     t: "Probability"
     icon: dice
