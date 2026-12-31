@@ -23,8 +23,8 @@ maths:
     t: "Ratio"
     icon: ratio
     next:
-      - {t: "The Recipe Problem", u: /resources/ratio-recipe-investigation/}
-      - {t: "Proportional reasoning", u: /worked-examples/percentage-change.html}
+      - {t: "Ratio, step by step", u: /worked-examples/ratio.html}
+      - {t: "Practise ratio", u: /worksheets/number/ratio/online/}
   - k: algebra
     t: "Algebra"
     icon: variable-x

@@ -33,7 +33,7 @@ maths:
   - {id: negatives, t: "Negative numbers", icon: number-line, colour: num, see: {help: negative-numbers}, practise: negative-numbers, check: {url: /games/deep-dive/, t: "Deep Dive game"}}
   - {id: fractions, t: "Fractions", icon: fraction, colour: frac, see: {help: fractions}, words: fractions-decimals-percentages, practise: fractions, check: {quick: fractions}}
   - {id: percentages, t: "Percentages", icon: percent, colour: stat, see: {help: percentages}, words: fractions-decimals-percentages, example: percentage-change, practise: percentages, check: {quick: percentages}}
-  - {id: ratio, t: "Ratio", icon: ratio, colour: frac, see: {help: ratio}, practise: ratio, check: {url: /games/colour-lab/, t: "Colour Lab game"}}
+  - {id: ratio, t: "Ratio", icon: ratio, colour: frac, see: {help: ratio}, words: ratio, example: ratio, practise: ratio, check: {url: /games/colour-lab/, t: "Colour Lab game"}}
   - {id: brackets, t: "Expanding brackets", icon: brackets, colour: alg, see: {url: /resources/understand-expanding-brackets/, t: "See it as an area"}, words: expanding-brackets, practise: expanding-brackets, check: {url: /games/tile-garden/, t: "Tile Garden game"}}
   - {id: equations, t: "Equations", icon: variable-x, colour: alg, see: {help: algebra}, words: equations-and-inequalities, example: solving-linear-equation, practise: solving-equations, check: {quick: algebra}}
   - {id: sequences, t: "Sequences", icon: sequence, colour: alg, see: {help: sequences}, words: sequences-and-patterns, example: nth-term, practise: nth-term, check: {url: /resources/pattern-lab-game/, t: "Rule Machine game"}}

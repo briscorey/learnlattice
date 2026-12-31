@@ -168,6 +168,7 @@ sets:
     url: /assessment/grade-6-maths/
     papers:
       - {criterion: A, slug: summative-criterion-a-class-garden-fractions, topic: "Fractions"}
+      - {criterion: A, slug: ratio-test-criterion-a, topic: "Ratio"}
       - {criterion: B, slug: summative-criterion-b-party-tables-patterns, topic: "Patterns"}
       - {criterion: C, slug: the-party-drink-criterion-c, topic: "Ratio"}
       - {criterion: D, slug: summative-criterion-d-reading-corner-area, topic: "Area"}
@@ -181,6 +182,7 @@ sets:
       - {criterion: A, slug: summative-criterion-a-fractions-decimals-percentages, topic: "Fractions and percentages"}
       - {criterion: A, slug: averages-and-graphs-test-criterion-a, topic: "Averages and graphs"}
       - {criterion: B, slug: which-fractions-terminate, topic: "Terminating decimals"}
+      - {criterion: B, slug: the-paper-that-keeps-its-shape, topic: "Ratio"}
       - {criterion: C, slug: summative-criterion-c-screen-time-data, topic: "Statistics"}
       - {criterion: D, slug: summative-criterion-d-school-market-percentages, topic: "Profit"}
   grade-8-maths:
@@ -897,3 +899,16 @@ pages:
     need: "Pen and calculator."
     space: {1: "lines 6", 2: "lines 4", 3: "blank 8", 4: "blank 2.6 + lines 4", 5: "blank 5", 6: "blank 9", 7: "lines 8", 8: "blank 8 + lines 3", 9: "lines 9"}
     break: ["The Situation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  ratio-test-criterion-a:
+    set: grade-6-maths
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    beside: [ratio-counters, ratio-photo]
+    space: {1: line, 2: line, 3: none, 4: none, 5: line, 6: line, 7: line, 8: line, 9: "work 2.4", 10: "work 2.4", 11: "work 2.4", 12: "work 1.2", 13: "work 2.6", 14: "work 3.6", 15: "work 3.6", 16: "blank 3.2", 17: "blank 6.8"}
+  the-paper-that-keeps-its-shape:
+    set: grade-7-maths
+    score: strands
+    strands: ["Find patterns", "Write a rule", "Verify"]
+    need: "One sheet of paper to fold, pen, ruler and calculator."
+    space: {1: none, 2: none, 3: "lines 4", 4: "blank 3 + lines 2", 5: "lines 4", 6: "blank 4 + lines 1", 7: "blank 7", 8: "blank 4 + lines 3", 9: "blank 4 + lines 6", 10: "blank 4", 11: "lines 3", 12: "blank 4 + lines 5", 13: "blank 5 + lines 3"}
+    break: ["The Question", "Part C", "Part D", "Part E"]

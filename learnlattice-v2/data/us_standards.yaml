@@ -12,7 +12,7 @@ groups:
     label: "Grade 6 math"
     set: "Common Core"
     rows:
-      - {code: "6.RP.A.1", say: "Describe a ratio", sheets: [ratio], games: [colour-lab]}
+      - {code: "6.RP.A.1", say: "Describe a ratio", sheets: [ratio], games: [colour-lab], comics: [does-adding-the-same-keep-the-taste]}
       - {code: "6.RP.A.3a", say: "Use tables of equal ratios", sheets: [ratio]}
       - {code: "6.RP.A.3b", say: "Solve unit rate problems, such as speed and best price", also: "unit rates", sheets: [proportion, speed-distance-time]}
       - {code: "6.RP.A.3c", say: "Find a percent of a number", also: "percents percentages", sheets: [percentages, pie-charts], games: [market-day]}

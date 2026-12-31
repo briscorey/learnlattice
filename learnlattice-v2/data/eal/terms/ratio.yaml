@@ -1,0 +1,421 @@
+# Ratio and proportion: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Ratio Explorer, the ratio generator, the lemonade comic and the ratio papers. Translations need native-speaker review (review: true).
+
+- id: ratio-compare
+  term: ratio
+  pos: noun
+  tier: 2
+  def: "Two or more amounts compared, in order."
+  example: "The ratio of lemon to water is 1 : 4."
+  family: [ratios]
+  picture: rt-ratio
+  zh_hans: "比"
+  zh_hant: "比"
+  ko: "비"
+  ja: "比"
+  review: true
+
+- id: part-ratio
+  term: part
+  pos: noun
+  tier: 1
+  def: "One of the equal pieces that a ratio counts."
+  example: "Each part is worth 5 euros."
+  family: [parts]
+  confusion: "A part of a film is any piece of it. In a ratio, all the parts have the same size."
+  picture: rt-part
+  zh_hans: "份"
+  zh_hant: "份"
+  ko: "부분"
+  ja: "１つ分"
+  review: true
+
+- id: whole-ratio
+  term: whole
+  pos: noun
+  tier: 1
+  def: "All the parts together."
+  example: "2 parts and 3 parts make a whole of 5 parts."
+  picture: rt-whole
+  zh_hans: "整体"
+  zh_hant: "整體"
+  ko: "전체"
+  ja: "全体"
+  review: true
+
+- id: for-every
+  term: for every
+  pos: phrase
+  tier: 1
+  def: "Each time you have the first amount, you have the second one too."
+  example: "For every cup of lemon there are 4 cups of water."
+  family: [for each]
+  picture: rt-every
+  zh_hans: "每……就有"
+  zh_hant: "每……就有"
+  ko: "~마다"
+  ja: "〜につき"
+  review: true
+
+- id: ratio-order
+  term: order
+  pos: noun
+  tier: 2
+  def: "Which number comes first."
+  example: "The order matters: 1 : 4 is not 4 : 1."
+  confusion: "In a restaurant, you give an order when you ask for food."
+  picture: rt-order
+  zh_hans: "顺序"
+  zh_hant: "順序"
+  ko: "순서"
+  ja: "順序"
+  review: true
+
+- id: equal-ratios
+  term: equal ratios
+  pos: phrase
+  tier: 2
+  def: "Ratios that say the same thing with other numbers."
+  example: "1 : 4 and 3 : 12 are equal ratios."
+  family: [equivalent ratios]
+  picture: rt-equal
+  zh_hans: "等比"
+  zh_hant: "相等的比"
+  ko: "같은 비"
+  ja: "等しい比"
+  review: true
+
+- id: simplest-form-ratio
+  term: simplest form
+  pos: phrase
+  tier: 2
+  def: "The ratio with the smallest whole numbers."
+  example: "The simplest form of 12 : 18 is 2 : 3."
+  family: [simplify]
+  picture: rt-simp
+  zh_hans: "最简比"
+  zh_hant: "最簡整數比"
+  ko: "가장 간단한 비"
+  ja: "最も簡単な整数の比"
+  review: true
+
+- id: ratio-table
+  term: ratio table
+  pos: phrase
+  tier: 2
+  def: "A table where every column has the same ratio."
+  example: "The ratio table shows 1, 2 and 3 batches."
+  picture: rt-table
+  zh_hans: "比值表"
+  zh_hant: "比的表格"
+  ko: "비의 표"
+  ja: "比の表"
+  review: true
+
+- id: bar-model
+  term: bar model
+  pos: phrase
+  tier: 2
+  def: "A drawing with boxes of the same size, one for each part."
+  example: "Draw a bar model with 3 boxes and 5 boxes."
+  family: [bar models]
+  picture: rt-bar
+  zh_hans: "条形图模型"
+  zh_hant: "條形圖"
+  ko: "막대 모델"
+  ja: "テープ図"
+  review: true
+
+- id: share-ratio
+  term: share
+  pos: verb
+  tier: 1
+  def: "Give parts of something to different people."
+  example: "Share 40 euros in the ratio 3 : 5."
+  family: [shares, shared]
+  confusion: "To share a photo online means to send it to other people."
+  picture: rt-share
+  zh_hans: "分配"
+  zh_hant: "分配"
+  ko: "나누다"
+  ja: "分ける"
+  review: true
+
+- id: difference-ratio
+  term: difference
+  pos: noun
+  tier: 1
+  def: "How much more one amount is than the other."
+  example: "The difference between 15 and 25 is 10."
+  family: [different]
+  picture: rt-diff
+  zh_hans: "差"
+  zh_hant: "差"
+  ko: "차"
+  ja: "差"
+  review: true
+
+- id: double-ratio
+  term: double
+  pos: verb
+  tier: 1
+  def: "Multiply by 2."
+  example: "Double both amounts to keep the taste."
+  family: [doubles, twice]
+  picture: rt-double
+  zh_hans: "加倍"
+  zh_hant: "加倍"
+  ko: "두 배로 하다"
+  ja: "２倍にする"
+  review: true
+
+- id: halve-ratio
+  term: halve
+  pos: verb
+  tier: 1
+  def: "Divide by 2."
+  example: "Halve the recipe for two people."
+  family: [half, halves]
+  picture: rt-halve
+  zh_hans: "减半"
+  zh_hant: "減半"
+  ko: "반으로 줄이다"
+  ja: "半分にする"
+  review: true
+
+- id: recipe
+  term: recipe
+  pos: noun
+  tier: 1
+  def: "A list of what you need and what to do to make food."
+  example: "The recipe is for 4 people."
+  family: [recipes]
+  picture: rt-recipe
+  zh_hans: "食谱"
+  zh_hant: "食譜"
+  ko: "조리법"
+  ja: "レシピ"
+  review: true
+
+- id: batch
+  term: batch
+  pos: noun
+  tier: 2
+  def: "The amount that you make with the recipe one time."
+  example: "One batch fills 5 cups."
+  family: [batches]
+  picture: rt-batch
+  zh_hans: "一份（一批）"
+  zh_hant: "一份（一批）"
+  ko: "한 번 분량"
+  ja: "１回分"
+  review: true
+
+- id: serves
+  term: serves
+  pos: verb
+  tier: 1
+  def: "Is enough food for this number of people."
+  example: "This recipe serves 4."
+  family: [serve, serving]
+  confusion: "In tennis, a player serves the ball."
+  picture: rt-serves
+  zh_hans: "可供……人食用"
+  zh_hant: "可供……人食用"
+  ko: "~인분이다"
+  ja: "〜人分である"
+  review: true
+
+- id: taste-ratio
+  term: taste
+  pos: noun
+  tier: 1
+  def: "What you notice in your mouth when you eat or drink."
+  example: "The ratio is the same, so the taste is the same."
+  family: [tastes, sour]
+  picture: rt-taste
+  zh_hans: "味道"
+  zh_hant: "味道"
+  ko: "맛"
+  ja: "味"
+  review: true
+
+- id: proportion-ratio
+  term: in proportion
+  pos: phrase
+  tier: 3
+  def: "Both amounts are multiplied or divided by the same number."
+  example: "The cost and the number of pens are in proportion."
+  family: [proportional]
+  picture: rt-prop
+  zh_hans: "成比例"
+  zh_hant: "成比例"
+  ko: "비례하는"
+  ja: "比例している"
+  review: true
+
+- id: price-of-one
+  term: price of one
+  pos: phrase
+  tier: 1
+  def: "How much a single thing costs."
+  example: "Find the price of one pen first."
+  family: [unit price]
+  picture: rt-one
+  zh_hans: "单价"
+  zh_hant: "單價"
+  ko: "한 개의 가격"
+  ja: "１つの値段"
+  review: true
+
+- id: best-buy
+  term: best buy
+  pos: phrase
+  tier: 2
+  def: "The offer that gives you the most for your money."
+  example: "The large box is the best buy."
+  picture: rt-best
+  zh_hans: "最划算的"
+  zh_hant: "最划算的"
+  ko: "가장 이득인 것"
+  ja: "一番お得なもの"
+  review: true
+
+- id: rate-ratio
+  term: rate
+  pos: noun
+  tier: 2
+  def: "How much of one thing for one of another."
+  example: "The tap fills the tank at a rate of 6 litres per minute."
+  family: [rates, per]
+  confusion: "To rate a film means to say how good it is."
+  picture: rt-rate
+  zh_hans: "率（每单位的量）"
+  zh_hant: "率（每單位的量）"
+  ko: "단위량당 비율"
+  ja: "１あたりの量"
+  review: true
+
+- id: per-word
+  term: per
+  pos: phrase
+  tier: 2
+  def: "For each one."
+  example: "The bike goes 15 km per hour."
+  picture: rt-per
+  zh_hans: "每"
+  zh_hant: "每"
+  ko: "~당"
+  ja: "〜につき"
+  review: true
+
+- id: exchange-rate
+  term: exchange rate
+  pos: phrase
+  tier: 2
+  def: "How much money of another country you get for one euro or one dollar."
+  example: "The exchange rate is 160 yen for 1 euro."
+  family: [exchange]
+  picture: rt-exch
+  zh_hans: "汇率"
+  zh_hant: "匯率"
+  ko: "환율"
+  ja: "為替レート"
+  review: true
+
+- id: currency-ratio
+  term: currency
+  pos: noun
+  tier: 2
+  def: "The money that a country uses."
+  example: "The currency of Japan is the yen."
+  family: [currencies]
+  picture: rt-curr
+  zh_hans: "货币"
+  zh_hant: "貨幣"
+  ko: "통화"
+  ja: "通貨"
+  review: true
+
+- id: scale-map
+  term: scale
+  pos: noun
+  tier: 2
+  def: "What 1 cm on a map or a model means in real life."
+  example: "The scale is 1 cm for 2 km."
+  confusion: "Scales are also a machine that shows how heavy you are."
+  picture: rt-scale
+  zh_hans: "比例尺"
+  zh_hant: "比例尺"
+  ko: "축척"
+  ja: "縮尺"
+  review: true
+
+- id: map-ratio
+  term: map
+  pos: noun
+  tier: 1
+  def: "A drawing of a place from above."
+  example: "The two towns are 4 cm apart on the map."
+  family: [maps]
+  picture: rt-map
+  zh_hans: "地图"
+  zh_hant: "地圖"
+  ko: "지도"
+  ja: "地図"
+  review: true
+
+- id: scale-factor-ratio
+  term: scale factor
+  pos: phrase
+  tier: 3
+  def: "The number that you multiply every length by."
+  example: "With a scale factor of 2, all the sides are twice as long."
+  picture: rt-factor
+  zh_hans: "放大倍数"
+  zh_hant: "放大倍率"
+  ko: "배율"
+  ja: "倍率"
+  review: true
+
+- id: width-ratio
+  term: width
+  pos: noun
+  tier: 1
+  def: "How far it is from the left side to the right side."
+  example: "The width of the photo is 10 cm."
+  family: [wide]
+  picture: rt-width
+  zh_hans: "宽"
+  zh_hant: "寬"
+  ko: "너비"
+  ja: "はば"
+  review: true
+
+- id: height-ratio
+  term: height
+  pos: noun
+  tier: 1
+  def: "How far it is from the bottom to the top."
+  example: "The height of the photo is 15 cm."
+  family: [high]
+  picture: rt-height
+  zh_hans: "高"
+  zh_hant: "高"
+  ko: "높이"
+  ja: "高さ"
+  review: true
+
+- id: stretch-photo
+  term: stretch
+  pos: verb
+  tier: 1
+  def: "Pull something so that it becomes longer or wider."
+  example: "Do not stretch the photo."
+  family: [stretched]
+  picture: rt-stretch
+  zh_hans: "拉伸"
+  zh_hant: "拉伸"
+  ko: "잡아 늘이다"
+  ja: "引きのばす"
+  review: true

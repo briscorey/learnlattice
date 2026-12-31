@@ -282,3 +282,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/can-a-filter-take-the-salt-out-of-the-sea/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=can-a-filter-take-the-salt-out-of-the-sea
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: If the water is clear, the filter has cleaned it.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Does Adding the Same Keep the Taste? A Comic About Ratio (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Add the same to both parts, and the ratio stays the same.](../../static/img/pins/comics/does-adding-the-same-keep-the-taste.jpg)
+
+- **Title** (73/100): Does Adding the Same Keep the Taste? A Comic About Ratio (Free Printable)
+- **Description** (308/500): Zib adds 5 cups of lemon and 5 cups of water to a perfect lemonade. Why is it so sour? A short maths comic about ratio for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Add the same to both parts, and the ratio stays the same.”
+- **Link:** https://learnlattice.org/comics/does-adding-the-same-keep-the-taste/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-adding-the-same-keep-the-taste
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Add the same to both parts, and the ratio stays the same.
+- **Boards:** Free science and maths comics for middle school; Middle school math
