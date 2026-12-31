@@ -11,6 +11,12 @@ acids-and-alkalis-test-criterion-a:
   student_pages: 5
   teacher_kb: 167
   teacher_pages: 3
+after-the-coal-criterion-d:
+  source: 058810ef56b970e7
+  student_kb: 191
+  student_pages: 7
+  teacher_kb: 158
+  teacher_pages: 3
 algebra-test-criterion-a:
   source: 1df2a4eb846726c9
   student_kb: 202
@@ -130,6 +136,12 @@ granite-or-basalt-cooling-crystals-challenge:
   student_kb: 229
   student_pages: 6
   teacher_kb: 123
+  teacher_pages: 3
+ice-on-land-ice-at-sea-criterion-c:
+  source: 3545ab44e506a4fd
+  student_kb: 208
+  student_pages: 7
+  teacher_kb: 152
   teacher_pages: 3
 instant-cold-pack-challenge:
   source: 15000d0d1d1affba
@@ -370,6 +382,18 @@ the-carnival-arch-criterion-d:
   student_kb: 190
   student_pages: 6
   teacher_kb: 139
+  teacher_pages: 3
+the-climate-test-criterion-a:
+  source: 31a36f6a8f1e54c2
+  student_kb: 239
+  student_pages: 5
+  teacher_kb: 160
+  teacher_pages: 3
+the-cool-roof-criterion-b:
+  source: 88357e9394fd008a
+  student_kb: 176
+  student_pages: 6
+  teacher_kb: 140
   teacher_pages: 3
 the-cooling-cup-criterion-c:
   source: 0d11744e46bc5ed8

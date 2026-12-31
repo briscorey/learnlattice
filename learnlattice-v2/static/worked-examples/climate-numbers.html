@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Climate Numbers: Worked Examples, Step by Step | LearnLattice</title>
+<meta name="description" content="Climate worked examples, one step at a time: carbon dioxide each year, the energy balance of the Earth, a power mix and the rise of the sea. Free, no login.">
+<!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head-->
+<link rel="stylesheet" href="/css/worked-example.css?v=82f9e06b09">
+</head><body class="lls">
+<!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar-->
+<main id="main" class="lls-main">
+<div class="lls-wrap we we--blue">
+<header class="lls-head">
+<svg class="ink-icon lls-head-icon lls-tone-blue" aria-hidden="true" focusable="false"><use href="/icons/v/globe.svg?v=739f877b90#globe"></use></svg>
+<div><p class="lls-kicker">Worked example &middot; Earth science</p><h1 class="lls-title">Climate Numbers</h1><p class="lls-lead">Four calculations that turn big words into numbers you can check.</p></div>
+</header>
+<div class="we-ex"><div class="prob"><div class="prob-l">Your problem</div><div class="prob-t" id="pt"></div><div id="pic"></div></div><div class="pg" id="pg"></div><div class="steps" id="ss" aria-live="polite"></div><button class="btn" id="btn" onclick="next()">Show next step</button><div class="nav" id="nav"></div></div>
+<script>
+function tx(x,y,t,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||18)+'" font-weight="700" fill="currentColor">'+t+'</text>'}
+function box(h,H){return '<svg viewBox="0 0 536 '+H+'" style="display:block;width:100%;max-width:536px;margin:14px auto 0;font-family:var(--font)" aria-hidden="true">'+h+'</svg>'}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||3.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function co2(){return box(ln('M60 14V132H510',0,2.6)+ln('M70 118C190 104 330 74 500 26','#C2185B',5)+'<circle cx="70" cy="118" r="7" fill="#E5484D" stroke="currentColor" stroke-width="2.4"/><circle cx="500" cy="26" r="7" fill="#E5484D" stroke="currentColor" stroke-width="2.4"/>'+tx(120,102,'317 ppm')+tx(436,24,'427 ppm')+tx(74,156,'1960')+tx(500,156,'2025'),166)}
+function earth(){return box('<path d="M10 150Q268 108 526 150V176H10z" fill="#A9DDB0" stroke="currentColor" stroke-width="2.6"/><circle cx="56" cy="44" r="24" fill="#FBD34D" stroke="currentColor" stroke-width="2.6"/>'+ln('M96 56L236 122m-14 2l14 -2l-6 -13','#D08A2E',7)+ln('M262 118L372 42m-15 1l15 -1l-6 14','#D08A2E',3.4)+tx(206,60,'340 W')+tx(424,40,'30% back')+tx(268,166,'absorbed: ?'),182)}
+function mixp(){var b='',x=20;[['coal','50%',248,'#C3CBCF'],['gas','30%',149,'#F6AC80'],['wind','20%',99,'#A6CBEE']].forEach(function(p){b+='<rect x="'+x+'" y="22" width="'+p[2]+'" height="56" fill="'+p[3]+'" stroke="currentColor" stroke-width="2.6"/><text x="'+(x+p[2]/2)+'" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2A2E">'+p[0]+' '+p[1]+'</text>';x+=p[2]});return box(b+tx(144,106,'820 g')+tx(342,106,'490 g')+tx(466,106,'11 g'),118)}
+function seap(){return box('<path d="M10 96H526V150H10z" fill="#1F6FB2" fill-opacity=".3"/><path d="M10 70H526V96H10z" fill="#1F6FB2" fill-opacity=".14"/>'+ln('M10 96H526','#1F6FB2',4)+ln('M10 70H526','#1F6FB2',3,' stroke-dasharray="8 7"')+ln('M120 94V72m-7 8l7 -8l7 8','#C2185B',4)+'<path d="M330 96V46L372 18L414 46V96z" fill="#FBE9D8" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>'+tx(206,60,'after 25 years: ?')+tx(80,120,'now')+tx(230,136,'4.4 mm each year'),158)}
+var P=[
+{t:"The air had 317 ppm of carbon dioxide in 1960 and 427 ppm in 2025. How much did it rise each year, as a mean? How large is the rise in percent?",g:co2(),s:[
+{t:"Find the change",e:"Take the first value away from the last value.",m:"427 − 317 = <span class='hl'>110 ppm</span>"},
+{t:"Find the number of years",e:"From 1960 to 2025.",m:"2025 − 1960 = 65 years"},
+{t:"Find the mean rise each year",e:"Divide the change by the years.",m:"110 ÷ 65 = <span class='hl'>1.7 ppm each year</span>"},
+{t:"Write it as a percentage",e:"Compare the change with the start, 317.",m:"110 ÷ 317 × 100 = <span class='hl'>35%</span>"},
+{t:"Be careful with a mean",e:"The rise was smaller at the start and is larger now. A mean hides this.",m:"2024 to 2025: about 2.7 ppm"}
+]},
+{t:"Sunlight brings 340 W to each square metre of the Earth, as a mean. The Earth reflects 30% of it. How much infrared radiation must it send out to stay in balance?",g:earth(),s:[
+{t:"How much is absorbed?",e:"30% goes back, so 70% stays.",m:"100% − 30% = 70%"},
+{t:"Calculate the energy in",e:"Take 70% of 340 W.",m:"340 × 0.70 = <span class='hl'>238 W</span>"},
+{t:"Use the balance",e:"The temperature stays the same only when energy out is equal to energy in.",m:"energy out = <span class='hl'>238 W</span>"},
+{t:"What if ice melts?",e:"Say that the Earth reflects only 29%. Then more energy goes in than out, and the Earth warms up.",m:"340 × 0.71 = 241.4 W, which is 3.4 W more"}
+]},
+{t:"A country makes 50% of its electricity from coal, 30% from gas and 20% from wind. The emissions are 820 g, 490 g and 11 g for each kWh. What are the emissions of the mix?",g:mixp(),s:[
+{t:"Take a share of each source",e:"Multiply the share by the emissions of this source.",m:"coal: 0.50 × 820 = 410 g"},
+{t:"Do the same for the others",e:"Gas and wind.",m:"gas: 0.30 × 490 = 147 g; wind: 0.20 × 11 = 2.2 g"},
+{t:"Add the parts",e:"This is a weighted mean.",m:"410 + 147 + 2.2 = <span class='hl'>559 g for each kWh</span>"},
+{t:"A common mistake",e:"Some students add the three values and divide by 3. This forgets that coal makes half of the electricity.",m:"(820 + 490 + 11) ÷ 3 = 440 g ✗"},
+{t:"What if wind takes the place of the coal?",e:"Now it is 70% wind and 30% gas.",m:"0.70 × 11 + 147 = 155 g"}
+]},
+{t:"The sea rises by about 4.4 mm each year. How much is this in 25 years, in cm, if the speed does not change?",g:seap(),s:[
+{t:"Multiply",e:"The same rise for 25 years.",m:"4.4 × 25 = 110 mm"},
+{t:"Change the unit",e:"10 mm is 1 cm.",m:"110 ÷ 10 = <span class='hl'>11 cm</span>"},
+{t:"Question the word \"if\"",e:"The rise is getting faster, so the real number will probably be larger than this.",m:"11 cm is a low estimate"},
+{t:"Does it make sense?",e:"11 cm sounds small. But a storm that comes on top of a higher sea reaches further into a town.",m:"height of the sea + height of the storm"}
+]}
+];
+var ci=0,ri=0;
+function load(i){ci=i;ri=0;document.getElementById('pt').textContent=P[i].t;document.getElementById('pic').innerHTML=P[i].g;var s=P[i].s,c=document.getElementById('ss');c.innerHTML='';s.forEach(function(st,j){var d=document.createElement('div');d.className='step';d.id='s'+j;d.innerHTML='<div class="step-h"><div class="step-n">'+(j+1)+'</div><div class="step-t">'+st.t+'</div></div><div class="step-b"><div class="step-e">'+st.e+'</div><div class="step-m">'+st.m+'</div></div>';c.appendChild(d)});var p=document.getElementById('pg');p.innerHTML='';s.forEach(function(){var d=document.createElement('div');d.className='dot';p.appendChild(d)});var n=document.getElementById('nav');n.innerHTML='';P.forEach(function(pr,j){var b=document.createElement('button');b.className=j===i?'on':'';b.textContent='Problem '+(j+1);b.onclick=function(){load(j)};n.appendChild(b)});document.getElementById('btn').textContent='Show next step';document.getElementById('btn').className='btn';document.getElementById('btn').onclick=next}
+function next(){var s=P[ci].s;if(ri>=s.length)return;document.getElementById('s'+ri).classList.add('on','cur');if(ri>0)document.getElementById('s'+(ri-1)).classList.remove('cur');document.querySelectorAll('.dot')[ri].classList.add('on');ri++;if(ri>=s.length){var b=document.getElementById('btn');b.textContent='✓ Complete';b.className='btn done';b.onclick=function(){load((ci+1)%P.length)}}}
+load(0);
+</script></div>
+</main>
+<!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

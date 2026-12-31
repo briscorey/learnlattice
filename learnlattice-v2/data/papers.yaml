@@ -125,6 +125,17 @@ sets:
       - {criterion: B, slug: the-distracted-goalkeeper-criterion-b}
       - {criterion: C, slug: the-sugar-curve-criterion-c}
       - {criterion: D, slug: the-energy-drink-law-criterion-d}
+  climate:
+    order: 11
+    title: "Energy and climate"
+    subject: science
+    grades: "Grades 9–10"
+    url: /assessment/climate/
+    papers:
+      - {criterion: A, slug: the-climate-test-criterion-a}
+      - {criterion: B, slug: the-cool-roof-criterion-b}
+      - {criterion: C, slug: ice-on-land-ice-at-sea-criterion-c}
+      - {criterion: D, slug: after-the-coal-criterion-d}
   chemistry:
     order: 1
     title: "Chemistry"
@@ -843,4 +854,31 @@ pages:
     strands: ["Science and problem", "Implications", "Science words", "Sources"]
     need: "Pen and calculator."
     space: {1: "lines 8", 2: "blank 3.6", 3: "blank 4 + lines 3", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
+    break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]
+  the-climate-test-criterion-a:
+    set: climate
+    score: parts
+    need: "Pen, pencil and calculator."
+    space: {1: "lines 4", 2: "lines 2", 3: line, 4: line, 5: "blank 2", 6: "blank 2.4", 7: "lines 5", 8: "lines 2", 9: line, 10: "blank 1.9", 11: "lines 3", 12: "lines 4", 13: "lines 5", 14: "blank 3", 15: "lines 4"}
+    break: ["Useful Facts", "Part 2", "Part 3", "Part 4"]
+  the-cool-roof-criterion-b:
+    set: climate
+    score: strands
+    strands: ["Question", "Hypothesis", "Variables and data", "Method"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 4", 2: "lines 3", 3: "lines 4", 4: "lines 5", 5: "lines 2", 6: "blank 4.5", 7: "table 2.6", 8: "lines 7", 9: "lines 3", 10: "lines 13", 11: "blank 5", 12: "blank 6.5", 13: "table 1.9 4"}
+    break: ["The Situation", "Part B", "Part C", "Part D"]
+  ice-on-land-ice-at-sea-criterion-c:
+    set: climate
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "table5 0;10;20;30;40;50;60|Time (min);Mean level, land tray (mm) + blank 3 + lines 2", 3: "grid 14", 4: "blank 2.4", 5: "lines 8", 6: "lines 8", 7: "lines 6", 8: "lines 8", 9: "lines 9", 10: "lines 9"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  after-the-coal-criterion-d:
+    set: climate
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 7", 2: "blank 4.6", 3: "lines 5", 4: "table 4.4", 5: "lines 7", 6: "lines 21", 7: "lines 8", 8: "lines 7"}
     break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]

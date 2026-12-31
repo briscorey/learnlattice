@@ -1,0 +1,56 @@
+# Energy and climate unit: the two bottles practical and the four papers (December 2026)
+- page: resources/two-bottles-and-a-lamp
+  what: "Q6"
+  compute: "41.0-35.0"
+  fmt: "B is 41.0 − 35.0 = {0:.1f} °C higher."
+  expect: "B is 41.0 − 35.0 = 6.0 °C higher."
+- page: resources/two-bottles-and-a-lamp
+  what: "Q9"
+  compute: "15-(-18)"
+  fmt: "The difference is 15 − (−18) = {0:.0f} °C."
+  expect: "The difference is 15 − (−18) = 33 °C."
+- page: resources/the-cool-roof-criterion-b
+  what: "Q5"
+  compute: "(100-20, 100-50, 100-80)"
+  fmt: "dark grey 100 − 20 = {0[0]}%. Light grey 100 − 50 = {0[1]}%. White 100 − 80 = {0[2]}%."
+  expect: "dark grey 100 − 20 = 80%. Light grey 100 − 50 = 50%. White 100 − 80 = 20%."
+- page: resources/the-cool-roof-criterion-b
+  what: "Q6"
+  compute: "(20/80, 16*20/80)"
+  fmt: "white absorbs 20 ÷ 80 = {0[0]:.2f} of the energy that dark grey absorbs. 16 × 0.25 = {0[1]:.0f} °C above the room."
+  expect: "white absorbs 20 ÷ 80 = 0.25 of the energy that dark grey absorbs. 16 × 0.25 = 4 °C above the room."
+- page: resources/ice-on-land-ice-at-sea-criterion-c
+  what: "Means"
+  compute: "[(50*3)/3,(52+51+53)/3,(54+53+55)/3,(56+55+57)/3,(57+59)/2,(59+58+60)/3,(59+58+60)/3]"
+  fmt: "| Mean, land tray (mm) | {0[0]:.0f} | {0[1]:.0f} | {0[2]:.0f} | {0[3]:.0f} | {0[4]:.0f} | {0[5]:.0f} | {0[6]:.0f} |"
+  expect: "| Mean, land tray (mm) | 50 | 52 | 54 | 56 | 58 | 59 | 59 |"
+- page: resources/ice-on-land-ice-at-sea-criterion-c
+  what: "The anomaly"
+  compute: "(57+63+59, (57+63+59)/3)"
+  fmt: "{0[0]} ÷ 3 = {0[1]:.1f} mm"
+  expect: "179 ÷ 3 = 59.7 mm"
+- page: resources/ice-on-land-ice-at-sea-criterion-c
+  what: "Q4"
+  compute: "(56-50)/30"
+  fmt: "(56 − 50) ÷ 30 = {0:.1f} mm each minute."
+  expect: "(56 − 50) ÷ 30 = 0.2 mm each minute."
+- page: resources/the-climate-test-criterion-a
+  what: "Q6"
+  compute: "((427-317), (427-317)/65)"
+  fmt: "427 − 317 = {0[0]} ppm in 65 years (1 mark). 110 ÷ 65 = {0[1]:.1f} ppm each year (1 mark)."
+  expect: "427 − 317 = 110 ppm in 65 years (1 mark). 110 ÷ 65 = 1.7 ppm each year (1 mark)."
+- page: resources/the-climate-test-criterion-a
+  what: "Q10"
+  compute: "(0.81-0.25, (0.81-0.25)/3)"
+  fmt: "0.81 − 0.25 = {0[0]:.2f} °C (1 mark) in 30 years, so 0.56 ÷ 3 = {0[1]:.2f} °C"
+  expect: "0.81 − 0.25 = 0.56 °C (1 mark) in 30 years, so 0.56 ÷ 3 = 0.19 °C"
+- page: resources/the-climate-test-criterion-a
+  what: "Q14"
+  compute: "(2000000*(820-48)/1e6, 1000*3000*200/1e6)"
+  fmt: "= 1 544 000 000 g = {0[0]:.0f} t (1 mark). Plan B: 1000 × 3000 × 200 = 600 000 000 g = {0[1]:.0f} t (1 mark)."
+  expect: "= 1 544 000 000 g = 1544 t (1 mark). Plan B: 1000 × 3000 × 200 = 600 000 000 g = 600 t (1 mark)."
+- page: resources/after-the-coal-criterion-d
+  what: "Q2"
+  compute: "[int(2e9*g/1e6)//1000 for g in (820,490,48,12,11)]"
+  fmt: "= 1 640 000 t. One of these: gas {0[1]} 000 t, solar {0[2]} 000 t, nuclear {0[3]} 000 t, wind {0[4]} 000 t."
+  expect: "= 1 640 000 t. One of these: gas 980 000 t, solar 96 000 t, nuclear 24 000 t, wind 22 000 t."

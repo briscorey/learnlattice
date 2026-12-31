@@ -1571,6 +1571,180 @@
    }
   ]
  },
+ "climate": {
+  "id": "climate",
+  "name": "Energy and climate",
+  "subject": "science",
+  "icon": "globe",
+  "tone": "teal",
+  "grades": "8 to 10",
+  "cats": [
+   "The greenhouse effect",
+   "Weather and climate",
+   "Ice, sea and carbon",
+   "Making electricity",
+   "Climate numbers"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "climate",
+    "d": "The pattern of the weather over many years."
+   },
+   {
+    "t": "weather",
+    "d": "What the air is like today: hot, cold, wet or windy."
+   },
+   {
+    "t": "greenhouse gas",
+    "d": "It is in the air and absorbs infrared radiation."
+   },
+   {
+    "t": "methane",
+    "d": "Cows and wet land make this, and it warms the Earth."
+   },
+   {
+    "t": "infrared",
+    "d": "The radiation that warm things send out and that you cannot see."
+   },
+   {
+    "t": "energy balance",
+    "d": "As much goes in as goes out."
+   },
+   {
+    "t": "reflect",
+    "d": "To send light back, as a mirror does."
+   },
+   {
+    "t": "absorb",
+    "d": "To take in light, heat or a liquid."
+   },
+   {
+    "t": "emissions",
+    "d": "Gases that people put into the air."
+   },
+   {
+    "t": "fossil fuel",
+    "d": "Coal, oil or gas."
+   },
+   {
+    "t": "renewable",
+    "d": "From a source that does not run out."
+   },
+   {
+    "t": "solar panel",
+    "d": "A flat plate that makes electricity from sunlight."
+   }
+  ],
+  "qs": [
+   {
+    "c": "The greenhouse effect",
+    "l": 1,
+    "q": "Energy in and energy out are equal. What does the temperature do?",
+    "a": "It stays the same",
+    "x": "This is called an energy balance."
+   },
+   {
+    "c": "The greenhouse effect",
+    "l": 2,
+    "q": "A class says that greenhouse gases “trap all the heat”. What is a better sentence?",
+    "a": "They send part of the infrared back down",
+    "x": "So the ground must be warmer before the same energy leaves."
+   },
+   {
+    "c": "The greenhouse effect",
+    "l": 3,
+    "q": "Bright ice melts and dark sea takes its place. What comes next?",
+    "a": "More sunlight is absorbed",
+    "x": "So more ice melts. This is a feedback."
+   },
+   {
+    "c": "Weather and climate",
+    "l": 1,
+    "q": "What does a thermometer measure?",
+    "a": "Temperature",
+    "x": "Thousands of thermometers on land and at sea make the world record."
+   },
+   {
+    "c": "Weather and climate",
+    "l": 2,
+    "q": "A person shows only 6 of 66 years and says, “No warming!” What is the problem?",
+    "a": "Six years are too short",
+    "x": "In a short piece, natural ups and downs hide the trend."
+   },
+   {
+    "c": "Weather and climate",
+    "l": 3,
+    "q": "Why do some reports say +1.55 °C for 2024 and others +1.28 °C?",
+    "a": "They compare with different years",
+    "x": "One compares with 1850 to 1900, the other with 1951 to 1980."
+   },
+   {
+    "c": "Ice, sea and carbon",
+    "l": 1,
+    "q": "What do we call coal, oil and gas?",
+    "a": "Fossil fuels",
+    "x": "They come from living things of millions of years ago."
+   },
+   {
+    "c": "Ice, sea and carbon",
+    "l": 2,
+    "q": "What is a feedback in the climate?",
+    "a": "A change that changes its own cause",
+    "x": "Less ice, more absorbed sunlight, more warming, less ice."
+   },
+   {
+    "c": "Ice, sea and carbon",
+    "l": 3,
+    "q": "The sea rises by 4.4 mm each year. How much is this in 50 years, if the speed stays the same?",
+    "a": "22 cm",
+    "x": "4.4 × 50 = 220 mm = 22 cm."
+   },
+   {
+    "c": "Making electricity",
+    "l": 1,
+    "q": "When does a solar panel make no electricity?",
+    "a": "At night",
+    "x": "Without light there is no electricity."
+   },
+   {
+    "c": "Making electricity",
+    "l": 2,
+    "q": "What comes out of the large, wide tower of a nuclear power station?",
+    "a": "Water vapour and drops",
+    "x": "The tower cools warm water."
+   },
+   {
+    "c": "Making electricity",
+    "l": 3,
+    "q": "Why is “the cheapest kWh” not enough to choose a power station?",
+    "a": "It does not say when it works",
+    "x": "People also need it on a calm, dark evening."
+   },
+   {
+    "c": "Climate numbers",
+    "l": 1,
+    "q": "How many kilograms are in 1 tonne?",
+    "a": "1000",
+    "x": "A small car has a mass of about 1 tonne."
+   },
+   {
+    "c": "Climate numbers",
+    "l": 2,
+    "q": "A dark roof warms the air to 16 °C above the room. White absorbs a quarter as much. What do you predict?",
+    "a": "4 °C above",
+    "x": "16 ÷ 4 = 4 °C."
+   },
+   {
+    "c": "Climate numbers",
+    "l": 3,
+    "q": "A country cuts its emissions by 50%, and then by 50% of the rest. How much is left?",
+    "a": "25%",
+    "x": "100%, then 50%, then 25%."
+   }
+  ]
+ },
  "genetics": {
   "id": "genetics",
   "name": "Genetics",

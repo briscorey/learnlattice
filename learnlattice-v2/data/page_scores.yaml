@@ -246,6 +246,7 @@ pages:
 - {page: "resources/acids-bases-and-neutralisation-investigation", type: task, score: 100, missing: []}
 - {page: "resources/adaptation-and-natural-selection-case-study", type: task, score: 15, missing: [kit, pack, rubric, samples, sheet]}
 - {page: "resources/adding-fractions-with-paper-strips", type: task, score: 99, missing: [words]}
+- {page: "resources/after-the-coal-criterion-d", type: task, score: 84, missing: [samples, hook, pins, lab, words]}
 - {page: "resources/algebra-test-criterion-a", type: task, score: 86, missing: [samples, hook, words]}
 - {page: "resources/averages-and-graphs-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/balancing-equations-with-bricks", type: task, score: 98, missing: [lab, words]}
@@ -363,6 +364,7 @@ pages:
 - {page: "resources/how-many-fish-in-the-lake", type: task, score: 75, missing: [samples, marking, rubric, why, kit]}
 - {page: "resources/how-many-grains-of-rice", type: task, score: 84, missing: [samples, rubric, words]}
 - {page: "resources/how-tall-is-your-school-clinometer", type: task, score: 99, missing: [words]}
+- {page: "resources/ice-on-land-ice-at-sea-criterion-c", type: task, score: 85, missing: [samples, hook, words, lab]}
 - {page: "resources/idu-body-in-motion", type: idu, score: 50, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-disease-detectives", type: idu, score: 54, missing: [pack, sheet, summary, visual, words]}
 - {page: "resources/idu-earthquake-risk-mapping", type: idu, score: 52, missing: [pack, sheet, summary, visual, words]}
@@ -462,7 +464,9 @@ pages:
 - {page: "resources/the-carbon-footprint-calculator", type: task, score: 86, missing: [kit, hook, seo, why]}
 - {page: "resources/the-carnival-arch-criterion-d", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-chocolate-bar-problem", type: thinking, score: 100, missing: []}
+- {page: "resources/the-climate-test-criterion-a", type: task, score: 85, missing: [samples, hook, lab, words]}
 - {page: "resources/the-colour-changing-cabbage", type: task, score: 38, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/the-cool-roof-criterion-b", type: task, score: 83, missing: [samples, hook, pins, words, lab]}
 - {page: "resources/the-cooling-cup-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-cost-of-rust-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/the-decomposition-race", type: task, score: 30, missing: [pack, rubric, samples, sheet, summary]}
@@ -531,6 +535,7 @@ pages:
 - {page: "resources/transformations-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/translate-reflect-rotate-follow-one-corner", type: task, score: 99, missing: [words]}
 - {page: "resources/trigonometry-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
+- {page: "resources/two-bottles-and-a-lamp", type: task, score: 96, missing: [lab, words]}
 - {page: "resources/understand-compound-interest", type: explainer, score: 100, missing: []}
 - {page: "resources/understand-expanding-brackets", type: explainer, score: 96, missing: [words-key, words]}
 - {page: "resources/understand-factorising-expressions", type: explainer, score: 96, missing: [words-key, words]}

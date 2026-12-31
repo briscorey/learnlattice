@@ -1,0 +1,420 @@
+# Climate: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Climate Explorer, the two bottles practical, the cold day comic and the climate papers. Translations need native-speaker review (review: true).
+
+- id: climate
+  term: climate
+  pos: noun
+  tier: 2
+  def: "The pattern of the weather over many years."
+  example: "The climate here is dry and hot."
+  family: [climates]
+  picture: cl-clim
+  zh_hans: "气候"
+  zh_hant: "氣候"
+  ko: "기후"
+  ja: "気候"
+  review: true
+
+- id: weather
+  term: weather
+  pos: noun
+  tier: 1
+  def: "What the air is like today: hot, cold, wet or windy."
+  example: "The weather is cold this morning."
+  picture: cl-wea
+  zh_hans: "天气"
+  zh_hant: "天氣"
+  ko: "날씨"
+  ja: "天気"
+  review: true
+
+- id: atmosphere-climate
+  term: atmosphere
+  pos: noun
+  tier: 3
+  def: "The layer of gases around the Earth."
+  example: "The atmosphere has more carbon dioxide than before."
+  picture: cl-atm
+  zh_hans: "大气层"
+  zh_hant: "大氣層"
+  ko: "대기"
+  ja: "大気"
+  review: true
+
+- id: greenhouse-gas
+  term: greenhouse gas
+  pos: phrase
+  tier: 3
+  def: "A gas in the air that absorbs infrared radiation."
+  example: "Methane is a greenhouse gas."
+  family: [greenhouse gases]
+  picture: cl-gg
+  zh_hans: "温室气体"
+  zh_hant: "溫室氣體"
+  ko: "온실가스"
+  ja: "温室効果ガス"
+  review: true
+
+- id: greenhouse-effect
+  term: greenhouse effect
+  pos: phrase
+  tier: 3
+  def: "Gases in the air keep the surface of a planet warm."
+  example: "Without the greenhouse effect, the Earth would be frozen."
+  confusion: "A greenhouse is a house of glass for plants. It works in another way."
+  picture: cl-ge
+  zh_hans: "温室效应"
+  zh_hant: "溫室效應"
+  ko: "온실 효과"
+  ja: "温室効果"
+  review: true
+
+- id: carbon-dioxide-climate
+  term: carbon dioxide
+  pos: phrase
+  tier: 2
+  def: "A gas that burning makes and that plants use."
+  example: "Burning coal makes carbon dioxide."
+  family: [CO₂]
+  picture: cl-co2
+  zh_hans: "二氧化碳"
+  zh_hant: "二氧化碳"
+  ko: "이산화탄소"
+  ja: "二酸化炭素"
+  review: true
+
+- id: methane
+  term: methane
+  pos: noun
+  tier: 3
+  def: "A gas from cows, wet land and gas fields that warms the Earth."
+  example: "Cows make methane."
+  picture: cl-met
+  zh_hans: "甲烷"
+  zh_hant: "甲烷"
+  ko: "메테인"
+  ja: "メタン"
+  review: true
+
+- id: infrared-climate
+  term: infrared radiation
+  pos: phrase
+  tier: 3
+  def: "Energy that warm things send out, which you cannot see."
+  example: "The warm ground sends out infrared radiation."
+  family: [infrared]
+  picture: cl-ir
+  zh_hans: "红外辐射"
+  zh_hant: "紅外輻射"
+  ko: "적외선 복사"
+  ja: "赤外放射"
+  review: true
+
+- id: energy-balance
+  term: energy balance
+  pos: phrase
+  tier: 3
+  def: "As much energy goes in as goes out."
+  example: "A planet in energy balance stays at one temperature."
+  family: [balanced]
+  picture: cl-eb
+  zh_hans: "能量平衡"
+  zh_hant: "能量平衡"
+  ko: "에너지 균형"
+  ja: "エネルギーのつり合い"
+  review: true
+
+- id: absorb-climate
+  term: absorb
+  pos: verb
+  tier: 2
+  def: "Take in energy or a liquid."
+  example: "Dark roofs absorb more sunlight."
+  family: [absorbs, absorbed]
+  picture: cl-abs
+  zh_hans: "吸收"
+  zh_hant: "吸收"
+  ko: "흡수하다"
+  ja: "吸収する"
+  review: true
+
+- id: reflect-climate
+  term: reflect
+  pos: verb
+  tier: 2
+  def: "Send light or heat back."
+  example: "White roofs reflect most of the sunlight."
+  family: [reflects, reflected]
+  confusion: "To reflect also means to think about something carefully."
+  picture: cl-ref
+  zh_hans: "反射"
+  zh_hant: "反射"
+  ko: "반사하다"
+  ja: "反射する"
+  review: true
+
+- id: emissions
+  term: emissions
+  pos: noun
+  tier: 2
+  def: "Gases that people put into the air."
+  example: "The city wants to cut its emissions."
+  family: [emit]
+  picture: cl-emi
+  zh_hans: "排放物"
+  zh_hant: "排放物"
+  ko: "배출량"
+  ja: "排出量"
+  review: true
+
+- id: fossil-fuel
+  term: fossil fuel
+  pos: phrase
+  tier: 3
+  def: "Coal, oil or gas from plants and animals that lived long ago."
+  example: "Coal is a fossil fuel."
+  family: [fossil fuels]
+  picture: cl-ff
+  zh_hans: "化石燃料"
+  zh_hant: "化石燃料"
+  ko: "화석 연료"
+  ja: "化石燃料"
+  review: true
+
+- id: renewable-climate
+  term: renewable
+  pos: adjective
+  tier: 2
+  def: "From a source that does not run out."
+  example: "Wind is a renewable source."
+  family: [renewables]
+  picture: cl-ren
+  zh_hans: "可再生的"
+  zh_hant: "可再生的"
+  ko: "재생 가능한"
+  ja: "再生可能な"
+  review: true
+
+- id: solar-panel
+  term: solar panel
+  pos: phrase
+  tier: 2
+  def: "A flat plate that makes electricity from sunlight."
+  example: "There is a solar panel on the roof."
+  family: [solar panels]
+  picture: cl-sol
+  zh_hans: "太阳能板"
+  zh_hant: "太陽能板"
+  ko: "태양 전지판"
+  ja: "太陽光パネル"
+  review: true
+
+- id: wind-turbine-climate
+  term: wind turbine
+  pos: phrase
+  tier: 2
+  def: "A tall machine that makes electricity from wind."
+  example: "The wind turbine turns slowly."
+  family: [wind turbines]
+  picture: cl-wt
+  zh_hans: "风力发电机"
+  zh_hant: "風力發電機"
+  ko: "풍력 발전기"
+  ja: "風力発電機"
+  review: true
+
+- id: nuclear-power
+  term: nuclear power
+  pos: phrase
+  tier: 3
+  def: "Electricity from energy inside atoms."
+  example: "Nuclear power works in any weather."
+  family: [nuclear]
+  picture: cl-nuc
+  zh_hans: "核能"
+  zh_hant: "核能"
+  ko: "원자력"
+  ja: "原子力発電"
+  review: true
+
+- id: power-station
+  term: power station
+  pos: phrase
+  tier: 2
+  def: "A place that makes electricity for many people."
+  example: "The old power station burns coal."
+  family: [power stations, power plant]
+  picture: cl-ps
+  zh_hans: "发电站"
+  zh_hant: "發電廠"
+  ko: "발전소"
+  ja: "発電所"
+  review: true
+
+- id: battery-storage
+  term: store energy
+  pos: phrase
+  tier: 2
+  def: "Keep energy to use it later."
+  example: "Batteries store energy for the night."
+  family: [storage, stores]
+  confusion: "A store is also a shop."
+  picture: cl-sto
+  zh_hans: "储存能量"
+  zh_hant: "儲存能量"
+  ko: "에너지를 저장하다"
+  ja: "エネルギーをためる"
+  review: true
+
+- id: kilowatt-hour
+  term: kilowatt-hour
+  pos: noun
+  tier: 3
+  def: "A unit for energy: a kettle uses one in about 30 minutes."
+  example: "One kilowatt-hour costs 20 cents."
+  family: [kWh]
+  picture: cl-kwh
+  zh_hans: "千瓦时"
+  zh_hant: "千瓦時"
+  ko: "킬로와트시"
+  ja: "キロワット時"
+  review: true
+
+- id: glacier
+  term: glacier
+  pos: noun
+  tier: 2
+  def: "A very large, slow river of ice on land."
+  example: "The glacier is smaller than in 1980."
+  family: [glaciers]
+  picture: cl-gla
+  zh_hans: "冰川"
+  zh_hant: "冰川"
+  ko: "빙하"
+  ja: "氷河"
+  review: true
+
+- id: sea-level
+  term: sea level
+  pos: phrase
+  tier: 2
+  def: "The height of the surface of the sea."
+  example: "The sea level is rising."
+  picture: cl-sea
+  zh_hans: "海平面"
+  zh_hant: "海平面"
+  ko: "해수면"
+  ja: "海面"
+  review: true
+
+- id: melt-climate
+  term: melt
+  pos: verb
+  tier: 1
+  def: "Change from a solid to a liquid."
+  example: "The ice will melt in the sun."
+  family: [melts, melting]
+  picture: cl-melt
+  zh_hans: "融化"
+  zh_hant: "融化"
+  ko: "녹다"
+  ja: "とける"
+  review: true
+
+- id: float-climate
+  term: float
+  pos: verb
+  tier: 1
+  def: "Stay on top of the water."
+  example: "Ice floats, because it is lighter than water."
+  family: [floats, floating]
+  picture: cl-flo
+  zh_hans: "漂浮"
+  zh_hant: "漂浮"
+  ko: "뜨다"
+  ja: "浮く"
+  review: true
+
+- id: record-climate
+  term: record
+  pos: noun
+  tier: 2
+  def: "Many measurements, written down over a long time."
+  example: "The record starts in 1880."
+  family: [records, recorded]
+  confusion: "A record is also the best result ever, for example in sport."
+  picture: cl-rec
+  zh_hans: "记录"
+  zh_hant: "紀錄"
+  ko: "기록"
+  ja: "記録"
+  review: true
+
+- id: trend-climate
+  term: trend
+  pos: noun
+  tier: 2
+  def: "The direction of a change over a long time."
+  example: "The trend is upwards."
+  family: [trends]
+  picture: cl-tre
+  zh_hans: "趋势"
+  zh_hant: "趨勢"
+  ko: "추세"
+  ja: "傾向"
+  review: true
+
+- id: anomaly-climate
+  term: above average
+  pos: phrase
+  tier: 2
+  def: "Higher than the mean value."
+  example: "This year is 1 °C above average."
+  family: [below average]
+  picture: cl-ano
+  zh_hans: "高于平均"
+  zh_hant: "高於平均"
+  ko: "평균보다 높은"
+  ja: "平均より高い"
+  review: true
+
+- id: feedback-climate
+  term: feedback
+  pos: noun
+  tier: 3
+  def: "A change that comes back and changes its own cause."
+  example: "Less ice and more warming is a feedback."
+  confusion: "In school, feedback means comments on your work."
+  picture: cl-fee
+  zh_hans: "反馈"
+  zh_hant: "回饋"
+  ko: "되먹임"
+  ja: "フィードバック"
+  review: true
+
+- id: surface-climate
+  term: ground
+  pos: noun
+  tier: 1
+  def: "The top of the land that you stand on."
+  example: "The sun warms the ground."
+  picture: cl-gro
+  zh_hans: "地面"
+  zh_hant: "地面"
+  ko: "땅"
+  ja: "地面"
+  review: true
+
+- id: burn-climate
+  term: burn
+  pos: verb
+  tier: 1
+  def: "Make fire with something, so it gives heat and light."
+  example: "Power stations burn gas."
+  family: [burns, burning]
+  picture: cl-burn
+  zh_hans: "燃烧"
+  zh_hant: "燃燒"
+  ko: "태우다"
+  ja: "燃やす"
+  review: true

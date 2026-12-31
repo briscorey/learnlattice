@@ -29,6 +29,7 @@ science:
   - {id: moles, shelf: chemistry/moles, sheets: [moles], words: moles, test: chemistry, unit: moles-unit, comics: [does-a-mole-of-everything-weigh-the-same], tags: ["Moles", "Quantitative Chemistry", "Stoichiometry"]}
   - {id: atoms, shelf: chemistry/atoms, labs: [flame-tests], sheets: [atomic-structure], tags: ["Atomic Theory", "Periodic Table", "Elements and Compounds", "Flame Tests"]}
   - {id: earth, shelf: earth-space/tectonics, labs: [crystals], test: earth-and-space, tags: ["Plate Tectonics", "Rocks", "Weathering", "Seafloor Spreading", "Continental Drift", "Earthquakes", "Crystals"]}
+  - {id: climate, shelf: earth-space/climate, words: climate, test: climate, unit: climate-unit, comics: [does-one-cold-day-end-global-warming], tags: ["Climate", "Climate Change", "Greenhouse Effect"]}
   - {id: space, shelf: earth-space/solar, labs: [moon-phases, planet-weight], sheets: [space-scale], comics: [why-is-summer-hot], test: earth-and-space, tags: ["Solar System", "Space Science", "Stars", "Exoplanets", "Moon Phases", "Orbits", "Astronomy", "Planetary Science", "Light-Year", "Seasons", "Axial Tilt"]}
 maths:
   - {id: negatives, shelf: number/negatives, sheets: [negative-numbers], comics: [below-zero]}
