@@ -65,6 +65,12 @@ cells-test-criterion-a-b:
   student_pages: 7
   teacher_kb: 157
   teacher_pages: 3
+chance-test-criterion-a:
+  source: f65184d50ad75361
+  student_kb: 207
+  student_pages: 5
+  teacher_kb: 156
+  teacher_pages: 3
 chemical-reactions-test-criterion-a:
   source: b9cfc20f3d49bb02
   student_kb: 216
@@ -472,6 +478,12 @@ the-moles-test-criterion-a:
   student_kb: 201
   student_pages: 6
   teacher_kb: 158
+  teacher_pages: 3
+the-orange-grove-criterion-d:
+  source: b0888e7c2475006c
+  student_kb: 189
+  student_pages: 7
+  teacher_kb: 151
   teacher_pages: 3
 the-outdoor-film-night-criterion-d:
   source: 7105bf55b4c2ad88

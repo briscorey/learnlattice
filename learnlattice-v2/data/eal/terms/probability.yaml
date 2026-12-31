@@ -1,0 +1,428 @@
+# Probability: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Chance Explorer, the tree diagrams generator, the probability comics and papers. Translations need native-speaker review (review: true).
+
+- id: probability-chance
+  term: probability
+  pos: noun
+  tier: 2
+  def: "A number from 0 to 1 that says how likely something is."
+  example: "The probability of heads is 1/2."
+  family: [probable, probably]
+  picture: pb-prob
+  zh_hans: "概率"
+  zh_hant: "機率"
+  ko: "확률"
+  ja: "確率"
+  review: true
+
+- id: chance-word
+  term: chance
+  pos: noun
+  tier: 1
+  def: "How likely it is that something happens."
+  example: "There is a good chance of rain."
+  family: [chances]
+  confusion: "A chance is also a time when you can do something: 'Give me a second chance.'"
+  picture: pb-chan
+  zh_hans: "可能性"
+  zh_hant: "可能性"
+  ko: "가능성"
+  ja: "可能性"
+  review: true
+
+- id: likely
+  term: likely
+  pos: adjective
+  tier: 1
+  def: "It will probably happen."
+  example: "Rain is likely today."
+  family: [unlikely]
+  picture: pb-like
+  zh_hans: "很可能的"
+  zh_hant: "很可能的"
+  ko: "~할 것 같은"
+  ja: "起こりそうな"
+  review: true
+
+- id: impossible-chance
+  term: impossible
+  pos: adjective
+  tier: 1
+  def: "It cannot happen: probability 0."
+  example: "A 7 on one dice is impossible."
+  family: [possible]
+  picture: pb-imp
+  zh_hans: "不可能的"
+  zh_hant: "不可能的"
+  ko: "불가능한"
+  ja: "不可能な"
+  review: true
+
+- id: certain
+  term: certain
+  pos: adjective
+  tier: 2
+  def: "It will happen: probability 1."
+  example: "It is certain that Tuesday comes after Monday."
+  family: [certainly, uncertain]
+  confusion: "A certain person also means one person that you do not name."
+  picture: pb-cert
+  zh_hans: "必然的"
+  zh_hant: "必然的"
+  ko: "확실한"
+  ja: "確実な"
+  review: true
+
+- id: outcome
+  term: outcome
+  pos: noun
+  tier: 2
+  def: "One possible result."
+  example: "A dice has six outcomes."
+  family: [outcomes]
+  picture: pb-outc
+  zh_hans: "结果"
+  zh_hant: "結果"
+  ko: "결과"
+  ja: "結果"
+  review: true
+
+- id: event-chance
+  term: event
+  pos: noun
+  tier: 2
+  def: "One or more results that we are interested in."
+  example: "The event is 'an even number'."
+  family: [events]
+  confusion: "An event is also a party, a concert or a sports day."
+  picture: pb-even
+  zh_hans: "事件"
+  zh_hant: "事件"
+  ko: "사건"
+  ja: "事象"
+  review: true
+
+- id: fair-chance
+  term: fair
+  pos: adjective
+  tier: 1
+  def: "Every result has the same chance."
+  example: "This coin is fair."
+  family: [unfair, fairly]
+  confusion: "Fair hair is light in colour."
+  picture: pb-fair
+  zh_hans: "公平的"
+  zh_hant: "公平的"
+  ko: "공정한"
+  ja: "公平な"
+  review: true
+
+- id: biased
+  term: biased
+  pos: adjective
+  tier: 3
+  def: "One result comes more often than it should."
+  example: "The dice is biased, because six comes too often."
+  family: [bias]
+  picture: pb-bias2
+  zh_hans: "有偏的"
+  zh_hant: "有偏差的"
+  ko: "편향된"
+  ja: "偏った"
+  review: true
+
+- id: dice-word
+  term: dice
+  pos: noun
+  tier: 1
+  def: "A small cube with the numbers 1 to 6."
+  example: "Roll the dice."
+  family: [die]
+  confusion: "Some people say one die and two dice."
+  picture: pb-dice
+  zh_hans: "骰子"
+  zh_hant: "骰子"
+  ko: "주사위"
+  ja: "さいころ"
+  review: true
+
+- id: spinner
+  term: spinner
+  pos: noun
+  tier: 1
+  def: "A wheel with coloured parts and an arrow that turns."
+  example: "The spinner lands on red."
+  family: [spin, spins]
+  picture: pb-spin
+  zh_hans: "转盘"
+  zh_hant: "轉盤"
+  ko: "회전판"
+  ja: "ルーレット"
+  review: true
+
+- id: counter-disc
+  term: counter
+  pos: noun
+  tier: 1
+  def: "A small coloured disc for counting and games."
+  example: "Take one counter from the bag."
+  family: [counters]
+  confusion: "In a shop, the counter is the table where you pay."
+  picture: pb-coun
+  zh_hans: "圆片"
+  zh_hant: "圓片"
+  ko: "칩"
+  ja: "おはじき"
+  review: true
+
+- id: without-looking
+  term: without looking
+  pos: phrase
+  tier: 1
+  def: "You do not see which one you take."
+  example: "Take a counter without looking."
+  picture: pb-eyes
+  zh_hans: "不看着"
+  zh_hant: "不看著"
+  ko: "보지 않고"
+  ja: "見ないで"
+  review: true
+
+- id: pick
+  term: pick
+  pos: noun
+  tier: 1
+  def: "One time that you take something."
+  example: "The first pick is red."
+  family: [picks]
+  confusion: "To pick flowers means to take them from the plant."
+  picture: pb-pick
+  zh_hans: "抽取"
+  zh_hant: "抽取"
+  ko: "뽑기"
+  ja: "取り出すこと"
+  review: true
+
+- id: put-back
+  term: put it back
+  pos: phrase
+  tier: 1
+  def: "Return it to the place it came from."
+  example: "Take a counter and put it back."
+  family: [puts back]
+  confusion: "The science of chance also says 'with replacement'."
+  picture: pb-back
+  zh_hans: "放回"
+  zh_hant: "放回"
+  ko: "다시 넣다"
+  ja: "元に戻す"
+  review: true
+
+- id: keep-it
+  term: keep it
+  pos: phrase
+  tier: 1
+  def: "Do not put it back."
+  example: "Take a counter and keep it."
+  family: [keeps, kept]
+  confusion: "The science of chance also says 'without replacement'."
+  picture: pb-keep
+  zh_hans: "不放回"
+  zh_hant: "不放回"
+  ko: "다시 넣지 않다"
+  ja: "戻さない"
+  review: true
+
+- id: tree-diagram
+  term: tree diagram
+  pos: phrase
+  tier: 2
+  def: "A drawing with branches that shows what can happen, step by step."
+  example: "Draw a tree diagram for the two picks."
+  picture: pb-tree
+  zh_hans: "树状图"
+  zh_hant: "樹狀圖"
+  ko: "수형도"
+  ja: "樹形図"
+  review: true
+
+- id: branch-tree
+  term: branch
+  pos: noun
+  tier: 2
+  def: "One line in a tree diagram."
+  example: "Write the probability on the branch."
+  family: [branches]
+  confusion: "The branch of a real tree has leaves on it."
+  picture: pb-bran
+  zh_hans: "分支"
+  zh_hant: "分支"
+  ko: "가지"
+  ja: "枝"
+  review: true
+
+- id: path-tree
+  term: path
+  pos: noun
+  tier: 1
+  def: "A way along the branches from the start to the end."
+  example: "Multiply along the path."
+  family: [paths]
+  picture: pb-path
+  zh_hans: "路径"
+  zh_hant: "路徑"
+  ko: "경로"
+  ja: "道すじ"
+  review: true
+
+- id: venn-diagram
+  term: Venn diagram
+  pos: phrase
+  tier: 2
+  def: "Circles that overlap to show who is in which group."
+  example: "The Venn diagram shows music and sport."
+  picture: pb-venn
+  zh_hans: "韦恩图"
+  zh_hant: "文氏圖"
+  ko: "벤 다이어그램"
+  ja: "ベン図"
+  review: true
+
+- id: overlap
+  term: overlap
+  pos: noun
+  tier: 2
+  def: "The part that belongs to both circles."
+  example: "Six students are in the overlap."
+  family: [overlaps]
+  picture: pb-over
+  zh_hans: "重叠部分"
+  zh_hant: "重疊部分"
+  ko: "겹치는 부분"
+  ja: "重なり"
+  review: true
+
+- id: neither
+  term: neither
+  pos: adjective
+  tier: 2
+  def: "Not the first one and not the second one."
+  example: "Five students do neither music nor sport."
+  family: [nor]
+  picture: pb-neit
+  zh_hans: "两者都不"
+  zh_hant: "兩者都不"
+  ko: "둘 다 아닌"
+  ja: "どちらも〜ない"
+  review: true
+
+- id: at-least-one
+  term: at least one
+  pos: phrase
+  tier: 2
+  def: "One or more."
+  example: "He saves at least one penalty."
+  picture: pb-atl
+  zh_hans: "至少一个"
+  zh_hant: "至少一個"
+  ko: "적어도 하나"
+  ja: "少なくとも1つ"
+  review: true
+
+- id: independent-events
+  term: independent
+  pos: adjective
+  tier: 3
+  def: "One event does not change the chance of the other."
+  example: "Two spins of a spinner are independent."
+  family: [dependent, independence]
+  confusion: "An independent person does things without help."
+  picture: pb-ind
+  zh_hans: "独立的"
+  zh_hant: "獨立的"
+  ko: "독립인"
+  ja: "独立した"
+  review: true
+
+- id: given-that
+  term: given that
+  pos: phrase
+  tier: 3
+  def: "You already know this, so look only at these cases."
+  example: "Given that it beeps, how likely is a thief?"
+  confusion: "It has nothing to do with a present that somebody gives you."
+  picture: pb-given
+  zh_hans: "已知……的条件下"
+  zh_hant: "已知……的條件下"
+  ko: "~일 때"
+  ja: "〜とわかっているとき"
+  review: true
+
+- id: trial-chance
+  term: trial
+  pos: noun
+  tier: 2
+  def: "One try in an experiment."
+  example: "We did 100 trials with the spinner."
+  family: [trials]
+  confusion: "In a court, a trial is where people decide if somebody broke the law."
+  picture: pb-trial
+  zh_hans: "试验"
+  zh_hant: "試驗"
+  ko: "시행"
+  ja: "試行"
+  review: true
+
+- id: relative-frequency
+  term: relative frequency
+  pos: phrase
+  tier: 3
+  def: "How many times it happened ÷ how many times you tried."
+  example: "The relative frequency of red is 0.48."
+  picture: pb-rel
+  zh_hans: "相对频率"
+  zh_hant: "相對頻率"
+  ko: "상대도수"
+  ja: "相対度数"
+  review: true
+
+- id: expect
+  term: expect
+  pos: verb
+  tier: 2
+  def: "Think that something will probably happen."
+  example: "In 60 rolls we expect 10 sixes."
+  family: [expected, expects]
+  picture: pb-exp
+  zh_hans: "预期"
+  zh_hant: "預期"
+  ko: "기대하다"
+  ja: "予想する"
+  review: true
+
+- id: false-alarm
+  term: false alarm
+  pos: phrase
+  tier: 2
+  def: "A warning when nothing happened."
+  example: "The beep was a false alarm."
+  picture: pb-falsea
+  zh_hans: "误报"
+  zh_hant: "誤報"
+  ko: "잘못된 경보"
+  ja: "誤報"
+  review: true
+
+- id: risk
+  term: risk
+  pos: noun
+  tier: 2
+  def: "The chance that something bad happens."
+  example: "The risk of rain is small."
+  family: [risky, risks]
+  picture: pb-risk
+  zh_hans: "风险"
+  zh_hant: "風險"
+  ko: "위험"
+  ja: "リスク"
+  review: true

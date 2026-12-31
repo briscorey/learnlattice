@@ -1,4 +1,4 @@
-# The 30 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# The 31 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
 # the #link (/students/help/#algebra). `next`: two places to go after it.
 maths:
   - k: negative-numbers
@@ -86,6 +86,12 @@ maths:
     next:
       - {t: "Snail Race game", u: /resources/probability-lab-game/}
       - {t: "Is This Die Cheating?", u: /resources/is-this-die-cheating-probability-investigation/}
+  - k: chance
+    t: "Trees and given that"
+    icon: dice
+    next:
+      - {t: "Trees and given that, step by step", u: /worked-examples/trees-and-given-that.html}
+      - {t: "Practise tree diagrams", u: /worksheets/statistics/tree-diagrams/online/}
 science:
   - k: cells
     t: "Cells"

@@ -275,6 +275,7 @@ pages:
 - {page: "resources/cell-explorer-game", type: game, score: 100, missing: []}
 - {page: "resources/cell-systems-and-microscopy-inquiry", type: task, score: 24, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/cells-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
+- {page: "resources/chance-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/change-classifier-game", type: game, score: 100, missing: []}
 - {page: "resources/chemical-reactions-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/circles-and-cylinders-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
@@ -496,6 +497,7 @@ pages:
 - {page: "resources/the-monty-hall-problem", type: task, score: 100, missing: []}
 - {page: "resources/the-number-line-walk", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/the-number-that-broke-mathematics", type: task, score: 50, missing: [pack, samples, summary, visual, marking]}
+- {page: "resources/the-orange-grove-criterion-d", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/the-outdoor-film-night-criterion-d", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/the-paper-bridge-challenge", type: task, score: 87, missing: [samples, words, lab]}
 - {page: "resources/the-party-drink-criterion-c", type: task, score: 86, missing: [samples, hook, words]}
@@ -614,4 +616,5 @@ pages:
 - {page: "worksheets/statistics/pie-charts", type: generator, score: 100, missing: []}
 - {page: "worksheets/statistics/probability", type: generator, score: 100, missing: []}
 - {page: "worksheets/statistics/scatter-graphs", type: generator, score: 100, missing: []}
+- {page: "worksheets/statistics/tree-diagrams", type: generator, score: 100, missing: []}
 - {page: "worksheets/statistics/two-way-tables", type: generator, score: 100, missing: []}

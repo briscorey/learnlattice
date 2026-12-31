@@ -1,7 +1,7 @@
 ---
 title: "Statistics & Probability"
-description: "Free MYP statistics and probability investigations for Grades 6-9. Data-driven tasks covering surveys, graphs, measures of centre, scatter plots, and probability, aligned to IB MYP criteria."
-seo_description: "Free MYP statistics and probability investigations for Grades 6–9: surveys, graphs, averages, scatter plots and probability, mapped to the MYP criteria."
+description: "Free MYP statistics and probability investigations for Grades 6–10. Data-driven tasks covering surveys, graphs, measures of centre, scatter plots, and probability, aligned to IB MYP criteria."
+seo_description: "Free MYP statistics and probability investigations for Grades 6–10: surveys, graphs, averages, scatter plots and probability, mapped to the MYP criteria."
 branch: "statistics"
 layout: "shelf-topic"
 shelf_subject: "mathematics"
@@ -10,7 +10,7 @@ refresher: {id: "mean-median-mode", label: "mean, median and mode"}
 seo_title: "MYP Statistics and Probability Lessons and Tasks"
 ---
 
-Want the lessons in order? [Averages and data](/sequences/statistics-unit/) is a free seven-week unit for Grades 7–8, with comics, games, worksheets and assessments for Criteria A to D.
+Want the lessons in order? [Averages and data](/sequences/statistics-unit/) is a free seven-week unit for Grades 7–8, with comics, games, worksheets and assessments for Criteria A to D. [Probability](/sequences/probability-unit/) is a free seven-week unit for Grades 9–10, with tree diagrams, Venn diagrams and "given that".
 
 ## Free MYP Statistics and Probability Resources
 

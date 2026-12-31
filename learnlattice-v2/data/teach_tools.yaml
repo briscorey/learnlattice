@@ -70,6 +70,8 @@
   - {"title": "Triangle explorer", "url": "/interactives/triangles.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [8, 9, 10], "score": 70, "date": "2026-12-30"}
   - {"title": "Transformations", "url": "/interactives/transformations.html", "kind": "explainer", "subject": "mathematics", "topic": "geometry", "grades": [7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Mean, median and mode", "url": "/interactives/mean-median-mode.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Chance Explorer", "url": "/interactives/chance.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [8, 9, 10], "score": 70, "date": "2026-12-31"}
+  - {"title": "Trees and given that", "url": "/worked-examples/trees-and-given-that.html", "kind": "worked-example", "subject": "mathematics", "topic": "statistics", "grades": [9, 10], "score": 60, "date": "2026-12-31"}
   - {"title": "Does probability work?", "url": "/interactives/probability.html", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
   - {"title": "Graphs and anomalies", "url": "/understand/graphs-and-anomalies/", "kind": "explainer", "subject": "mathematics", "topic": "statistics", "grades": [7, 8, 9], "grades_inferred": true, "score": 75, "date": "2026-12-04"}
   # The older static science explainers (static/understand/*.html, live since 2026-03-30; reviewed Dec 2026: correct,

@@ -34,6 +34,7 @@ pages:
   cell-explorer-game: biology--plant-cell-microscope-cell
   cell-systems-and-microscopy-inquiry: biology--plant-cell-microscope-cell
   cells-test-criterion-a: biology--plant-cell-microscope-checklist
+  chance-test-criterion-a: statistics--cards-bag-checklist
   change-classifier-game: science--testtube-pipette-flame
   chemical-reactions-test-criterion-a: chemistry--flask-balance-checklist
   circles-and-cylinders-test-criterion-a: geometry--circle-pi-compass-draw-checklist
@@ -255,6 +256,7 @@ pages:
   the-monty-hall-problem: statistics--dice-pair-spinner-histogram
   the-number-line-walk: maths--number-line-plus-minus-abacus
   the-number-that-broke-mathematics: maths--ratio-map-square-root
+  the-orange-grove-criterion-d: statistics--tree-testtube-balance
   the-outdoor-film-night-criterion-d: statistics--film-rain-balance
   the-paper-bridge-challenge: physics--force-spring-weight
   the-party-drink-criterion-c: maths--cup-ratio-chat

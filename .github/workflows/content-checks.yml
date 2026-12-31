@@ -265,6 +265,9 @@ jobs:
       - name: Two-way tables generator tests
         if: always()
         run: node tests/worksheets-two-way-tables.test.js
+      - name: Tree diagrams generator tests
+        if: always()
+        run: node tests/worksheets-tree-diagrams.test.js
       - name: Angles generator tests
         if: always()
         run: node tests/worksheets-angles.test.js

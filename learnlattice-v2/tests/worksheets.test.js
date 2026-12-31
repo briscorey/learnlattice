@@ -255,6 +255,8 @@ Object.assign(SKILL_KB, { 'magnification.js': 22 });
 Object.assign(SKILL_KB, { 'scatter-graphs.js': 20 });
 // two-way-tables.js draws two-way tables (gaps filled line by line) and two-set Venn diagrams; its own test holds it to 20 KB.
 Object.assign(SKILL_KB, { 'two-way-tables.js': 20 });
+// tree-diagrams.js (Grades 8–10) draws every probability tree and has seven kinds of question; its own test holds it to 20 KB.
+Object.assign(SKILL_KB, { 'tree-diagrams.js': 20 });
 SKILL_KB['density.js'] = 22; // draws a balance, cuboids, measuring cylinders and beakers, reads its own units (tests/worksheets-density.test.js)
 // space-scale.js (science, Grades 6–9) has 23 kinds of question over three levels, carries NASA's planet table, stars and
 // probes, rounds to stated decimal places or significant figures, and reads standard form and twelve units itself;

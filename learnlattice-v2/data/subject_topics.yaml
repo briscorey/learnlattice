@@ -159,7 +159,7 @@
         "subtopics":
           - {"key": "averages", "label": "Averages", "gen_topics": ["Averages"], "match": '\bmean\b|median|\bmode\b|average|\brange\b'}
           - {"key": "charts", "label": "Charts and graphs", "gen_topics": ["Charts and graphs"], "match": 'chart|graph|scatter|two-way|venn|anomal|best fit|misleading|climate'}
-          - {"key": "probability", "label": "Probability", "gen_topics": ["Probability"], "match": 'probab|\bdie\b|dice|spinner|monty|fair|coin|chance'}
+          - {"key": "probability", "label": "Probability", "gen_topics": ["Probability"], "match": 'probab|\bdie\b|dice|spinner|monty|fair|coin|chance|sock drawer|film night|orange grove|given that'}
           - {"key": "data", "label": "Data and surveys", "match": 'survey|\bdata\b|sampl|fieldwork|heat island|streaming|reaction time|canteen|screen time|claims|golden|water quality|earthquake|disease'}
         "math_topic": ["Statistics", "Statistics & Probability"]
         "tags": ["Statistics & Probability"]

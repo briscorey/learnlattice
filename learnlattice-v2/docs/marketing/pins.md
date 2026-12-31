@@ -1169,3 +1169,25 @@ How to post (plan: Friday sharing, 3 to 5 pins a week): upload the PNG, paste ti
 - **Link:** https://learnlattice.org/worksheets/science/chemistry/acids-and-alkalis/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=acids-and-alkalis-2
 - **Alt text:** Worked example in steps: solve Nitric acid reacts with calcium oxide. Name the salt., so calcium nitrate, with the common mistake calcium chloride
 - **Boards:** Free maths worksheets with answer keys; Acids and bases: pH scale, indicators and salts; Middle school algebra; MYP Mathematics
+
+## Probability tree diagrams
+
+### tree-diagrams-1.png
+
+![Probability tree diagrams worksheet generator: a bronze, silver and gold question with answers, for example There are two traffic lights on the way to school. Light 1 is green with probability 0.6. Light 2 is green with probability 0.8. The lights do not affect each other. The tree diagram reads: first green 0.6, red 0.4; after green: green 0.8, red A; after red: green 0.8, red ?. What number goes in box A? 0.2](../../static/img/pins/tree-diagrams-1.png)
+
+- **Title** (80/100): Free Probability Tree Diagrams Worksheet Generator with Answer Key (Grades 8–10)
+- **Description** (497/500): Free probability tree diagrams worksheets in one click, at three levels (Bronze: Missing branches, one path; Silver: Two paths, at least one, one is gone; Gold: Kept picks, given that, three tries). Every sheet has an answer key and worked solutions, prints on A4 or US Letter, and has an online mode with instant feedback. No login. Example: There are two traffic lights on the way to school. Light 1 is green with probability 0.6. Light 2 is green with probability 0.8. The lights do not affect.
+- **Link:** https://learnlattice.org/worksheets/statistics/tree-diagrams/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=tree-diagrams-1
+- **Alt text:** Probability tree diagrams worksheet generator: a bronze, silver and gold question with answers, for example There are two traffic lights on the way to school. Light 1 is green with probability 0.6. Light 2 is green with probability 0.8. The lights do not affect each other. The tree diagram reads: first green 0.6, red 0.4; after green: green 0.8, red A; after red: green 0.8, red ?. What number goes in box A? 0.2
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics
+
+### tree-diagrams-2.png
+
+![Worked example in steps: Two seeds are of the same kind and do not affect each other. The probability that both grow is 9/25. What is the probability that one of these seeds grows? 3/5, with the common mistake 3/25](../../static/img/pins/tree-diagrams-2.png)
+
+- **Title** (90/100): Probability Tree Diagrams, Step by Step: Worked Example and a Common Mistake (Grades 8–10)
+- **Description** (500/500): Probability tree diagrams, step by step: a worked example, step by step. Two seeds are of the same kind and do not affect each other. The probability that both grow is 9/25. What is the probability that one of these seeds grows? 3/5. A common mistake is 3/25; the online mode's hint: The same number is multiplied by itself. Which fraction gives this result? From a free probability tree diagrams worksheet generator with bronze, silver and gold levels, answer keys and worked solutions. Grades 8–10.
+- **Link:** https://learnlattice.org/worksheets/statistics/tree-diagrams/?utm_source=pinterest&utm_medium=social&utm_campaign=worksheets&utm_content=tree-diagrams-2
+- **Alt text:** Worked example in steps: Two seeds are of the same kind and do not affect each other. The probability that both grow is 9/25. What is the probability that one of these seeds grows? 3/5, with the common mistake 3/25
+- **Boards:** Free maths worksheets with answer keys; Middle school math: statistics and probability; MYP Mathematics

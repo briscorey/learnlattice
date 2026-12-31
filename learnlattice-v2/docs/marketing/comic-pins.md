@@ -252,3 +252,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/does-one-cold-day-end-global-warming/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-one-cold-day-end-global-warming
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: A cold day shows that the Earth is not getting warmer.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Does a Beep Always Mean a Thief? A Probability Comic (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A 90% alarm is right 90% of the time.](../../static/img/pins/comics/does-a-beep-always-mean-a-thief.jpg)
+
+- **Title** (69/100): Does a Beep Always Mean a Thief? A Probability Comic (Free Printable)
+- **Description** (287/500): Zib's cookie alarm finds 9 of 10 thieves. So why are most of its beeps wrong? A short maths comic about "given that" for Grades 8 to 10. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “A 90% alarm is right 90% of the time.”
+- **Link:** https://learnlattice.org/comics/does-a-beep-always-mean-a-thief/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=does-a-beep-always-mean-a-thief
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A 90% alarm is right 90% of the time.
+- **Boards:** Free science and maths comics for middle school; Middle school math

@@ -259,6 +259,21 @@
     - { label: "Scatter graphs worksheet generator", url: "/worksheets/statistics/scatter-graphs/" }
     - { label: "Survey Your School", url: "/resources/grade-6-survey-your-school-investigation/" }
     - { label: "Averages and graphs test (Criterion A)", url: "/resources/averages-and-graphs-test-criterion-a/" }
+- id: probability
+  title: Probability
+  subject: Mathematics
+  grades: [7, 8, 9, 10]
+  colour: "#D84B6B"
+  icon: "🎲"
+  summary: "Words for chance, tree diagrams and Venn diagrams: outcome, independent, at least one and given that."
+  big_idea: "We cannot know what happens next, but we can say how likely it is, and new information can change that."
+  links:
+    - { label: "Probability unit (Grades 9 to 10)", url: "/sequences/probability-unit/" }
+    - { label: "Probability worksheet generator", url: "/worksheets/statistics/probability/" }
+    - { label: "Tree diagrams worksheet generator", url: "/worksheets/statistics/tree-diagrams/" }
+    - { label: "Comic: Does a beep always mean a thief?", url: "/comics/does-a-beep-always-mean-a-thief/" }
+    - { label: "The Chance Test (Criterion A)", url: "/resources/chance-test-criterion-a/" }
+    - { label: "The Orange Grove (Criterion D)", url: "/resources/the-orange-grove-criterion-d/" }
 - id: transformations
   title: Transformations
   subject: Mathematics
