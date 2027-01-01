@@ -1,0 +1,180 @@
+# Angles and shapes unit (January 2027): the answers of the three papers.
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Line"
+  compute: "180-70"
+  fmt: "d"
+  expect: "110"
+  contains: ["180° − 70° = 110°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Triangle"
+  compute: "180-60-80"
+  fmt: "d"
+  expect: "40"
+  contains: ["180° − 60° − 80° = 40°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Round a point"
+  compute: "360-90-145"
+  fmt: "d"
+  expect: "125"
+  contains: ["360° − 90° − 145° = 125°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Isosceles"
+  compute: "(180-40)/2"
+  fmt: ".0f"
+  expect: "70"
+  contains: ["140° ÷ 2 = 70°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Quadrilateral"
+  compute: "360-85-110-95"
+  fmt: "d"
+  expect: "70"
+  contains: ["360° − 85° − 110° − 95° = 70°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Parallel"
+  compute: "180-68"
+  fmt: "d"
+  expect: "112"
+  contains: ["e = 112°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Two steps"
+  compute: "180-2*(180-125)"
+  fmt: "d"
+  expect: "70"
+  contains: ["180° − 55° − 55° = 70°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Pentagon"
+  compute: "3*180/5"
+  fmt: ".0f"
+  expect: "108"
+  contains: ["540° ÷ 5 = 108°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Clock at 3:30"
+  compute: "abs(180-(3*30+15))"
+  fmt: "d"
+  expect: "75"
+  contains: ["90° − 15° = 75°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Octagon"
+  compute: "6*180/8"
+  fmt: ".0f"
+  expect: "135"
+  contains: ["= 135°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Gap"
+  compute: "360-2*135"
+  fmt: "d"
+  expect: "90"
+  contains: ["360° − 270° = 90°"]
+- page: resources/angles-and-shapes-test-criterion-a
+  what: "Quick check: polygon"
+  compute: "360/(180-150)"
+  fmt: ".0f"
+  expect: "12"
+  contains: ["12, because each outside turn is 30°"]
+- page: resources/the-robot-pen-criterion-c
+  what: "Distance"
+  compute: "\", \".join(str(sum([4,2,4,2][:i])) for i in range(1,5))"
+  fmt: ""
+  expect: "4, 6, 10, 12"
+- page: resources/the-robot-pen-criterion-c
+  what: "Hexagon turn"
+  compute: "360/6"
+  fmt: ".0f"
+  expect: "60"
+  contains: ["360° ÷ 6 = 60°"]
+- page: resources/the-robot-pen-criterion-c
+  what: "Octagon corner"
+  compute: "180-360/8"
+  fmt: ".0f"
+  expect: "135"
+  contains: ["180° − 45° = 135°"]
+- page: resources/the-robot-pen-criterion-c
+  what: "Octagon by triangles"
+  compute: "6*180/8"
+  fmt: ".0f"
+  expect: "135"
+  contains: ["1,080° ÷ 8 = 135°"]
+- page: resources/the-robot-pen-criterion-c
+  what: "Triangle turn"
+  compute: "360/3"
+  fmt: ".0f"
+  expect: "120"
+  contains: ["360° ÷ 3 = 120°"]
+- page: resources/the-robot-pen-criterion-c
+  what: "Quick check: 36"
+  compute: "360/36"
+  fmt: ".0f"
+  expect: "10"
+  contains: ["360° ÷ 36° = 10"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "Top angle"
+  compute: "180-90-75"
+  fmt: "d"
+  expect: "15"
+  contains: ["180° − 90° − 75° = 15°"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "4 m ladder, height"
+  compute: "4*math.sin(math.radians(75))"
+  fmt: ".1f"
+  expect: "3.9"
+  contains: ["reaches about 3.9 m"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "4 m ladder, foot"
+  compute: "4*math.cos(math.radians(75))"
+  fmt: ".0f"
+  expect: "1"
+  contains: ["so about 1 m"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "5 m ladder, height"
+  compute: "5*math.sin(math.radians(75))"
+  fmt: ".1f"
+  expect: "4.8"
+  contains: ["reaches about 4.8 m"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "5 m ladder, foot"
+  compute: "5*math.cos(math.radians(75))"
+  fmt: ".1f"
+  expect: "1.3"
+  contains: ["so about 1.3 m"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "Anna"
+  compute: "180-90-28"
+  fmt: "d"
+  expect: "62"
+  contains: ["180° − 90° − 28° = 62°"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "Ben"
+  compute: "180-104"
+  fmt: "d"
+  expect: "76"
+  contains: ["180° − 104° = 76°"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "Cleo"
+  compute: "180-90-6"
+  fmt: "d"
+  expect: "84"
+  contains: ["180° − 90° − 6° = 84°"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "1 in 4 as an angle"
+  compute: "math.degrees(math.atan(4))"
+  fmt: ".0f"
+  expect: "76"
+  contains: ["an angle of about 76°"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "Check 5 m"
+  compute: "4.8/1.3"
+  fmt: ".1f"
+  expect: "3.7"
+  contains: ["4.8 ÷ 1.3 = 3.7"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "Check 4 m, drawing"
+  compute: "7.7/2.1"
+  fmt: ".1f"
+  expect: "3.7"
+  contains: ["7.7 ÷ 2.1 = 3.7"]
+- page: resources/the-safe-ladder-criterion-d
+  what: "Quick check: foot 1.5 m"
+  compute: "1.5*4"
+  fmt: ".0f"
+  expect: "6"
+  contains: ["6 m"]

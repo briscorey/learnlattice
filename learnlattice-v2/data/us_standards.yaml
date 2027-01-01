@@ -41,7 +41,7 @@ groups:
       - {code: "7.EE.B.4a", say: "Solve two-step equations and equations with parentheses", also: "linear equations", sheets: [solving-equations, equations-with-brackets], games: [tip-the-scale]}
       - {code: "7.EE.B.4b", say: "Solve and graph inequalities", sheets: [inequalities]}
       - {code: "7.G.B.4", say: "Find the area and circumference of a circle", also: "pi radius diameter", sheets: [circles]}
-      - {code: "7.G.B.5", say: "Use angle facts to find a missing angle", also: "vertical supplementary complementary", sheets: [angles], games: [angle-bounce]}
+      - {code: "7.G.B.5", say: "Use angle facts to find a missing angle", also: "vertical supplementary complementary", sheets: [angles], games: [angle-bounce], comics: [do-longer-lines-make-a-bigger-angle]}
       - {code: "7.G.B.6", say: "Find the area of shapes made from simpler shapes", sheets: [area-and-perimeter]}
       - {code: "7.SP.C.5", say: "Use the probability scale from 0 to 1", sheets: [probability], games: [snail-derby]}
       - {code: "7.SP.C.6", say: "Compare what you expect with what happens over many tries", also: "experimental probability", sheets: [probability], comics: [six-must-be-next]}

@@ -1,0 +1,429 @@
+# Angles and shapes: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Angle Explorer, the crocodile comic, the game Angle Bounce and the angle papers. Translations need native-speaker review (review: true).
+
+- id: angle-shape
+  term: angle
+  pos: noun
+  tier: 2
+  def: "The size of the turn between two lines that meet at a point."
+  example: "This angle is 50°."
+  family: [angles]
+  picture: an-ang
+  zh_hans: "角"
+  zh_hant: "角"
+  ko: "각"
+  ja: "角"
+  review: true
+
+- id: degree-angle
+  term: degree
+  pos: noun
+  tier: 2
+  def: "The unit for angles. A full turn is 360 degrees."
+  example: "A right angle has 90 degrees, and one degree is very small."
+  family: [degrees, °]
+  confusion: "We also measure temperature in degrees."
+  picture: an-deg
+  zh_hans: "度"
+  zh_hant: "度"
+  ko: "도"
+  ja: "度"
+  review: true
+
+- id: protractor
+  term: protractor
+  pos: noun
+  tier: 3
+  def: "A tool that measures angles."
+  example: "Put the protractor on the corner of the angle."
+  family: [protractors]
+  picture: an-pro
+  zh_hans: "量角器"
+  zh_hant: "量角器"
+  ko: "각도기"
+  ja: "分度器"
+  review: true
+
+- id: acute-angle
+  term: acute
+  pos: adjective
+  tier: 3
+  def: "Less than 90°."
+  example: "An angle of 40° is acute."
+  family: [acute angle]
+  picture: an-acu
+  zh_hans: "锐角的"
+  zh_hant: "銳角的"
+  ko: "예각의"
+  ja: "鋭角の"
+  review: true
+
+- id: right-angle-shape
+  term: right angle
+  pos: noun
+  tier: 2
+  def: "An angle of exactly 90°."
+  example: "The corner of a page is a right angle."
+  family: [right angles, right-angled]
+  confusion: "Here right does not mean correct, and it is not the opposite of left."
+  picture: an-rig
+  zh_hans: "直角"
+  zh_hant: "直角"
+  ko: "직각"
+  ja: "直角"
+  review: true
+
+- id: obtuse-angle
+  term: obtuse
+  pos: adjective
+  tier: 3
+  def: "More than 90° and less than 180°."
+  example: "An angle of 130° is obtuse."
+  family: [obtuse angle]
+  picture: an-obt
+  zh_hans: "钝角的"
+  zh_hant: "鈍角的"
+  ko: "둔각의"
+  ja: "鈍角の"
+  review: true
+
+- id: reflex-angle
+  term: reflex
+  pos: adjective
+  tier: 3
+  def: "More than 180° and less than 360°."
+  example: "An angle of 250° is a reflex angle."
+  family: [reflex angle]
+  confusion: "A reflex of your body is a very quick movement."
+  picture: an-ref
+  zh_hans: "优角的"
+  zh_hant: "優角的"
+  ko: "우각의"
+  ja: "優角の"
+  review: true
+
+- id: full-turn
+  term: full turn
+  pos: phrase
+  tier: 1
+  def: "Once round, back to the start. It is 360°."
+  example: "The wheel makes one full turn."
+  family: [half turn, whole turn]
+  picture: an-full
+  zh_hans: "一整圈"
+  zh_hant: "一整圈"
+  ko: "한 바퀴"
+  ja: "一回転"
+  review: true
+
+- id: straight-line-angle
+  term: straight line
+  pos: phrase
+  tier: 1
+  def: "A line with no bends. The angles on it add up to 180°."
+  example: "Two angles on a straight line make 180°."
+  family: [straight lines]
+  picture: an-str
+  zh_hans: "直线"
+  zh_hant: "直線"
+  ko: "직선"
+  ja: "直線"
+  review: true
+
+- id: point-angle
+  term: point
+  pos: noun
+  tier: 1
+  def: "An exact place. We draw it as a small dot."
+  example: "Three lines meet at this point."
+  family: [points, corner]
+  confusion: "You can also get points in a game."
+  picture: an-pnt
+  zh_hans: "点"
+  zh_hant: "點"
+  ko: "점"
+  ja: "点"
+  review: true
+
+- id: opposite-angle
+  term: vertically opposite
+  pos: phrase
+  tier: 3
+  def: "Across from each other where two lines cross. These angles are equal."
+  example: "The two vertically opposite angles are both 65°."
+  family: [opposite angles]
+  confusion: "It has nothing to do with vertical lines."
+  picture: an-opp
+  zh_hans: "对顶的"
+  zh_hant: "對頂的"
+  ko: "맞꼭지각의"
+  ja: "対頂角の"
+  review: true
+
+- id: corner-shape
+  term: corner
+  pos: noun
+  tier: 1
+  def: "The place where two sides of a shape meet."
+  example: "A triangle has three corners, and each corner is an angle."
+  family: [corners, vertex, vertices]
+  picture: an-cor
+  zh_hans: "顶点"
+  zh_hant: "頂點"
+  ko: "꼭짓점"
+  ja: "頂点"
+  review: true
+
+- id: isosceles
+  term: isosceles
+  pos: adjective
+  tier: 3
+  def: "With two equal sides and two equal angles."
+  example: "This triangle is isosceles."
+  family: [isosceles triangle]
+  picture: an-iso
+  zh_hans: "等腰的"
+  zh_hant: "等腰的"
+  ko: "이등변의"
+  ja: "二等辺の"
+  review: true
+
+- id: equilateral
+  term: equilateral
+  pos: adjective
+  tier: 3
+  def: "With three equal sides and three angles of 60°."
+  example: "An equilateral triangle looks the same from each corner."
+  family: [equilateral triangle]
+  picture: an-equ
+  zh_hans: "等边的"
+  zh_hant: "等邊的"
+  ko: "정삼각형의"
+  ja: "正三角形の"
+  review: true
+
+- id: scalene
+  term: scalene
+  pos: adjective
+  tier: 3
+  def: "With no equal sides."
+  example: "In a scalene triangle, all the angles are different."
+  family: [scalene triangle]
+  picture: an-sca
+  zh_hans: "不等边的"
+  zh_hant: "不等邊的"
+  ko: "부등변의"
+  ja: "不等辺の"
+  review: true
+
+- id: add-up-to
+  term: add up to
+  pos: phrase
+  tier: 2
+  def: "To give a total when you put numbers together."
+  example: "The angles of a triangle add up to 180°."
+  family: [adds up to, sum, total]
+  picture: an-add
+  zh_hans: "加起来等于"
+  zh_hant: "加起來等於"
+  ko: "합이 ~이다"
+  ja: "合計が~になる"
+  review: true
+
+- id: parallel-sides
+  term: parallel
+  pos: adjective
+  tier: 3
+  def: "Always the same distance apart. The lines never meet."
+  example: "The two sides of a ladder are parallel."
+  family: [parallel lines]
+  picture: an-par
+  zh_hans: "平行的"
+  zh_hant: "平行的"
+  ko: "평행한"
+  ja: "平行な"
+  review: true
+
+- id: crossing-line
+  term: transversal
+  pos: noun
+  tier: 3
+  def: "A line that crosses two or more other lines."
+  example: "The transversal crosses two parallel lines."
+  family: [transversals]
+  picture: an-tra
+  zh_hans: "截线"
+  zh_hant: "截線"
+  ko: "횡단선"
+  ja: "横断線"
+  review: true
+
+- id: corresponding-angles
+  term: corresponding
+  pos: adjective
+  tier: 3
+  def: "In the same position at each of two lines."
+  example: "The corresponding angles on parallel lines are equal."
+  family: [corresponding angles]
+  picture: an-crs
+  zh_hans: "同位的"
+  zh_hant: "同位的"
+  ko: "동위각의"
+  ja: "同位角の"
+  review: true
+
+- id: alternate-angles
+  term: alternate
+  pos: adjective
+  tier: 3
+  def: "Between two lines, on different sides of the line that crosses them."
+  example: "The alternate angles on parallel lines are equal."
+  family: [alternate angles]
+  confusion: "Alternate days means every second day."
+  picture: an-alt
+  zh_hans: "内错的"
+  zh_hant: "內錯的"
+  ko: "엇각의"
+  ja: "錯角の"
+  review: true
+
+- id: co-interior-angles
+  term: co-interior
+  pos: adjective
+  tier: 3
+  def: "Between two lines, on the same side of the line that crosses them."
+  example: "Two co-interior angles on parallel lines make 180°."
+  family: [co-interior angles, allied angles]
+  picture: an-coi
+  zh_hans: "同旁内的"
+  zh_hant: "同旁內的"
+  ko: "동측내각의"
+  ja: "同側内角の"
+  review: true
+
+- id: polygon
+  term: polygon
+  pos: noun
+  tier: 3
+  def: "A flat, closed shape with straight sides."
+  example: "A hexagon is a polygon with six sides."
+  family: [polygons]
+  picture: an-pol
+  zh_hans: "多边形"
+  zh_hant: "多邊形"
+  ko: "다각형"
+  ja: "多角形"
+  review: true
+
+- id: regular-polygon
+  term: regular
+  pos: adjective
+  tier: 3
+  def: "With all sides equal and all angles equal."
+  example: "A square is a regular shape with four sides."
+  family: [regular polygon]
+  confusion: "In daily life, regular means normal or often."
+  picture: an-reg
+  zh_hans: "正的"
+  zh_hant: "正的"
+  ko: "정(다각형)의"
+  ja: "正(多角形)の"
+  review: true
+
+- id: quadrilateral
+  term: quadrilateral
+  pos: noun
+  tier: 3
+  def: "A shape with four straight sides."
+  example: "The angles of a quadrilateral add up to 360°."
+  family: [quadrilaterals]
+  picture: an-qua
+  zh_hans: "四边形"
+  zh_hant: "四邊形"
+  ko: "사각형"
+  ja: "四角形"
+  review: true
+
+- id: pentagon
+  term: pentagon
+  pos: noun
+  tier: 3
+  def: "A shape with five straight sides."
+  example: "One angle of a regular pentagon is 108°."
+  family: [pentagons]
+  picture: an-pen
+  zh_hans: "五边形"
+  zh_hant: "五邊形"
+  ko: "오각형"
+  ja: "五角形"
+  review: true
+
+- id: hexagon
+  term: hexagon
+  pos: noun
+  tier: 3
+  def: "A shape with six straight sides."
+  example: "Bees build cells in the shape of a hexagon."
+  family: [hexagons]
+  picture: an-hex
+  zh_hans: "六边形"
+  zh_hant: "六邊形"
+  ko: "육각형"
+  ja: "六角形"
+  review: true
+
+- id: interior-angle
+  term: interior angle
+  pos: noun
+  tier: 3
+  def: "An angle inside a shape, at a corner."
+  example: "Each interior angle of a square is 90°."
+  family: [interior angles, inside]
+  picture: an-int
+  zh_hans: "内角"
+  zh_hant: "內角"
+  ko: "내각"
+  ja: "内角"
+  review: true
+
+- id: exterior-angle
+  term: exterior angle
+  pos: noun
+  tier: 3
+  def: "The angle that you turn at a corner when you walk round a shape."
+  example: "The exterior angle of a regular hexagon is 60°."
+  family: [exterior angles, outside]
+  picture: an-ext
+  zh_hans: "外角"
+  zh_hant: "外角"
+  ko: "외각"
+  ja: "外角"
+  review: true
+
+- id: tessellate
+  term: tessellate
+  pos: verb
+  tier: 3
+  def: "To cover a flat area with no gaps and no overlaps."
+  example: "Regular hexagons tessellate, but regular pentagons do not."
+  family: [tessellates, tessellation]
+  picture: an-tes
+  zh_hans: "密铺"
+  zh_hant: "密鋪"
+  ko: "쪽매맞춤하다"
+  ja: "敷き詰める"
+  review: true
+
+- id: reason-geometry
+  term: reason
+  pos: noun
+  tier: 1
+  def: "The fact that shows why your answer must be true."
+  example: "Write a reason next to each angle."
+  family: [reasons]
+  picture: an-rea
+  zh_hans: "理由"
+  zh_hant: "理由"
+  ko: "이유"
+  ja: "理由"
+  review: true

@@ -194,10 +194,13 @@ sets:
       - {criterion: A, slug: summative-criterion-a-fractions-decimals-percentages, topic: "Fractions and percentages"}
       - {criterion: A, slug: averages-and-graphs-test-criterion-a, topic: "Averages and graphs"}
       - {criterion: A, slug: area-test-criterion-a, topic: "Area and perimeter"}
+      - {criterion: A, slug: angles-and-shapes-test-criterion-a, topic: "Angles"}
       - {criterion: B, slug: which-fractions-terminate, topic: "Terminating decimals"}
       - {criterion: B, slug: the-paper-that-keeps-its-shape, topic: "Ratio"}
       - {criterion: C, slug: summative-criterion-c-screen-time-data, topic: "Statistics"}
+      - {criterion: C, slug: the-robot-pen-criterion-c, topic: "Angles"}
       - {criterion: D, slug: summative-criterion-d-school-market-percentages, topic: "Profit"}
+      - {criterion: D, slug: the-safe-ladder-criterion-d, topic: "Angles"}
   grade-8-maths:
     order: 3
     title: "Grade 8 maths"
@@ -1032,3 +1035,22 @@ pages:
     need: "Pen and calculator."
     space: {1: "lines 6", 2: "blank 1.6 + lines 4", 3: "lines 4", 4: "table 4.4", 5: "lines 6", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
     break: ["Source Cards", "Part A", "Part B", "Part C", "Part D"]
+  angles-and-shapes-test-criterion-a:
+    set: grade-7-maths
+    score: parts
+    need: "Pen, pencil, ruler and protractor. No calculator."
+    beside: [an-clock]
+    space: {1: "lines 1", 2: line, 3: line, 4: none, 5: line, 6: none, 7: line, 8: "work 2", 9: "work 2", 10: "work 2", 11: "blank 5", 12: "work 3.4", 13: "work 3.6", 14: "work 3", 15: "blank 8.4", 16: "blank 9"}
+  the-robot-pen-criterion-c:
+    set: grade-7-maths
+    score: parts
+    need: "Pen, pencil, ruler and protractor. No calculator."
+    teacher_break: ["Part 2", "Part 4"]
+    space: {1: none, 2: line, 3: "lines 1", 4: "table 0.7", 5: "lines 2", 6: "blank 7.5", 7: "lines 2", 8: "lines 3", 9: "blank 5.6", 10: "blank 5.6", 11: "blank 2.4", 12: "solution"}
+  the-safe-ladder-criterion-d:
+    set: grade-7-maths
+    score: strands
+    strands: ["Identify", "Model", "Solve", "Accuracy", "Makes sense"]
+    need: "Pen, pencil, ruler, protractor and calculator."
+    space: {1: "lines 4", 2: "lines 4", 3: "blank 9", 4: "blank 11", 5: "blank 12.5", 6: "blank 4.5", 7: "lines 7", 8: "lines 6", 9: "lines 10"}
+    break: ["The Situation", "Part C", "Part D", "Part E"]

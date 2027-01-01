@@ -29,6 +29,12 @@ algebra-test-criterion-a-b:
   student_pages: 6
   teacher_kb: 163
   teacher_pages: 3
+angles-and-shapes-test-criterion-a:
+  source: 0978456135bc15e3
+  student_kb: 221
+  student_pages: 5
+  teacher_kb: 164
+  teacher_pages: 3
 area-test-criterion-a:
   source: b6fcc1a862e38764
   student_kb: 192
@@ -581,6 +587,12 @@ the-planet-that-breaks-the-pattern-criterion-c:
   student_pages: 7
   teacher_kb: 153
   teacher_pages: 3
+the-robot-pen-criterion-c:
+  source: c7980d7f8e35da21
+  student_kb: 209
+  student_pages: 5
+  teacher_kb: 171
+  teacher_pages: 4
 the-robot-race-forces-challenge:
   source: 46bcd1d5b4b46aec
   student_kb: 184
@@ -598,6 +610,12 @@ the-rocks-and-plates-test-criterion-a:
   student_kb: 242
   student_pages: 5
   teacher_kb: 164
+  teacher_pages: 3
+the-safe-ladder-criterion-d:
+  source: b1b97126f5aefa3a
+  student_kb: 190
+  student_pages: 7
+  teacher_kb: 135
   teacher_pages: 3
 the-scaling-investigation:
   source: 8558eec4ce3aa14d

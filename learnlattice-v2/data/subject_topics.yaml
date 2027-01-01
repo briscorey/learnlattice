@@ -137,7 +137,7 @@
           "practise": "/worksheets/geometry/angles/"  # G6-8
           "assess": "/resources/criterion-b-assessment-geometric-investigation/"  # score 91, G7-8, B
         "subtopics":
-          - {"key": "angles", "label": "Angles and polygons", "gen_topics": ["Angles"], "match": 'angle|polygon|tessellat|hexagon|impossible'}
+          - {"key": "angles", "label": "Angles and polygons", "gen_topics": ["Angles"], "match": 'angle|polygon|tessellat|hexagon|impossible|robot pen|safe ladder'}
           - {"key": "area", "label": "Area, perimeter and volume", "gen_topics": ["Area and perimeter"], "match": '\barea|perimeter|volume|packaging|tiny house|cube|pizza|surface|same fence'}
           - {"key": "circles", "label": "Circles", "gen_topics": ["Circles"], "match": 'circle|\bpi\b|rope around|goat'}
           - {"key": "triangles", "label": "Pythagoras and trigonometry", "gen_topics": ["Triangles"], "match": 'pythag|trigon|triangle|shadow|basketball|clinometer|not only squares|ramp for everyone'}
