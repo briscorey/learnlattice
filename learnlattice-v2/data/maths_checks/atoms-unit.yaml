@@ -1,0 +1,168 @@
+# Atoms and the periodic table unit (January 2027): the answers of the four papers.
+- page: resources/the-atoms-test-criterion-a
+  what: "Mass number of lithium"
+  compute: "3+4"
+  fmt: "d"
+  expect: "7"
+  contains: ["3 + 4 = 7"]
+- page: resources/the-atoms-test-criterion-a
+  what: "Neutrons in potassium-39"
+  compute: "39-19"
+  fmt: "d"
+  expect: "20"
+  contains: ["39 − 19 = 20 neutrons"]
+- page: resources/the-atoms-test-criterion-a
+  what: "Electrons of sulfur"
+  compute: "2+8+6"
+  fmt: "d"
+  expect: "16"
+  contains: ["2, 8, 6"]
+- page: resources/the-atoms-test-criterion-a
+  what: "Relative atomic mass of chlorine"
+  compute: ".75*35+.25*37"
+  fmt: ".1f"
+  expect: "35.5"
+  contains: ["142 ÷ 4 = 35.5"]
+- page: resources/the-atoms-test-criterion-a
+  what: "Quick check: mass number"
+  compute: "12+13"
+  fmt: "d"
+  expect: "25"
+  contains: ["25"]
+- page: resources/the-hidden-target-criterion-b
+  what: "Hits for 2 cm"
+  compute: "(2+1.5)/40*100"
+  fmt: ".0f"
+  expect: "9"
+- page: resources/the-hidden-target-criterion-b
+  what: "Hits for 5 cm"
+  compute: "(5+1.5)/40*100"
+  fmt: ".0f"
+  expect: "16"
+- page: resources/the-hidden-target-criterion-b
+  what: "Hits for 8 cm"
+  compute: "(8+1.5)/40*100"
+  fmt: ".0f"
+  expect: "24"
+- page: resources/the-hidden-target-criterion-b
+  what: "Hits for 11 cm"
+  compute: "(11+1.5)/40*100"
+  fmt: ".0f"
+  expect: "31"
+- page: resources/the-hidden-target-criterion-b
+  what: "Hits for 14 cm"
+  compute: "(14+1.5)/40*100"
+  fmt: ".0f"
+  expect: "39"
+- page: resources/the-hidden-target-criterion-b
+  what: "Quick check: 9 of 50"
+  compute: "9/50*100"
+  fmt: ".0f"
+  expect: "18"
+  contains: ["9 ÷ 50 = 18%"]
+- page: resources/the-missing-element-criterion-c
+  what: "Silicon 1"
+  compute: "11.6/5"
+  fmt: ".2f"
+  expect: "2.32"
+  contains: ["11.6 ÷ 5.0 = 2.32"]
+- page: resources/the-missing-element-criterion-c
+  what: "Silicon 2"
+  compute: "23.4/10"
+  fmt: ".2f"
+  expect: "2.34"
+- page: resources/the-missing-element-criterion-c
+  what: "Silicon 3"
+  compute: "16.3/7"
+  fmt: ".2f"
+  expect: "2.33"
+- page: resources/the-missing-element-criterion-c
+  what: "Tin 1"
+  compute: "36.4/5"
+  fmt: ".2f"
+  expect: "7.28"
+- page: resources/the-missing-element-criterion-c
+  what: "Tin 2"
+  compute: "58.4/8"
+  fmt: ".2f"
+  expect: "7.30"
+- page: resources/the-missing-element-criterion-c
+  what: "Tin 3, the anomaly"
+  compute: "54.6/9"
+  fmt: ".2f"
+  expect: "6.07"
+- page: resources/the-missing-element-criterion-c
+  what: "Lead 1"
+  compute: "56.5/5"
+  fmt: ".2f"
+  expect: "11.30"
+- page: resources/the-missing-element-criterion-c
+  what: "Lead 2"
+  compute: "34/3"
+  fmt: ".2f"
+  expect: "11.33"
+- page: resources/the-missing-element-criterion-c
+  what: "Lead mean"
+  compute: "(11.30+11.33+11.33)/3"
+  fmt: ".2f"
+  expect: "11.32"
+- page: resources/the-missing-element-criterion-c
+  what: "Tin mean"
+  compute: "(7.28+7.30)/2"
+  fmt: ".2f"
+  expect: "7.29"
+  contains: ["(7.28 + 7.30) ÷ 2 = 7.29"]
+- page: resources/the-missing-element-criterion-c
+  what: "Tin mean with the anomaly"
+  compute: "(7.28+7.30+6.07)/3"
+  fmt: ".2f"
+  expect: "6.88"
+  contains: ["20.65 ÷ 3 = 6.88"]
+- page: resources/the-missing-element-criterion-c
+  what: "Line of best fit at period 4"
+  compute: "(lambda x,y:(sum(y)/3+(4-sum(x)/3)*sum((a-sum(x)/3)*(b-sum(y)/3) for a,b in zip(x,y))/sum((a-sum(x)/3)**2 for a in x)))([3,5,6],[2.33,7.29,11.32])"
+  fmt: ".1f"
+  expect: "5.0"
+  contains: ["about 5.0 g/cm³ at period 4"]
+- page: resources/the-missing-element-criterion-c
+  what: "Relative atomic mass"
+  compute: "(28+119)/2"
+  fmt: ".1f"
+  expect: "73.5"
+  contains: ["(28 + 119) ÷ 2 = 73.5"]
+- page: resources/the-missing-element-criterion-c
+  what: "Boiling point"
+  compute: "(3265+2586)/2+.01"
+  fmt: ".0f"
+  expect: "2926"
+  contains: ["5851 ÷ 2 = 2926"]
+- page: resources/the-missing-element-criterion-c
+  what: "Boiling point difference"
+  compute: "(2926-2833)/2833*100"
+  fmt: ".0f"
+  expect: "3"
+  contains: ["about 3% away"]
+- page: resources/the-missing-element-criterion-c
+  what: "Mass of lead compared with silicon"
+  compute: "207/28"
+  fmt: ".0f"
+  expect: "7"
+  contains: ["about 7 times the mass"]
+- page: resources/balloons-or-brain-scans-criterion-d
+  what: "Years of helium, to the nearest 10"
+  compute: "round(40000/190,-1)"
+  fmt: ".0f"
+  expect: "210"
+  contains: ["about 210 years"]
+- page: resources/balloons-or-brain-scans-criterion-d
+  what: "Scanners"
+  compute: "1500/7"
+  fmt: ".0f"
+  expect: "214"
+  contains: ["1,500 ÷ 7 = about 214"]
+- page: resources/balloons-or-brain-scans-criterion-d
+  what: "Helium found"
+  compute: "8.49+31.3"
+  fmt: ".0f"
+  expect: "40"
+  contains: ["about 40 billion cubic metres"]

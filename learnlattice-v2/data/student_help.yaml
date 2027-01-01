@@ -166,6 +166,12 @@ science:
     next:
       - {t: "State Shifter game", u: /resources/particle-party-game/}
       - {t: "Mixture numbers step by step", u: /worked-examples/mixture-numbers.html}
+  - k: atoms
+    t: "Atoms"
+    icon: atom
+    next:
+      - {t: "Atoms, step by step", u: /worked-examples/atoms.html}
+      - {t: "Practise atomic structure", u: /worksheets/science/chemistry/atomic-structure/online/}
   - k: ph-scale
     t: "pH Scale"
     icon: pipette

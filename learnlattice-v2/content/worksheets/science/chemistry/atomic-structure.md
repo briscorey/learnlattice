@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze protons, neutrons and electrons from nuclide notation, the element from its atomic number, the mass number from protons and neutrons; silver electron arrangements of elements 1 to 20 as Bohr diagrams, naming an element from its Bohr diagram, group and period, isotopes; gold ions (particles, electron arrangement, symbol and charge) and relative atomic mass from isotope abundances"
 related:
+  - title: "Atoms and the periodic table unit"
+    url: "/sequences/atoms-unit/"
+    note: "A free seven-week Grades 8–9 unit, lesson by lesson"
+  - title: "Atom Explorer"
+    url: "/interactives/atoms.html"
+    note: "Interactive: build an atom, find its family, mix isotopes"
   - title: "Patterns in the periodic table"
     url: "/resources/grade-9-atomic-theory-and-periodic-patterns-companion-investigation-pack/"
     note: "Grade 9: groups 1 and 7, from the electrons"

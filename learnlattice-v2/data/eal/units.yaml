@@ -390,6 +390,23 @@
     - { label: "Not Only Squares (Criterion B)", url: "/resources/not-only-squares-criterion-b/" }
     - { label: "A Ramp for Everyone (Criterion D)", url: "/resources/a-ramp-for-everyone-criterion-d/" }
 
+- id: atoms
+  title: Atoms and the periodic table
+  subject: Science
+  grades: [8, 9]
+  colour: "#1F6FB2"
+  icon: "⚛️"
+  summary: "Words for atoms and elements: proton, electron shell, isotope, ion, group, period and noble gas."
+  big_idea: "Protons decide which element it is. Electrons in the outer shell decide how it reacts."
+  links:
+    - { label: "Atoms and the periodic table unit (Grades 8 to 9)", url: "/sequences/atoms-unit/" }
+    - { label: "Comic: Why don't we fall through the floor?", url: "/comics/why-dont-we-fall-through-the-floor/" }
+    - { label: "Atomic structure worksheet generator", url: "/worksheets/science/chemistry/atomic-structure/" }
+    - { label: "The Atoms Test (Criterion A)", url: "/resources/the-atoms-test-criterion-a/" }
+    - { label: "The Hidden Target (Criterion B)", url: "/resources/the-hidden-target-criterion-b/" }
+    - { label: "The Missing Element (Criterion C)", url: "/resources/the-missing-element-criterion-c/" }
+    - { label: "Balloons or Brain Scans? (Criterion D)", url: "/resources/balloons-or-brain-scans-criterion-d/" }
+
 - id: moles
   title: Moles
   subject: Science

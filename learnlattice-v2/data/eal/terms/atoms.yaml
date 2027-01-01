@@ -1,0 +1,428 @@
+# Atoms and the periodic table: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Atom Explorer, the atoms comic, the atomic structure generator and the four atoms papers. Translations need native-speaker review (review: true).
+
+- id: atom-chem
+  term: atom
+  pos: noun
+  tier: 1
+  def: "The smallest part of an element."
+  example: "One atom of gold is far too small to see."
+  family: [atoms, atomic]
+  picture: at-atom
+  zh_hans: "原子"
+  zh_hant: "原子"
+  ko: "원자"
+  ja: "原子"
+  review: true
+
+- id: element-chem
+  term: element
+  pos: noun
+  tier: 2
+  def: "A substance that is made of only one type of atom."
+  example: "Oxygen is an element."
+  family: [elements]
+  picture: at-elem
+  zh_hans: "元素"
+  zh_hant: "元素"
+  ko: "원소"
+  ja: "元素"
+  review: true
+
+- id: nucleus-atom
+  term: nucleus
+  pos: noun
+  tier: 3
+  def: "The tiny, heavy centre of an atom."
+  example: "The protons are in the nucleus."
+  family: [nuclei, nuclear]
+  confusion: "A cell has a nucleus too, but it is a different thing."
+  picture: at-nuc
+  zh_hans: "原子核"
+  zh_hant: "原子核"
+  ko: "원자핵"
+  ja: "原子核"
+  review: true
+
+- id: proton
+  term: proton
+  pos: noun
+  tier: 3
+  def: "A particle in the nucleus with a positive charge."
+  example: "Carbon has six protons."
+  family: [protons]
+  picture: at-prot
+  zh_hans: "质子"
+  zh_hant: "質子"
+  ko: "양성자"
+  ja: "陽子"
+  review: true
+
+- id: neutron
+  term: neutron
+  pos: noun
+  tier: 3
+  def: "A particle in the nucleus with no charge."
+  example: "This atom has eight neutrons."
+  family: [neutrons]
+  picture: at-neut
+  zh_hans: "中子"
+  zh_hant: "中子"
+  ko: "중성자"
+  ja: "中性子"
+  review: true
+
+- id: electron-atom
+  term: electron
+  pos: noun
+  tier: 3
+  def: "A very light particle with a negative charge. It moves round the nucleus."
+  example: "Sodium has one electron in its outer shell."
+  family: [electrons]
+  picture: at-elec
+  zh_hans: "电子"
+  zh_hant: "電子"
+  ko: "전자"
+  ja: "電子"
+  review: true
+
+- id: electron-shell
+  term: shell
+  pos: noun
+  tier: 2
+  def: "A layer round the nucleus where electrons can be."
+  example: "The first shell holds two electrons."
+  family: [shells, energy level]
+  confusion: "An egg and a snail have a shell too."
+  picture: at-shell
+  zh_hans: "电子层"
+  zh_hant: "電子層"
+  ko: "전자 껍질"
+  ja: "電子殻"
+  review: true
+
+- id: outer-shell
+  term: outer shell
+  pos: phrase
+  tier: 2
+  def: "The last shell that has electrons in it."
+  example: "Chlorine has seven electrons in its outer shell."
+  family: [outer electrons]
+  picture: at-outer
+  zh_hans: "最外层"
+  zh_hant: "最外層"
+  ko: "최외각"
+  ja: "最外殻"
+  review: true
+
+- id: electron-arrangement
+  term: electron arrangement
+  pos: phrase
+  tier: 3
+  def: "A list of how many electrons are in each shell."
+  example: "The electron arrangement of sodium is 2, 8, 1."
+  family: [electron configuration]
+  picture: at-arr
+  zh_hans: "电子排布"
+  zh_hant: "電子排列"
+  ko: "전자 배치"
+  ja: "電子配置"
+  review: true
+
+- id: charge-atom
+  term: charge
+  pos: noun
+  tier: 2
+  def: "Positive or negative electricity. Two equal charges push each other away."
+  example: "A proton has a positive charge."
+  family: [charges, charged]
+  confusion: "A shop can also charge you money."
+  picture: at-charge
+  zh_hans: "电荷"
+  zh_hant: "電荷"
+  ko: "전하"
+  ja: "電荷"
+  review: true
+
+- id: positive-charge
+  term: positive
+  pos: adjective
+  tier: 2
+  def: "With a plus charge."
+  example: "Protons are positive."
+  family: [positively]
+  confusion: "A positive person is somebody who is full of hope."
+  picture: at-pos
+  zh_hans: "正的"
+  zh_hant: "正的"
+  ko: "양의"
+  ja: "正の"
+  review: true
+
+- id: negative-charge
+  term: negative
+  pos: adjective
+  tier: 2
+  def: "With a minus charge."
+  example: "Electrons are negative."
+  family: [negatively]
+  picture: at-neg
+  zh_hans: "负的"
+  zh_hant: "負的"
+  ko: "음의"
+  ja: "負の"
+  review: true
+
+- id: neutral-atom
+  term: neutral
+  pos: adjective
+  tier: 2
+  def: "With no charge in total."
+  example: "An atom is neutral."
+  confusion: "Water is neutral too, because its pH is 7."
+  picture: at-neu
+  zh_hans: "电中性的"
+  zh_hant: "電中性的"
+  ko: "중성의"
+  ja: "中性の"
+  review: true
+
+- id: atomic-number
+  term: atomic number
+  pos: phrase
+  tier: 3
+  def: "The number of protons in an atom."
+  example: "The atomic number of carbon is 6."
+  family: [proton number]
+  picture: at-anum
+  zh_hans: "原子序数"
+  zh_hant: "原子序"
+  ko: "원자 번호"
+  ja: "原子番号"
+  review: true
+
+- id: mass-number
+  term: mass number
+  pos: phrase
+  tier: 3
+  def: "The number of protons and neutrons together."
+  example: "The mass number of this atom is 23."
+  family: [nucleon number]
+  picture: at-mnum
+  zh_hans: "质量数"
+  zh_hant: "質量數"
+  ko: "질량수"
+  ja: "質量数"
+  review: true
+
+- id: isotope
+  term: isotope
+  pos: noun
+  tier: 3
+  def: "Atoms of one element with more or fewer neutrons."
+  example: "Carbon-14 is an isotope of carbon."
+  family: [isotopes]
+  picture: at-iso
+  zh_hans: "同位素"
+  zh_hant: "同位素"
+  ko: "동위원소"
+  ja: "同位体"
+  review: true
+
+- id: ion-atom
+  term: ion
+  pos: noun
+  tier: 3
+  def: "An atom that has lost or gained electrons, so it has a charge."
+  example: "A sodium ion has a charge of 1+."
+  family: [ions]
+  picture: at-ion
+  zh_hans: "离子"
+  zh_hant: "離子"
+  ko: "이온"
+  ja: "イオン"
+  review: true
+
+- id: relative-mass-atoms
+  term: relative atomic mass
+  pos: phrase
+  tier: 3
+  def: "The mean mass of the atoms of an element."
+  example: "The relative atomic mass of chlorine is 35.5."
+  family: [atomic weight]
+  picture: at-ram
+  zh_hans: "相对原子质量"
+  zh_hant: "相對原子質量"
+  ko: "상대 원자 질량"
+  ja: "相対原子質量"
+  review: true
+
+- id: periodic-table
+  term: periodic table
+  pos: phrase
+  tier: 3
+  def: "A chart of all the elements, in order of atomic number."
+  example: "Helium is at the top right of the periodic table."
+  picture: at-table
+  zh_hans: "元素周期表"
+  zh_hant: "元素週期表"
+  ko: "주기율표"
+  ja: "周期表"
+  review: true
+
+- id: group-periodic
+  term: group
+  pos: noun
+  tier: 2
+  def: "A column of the periodic table."
+  example: "Lithium and sodium are in the same group."
+  family: [groups, family]
+  confusion: "A group of students is a small team."
+  picture: at-group
+  zh_hans: "族"
+  zh_hant: "族"
+  ko: "족"
+  ja: "族"
+  review: true
+
+- id: period-periodic
+  term: period
+  pos: noun
+  tier: 2
+  def: "A row of the periodic table."
+  example: "Sodium is in period 3."
+  family: [periods, row]
+  confusion: "At school, a period is also one lesson."
+  picture: at-period
+  zh_hans: "周期"
+  zh_hant: "週期"
+  ko: "주기"
+  ja: "周期"
+  review: true
+
+- id: metal-element
+  term: metal
+  pos: noun
+  tier: 1
+  def: "A shiny material that lets electricity through."
+  example: "Iron is a metal."
+  family: [metals, metallic]
+  picture: at-metal
+  zh_hans: "金属"
+  zh_hant: "金屬"
+  ko: "금속"
+  ja: "金属"
+  review: true
+
+- id: non-metal
+  term: non-metal
+  pos: noun
+  tier: 2
+  def: "An element that is not a metal."
+  example: "Oxygen is a non-metal."
+  family: [non-metals]
+  picture: at-nonm
+  zh_hans: "非金属"
+  zh_hant: "非金屬"
+  ko: "비금속"
+  ja: "非金属"
+  review: true
+
+- id: alkali-metal
+  term: alkali metal
+  pos: phrase
+  tier: 3
+  def: "A soft metal in Group 1 that reacts with water."
+  example: "Potassium is an alkali metal."
+  family: [alkali metals, Group 1]
+  picture: at-alk
+  zh_hans: "碱金属"
+  zh_hant: "鹼金屬"
+  ko: "알칼리 금속"
+  ja: "アルカリ金属"
+  review: true
+
+- id: halogen
+  term: halogen
+  pos: noun
+  tier: 3
+  def: "A non-metal in Group 7 that reacts with metals."
+  example: "Chlorine is a halogen."
+  family: [halogens, Group 7, Group 17]
+  picture: at-hal
+  zh_hans: "卤素"
+  zh_hant: "鹵素"
+  ko: "할로젠"
+  ja: "ハロゲン"
+  review: true
+
+- id: noble-gas
+  term: noble gas
+  pos: phrase
+  tier: 3
+  def: "A gas in Group 0 that hardly ever reacts."
+  example: "Helium is a noble gas."
+  family: [noble gases, inert, Group 18]
+  picture: at-noble
+  zh_hans: "稀有气体"
+  zh_hant: "稀有氣體"
+  ko: "비활성 기체"
+  ja: "貴ガス"
+  review: true
+
+- id: reactive-element
+  term: reactive
+  pos: adjective
+  tier: 2
+  def: "Something that is reactive changes quickly when it meets other substances."
+  example: "Potassium is more reactive than lithium."
+  family: [reactivity, react]
+  picture: at-react
+  zh_hans: "活泼的"
+  zh_hant: "活潑的"
+  ko: "반응성이 큰"
+  ja: "反応しやすい"
+  review: true
+
+- id: property-element
+  term: property
+  pos: noun
+  tier: 2
+  def: "Something that is true about a material, such as its colour or its melting point."
+  example: "A low melting point is a property of this metal."
+  family: [properties]
+  confusion: "Your property is also the things that you own."
+  picture: at-prop
+  zh_hans: "性质"
+  zh_hant: "性質"
+  ko: "성질"
+  ja: "性質"
+  review: true
+
+- id: symbol-element
+  term: symbol
+  pos: noun
+  tier: 1
+  def: "One or two letters that stand for an element."
+  example: "The symbol of iron is Fe."
+  family: [symbols]
+  picture: at-sym
+  zh_hans: "符号"
+  zh_hant: "符號"
+  ko: "기호"
+  ja: "記号"
+  review: true
+
+- id: empty-space
+  term: empty space
+  pos: phrase
+  tier: 1
+  def: "A place with nothing in it."
+  example: "Most of an atom is empty space."
+  family: [empty]
+  picture: at-empty
+  zh_hans: "空的空间"
+  zh_hant: "空的空間"
+  ko: "빈 공간"
+  ja: "何もない空間"
+  review: true
