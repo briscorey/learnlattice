@@ -1,0 +1,49 @@
+# Rocks, volcanoes and moving plates unit (January 2027): the answers of the test and the Criterion D task.
+- page: resources/the-rocks-and-plates-test-criterion-a
+  what: "Distance in one million years"
+  compute: "50/2"
+  fmt: ".0f"
+  expect: "25"
+  contains: ["50 ÷ 2 = 25 km"]
+- page: resources/the-rocks-and-plates-test-criterion-a
+  what: "Age at 250 km"
+  compute: "250/25"
+  fmt: ".0f"
+  expect: "10"
+  contains: ["10 million years"]
+- page: resources/the-rocks-and-plates-test-criterion-a
+  what: "Quick check: plate"
+  compute: "3*1000000/100/1000"
+  fmt: ".0f"
+  expect: "30"
+  contains: ["which is 30 km"]
+- page: resources/the-town-under-the-volcano-criterion-d
+  what: "Minutes for the hot cloud"
+  compute: "8/80*60"
+  fmt: ".0f"
+  expect: "6"
+  contains: ["which is 6 minutes"]
+- page: resources/the-town-under-the-volcano-criterion-d
+  what: "Quick check: 20 km"
+  compute: "20/80*60"
+  fmt: ".0f"
+  expect: "15"
+  contains: ["15 minutes"]
+- page: resources/the-town-under-the-volcano-criterion-d
+  what: "Cost of Plan 1 in million euros"
+  compute: "2000*30000/1e6"
+  fmt: ".0f"
+  expect: "60"
+  contains: ["€60 million"]
+- page: resources/the-town-under-the-volcano-criterion-d
+  what: "Years until the costs are equal"
+  compute: "2000*30000/2e6"
+  fmt: ".0f"
+  expect: "30"
+  contains: ["after 30 years"]
+- page: resources/the-town-under-the-volcano-criterion-d
+  what: "Metres in 30 seconds, rounded"
+  compute: "round(80000/120,-1)"
+  fmt: ".0f"
+  expect: "670"
+  contains: ["670 metres closer"]

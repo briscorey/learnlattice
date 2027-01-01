@@ -295,6 +295,23 @@
     - { label: "Comic: Does adding the same keep the taste?", url: "/comics/does-adding-the-same-keep-the-taste/" }
     - { label: "The Paper That Keeps Its Shape (Criterion B)", url: "/resources/the-paper-that-keeps-its-shape/" }
     - { label: "The Ratio Test (Criterion A)", url: "/resources/ratio-test-criterion-a/" }
+- id: rocks-and-plates
+  title: Rocks and plates
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#B4570C"
+  icon: "🌋"
+  summary: "Words for rocks, volcanoes and plates: igneous, magma, fossil, weathering, mantle, plate, trench and eruption."
+  big_idea: "Earth changes all the time, mostly too slowly to see. Rocks, volcanoes and earthquakes give us the evidence."
+  links:
+    - { label: "Rocks, volcanoes and moving plates unit (Grades 6 to 8)", url: "/sequences/rocks-unit/" }
+    - { label: "Comic: Is there a sea of lava under your feet?", url: "/comics/is-there-a-sea-of-lava-under-your-feet/" }
+    - { label: "Crystals virtual lab", url: "/labs/crystals/" }
+    - { label: "Game: Rock Road", url: "/games/rock-road/" }
+    - { label: "The Rocks and Plates Test (Criterion A)", url: "/resources/the-rocks-and-plates-test-criterion-a/" }
+    - { label: "Granite or Basalt? (Criterion B)", url: "/resources/granite-or-basalt-cooling-crystals-challenge/" }
+    - { label: "The Rock Shaker (Criterion C)", url: "/resources/the-rock-shaker-criterion-c/" }
+    - { label: "The Town Under the Volcano (Criterion D)", url: "/resources/the-town-under-the-volcano-criterion-d/" }
 - id: space
   title: Space
   subject: Science

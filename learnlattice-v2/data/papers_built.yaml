@@ -593,6 +593,12 @@ the-rock-shaker-criterion-c:
   student_pages: 7
   teacher_kb: 155
   teacher_pages: 3
+the-rocks-and-plates-test-criterion-a:
+  source: c2280a518618e239
+  student_kb: 242
+  student_pages: 5
+  teacher_kb: 164
+  teacher_pages: 3
 the-scaling-investigation:
   source: 8558eec4ce3aa14d
   student_kb: 197
@@ -640,6 +646,12 @@ the-tablet-test-criterion-b:
   student_kb: 174
   student_pages: 7
   teacher_kb: 140
+  teacher_pages: 3
+the-town-under-the-volcano-criterion-d:
+  source: 014b9ebcb678f095
+  student_kb: 196
+  student_pages: 7
+  teacher_kb: 151
   teacher_pages: 3
 the-tray-tsunami-criterion-b:
   source: 0c60c345dfbb1d00

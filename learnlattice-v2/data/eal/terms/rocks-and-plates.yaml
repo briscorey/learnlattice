@@ -1,0 +1,428 @@
+# Rocks and plates: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Earth Explorer, the lava comic, the game Rock Road and the rocks and plates papers. Translations need native-speaker review (review: true).
+
+- id: rock-earth
+  term: rock
+  pos: noun
+  tier: 1
+  def: "The hard, solid material that the ground is made of."
+  example: "This rock has large crystals."
+  family: [rocks, rocky, stone]
+  confusion: "Rock is also a type of music."
+  picture: rk-rock
+  zh_hans: "岩石"
+  zh_hant: "岩石"
+  ko: "암석"
+  ja: "岩石"
+  review: true
+
+- id: mineral-earth
+  term: mineral
+  pos: noun
+  tier: 3
+  def: "A natural solid with its own crystals. Rocks are made of minerals."
+  example: "Quartz is a mineral."
+  family: [minerals]
+  picture: rk-min
+  zh_hans: "矿物"
+  zh_hant: "礦物"
+  ko: "광물"
+  ja: "鉱物"
+  review: true
+
+- id: crystal-earth
+  term: crystal
+  pos: noun
+  tier: 2
+  def: "A piece of a solid with flat sides and a regular shape."
+  example: "Slow cooling makes a large crystal."
+  family: [crystals]
+  picture: rk-crys
+  zh_hans: "晶体"
+  zh_hant: "晶體"
+  ko: "결정"
+  ja: "結晶"
+  review: true
+
+- id: igneous
+  term: igneous
+  pos: adjective
+  tier: 3
+  def: "Made when melted rock cools and turns solid."
+  example: "Granite is an igneous rock."
+  family: [igneous rock]
+  picture: rk-ign
+  zh_hans: "火成的"
+  zh_hant: "火成的"
+  ko: "화성의"
+  ja: "火成の"
+  review: true
+
+- id: sedimentary
+  term: sedimentary
+  pos: adjective
+  tier: 3
+  def: "Made from layers of sand, mud or shells that are pressed together."
+  example: "Sandstone is a sedimentary rock."
+  family: [sedimentary rock]
+  picture: rk-sed
+  zh_hans: "沉积的"
+  zh_hant: "沉積的"
+  ko: "퇴적의"
+  ja: "堆積の"
+  review: true
+
+- id: metamorphic
+  term: metamorphic
+  pos: adjective
+  tier: 3
+  def: "Changed by heat and pressure, but not melted."
+  example: "Marble is a metamorphic rock."
+  family: [metamorphic rock]
+  picture: rk-met
+  zh_hans: "变质的"
+  zh_hant: "變質的"
+  ko: "변성의"
+  ja: "変成の"
+  review: true
+
+- id: magma
+  term: magma
+  pos: noun
+  tier: 3
+  def: "Melted rock under the ground."
+  example: "The magma rises because it is less dense than the rock around it."
+  picture: rk-mag
+  zh_hans: "岩浆"
+  zh_hant: "岩漿"
+  ko: "마그마"
+  ja: "マグマ"
+  review: true
+
+- id: lava
+  term: lava
+  pos: noun
+  tier: 3
+  def: "Melted rock that has come out at the surface."
+  example: "The lava runs down the side of the volcano."
+  picture: rk-lava
+  zh_hans: "熔岩"
+  zh_hant: "熔岩"
+  ko: "용암"
+  ja: "溶岩"
+  review: true
+
+- id: cool-down-rock
+  term: cool
+  pos: verb
+  tier: 1
+  def: "To become less hot."
+  example: "Lava can cool quickly in the sea."
+  family: [cools, cooling, cooled]
+  confusion: "People also say 'cool' when they like something."
+  picture: rk-cool
+  zh_hans: "冷却"
+  zh_hant: "冷卻"
+  ko: "식다"
+  ja: "冷える"
+  review: true
+
+- id: layer-earth
+  term: layer
+  pos: noun
+  tier: 1
+  def: "Material that lies flat on top of other material."
+  example: "The oldest layer is usually at the bottom."
+  family: [layers]
+  picture: rk-layer
+  zh_hans: "层"
+  zh_hant: "層"
+  ko: "층"
+  ja: "層"
+  review: true
+
+- id: fossil
+  term: fossil
+  pos: noun
+  tier: 2
+  def: "What is left in rock of a living thing from long ago."
+  example: "This fossil is a shell."
+  family: [fossils]
+  picture: rk-fos
+  zh_hans: "化石"
+  zh_hant: "化石"
+  ko: "화석"
+  ja: "化石"
+  review: true
+
+- id: weathering
+  term: weathering
+  pos: noun
+  tier: 3
+  def: "When rain, ice, heat or plants break rock into pieces."
+  example: "Weathering breaks the cliff into small stones."
+  family: [weathers, weathered]
+  confusion: "Weathering is not the same as the weather."
+  picture: rk-wea
+  zh_hans: "风化"
+  zh_hant: "風化"
+  ko: "풍화"
+  ja: "風化"
+  review: true
+
+- id: erosion
+  term: erosion
+  pos: noun
+  tier: 3
+  def: "When water, wind or ice carries pieces of rock away."
+  example: "Erosion by the river made this valley."
+  family: [erode, erodes, eroded]
+  picture: rk-ero
+  zh_hans: "侵蚀"
+  zh_hant: "侵蝕"
+  ko: "침식"
+  ja: "浸食"
+  review: true
+
+- id: sediment-earth
+  term: sediment
+  pos: noun
+  tier: 3
+  def: "Sand, mud and small stones that settle at the bottom of water."
+  example: "The river drops its sediment in the sea."
+  family: [sediments]
+  picture: rk-sdm
+  zh_hans: "沉积物"
+  zh_hant: "沉積物"
+  ko: "퇴적물"
+  ja: "堆積物"
+  review: true
+
+- id: pressure-earth
+  term: pressure
+  pos: noun
+  tier: 2
+  def: "How hard something pushes on an area."
+  example: "The pressure deep under the ground is very high."
+  family: [press, pressed]
+  confusion: "You can also feel pressure before a test."
+  picture: rk-pres
+  zh_hans: "压力"
+  zh_hant: "壓力"
+  ko: "압력"
+  ja: "圧力"
+  review: true
+
+- id: crust-earth
+  term: crust
+  pos: noun
+  tier: 3
+  def: "The thin, solid outside layer of Earth."
+  example: "The deepest hole does not go through the crust."
+  family: [crusts]
+  confusion: "Bread has a crust too."
+  picture: rk-crust
+  zh_hans: "地壳"
+  zh_hant: "地殼"
+  ko: "지각"
+  ja: "地殻"
+  review: true
+
+- id: mantle
+  term: mantle
+  pos: noun
+  tier: 3
+  def: "The thick layer of hot, solid rock under the crust. It flows very slowly."
+  example: "The mantle is solid, but it flows."
+  picture: rk-mant
+  zh_hans: "地幔"
+  zh_hant: "地函"
+  ko: "맨틀"
+  ja: "マントル"
+  review: true
+
+- id: core-earth
+  term: core
+  pos: noun
+  tier: 3
+  def: "The centre of Earth, made of iron and nickel."
+  example: "The outer core is liquid metal."
+  family: [outer core, inner core]
+  confusion: "An apple has a core too."
+  picture: rk-core
+  zh_hans: "地核"
+  zh_hant: "地核"
+  ko: "핵"
+  ja: "核"
+  review: true
+
+- id: plate-earth
+  term: plate
+  pos: noun
+  tier: 3
+  def: "One of the giant pieces of the outer part of Earth."
+  example: "The plate moves a few centimetres in a year."
+  family: [plates, tectonic plate, tectonic]
+  confusion: "You eat from a plate at home. This is a different thing."
+  picture: rk-plate
+  zh_hans: "板块"
+  zh_hant: "板塊"
+  ko: "판"
+  ja: "プレート"
+  review: true
+
+- id: plate-boundary
+  term: boundary
+  pos: noun
+  tier: 3
+  def: "The place where two plates meet."
+  example: "Most earthquakes happen near a plate boundary."
+  family: [boundaries, plate boundary, edge]
+  picture: rk-bound
+  zh_hans: "边界"
+  zh_hant: "邊界"
+  ko: "경계"
+  ja: "境界"
+  review: true
+
+- id: ocean-trench
+  term: trench
+  pos: noun
+  tier: 3
+  def: "A very deep, long place in the ocean floor."
+  example: "The ocean plate sinks at the trench."
+  family: [trenches]
+  picture: rk-tren
+  zh_hans: "海沟"
+  zh_hant: "海溝"
+  ko: "해구"
+  ja: "海溝"
+  review: true
+
+- id: ocean-ridge
+  term: ridge
+  pos: noun
+  tier: 3
+  def: "A long line of mountains under the sea where new ocean floor forms."
+  example: "The youngest rock is at the ridge."
+  family: [ridges, mid-ocean ridge]
+  picture: rk-ridge
+  zh_hans: "洋脊"
+  zh_hant: "洋脊"
+  ko: "해령"
+  ja: "海嶺"
+  review: true
+
+- id: continent
+  term: continent
+  pos: noun
+  tier: 2
+  def: "A very large area of land, such as Africa."
+  example: "Each continent moves with its plate."
+  family: [continents]
+  picture: rk-cont
+  zh_hans: "大陆"
+  zh_hant: "大陸"
+  ko: "대륙"
+  ja: "大陸"
+  review: true
+
+- id: earthquake
+  term: earthquake
+  pos: noun
+  tier: 2
+  def: "When the ground shakes because rock breaks or slips."
+  example: "The earthquake lasted for one minute."
+  family: [earthquakes, quake]
+  picture: rk-quake
+  zh_hans: "地震"
+  zh_hant: "地震"
+  ko: "지진"
+  ja: "地震"
+  review: true
+
+- id: epicentre
+  term: epicentre
+  pos: noun
+  tier: 3
+  def: "The place on the surface right above the start of an earthquake."
+  example: "Three stations can find the epicentre."
+  family: [epicenter]
+  picture: rk-epi
+  zh_hans: "震中"
+  zh_hant: "震央"
+  ko: "진앙"
+  ja: "震央"
+  review: true
+
+- id: volcano
+  term: volcano
+  pos: noun
+  tier: 2
+  def: "A place where melted rock, ash and gas come out of the ground."
+  example: "The volcano is near the town."
+  family: [volcanoes, volcanic]
+  picture: rk-volc
+  zh_hans: "火山"
+  zh_hant: "火山"
+  ko: "화산"
+  ja: "火山"
+  review: true
+
+- id: eruption
+  term: eruption
+  pos: noun
+  tier: 3
+  def: "When a volcano throws out lava, ash or gas."
+  example: "The eruption covered the fields with ash."
+  family: [eruptions, erupt, erupts]
+  picture: rk-erup
+  zh_hans: "喷发"
+  zh_hant: "噴發"
+  ko: "분화"
+  ja: "噴火"
+  review: true
+
+- id: volcanic-ash
+  term: ash
+  pos: noun
+  tier: 2
+  def: "Very small pieces of broken rock from a volcano."
+  example: "The ash fell on the roofs."
+  family: [volcanic ash]
+  confusion: "The ash from a fire is burnt wood. Volcanic ash is rock."
+  picture: rk-ash
+  zh_hans: "火山灰"
+  zh_hant: "火山灰"
+  ko: "화산재"
+  ja: "火山灰"
+  review: true
+
+- id: monitor-volcano
+  term: monitor
+  pos: verb
+  tier: 2
+  def: "To watch and measure something again and again."
+  example: "Scientists monitor the volcano day and night."
+  family: [monitors, monitoring]
+  confusion: "A computer screen is a monitor too."
+  picture: rk-mon
+  zh_hans: "监测"
+  zh_hant: "監測"
+  ko: "감시하다"
+  ja: "監視する"
+  review: true
+
+- id: evacuate
+  term: evacuate
+  pos: verb
+  tier: 2
+  def: "To leave a dangerous place before something happens."
+  example: "The families had to evacuate the town."
+  family: [evacuates, evacuation]
+  picture: rk-evac
+  zh_hans: "疏散"
+  zh_hant: "疏散"
+  ko: "대피하다"
+  ja: "避難する"
+  review: true

@@ -111,10 +111,12 @@ sets:
     url: /assessment/earth-and-space/
     papers:       # Earth and space in one set, so each paper has a topic of its own
       - {criterion: A, slug: earth-and-space-test-criterion-a, topic: "Earth and space"}
+      - {criterion: A, slug: the-rocks-and-plates-test-criterion-a, topic: "Rocks and plates"}
       - {criterion: A, slug: space-test-criterion-a, topic: "Space"}
       - {criterion: B, slug: granite-or-basalt-cooling-crystals-challenge, topic: "Rocks and crystals"}
       - {criterion: C, slug: the-rock-shaker-criterion-c, topic: "Weathering"}
       - {criterion: C, slug: the-planet-that-breaks-the-pattern-criterion-c, topic: "Planets"}
+      - {criterion: D, slug: the-town-under-the-volcano-criterion-d, topic: "Volcanoes"}
       - {criterion: D, slug: nudging-an-asteroid-criterion-d, topic: "Asteroids"}
   body-control:
     order: 10
@@ -1016,3 +1018,17 @@ pages:
     need: "Pen and calculator."
     space: {1: "lines 4", 2: "lines 3", 3: "blank 5", 4: "blank 6", 5: "blank 5", 6: "blank 1.6 + lines 3", 7: "blank 4.4", 8: "lines 6", 9: "lines 9"}
     break: ["The Situation", "Part B", "Part D", "Part E"]
+  the-rocks-and-plates-test-criterion-a:
+    set: earth-space
+    score: parts
+    need: "Pen and calculator."
+    beside: [rk-layers]
+    teacher_break: ["Part 3"]
+    space: {1: none, 2: none, 3: none, 4: line, 5: none, 6: "lines 4", 7: "lines 6", 8: "lines 2", 9: "lines 1", 10: "lines 1", 11: "work 2.8", 12: "lines 3", 13: "lines 3", 14: "lines 6", 15: "lines 7"}
+  the-town-under-the-volcano-criterion-d:
+    set: earth-space
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 6", 2: "blank 1.6 + lines 4", 3: "lines 4", 4: "table 4.4", 5: "lines 6", 6: "lines 21", 7: "lines 8", 8: "lines 8"}
+    break: ["Source Cards", "Part A", "Part B", "Part C", "Part D"]

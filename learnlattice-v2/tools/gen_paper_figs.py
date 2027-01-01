@@ -2175,6 +2175,82 @@ def bb_packs():
     return svg(550, 158, b + text(142, 148, "10 veggie burgers, \u20ac4.50", 18) + text(428, 148, "8 buns, \u20ac2.00", 18))
 
 
+def rk_layers():
+    """Earth cut open, with the letters A to D for the crust, the mantle, the outer core and the inner core."""
+    cx, cy, b = 150, 142, ""
+    for r, c in ((130, "#D9B48C"), (122, "#F6C896"), (70, "#FFE39A"), (26, "#FFF8E0")):
+        b += '<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % (cx, cy, r, c)
+    for name, x, y, ty in (("A", 200, 23, 30), ("B", 234, 92, 92), ("C", 200, 142, 154), ("D", 160, 150, 216)):
+        b += '<path d="M%d %dL330 %d" stroke-width="1.8"/><circle cx="%d" cy="%d" r="3.6" fill="%s" stroke="none"/>' % (x, y, ty, x, y, INK) + text(346, ty + 8, name, 24, "start", 700)
+    return svg(390, 284, b)
+
+
+def rk_rocks():
+    """Three rocks: P has crystals, Q has grains, layers and a shell, R has wavy bands."""
+    import random
+    rnd, b = random.Random(7), ""
+    blob = "M%d 104Q%d 52 %d 34T%d 30Q%d 52 %d 92T%d 128Q%d 138 %d 104z"
+    at = lambda x: blob % (x, x - 4, x + 34, x + 118, x + 156, x + 142, x + 92, x + 24, x)
+    b += '<clipPath id="rp"><path d="%s"/></clipPath><path d="%s" fill="#F4E6DD"/><g clip-path="url(#rp)">' % (at(20), at(20))
+    for i in range(7):
+        for j in range(5):
+            x, y = 22 + i * 24 + rnd.uniform(-4, 4), 32 + j * 24 + rnd.uniform(-4, 4)
+            b += '<path d="M%.0f %.0fl%.0f %.0fl%.0f %.0fl%.0f %.0fz" fill="%s" stroke-width="1.3"/>' % (x, y, 20, rnd.uniform(-6, 6), rnd.uniform(-2, 5), 19, -20, rnd.uniform(-4, 4), ("#F2B8A2", "#FFFFFF", "#8A8F94", "#F7D9C4")[(i * 3 + j) % 4])
+    b += '</g><path d="%s"/>' % at(20)
+    b += '<clipPath id="rq"><path d="%s"/></clipPath><path d="%s" fill="#F5E3B5"/><g clip-path="url(#rq)"><path d="M200 62H400M200 92H400" stroke-width="2"/>' % (at(214), at(214))
+    for _ in range(90):
+        b += '<circle cx="%.0f" cy="%.0f" r="1.9" fill="#B08D45" stroke="none"/>' % (rnd.uniform(214, 372), rnd.uniform(28, 134))
+    b += '</g><path d="%s"/><path d="M276 88a20 20 0 0 1 40 0zM296 68v20M284 72l6 16M308 72l-6 16" fill="#fff" stroke-width="2"/>' % at(214)
+    b += '<clipPath id="rr"><path d="%s"/></clipPath><path d="%s" fill="#ECE8F6"/><g clip-path="url(#rr)">' % (at(408), at(408))
+    for k in range(6):
+        b += '<path d="M396 %dq32 -16 62 -2t58 -4t60 -6" stroke="%s" stroke-width="8"/>' % (46 + k * 19, ("#8F86B8", "#C9C2E4")[k % 2])
+    b += '</g><path d="%s"/>' % at(408)
+    for x, n, s in ((92, "P", "large crystals"), (286, "Q", "grains and a shell"), (480, "R", "bands, no grains")):
+        b += text(x, 164, n, 22, weight=700) + text(x, 188, s, 17)
+    return svg(576, 200, b)
+
+
+def rk_ridge():
+    """Two ocean plates move apart under the sea. X is the gap between them."""
+    b = rect(0, 20, 540, 92, "#D6EDF9", 0, 'stroke="none"') + rect(0, 168, 540, 62, "#FBDDB6", 0, 'stroke="none"')
+    b += '<path d="M0 112H196L252 84L258 168H0z" fill="#CFD6DB"/><path d="M540 112H344L288 84L282 168H540z" fill="#CFD6DB"/><path d="M252 84L270 78L288 84L282 168L300 230H240L258 168z" fill="#F7A98F"/>'
+    b += '<path d="M150 140H70M84 130l-14 10l14 10M390 140H470M456 130l14 10l-14 10" stroke-width="4"/>' + text(60, 62, "sea", 19) + text(180, 205, "mantle", 19) + text(270, 62, "X", 26, weight=700)
+    return svg(540, 234, b)
+
+
+def rk_cliff():
+    """A cliff with the layers A, B and C. The dyke X cuts A and B and stops under C."""
+    b = rect(20, 20, 380, 56, "#F5E3B5") + rect(20, 76, 380, 62, "#DDE7D2") + rect(20, 138, 380, 66, "#E4D3C4")
+    b += '<path d="M232 204L250 76H284L270 204z" fill="#8A8F94"/>'
+    for y, n in ((54, "C"), (114, "B"), (178, "A")):
+        b += text(64, y, n, 23, weight=700)
+    b += "".join('<circle cx="%d" cy="%d" r="2" fill="#B08D45" stroke="none"/>' % (110 + i * 37, 34 + (i * 17) % 32) for i in range(8))
+    b += "".join('<path d="M%d %da9 9 0 0 1 18 0z" fill="#fff" stroke-width="1.6"/>' % (x, y) for x, y in ((120, 118), (172, 104), (320, 120), (360, 106)))
+    b += "".join('<path d="M%d %dh26" stroke-width="1.6"/>' % (x, y) for x, y in ((110, 160), (160, 182), (300, 162), (346, 184)))
+    return svg(440, 216, b + text(258, 150, "X", 23, weight=700, fill="#fff"))
+
+
+def rk_islands():
+    """Four Hawaiian islands in a line with the age of their rocks, above one hot place in the mantle."""
+    b = rect(0, 62, 580, 64, "#D6EDF9", 0, 'stroke="none"') + rect(0, 126, 580, 30, "#CFD6DB") + rect(0, 156, 580, 74, "#FBDDB6", 0, 'stroke="none"')
+    for x, w, h, s in ((70, 40, 74, "5 million"), (206, 46, 82, "3 million"), (338, 50, 92, "1 million"), (474, 60, 106, "0")):
+        b += '<path d="M%g 126L%g %gH%gL%g 126z" fill="#E4D3C4"/>' % (x - w, x - 9, 126 - h, x + 9, x + w) + text(x, 250, s, 18, weight=700)
+    b += '<path d="M452 230Q466 190 474 128Q482 190 496 230z" fill="#F7A98F"/><path d="M466 20q8 9 16 0l-3 16l-5 -6l-5 8z" fill="#F7A98F" stroke-width="1.6"/>'
+    b += '<path d="M350 141H190M206 133l-16 8l16 8" stroke-width="3.4"/>' + text(272, 184, "the plate moves this way", 18) + text(392, 214, "hot place", 18) + text(290, 274, "age of the rock in years (the numbers are rounded)", 18)
+    return svg(580, 286, b)
+
+
+def rk_town():
+    """A town between the sea and a volcano, 8 km from the top."""
+    b = '<path d="M196 196L330 46H366L520 196z" fill="#DDD5CC"/><path d="M330 46q18 12 36 0l-8 20l-10 -8l-8 12z" fill="#F7A98F" stroke-width="1.8"/>'
+    b += '<path d="M0 196H580" stroke-width="3"/><path d="M0 196h40q-10 18 6 34H0z" fill="#D6EDF9"/>'
+    for x, h, c in ((66, 34, "#FFE9B8"), (102, 46, "#F8C9C4"), (140, 30, "#CFE4F6"), (172, 38, "#FFE9B8")):
+        b += rect(x, 196 - h, 30, h, c) + '<path d="M%d %dL%d %dL%d %dz" fill="#B4570C"/>' % (x - 4, 196 - h, x + 15, 178 - h, x + 34, 196 - h) + rect(x + 11, 182, 9, 14, "#fff", 0, 'stroke-width="1.4"')
+    b += "".join('<path d="M%d 196v-16m0 0q-9 -3 -9 -11q9 0 9 11q0 -11 9 -11q0 8 -9 11" stroke="#2E7D4F" stroke-width="2.4"/>' % x for x in (226, 250, 274))
+    b += '<path d="M132 214H348M132 207v14M348 207v14" stroke-width="2.4"/>' + text(240, 236, "8 km", 20, weight=700) + text(132, 128, "Santa Brasa", 19, weight=700) + text(446, 62, "Monte Brasa", 19, "start", 700)
+    return svg(580, 248, b)
+
+
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
@@ -2227,6 +2303,7 @@ FIGS = {
     "tl-pairs": tl_pairs, "tl-draw": tl_draw, "tl-axes": lambda: on_lines(-6, 6, -6, 6, u=24), "tl-triangle": tl_triangle,
     "at-atom": at_atom, "at-table": at_table, "at-target": at_target, "at-gap": at_gap, "at-party": at_party,
     "nt-thermo": nt_thermo, "sm-example": sm_example, "sm-blank": sm_blank, "sm-ten": sm_ten, "ll-hotel": ll_hotel, "bb-packs": bb_packs,
+    "rk-layers": rk_layers, "rk-rocks": rk_rocks, "rk-ridge": rk_ridge, "rk-cliff": rk_cliff, "rk-islands": rk_islands, "rk-town": rk_town,
     "ratio-counters": ratio_counters, "ratio-photo": ratio_photo, "ratio-jugs": ratio_jugs, "fold-sheet": fold_sheet,
     **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),
