@@ -10,6 +10,7 @@ pages:
   area-test-criterion-a: geometry--shapes-ruler-checklist
   averages-and-graphs-test-criterion-a: statistics--histogram-pie-checklist
   balancing-equations-with-bricks: chemistry--flame-flask-balance
+  balloons-or-brain-scans-criterion-d: chemistry--atom-bird-balance
   bread-from-the-air-criterion-d: chemistry--seedling-molecule-globe
   btc-always-sometimes-never: maths--abacus-number-line-sigma
   btc-area-vs-perimeter: geometry--cube-ruler-protractor
@@ -220,6 +221,7 @@ pages:
   superbugs-antibiotic-resistance-criterion-d: biology--bacterium-petri-checklist
   tectonic-puzzle-game: earth--earthquake-globe-puzzle
   the-aquarium-window-refraction-challenge: physics--ray-prism-lens
+  the-atoms-test-criterion-a: chemistry--atom-calculator-checklist
   the-baking-soda-mystery: chemistry--flame-flask-balance
   the-beaver-question-criterion-d: ecology--footprint-leaf-balance
   the-bike-pump-pressure-challenge: physics--particles-molecule-drop
@@ -250,6 +252,7 @@ pages:
   the-growing-squares: algebra--sequence-dots-brackets
   the-hand-bacteria-experiment: biology--bacterium-petri-microscope
   the-heat-island-effect: science--thermometer-flame-cloud
+  the-hidden-target-criterion-b: chemistry--target-atom-checklist
   the-hot-chocolate-stall-criterion-c: statistics--cup-scatter-thermometer
   the-invisible-thread-ecology-investigation: ecology--bee-tree-bird
   the-leaky-food-chain: biology--thermometer-flame-bee
@@ -257,6 +260,7 @@ pages:
   the-mathematics-of-gerrymandering: statistics--histogram-chart-clipboard
   the-million-dollar-question-number-sense: maths--abacus-number-line-graph
   the-misleading-graph-statistics-investigation: statistics--fish-magnifier-dice-pair
+  the-missing-element-criterion-c: chemistry--puzzle-scatter-balance
   the-mobile-phone-plan-problem: algebra--histogram-chart-clipboard
   the-moles-test-criterion-a: chemistry--scales-molecule-checklist
   the-monty-hall-problem: statistics--dice-pair-spinner-histogram

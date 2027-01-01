@@ -41,6 +41,12 @@ averages-and-graphs-test-criterion-a:
   student_pages: 6
   teacher_kb: 167
   teacher_pages: 3
+balloons-or-brain-scans-criterion-d:
+  source: 8f799fa689e7396b
+  student_kb: 188
+  student_pages: 7
+  teacher_kb: 148
+  teacher_pages: 3
 bread-from-the-air-criterion-d:
   source: bf4ef2d14cca66e7
   student_kb: 196
@@ -395,6 +401,12 @@ the-aquarium-window-refraction-challenge:
   student_pages: 6
   teacher_kb: 125
   teacher_pages: 3
+the-atoms-test-criterion-a:
+  source: 0b22a7a72633b420
+  student_kb: 219
+  student_pages: 5
+  teacher_kb: 164
+  teacher_pages: 3
 the-beaver-question-criterion-d:
   source: 28173c317acbaf26
   student_kb: 178
@@ -485,6 +497,12 @@ the-goat-and-the-shed-criterion-c:
   student_pages: 5
   teacher_kb: 165
   teacher_pages: 3
+the-hidden-target-criterion-b:
+  source: c030b19718a5feda
+  student_kb: 181
+  student_pages: 7
+  teacher_kb: 149
+  teacher_pages: 3
 the-hot-chocolate-stall-criterion-c:
   source: 8b70d43eb9382ee2
   student_kb: 199
@@ -496,6 +514,12 @@ the-little-wind-turbine-criterion-b:
   student_kb: 177
   student_pages: 6
   teacher_kb: 144
+  teacher_pages: 3
+the-missing-element-criterion-c:
+  source: 260f70900d343700
+  student_kb: 223
+  student_pages: 7
+  teacher_kb: 160
   teacher_pages: 3
 the-mobile-phone-plan-problem:
   source: 780d29bcb29d3d85

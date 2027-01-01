@@ -2044,6 +2044,66 @@ def tl_triangle():
     return svg(430, 262, b)
 
 
+def at_dot(x, y, r, sign, fill):
+    """A particle with its charge: + for a proton, - for an electron, empty for a neutron."""
+    return '<circle cx="%g" cy="%g" r="%g" fill="%s" stroke-width="2"/>' % (x, y, r, fill) + (text(x, y + r * .55, sign, r * 1.7, weight=700) if sign else "")
+
+
+def at_atom():
+    """A lithium atom: 3 protons, 4 neutrons and electrons 2, 1. A proton, B neutron, C electron."""
+    cx, cy = 190, 138
+    b = '<circle cx="%g" cy="%g" r="72"/><circle cx="%g" cy="%g" r="112"/>' % (cx, cy, cx, cy)
+    spots = [(0, -24, 1), (21, -11, 0), (21, 13, 1), (0, 25, 0), (-21, 13, 1), (-21, -11, 0), (0, 0, 0)]
+    b += "".join(at_dot(cx + x, cy + y, 13, "+" if k else "", "#F8C9C4" if k else "#FFF1C9") for x, y, k in spots)
+    b += at_dot(cx, cy - 72, 11, "\u2212", "#CFE4F6") + at_dot(cx, cy + 72, 11, "\u2212", "#CFE4F6") + at_dot(cx, cy - 112, 11, "\u2212", "#CFE4F6")
+    b += label(cx + 23, cy + 20, 350, 196, "A") + label(cx + 27, cy - 12, 350, 96, "B") + label(cx + 9, cy - 116, 350, 30, "C")
+    return svg(390, 264, b)
+
+
+def at_table():
+    """The outline of the periodic table (main groups and the block of transition metals) with the letters P to S."""
+    u, x0, y0, b = 27, 16, 34, ""
+    X, Y = lambda g: x0 + (g - 1) * u, lambda q: y0 + (q - 1) * u
+    cells = [(1, 1), (18, 1)] + [(g, q) for q in (2, 3) for g in (1, 2, 13, 14, 15, 16, 17, 18)] + [(g, q) for q in (4, 5, 6) for g in range(1, 19)]
+    tint = {(1, 4): ("P", "#F8C9C4"), (18, 3): ("Q", "#E4DAF8"), (17, 2): ("R", "#CFE4F6"), (8, 4): ("S", "#FFE9B8")}
+    for c in cells:
+        name, fill = tint.get(c, ("", "#fff"))
+        b += rect(X(c[0]), Y(c[1]), u, u, fill, 0, 'stroke-width="1.6"') + (text(X(c[0]) + u / 2, Y(c[1]) + 20, name, 18, weight=700) if name else "")
+    for g, n in ((1, "1"), (2, "2"), (13, "3"), (14, "4"), (15, "5"), (16, "6"), (17, "7"), (18, "0")):
+        b += text(X(g) + u / 2, 24, n, 16)
+    return svg(x0 * 2 + 18 * u, y0 + 6 * u + 14, b)
+
+
+def at_target():
+    """A square board on four blocks, seen from above. Marbles roll in from the left; one comes back."""
+    b = rect(190, 20, 230, 190, "#F1E6D6", 6) + "".join(rect(x, y, 24, 24, "#D9C2B4", 2) for x, y in ((194, 24), (392, 24), (194, 182), (392, 182)))
+    b += '<circle cx="305" cy="115" r="30" fill="#E4DAF8" stroke-dasharray="6 5"/>' + text(305, 122, "?", 24, weight=700)
+    for y in (62, 172):
+        b += '<circle cx="40" cy="%g" r="9" fill="#CFE4F6"/><path d="M58 %gH452" stroke-width="2.6"/><path d="M442 %gl12 7l-12 7" stroke-width="2.6"/>' % (y, y, y - 7)
+    b += '<circle cx="40" cy="110" r="9" fill="#F8C9C4"/><path d="M58 110H274L64 142" stroke-width="2.6"/><path d="M78 133l-15 9l16 5" stroke-width="2.6"/>'
+    return svg(480, 240, b + text(305, 232, "board on four blocks, seen from above", 17) + text(40, 200, "marbles", 17))
+
+
+def at_gap():
+    """Four places in one group: silicon, a gap, tin and lead."""
+    b = ""
+    for i, (q, s, n, f) in enumerate((("3", "Si", "silicon", "#CFE4F6"), ("4", "?", "missing", "#fff"), ("5", "Sn", "tin", "#FFE9B8"), ("6", "Pb", "lead", "#E4DAF8"))):
+        x = 20 + i * 128
+        b += rect(x, 20, 104, 104, f, 8, 'stroke-dasharray="8 6"' if s == "?" else "") + text(x + 52, 76, s, 38, weight=700) + text(x + 52, 108, n, 18) + text(x + 52, 150, "period " + q, 17)
+        b += '<path d="M%g 72h12M%g 66l8 6l-8 6"/>' % (x + 108, x + 114) if i < 3 else ""
+    return svg(528, 162, b)
+
+
+def at_party():
+    """Two balloons at a party and a hospital scanner."""
+    b = '<path d="M20 196H600" stroke-width="3"/>'
+    for x, y, c in ((70, 62, "#F8C9C4"), (128, 46, "#FFE9B8"), (178, 74, "#CFE4F6")):
+        b += '<path d="M%g %gQ%g %g 124 196" stroke-width="1.8"/><ellipse cx="%g" cy="%g" rx="27" ry="33" fill="%s"/><path d="M%g %gl-6 9h12z" fill="%s"/>' % (x, y + 40, x, y + 90, x, y, c, x, y + 33, c)
+    b += rect(372, 52, 150, 144, "#EAF3FB", 22) + '<circle cx="447" cy="120" r="44" fill="#fff"/><circle cx="447" cy="120" r="33" fill="#CFE4F6" stroke-width="1.8"/>'
+    b += rect(420, 132, 160, 14, "#fff", 5) + '<path d="M560 146V196" stroke-width="5"/><circle cx="486" cy="121" r="9" fill="#FFF1C9"/><path d="M498 130q34 -16 66 0z" fill="#F8C9C4"/>'
+    return svg(620, 232, b + text(124, 222, "a city party", 18) + text(450, 222, "a hospital scanner", 18))
+
+
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
@@ -2094,6 +2154,7 @@ FIGS = {
     "sl-lines": lambda: on_lines(-1, 7, -1, 7, [(0, 1, 7, 4.5, "#1F6FB2", "L", 6.3, 4.8), (0, 6, 3.5, -1, "#A3195B", "M", .9, 5.3)], u=30),
     "sl-tiles": sl_tiles, "sl-candles": sl_candles,
     "tl-pairs": tl_pairs, "tl-draw": tl_draw, "tl-axes": lambda: on_lines(-6, 6, -6, 6, u=24), "tl-triangle": tl_triangle,
+    "at-atom": at_atom, "at-table": at_table, "at-target": at_target, "at-gap": at_gap, "at-party": at_party,
     "ratio-counters": ratio_counters, "ratio-photo": ratio_photo, "ratio-jugs": ratio_jugs, "fold-sheet": fold_sheet,
     **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),

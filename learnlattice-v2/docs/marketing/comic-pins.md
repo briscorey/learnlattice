@@ -322,3 +322,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/is-that-graph-a-hill/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-that-graph-a-hill
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A graph is a picture of the road.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Why Don't We Fall Through the Floor? A Comic About Atoms (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: If atoms are nearly empty, solid things cannot hold us up.](../../static/img/pins/comics/why-dont-we-fall-through-the-floor.jpg)
+
+- **Title** (73/100): Why Don't We Fall Through the Floor? A Comic About Atoms (Free Printable)
+- **Description** (326/500): Zib hears that atoms are nearly all empty space and is afraid to sit down. A short science comic about atoms and electrons for Grades 8 and 9, with a pea. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “If atoms are nearly empty, solid things cannot hold us up.”
+- **Link:** https://learnlattice.org/comics/why-dont-we-fall-through-the-floor/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=why-dont-we-fall-through-the-floor
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: If atoms are nearly empty, solid things cannot hold us up.
+- **Boards:** Free science and maths comics for middle school; Middle school science

@@ -95,4 +95,6 @@
   - {"title": "Particles and states of matter", "url": "/understand/particles-and-states/", "kind": "understand", "subject": "science", "topic": "chemistry", "grades": [6, 7, 8], "score": 75, "date": "2026-12-04"}
   - {"title": "Separating mixtures", "url": "/understand/separating-mixtures/", "kind": "understand", "subject": "science", "topic": "chemistry", "grades": [6, 7], "score": 65, "date": "2026-12-04"}
   - {"title": "Particle Explorer", "url": "/interactives/particles.html", "kind": "explainer", "subject": "science", "topic": "chemistry", "grades": [6, 7, 8], "score": 70, "date": "2026-12-31"}
+  - {"title": "Atom Explorer", "url": "/interactives/atoms.html", "kind": "explainer", "subject": "science", "topic": "chemistry", "grades": [8, 9], "score": 70, "date": "2027-01-01"}
+  - {"title": "Atoms, step by step", "url": "/worked-examples/atoms.html", "kind": "worked-example", "subject": "science", "topic": "chemistry", "grades": [8, 9], "score": 60, "date": "2027-01-01"}
   - {"title": "Mixture numbers", "url": "/worked-examples/mixture-numbers.html", "kind": "worked-example", "subject": "science", "topic": "chemistry", "grades": [6, 7], "score": 60, "date": "2026-12-31"}
