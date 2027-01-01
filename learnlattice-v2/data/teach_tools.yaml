@@ -51,6 +51,8 @@
   - {"title": "Space numbers", "url": "/worked-examples/space-numbers.html", "kind": "worked-example", "subject": "science", "topic": "earth-space", "grades": [6, 7, 8], "score": 60, "date": "2026-12-31"}
   - {"title": "Earth Explorer", "url": "/interactives/plate-tectonics.html", "kind": "explainer", "subject": "science", "topic": "earth-space", "grades": [6, 7, 8], "score": 70, "date": "2027-01-01"}
   - {"title": "Earth numbers", "url": "/worked-examples/earth-numbers.html", "kind": "worked-example", "subject": "science", "topic": "earth-space", "grades": [6, 7, 8], "score": 60, "date": "2027-01-01"}
+  - {"title": "Energy Explorer", "url": "/interactives/energy.html", "kind": "explainer", "subject": "science", "topic": "physics", "subtopic": "energy", "grades": [6, 7, 8], "score": 70, "date": "2027-01-01"}
+  - {"title": "Energy numbers", "url": "/worked-examples/energy-numbers.html", "kind": "worked-example", "subject": "science", "topic": "physics", "subtopic": "energy", "grades": [6, 7, 8], "score": 60, "date": "2027-01-01"}
   - {"title": "Climate Explorer", "url": "/interactives/climate.html", "kind": "explainer", "subject": "science", "topic": "earth-space", "grades": [9, 10], "score": 70, "date": "2026-12-31"}
   - {"title": "Control loops in the body", "url": "/worked-examples/control-loops.html", "kind": "worked-example", "subject": "science", "topic": "biology", "grades": [9, 10], "score": 60, "date": "2026-12-31"}
   - {"title": "Body Control Explorer", "url": "/interactives/body-control.html", "kind": "explainer", "subject": "science", "topic": "biology", "grades": [9, 10], "score": 70, "date": "2026-12-31"}

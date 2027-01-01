@@ -205,7 +205,7 @@ The town council has **£30,000** to spend on loft insulation before winter. It 
 
 Write advice to the council explaining how insulation works, what each plan would mean for the town, and which plan you recommend.
 
-**Key words:** thermal energy (energy a thing has because it is hot), heat transfer (energy moving from hot to cold), conduction (energy moving through a solid from particle to particle), convection (energy moving as warm liquid or gas rises), radiation (energy moving as waves), insulator (a material that does not let heat or electricity pass easily), conductor (a material that lets electricity or heat pass through), trapped air, temperature, energy bill, saving, payback time (how long until the saving equals the cost), implication (something that happens as a result), source (where information comes from), reference (details of a source, so others can find it).
+**Key words:** thermal energy (energy a thing has because it is hot), heat transfer (energy moving from hot to cold), conduction (energy moving through a solid from particle to particle), convection (energy moving as warm liquid or gas rises), radiation (energy moving as waves), insulator (a material that does not let heat or electricity pass easily), conductor (a material that lets electricity or heat pass through), trapped air (air that cannot move away), energy bill (what you pay for gas and electricity), saving (money that you do not have to pay), payback time (how long until the saving equals the cost), implication (something that happens as a result), source (where information comes from), reference (details of a source, so others can find it).
 
 ### Start in the Virtual Lab
 
@@ -347,7 +347,7 @@ Decide the level by best fit across the four strands, not by averaging.
 
 - **Lab answers (after 20 minutes, from 80 °C).** Nothing 46.5 °C; newspaper 52.5 °C; foil 50.0 °C; bubble wrap 58.5 °C; cotton wool 61.5 °C. With a lid: cotton wool 65.5 °C, bubble wrap 63.0 °C, nothing 52.5 °C. Best insulator: cotton wool (highest final temperature, slowest cooling). The lid is like the roof.
 - **Part A (strand i).** Trapped air is a poor conductor and cannot circulate, so it slows conduction and convection. At 7–8 the student links the lab to the house and explains why the first layer matters most.
-- **Part B (strand ii).** Plan A: \\( 40 \times 750 = 30\,000 \\); saving \\( 40 \times 190 = 7600 \\) pounds a year. Plan B: \\( 50 \times 600 = 30\,000 \\); saving \\( 50 \times 17 = 850 \\) pounds a year. Payback: \\( 750 \div 190 = 3.9 \\) years; \\( 600 \div 17 = 35.3 \\) years. Factors: money, health (cold homes), environment (less gas and carbon dioxide), fairness (Plan B families).
+- **Part B (strand ii).** Plan A: 40 × 750 = 30,000; saving 40 × 190 = 7,600 pounds a year. Plan B: 50 × 600 = 30,000; saving 50 × 17 = 850 pounds a year. Payback: 750 ÷ 190 = 3.9 years; 600 ÷ 17 = 35.3 years. Factors: money, health (cold homes), environment (less gas and carbon dioxide), fairness (Plan B families).
 - **Part C (strand iii).** Key words used correctly: conduction, convection, insulator, conductor, trapped air, thermal energy.
 - **Part D (strand iv).** In-text references and a complete list; illustrative sources labelled at 7–8.
 

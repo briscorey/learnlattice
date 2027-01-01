@@ -362,3 +362,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/do-longer-lines-make-a-bigger-angle/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-longer-lines-make-a-bigger-angle
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Longer lines make a bigger angle.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Will a Coat Melt the Snowman? A Comic About Heat (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Coats make things warm.](../../static/img/pins/comics/will-a-coat-melt-the-snowman.jpg)
+
+- **Title** (65/100): Will a Coat Melt the Snowman? A Comic About Heat (Free Printable)
+- **Description** (287/500): The snowman gets a coat, and Zib is afraid that it will melt him. A short science comic about insulators and heat for Grades 6 to 8, with a fair test. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Coats make things warm.”
+- **Link:** https://learnlattice.org/comics/will-a-coat-melt-the-snowman/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=will-a-coat-melt-the-snowman
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Coats make things warm.
+- **Boards:** Free science and maths comics for middle school; Middle school science

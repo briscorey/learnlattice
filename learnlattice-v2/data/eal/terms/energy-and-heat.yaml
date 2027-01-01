@@ -1,0 +1,426 @@
+# Energy and heat: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Energy Explorer, the snowman comic, the game Energy Relay and the energy papers for Grades 6 to 8. Translations need native-speaker review (review: true).
+
+- id: energy-heat
+  term: energy
+  pos: noun
+  tier: 2
+  def: "What is needed to make something move, light up, get warm or change."
+  example: "The cart has a lot of energy at the top of the hill."
+  confusion: "People also say they have energy when they are not tired."
+  picture: en-ene
+  zh_hans: "能量"
+  zh_hant: "能量"
+  ko: "에너지"
+  ja: "エネルギー"
+  review: true
+
+- id: energy-store
+  term: store
+  pos: noun
+  tier: 2
+  def: "One of the ways that an object can hold energy."
+  example: "The kinetic store gets fuller when the cart speeds up."
+  family: [stores, energy store]
+  confusion: "A store is also a shop."
+  picture: en-sto
+  zh_hans: "储存库"
+  zh_hant: "儲存庫"
+  ko: "저장소"
+  ja: "蓄え"
+  review: true
+
+- id: energy-transfer
+  term: transfer
+  pos: verb
+  tier: 2
+  def: "To move energy from one store or place to another."
+  example: "A kettle can transfer energy to the water."
+  family: [transfers, transferred]
+  picture: en-tra
+  zh_hans: "转移"
+  zh_hant: "轉移"
+  ko: "전달하다"
+  ja: "移す"
+  review: true
+
+- id: joule-energy
+  term: joule
+  pos: noun
+  tier: 3
+  def: "The unit of energy. Its symbol is J."
+  example: "It takes about one joule to lift an apple by one metre."
+  family: [joules, J, kilojoule]
+  picture: en-jou
+  zh_hans: "焦耳"
+  zh_hant: "焦耳"
+  ko: "줄"
+  ja: "ジュール"
+  review: true
+
+- id: kinetic-store
+  term: kinetic
+  pos: adjective
+  tier: 3
+  def: "About movement. A moving object has energy in its kinetic store."
+  example: "The kinetic store of a fast ball is large."
+  family: [kinetic energy]
+  picture: en-kin
+  zh_hans: "动能的"
+  zh_hant: "動能的"
+  ko: "운동의"
+  ja: "運動の"
+  review: true
+
+- id: gravitational-store
+  term: gravitational
+  pos: adjective
+  tier: 3
+  def: "About height. A lifted object has energy in its gravitational store."
+  example: "The gravitational store is full at the top of the hill."
+  family: [gravitational potential energy, gravity]
+  picture: en-gra
+  zh_hans: "重力的"
+  zh_hant: "重力的"
+  ko: "중력의"
+  ja: "重力の"
+  review: true
+
+- id: elastic-store
+  term: elastic
+  pos: adjective
+  tier: 3
+  def: "About stretching or squashing. A stretched band has energy in its elastic store."
+  example: "The elastic store of the ball is full when it is squashed."
+  family: [elastic energy]
+  picture: en-ela
+  zh_hans: "弹性的"
+  zh_hant: "彈性的"
+  ko: "탄성의"
+  ja: "弾性の"
+  review: true
+
+- id: chemical-store
+  term: chemical store
+  pos: noun
+  tier: 3
+  def: "The energy in food, fuels and batteries."
+  example: "Food fills your chemical store."
+  family: [chemical energy]
+  picture: en-che
+  zh_hans: "化学能储存"
+  zh_hant: "化學能儲存"
+  ko: "화학 에너지 저장소"
+  ja: "化学エネルギーの蓄え"
+  review: true
+
+- id: thermal-store
+  term: thermal
+  pos: adjective
+  tier: 3
+  def: "About heat. A warm object has more energy in its thermal store."
+  example: "The thermal store of the brakes gets fuller when the bike stops."
+  family: [thermal energy]
+  picture: en-the
+  zh_hans: "热的"
+  zh_hant: "熱的"
+  ko: "열의"
+  ja: "熱の"
+  review: true
+
+- id: temperature-heat
+  term: temperature
+  pos: noun
+  tier: 2
+  def: "How hot or cold something is. We measure it in °C."
+  example: "The temperature of the soup is 70 °C."
+  family: [temperatures]
+  confusion: "Temperature is not the same as energy. A large cold lake has a lot of energy."
+  picture: en-tem
+  zh_hans: "温度"
+  zh_hant: "溫度"
+  ko: "온도"
+  ja: "温度"
+  review: true
+
+- id: thermometer-heat
+  term: thermometer
+  pos: noun
+  tier: 2
+  def: "A tool that measures temperature."
+  example: "Put the thermometer in the middle of the water."
+  family: [thermometers]
+  picture: en-thm
+  zh_hans: "温度计"
+  zh_hant: "溫度計"
+  ko: "온도계"
+  ja: "温度計"
+  review: true
+
+- id: particle-heat
+  term: particle
+  pos: noun
+  tier: 3
+  def: "One of the very small pieces that all things are made of."
+  example: "Each particle shakes faster when it gets hotter."
+  family: [particles]
+  picture: en-par
+  zh_hans: "粒子"
+  zh_hant: "粒子"
+  ko: "입자"
+  ja: "粒子"
+  review: true
+
+- id: conduction
+  term: conduction
+  pos: noun
+  tier: 3
+  def: "When energy moves through a material from particle to particle."
+  example: "Conduction carries energy along the metal spoon."
+  family: [conduct, conducts]
+  picture: en-con
+  zh_hans: "传导"
+  zh_hant: "傳導"
+  ko: "전도"
+  ja: "伝導"
+  review: true
+
+- id: conductor-heat
+  term: conductor
+  pos: noun
+  tier: 3
+  def: "A material that lets energy move through it quickly."
+  example: "Copper is a good conductor."
+  family: [conductors]
+  confusion: "A conductor also leads an orchestra."
+  picture: en-cor
+  zh_hans: "导体"
+  zh_hant: "導體"
+  ko: "전도체"
+  ja: "伝導体"
+  review: true
+
+- id: insulator-heat
+  term: insulator
+  pos: noun
+  tier: 3
+  def: "A material that lets energy move through it only slowly."
+  example: "Wool is an insulator because it traps air."
+  family: [insulators, insulate, insulation]
+  picture: en-ins
+  zh_hans: "隔热材料"
+  zh_hant: "隔熱材料"
+  ko: "단열재"
+  ja: "断熱材"
+  review: true
+
+- id: convection
+  term: convection
+  pos: noun
+  tier: 3
+  def: "When a warm liquid or gas moves and carries energy with it."
+  example: "Convection moves the warm air to the ceiling."
+  family: [convection current]
+  picture: en-cov
+  zh_hans: "对流"
+  zh_hant: "對流"
+  ko: "대류"
+  ja: "対流"
+  review: true
+
+- id: radiation-heat
+  term: radiation
+  pos: noun
+  tier: 3
+  def: "Energy that travels as waves, such as light and infrared. It needs no particles."
+  example: "Radiation from the Sun warms your face."
+  family: [radiate, infrared]
+  confusion: "Nuclear radiation is a different thing."
+  picture: en-rad
+  zh_hans: "辐射"
+  zh_hant: "輻射"
+  ko: "복사"
+  ja: "放射"
+  review: true
+
+- id: absorb-heat
+  term: absorb
+  pos: verb
+  tier: 2
+  def: "To take something in."
+  example: "Black surfaces absorb more light than white ones."
+  family: [absorbs, absorbed]
+  picture: en-abs
+  zh_hans: "吸收"
+  zh_hant: "吸收"
+  ko: "흡수하다"
+  ja: "吸収する"
+  review: true
+
+- id: reflect-heat
+  term: reflect
+  pos: verb
+  tier: 2
+  def: "To send light or other waves back."
+  example: "Shiny surfaces reflect most of the light."
+  family: [reflects, reflected]
+  confusion: "To reflect also means to think carefully about something."
+  picture: en-ref
+  zh_hans: "反射"
+  zh_hant: "反射"
+  ko: "반사하다"
+  ja: "反射する"
+  review: true
+
+- id: rise-heat
+  term: rise
+  pos: verb
+  tier: 1
+  def: "To go up."
+  example: "Warm air can rise to the ceiling."
+  family: [rises, rising]
+  picture: en-ris
+  zh_hans: "上升"
+  zh_hant: "上升"
+  ko: "올라가다"
+  ja: "上がる"
+  review: true
+
+- id: sink-heat
+  term: sink
+  pos: verb
+  tier: 1
+  def: "To go down in a liquid or a gas."
+  example: "Cool air will sink to the floor."
+  family: [sinks, sinking]
+  confusion: "You wash your hands in a sink."
+  picture: en-sin
+  zh_hans: "下沉"
+  zh_hant: "下沉"
+  ko: "가라앉다"
+  ja: "沈む"
+  review: true
+
+- id: trap-air
+  term: trap
+  pos: verb
+  tier: 2
+  def: "To hold something so that it cannot get away."
+  example: "The feathers trap air and keep the bird warm."
+  family: [traps, trapped]
+  picture: en-trp
+  zh_hans: "困住"
+  zh_hant: "困住"
+  ko: "가두다"
+  ja: "閉じ込める"
+  review: true
+
+- id: layer-heat
+  term: layer
+  pos: noun
+  tier: 1
+  def: "Material that lies over or round other material."
+  example: "Each layer of wool slows the energy."
+  family: [layers]
+  picture: en-lay
+  zh_hans: "层"
+  zh_hant: "層"
+  ko: "층"
+  ja: "層"
+  review: true
+
+- id: surroundings
+  term: surroundings
+  pos: noun
+  tier: 2
+  def: "Everything that is around an object, such as the air and the table."
+  example: "The tea gives energy to its surroundings."
+  picture: en-sur
+  zh_hans: "周围环境"
+  zh_hant: "周圍環境"
+  ko: "주변"
+  ja: "周囲"
+  review: true
+
+- id: friction-heat
+  term: friction
+  pos: noun
+  tier: 3
+  def: "The force between surfaces that rub. It slows things and makes them warm."
+  example: "Friction warms your hands when you rub them."
+  picture: en-fri
+  zh_hans: "摩擦力"
+  zh_hant: "摩擦力"
+  ko: "마찰"
+  ja: "摩擦"
+  review: true
+
+- id: useful-energy
+  term: useful
+  pos: adjective
+  tier: 1
+  def: "Doing the job that you want."
+  example: "The useful energy of a lamp is its light."
+  family: [use]
+  picture: en-use
+  zh_hans: "有用的"
+  zh_hant: "有用的"
+  ko: "유용한"
+  ja: "役に立つ"
+  review: true
+
+- id: wasted-energy
+  term: wasted
+  pos: adjective
+  tier: 2
+  def: "Not doing the job that you want."
+  example: "The wasted energy of a lamp warms the room."
+  family: [waste, wastes]
+  picture: en-was
+  zh_hans: "浪费的"
+  zh_hant: "浪費的"
+  ko: "낭비된"
+  ja: "無駄な"
+  review: true
+
+- id: efficient
+  term: efficient
+  pos: adjective
+  tier: 3
+  def: "Wasting only a little energy."
+  example: "An LED lamp is more efficient than an old lamp."
+  family: [efficiency]
+  picture: en-eff
+  zh_hans: "高效的"
+  zh_hant: "高效的"
+  ko: "효율적인"
+  ja: "効率のよい"
+  review: true
+
+- id: spread-out-energy
+  term: spread out
+  pos: phrase
+  tier: 1
+  def: "To move into a larger and larger space."
+  example: "The energy will spread out into the air."
+  family: [spreads out]
+  picture: en-spr
+  zh_hans: "散开"
+  zh_hant: "散開"
+  ko: "퍼지다"
+  ja: "広がる"
+  review: true
+
+- id: conserve-energy
+  term: conserved
+  pos: adjective
+  tier: 3
+  def: "Always the same total. Nothing is made and nothing is lost."
+  example: "Energy is conserved when the ball bounces."
+  family: [conservation, conserve]
+  picture: en-csv
+  zh_hans: "守恒的"
+  zh_hant: "守恆的"
+  ko: "보존되는"
+  ja: "保存される"
+  review: true

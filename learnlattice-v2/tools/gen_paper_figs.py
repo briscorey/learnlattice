@@ -2399,7 +2399,69 @@ def ld_three():
     return svg(650, 210, b)
 
 
+def en_stores():
+    """A stretched catapult, a fast ball, a book on a high shelf and a battery."""
+    b = "".join(rect(6 + i * 158, 6, 150, 120, "#FBFBF7", 10) + text(24 + i * 158, 30, n, 19, weight=700) for i, n in enumerate("ABCD"))
+    b += '<path d="M70 112V78M70 78L46 46M70 78L94 46" stroke-width="7"/><path d="M46 46L34 86L94 46" stroke="#C0392B" stroke-width="4"/><circle cx="33" cy="88" r="9" fill="#B9B2AA"/>'
+    b += '<circle cx="262" cy="74" r="21" fill="#FFD36B"/><path d="M182 58h40M174 74h46M182 90h40" stroke-width="3"/>'
+    b += '<path d="M344 60h98M352 60v14M434 60v14" stroke-width="5"/>' + rect(376, 24, 16, 34, "#8FC7EE", 2) + rect(394, 30, 14, 28, "#F5A3A3", 2) + '<path d="M332 118h130" stroke-width="3.4"/><path d="M420 112V72M414 80l6 -9l6 9M414 104l6 9l6 -9" stroke-width="2"/>'
+    b += rect(516, 52, 88, 40, "#BFE3C6", 6) + rect(604, 64, 9, 16, "#8D9AA2", 2) + text(536, 80, "\u2212", 24, weight=700) + text(586, 80, "+", 24, weight=700)
+    return svg(638, 132, b)
+
+
+def en_flow():
+    """An electric motor: 200 J in, 150 J useful movement, the rest wasted (the width of each arrow shows the energy)."""
+    b = '<path d="M10 20H190V140H10l20 -60z" fill="#FFE2A8"/><path d="M190 20H410v-12L456 65L410 122v-12H190z" fill="#BFE3C6"/>'
+    b += '<path d="M190 110H236Q262 110 262 136V168h12L247 196L220 168h12V152Q232 140 220 140H190z" fill="#F7B7A3"/>'
+    return svg(620, 204, b + text(108, 76, "200 J", 24, weight=700) + text(108, 100, "energy in", 17) + text(304, 62, "150 J", 24, weight=700) + text(304, 86, "useful: movement", 17) + text(290, 176, "wasted: ? J", 19, "start", 700))
+
+
+def en_cool():
+    """Cooling curves of two cups of tea: P 80, 62, 50, 41 and Q 80, 71, 64, 58 at 0, 10, 20 and 30 minutes. Room 20."""
+    X, Y, b = (lambda t: 76 + t * 12.4), (lambda v: 204 - (v - 20) * 2.8), ""
+    for v in range(20, 81, 10):
+        b += '<path d="M76 %gH460" stroke="#D5DCE0" stroke-width="1.4"/>' % Y(v) + text(66, Y(v) + 6, str(v), 16, "end")
+    for t in range(0, 31, 5):
+        b += '<path d="M%g 204V34" stroke="#D5DCE0" stroke-width="1.4"/>' % X(t) + (text(X(t), 226, str(t), 16) if t % 10 == 0 else "")
+    b += '<path d="M76 28V204H462" stroke-width="2.8"/>' + text(268, 248, "time (minutes)", 17) + text(76, 18, "temperature (\u00b0C)", 17, "middle")
+    for vs, c, n in (((80, 62, 50, 41), "#C0392B", "P"), ((80, 71, 64, 58), "#1F5FA8", "Q")):
+        p = [(X(i * 10), Y(v)) for i, v in enumerate(vs)]
+        d = "M%.1f %.1f" % p[0]
+        for i in range(3):                         # a smooth curve through the four points
+            a, q = p[max(0, i - 1)], p[min(3, i + 2)]
+            d += "C%.1f %.1f %.1f %.1f %.1f %.1f" % (p[i][0] + (p[i + 1][0] - a[0]) / 6, p[i][1] + (p[i + 1][1] - a[1]) / 6, p[i + 1][0] - (q[0] - p[i][0]) / 6, p[i + 1][1] - (q[1] - p[i][1]) / 6, *p[i + 1])
+        b += '<path d="%s" stroke="%s" stroke-width="3.4"/>' % (d, c) + "".join('<circle cx="%.1f" cy="%.1f" r="4.6" fill="%s" stroke="none"/>' % (x, y, c) for x, y in p) + text(p[3][0] + 18, p[3][1] + 7, n, 22, weight=700)
+    return svg(500, 258, b)
+
+
+def en_box():
+    """Two cool boxes with the same food: ice at the bottom (box 1, Ben) and ice at the top (box 2, Mia)."""
+    b = ""
+    for k, n in enumerate(("Box 1 (Ben)", "Box 2 (Mia)")):
+        x = 14 + k * 310
+        b += rect(x, 24, 280, 156, "#D6E6FA", 12) + rect(x + 18, 40, 244, 124, "#fff", 4) + '<path d="M%g 24h296" stroke-width="7"/>' % (x - 8)
+        iy, fy = (136, 46) if k == 0 else (42, 76)
+        b += "".join(rect(x + 26 + i * 58, iy, 54, 26, "#BFE6F7", 5) + text(x + 53 + i * 58, iy + 19, "ice", 15) for i in range(4))
+        for i, (c, h) in enumerate((("#F5C26B", 36), ("#F7B7A3", 36), ("#BFE3C6", 36), ("#F5C26B", 36))):
+            for j in (0, 1):
+                b += rect(x + 30 + i * 58, fy + j * 43, 46, h, c if j == 0 else ("#BFE3C6", "#F5C26B", "#F7B7A3", "#BFE3C6")[i], 7)
+        b += text(x + 140, 204, n, 19, weight=700)
+    return svg(618, 214, b)
+
+
+def en_jumper():
+    """An ice cube in a small bag, the same bag in layers of wool, and a stopwatch."""
+    cube = lambda x, y: '<path d="M%g %gh50q8 0 8 8v46q0 8 -8 8h-50q-8 0 -8 -8v-46q0 -8 8 -8z" fill="#fff"/><path d="M%g %gh66" stroke-width="4"/>' % (x - 25, y - 34, x - 33, y - 38) + rect(x - 18, y - 16, 36, 36, "#BFE6F7", 5) + '<path d="M%g %gl10 -8" stroke-width="2"/>' % (x - 10, y)
+    b = cube(84, 84) + text(84, 158, "20 g ice cube", 17) + text(84, 180, "in a closed bag", 17)
+    for i in range(4, 0, -1):
+        b += rect(300 - 42 - i * 13, 82 - 40 - i * 9, 84 + i * 26, 76 + i * 18, "#F2B8C6" if i % 2 else "#F9DDE3", 16 + i * 4)
+    b += cube(300, 84) + text(300, 180, "0 to 5 layers of wool", 17) + '<path d="M146 82h40M176 73l11 9l-11 9" stroke-width="3.4"/>'
+    b += '<circle cx="506" cy="88" r="46" fill="#FFF9E8" stroke-width="4"/><path d="M506 42V28M494 26h24M540 54l9 -9M506 88V58M506 88l20 12" stroke-width="4"/>' + text(506, 158, "time until all", 17) + text(506, 180, "the ice is gone", 17)
+    return svg(600, 192, b)
+
+
 FIGS = {
+    "en-stores": en_stores, "en-flow": en_flow, "en-cool": en_cool, "en-box": en_box, "en-jumper": en_jumper,
     "an-kinds": an_kinds, "an-protractor": an_protractor, "an-three": an_three, "an-two": an_two, "an-clock": an_clock, "rp-robot": rp_robot, "ld-wall": ld_wall, "ld-three": ld_three,
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,

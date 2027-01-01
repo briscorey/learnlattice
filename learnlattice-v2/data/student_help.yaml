@@ -140,7 +140,7 @@ science:
     icon: bolt
     next:
       - {t: "Where Does Energy Go?", u: /resources/energy-transfer-investigation/}
-      - {t: "E = ½mv² worked", u: /worked-examples/substitution.html}
+      - {t: "Energy numbers step by step", u: /worked-examples/energy-numbers.html}
   - k: waves
     t: "Waves"
     icon: wave

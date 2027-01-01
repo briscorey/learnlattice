@@ -99,7 +99,7 @@ groups:
       - {code: "MS-PS2-2", say: "Investigate how forces and mass change motion", also: "newton second law friction", labs: [newtons-second-law, ramp, friction], games: [force-lander], comics: [do-moving-things-need-a-push]}
       - {code: "MS-PS2-3", say: "Find what makes an electric or magnetic force stronger", also: "magnets electromagnets", labs: [electromagnet]}
       - {code: "MS-PS2-4", say: "Show that gravity depends on mass", also: "gravitational mass weight", labs: [planet-weight]}
-      - {code: "MS-PS3-3", say: "Design something that slows down or speeds up heat transfer", also: "thermal energy insulators conductors", labs: [insulation], comics: [why-does-metal-feel-colder]}
+      - {code: "MS-PS3-3", say: "Design something that slows down or speeds up heat transfer", also: "thermal energy insulators conductors", labs: [insulation], comics: [why-does-metal-feel-colder, will-a-coat-melt-the-snowman]}
       - {code: "MS-PS3-5", say: "Explain where the energy goes when something slows down or stops", also: "kinetic energy transfer", labs: [bouncing-ball], games: [energy-relay]}
       - {code: "MS-PS4-1", say: "Describe waves, amplitude and energy", also: "sound", labs: [sound-waves], games: [wave-match]}
       - {code: "MS-PS4-2", say: "Model how light is reflected, absorbed or let through", also: "refraction transmitted lens color", sheets: [light], labs: [reflection, refraction, colour, lenses], games: [mirror-maze]}

@@ -117,6 +117,7 @@
         - {"url": "/sequences/cells-unit/", "label": "Full cells unit", "note": "seven weeks in teaching order, Grades 7–9"}
         - {"url": "/sequences/genetics-unit/", "label": "Full genetics unit", "note": "seven weeks in teaching order, Grades 8–10"}
         - {"url": "/sequences/body-control-unit/", "label": "Full body control unit", "note": "eight weeks in teaching order, Grades 9–10"}
+        - {"url": "/sequences/energy-unit/", "label": "Full energy and heat unit", "note": "seven weeks in teaching order, Grades 6–8"}
         - {"url": "/sequences/climate-unit/", "label": "Full energy and climate unit", "note": "seven weeks in teaching order, Grades 9–10"}
         - {"url": "/sequences/particles-unit/", "label": "Full particles and mixtures unit", "note": "seven weeks in teaching order, Grades 6–7"}
         - {"url": "/sequences/atoms-unit/", "label": "Full atoms and periodic table unit", "note": "seven weeks in teaching order, Grades 8–9"}
