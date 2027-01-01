@@ -447,6 +447,7 @@ pages:
 - {page: "resources/slower-streets-speed-limit-criterion-d", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/space-test-criterion-a", type: task, score: 87, missing: [samples, hook, words, kit]}
 - {page: "resources/speed-distance-time-investigation", type: task, score: 36, missing: [pack, rubric, samples, summary, visual]}
+- {page: "resources/straight-lines-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/stretching-a-spring-criterion-c", type: task, score: 98, missing: [seo]}
 - {page: "resources/summative-criterion-a-class-garden-fractions", type: task, score: 100, missing: []}
 - {page: "resources/summative-criterion-a-fractions-decimals-percentages", type: task, score: 100, missing: []}
@@ -546,6 +547,7 @@ pages:
 - {page: "resources/transformations-test-criterion-a", type: task, score: 86, missing: [samples, hook, words, kit]}
 - {page: "resources/translate-reflect-rotate-follow-one-corner", type: task, score: 99, missing: [words]}
 - {page: "resources/trigonometry-test-criterion-a", type: task, score: 87, missing: [samples, hook, words]}
+- {page: "resources/turn-the-line-criterion-b", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/two-bottles-and-a-lamp", type: task, score: 96, missing: [lab, words]}
 - {page: "resources/understand-compound-interest", type: explainer, score: 100, missing: []}
 - {page: "resources/understand-expanding-brackets", type: explainer, score: 96, missing: [words-key, words]}

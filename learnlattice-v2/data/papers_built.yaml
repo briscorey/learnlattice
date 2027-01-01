@@ -323,6 +323,12 @@ space-test-criterion-a:
   student_pages: 5
   teacher_kb: 159
   teacher_pages: 3
+straight-lines-test-criterion-a:
+  source: 90e12a96c67c2cd0
+  student_kb: 307
+  student_pages: 5
+  teacher_kb: 171
+  teacher_pages: 3
 stretching-a-spring-criterion-c:
   source: b92a9226dfa6c3d9
   student_kb: 223
@@ -622,6 +628,12 @@ trigonometry-test-criterion-a:
   student_kb: 206
   student_pages: 5
   teacher_kb: 166
+  teacher_pages: 3
+turn-the-line-criterion-b:
+  source: c32ad7e9bb76027b
+  student_kb: 250
+  student_pages: 6
+  teacher_kb: 153
   teacher_pages: 3
 which-fractions-terminate:
   source: 6eef609057aa7988

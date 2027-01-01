@@ -56,8 +56,14 @@ maths:
     next:
       - {t: "Pythagoras step by step", u: /worked-examples/pythagoras.html}
       - {t: "Sine rule and cosine rule", u: /worked-examples/sine-and-cosine-rules.html}
+  - k: lines
+    t: "Straight lines"
+    icon: graph
+    next:
+      - {t: "Straight lines, step by step", u: /worked-examples/straight-lines.html}
+      - {t: "Practise straight-line graphs", u: /worksheets/algebra/straight-line-graphs/online/}
   - k: graph-reading
-    t: "Graphs"
+    t: "Reading graphs"
     icon: graph
     next:
       - {t: "Line of best fit", u: /worked-examples/line-of-best-fit.html}

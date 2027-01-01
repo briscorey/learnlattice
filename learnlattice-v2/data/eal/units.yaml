@@ -323,6 +323,20 @@
     - { label: "Circles worksheet generator", url: "/worksheets/geometry/circles/" }
     - { label: "Comic: Same fence, same field?", url: "/comics/same-fence-same-field/" }
     - { label: "The Goat and the Shed (Criterion C)", url: "/resources/the-goat-and-the-shed-criterion-c/" }
+- id: straight-line-graphs
+  title: Straight-line graphs
+  subject: Mathematics
+  grades: [7, 8, 9]
+  colour: "#6D4BC3"
+  icon: "📈"
+  summary: "Words for reading and drawing graphs: axis, plot, gradient, steep, y-intercept, parallel and fixed charge."
+  big_idea: "Every straight line has a start and a step. We can read both of them on the graph and in the rule."
+  links:
+    - { label: "Sequences and straight-line graphs unit (Grades 7 to 9)", url: "/sequences/graphs-unit/" }
+    - { label: "nth term worksheet generator", url: "/worksheets/algebra/nth-term/" }
+    - { label: "Straight-line graphs worksheet generator", url: "/worksheets/algebra/straight-line-graphs/" }
+    - { label: "Comic: Is that graph a hill?", url: "/comics/is-that-graph-a-hill/" }
+    - { label: "The Straight Lines Test (Criterion A)", url: "/resources/straight-lines-test-criterion-a/" }
 - id: transformations
   title: Transformations
   subject: Mathematics

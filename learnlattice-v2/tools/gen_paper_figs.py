@@ -1974,6 +1974,76 @@ def goat_small_shed():
     return svg(360, 214, b + text(180, 40, "5 m", 19) + text(292, 104, "3 m", 19, "start"))
 
 
+def on_lines(x0, x1, y0, y1, lines=(), marks=(), u=26):
+    """on_grid with straight lines: (x1, y1, x2, y2, colour, letter, letter x, letter y)."""
+    s, b = on_grid(x0, x1, y0, y1, [], marks=marks, u=u), ""
+    X, Y = lambda x: 24 + (x - x0) * u, lambda y: 20 + (y1 - y) * u
+    for a, c, d, e, col, name, lx, ly in lines:
+        b += '<path d="M%g %gL%g %g" stroke="%s" stroke-width="3.6"/>' % (X(a), Y(c), X(d), Y(e), col)
+        b += text(X(lx), Y(ly) + 6, name, 20, weight=700, fill=col).replace('stroke="none"', 'paint-order="stroke" stroke="#fff" stroke-width="5"') if name else ""
+    return s.replace("</g></svg>", b + "</g></svg>")
+
+
+def sl_tiles():
+    """Pictures 1 to 3 of a tile pattern: 2 tiles and then 3 more for each picture (5, 8, 11)."""
+    b, x, z = "", 24, 24
+    for n in (1, 2, 3):
+        w = (n + 1) * z
+        b += "".join(rect(x, 106 - (j + 1) * z, z, z, "#FFE0AE", 2) for j in range(2))
+        b += "".join(rect(x + (i + 1) * z, 106 - (j + 1) * z, z, z, "#D6E6FA", 2) for i in range(n) for j in range(3))
+        b += text(x + w / 2, 136, "Picture %d" % n, 18)
+        x += w + 74
+    return svg(x - 50, 148, b)
+
+
+def sl_candles():
+    """A thin candle of 24 cm and a thick candle of 16 cm (7 units for each cm)."""
+    def one(x, w, h, tint):
+        y = 206 - h * 7
+        return (rect(x, y, w, h * 7, tint, 4) + '<path d="M%g %gv-10" stroke-width="3"/><path d="M%g %gq-9 -12 0 -24q9 12 0 24z" fill="#FFD98A"/>' % (x + w / 2, y, x + w / 2, y - 9)
+                + '<path d="M%g %gV206M%g %gh10M%g 206h10" stroke-width="1.8"/>' % (x - 16, y, x - 21, y, x - 21) + text(x - 28, 206 - h * 3.5 + 6, "%d cm" % h, 19, "end"))
+    b = one(112, 26, 24, "#F6D3E4") + one(352, 62, 16, "#D6E6FA") + '<path d="M30 206H520" stroke-width="3"/>'
+    b += text(154, 120, "3 cm shorter", 18, "start") + text(154, 143, "every hour", 18, "start") + text(430, 146, "1 cm shorter", 18, "start") + text(430, 169, "every hour", 18, "start")
+    return svg(550, 222, b)
+
+
+def tl_pairs():
+    """Three pairs of lines that cross at 90 degrees on squares: gradients 2 and -1/2, 3 and -1/3, 1/2 and -2."""
+    b, u = "", 21
+    for k, (dx, dy) in enumerate(((1, 2), (1, 3), (2, 1))):
+        ox, oy = 14 + k * 204, 14
+        b += "".join('<path d="M%g %gv%gM%g %gh%g" stroke="#C6D0D6" stroke-width="1"/>' % (ox + i * u, oy, 8 * u, ox, oy + i * u, 8 * u) for i in range(9))
+        cx, cy, m = ox + 4 * u, oy + 4 * u, 4 / max(dx, dy)
+        for ex, ey, col, name in ((dx, dy, "#1F6FB2", "A"), (-dy, dx, "#A3195B", "B")):
+            b += '<path d="M%g %gL%g %g" stroke="%s" stroke-width="3.4"/>' % (cx - m * ex * u, cy + m * ey * u, cx + m * ex * u, cy - m * ey * u, col)
+            q = .7 * m
+            b += text(cx + q * ex * u + (13 if name == "A" else 3), cy - q * ey * u + (10 if name == "A" else -9), name, 18, weight=700, fill=col).replace('stroke="none"', 'paint-order="stroke" stroke="#fff" stroke-width="5"')
+            b += "".join('<circle cx="%g" cy="%g" r="4" fill="%s" stroke="none"/>' % (cx + s * ex * u, cy - s * ey * u, col) for s in (-1, 1))
+        b += '<circle cx="%g" cy="%g" r="4.6" fill="%s" stroke="none"/>' % (cx, cy, INK) + text(cx, oy + 8 * u + 24, "Pair %d" % (k + 1), 18)
+    return svg(604, 218, b)
+
+
+def tl_draw():
+    """One line with a gradient of 2/3 on squares, and the point C on it."""
+    u, ox, oy = 26, 14, 14
+    b = "".join('<path d="M%g %gv%g" stroke="#C6D0D6" stroke-width="1"/>' % (ox + i * u, oy, 10 * u) for i in range(13)) + "".join('<path d="M%g %gh%g" stroke="#C6D0D6" stroke-width="1"/>' % (ox, oy + i * u, 12 * u) for i in range(11))
+    cx, cy = ox + 6 * u, oy + 5 * u
+    b += '<path d="M%g %gL%g %g" stroke="#1F6FB2" stroke-width="3.6"/><circle cx="%g" cy="%g" r="5" fill="%s" stroke="none"/>' % (cx - 6 * u, cy + 4 * u, cx + 6 * u, cy - 4 * u, cx, cy, INK)
+    return svg(340, 288, b + text(cx + 4, cy + 26, "C", 20, "start", 700) + text(cx + 4.9 * u, cy - 1.9 * u, "A", 20, weight=700, fill="#1F6FB2"))
+
+
+def tl_triangle():
+    """A gradient triangle (a across, b up) at the point O, and the same triangle after a quarter turn to the left."""
+    a, h, ox, oy = 190, 80, 190, 226
+    b = '<path d="M%g %gh%gv%gz" fill="#D6E6FA"/><path d="M%g %gv%gh%gz" fill="#F6D3E4"/>' % (ox, oy, a, -h, ox, oy, -a, -h)
+    b += '<path d="M%g %gL%g %g" stroke="#1F6FB2" stroke-width="4"/><path d="M%g %gL%g %g" stroke="#A3195B" stroke-width="4"/>' % (ox, oy, ox + a * 1.16, oy - h * 1.16, ox, oy, ox - h * 1.1, oy - a * 1.1)
+    b += '<path d="M%g %gh-12v-12M%g %gh-12v12" stroke-width="1.8"/>' % (ox + a, oy - 12, ox, oy - a + 12)
+    b = b.replace("M%g %gh-12v-12" % (ox + a, oy - 12), "M%g %gh-12v12" % (ox + a, oy - 12))
+    b += '<path d="M%g %gA66 66 0 0 0 %g %g" stroke-width="2.4" stroke-dasharray="5 5"/>' % (ox + 61, oy - 26, ox - 26, oy - 61) + text(ox + 52, oy - 62, "90\u00b0", 18, "start")
+    b += text(ox + a / 2, oy + 24, "a", 21, italic=True) + text(ox + a + 16, oy - h / 2 + 7, "b", 21, italic=True) + text(ox + 14, oy - a * .72, "a", 21, italic=True) + text(ox - h / 2, oy - a - 10, "b", 21, italic=True) + text(ox - 6, oy + 24, "O", 20, weight=700)
+    return svg(430, 262, b)
+
+
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
@@ -2020,6 +2090,10 @@ FIGS = {
     "sp-day-night": sp_day_night, "sp-no-eclipse": sp_no_eclipse, "sp-lamp-line": sp_lamp_line,
     "ar-grid": ar_grid, "ar-tri-para": ar_tri_para, "ar-lshape": ar_lshape, "ar-two-fields": ar_two_fields,
     "goat-field": goat_field, "goat-corner": goat_corner, "goat-small-shed": goat_small_shed,
+    "sl-points": lambda: on_lines(-4, 5, -3, 5, marks=[(3, 2, "A", 13, -7), (-2, 4, "B", -14, -6)]),
+    "sl-lines": lambda: on_lines(-1, 7, -1, 7, [(0, 1, 7, 4.5, "#1F6FB2", "L", 6.3, 4.8), (0, 6, 3.5, -1, "#A3195B", "M", .9, 5.3)], u=30),
+    "sl-tiles": sl_tiles, "sl-candles": sl_candles,
+    "tl-pairs": tl_pairs, "tl-draw": tl_draw, "tl-axes": lambda: on_lines(-6, 6, -6, 6, u=24), "tl-triangle": tl_triangle,
     "ratio-counters": ratio_counters, "ratio-photo": ratio_photo, "ratio-jugs": ratio_jugs, "fold-sheet": fold_sheet,
     **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),

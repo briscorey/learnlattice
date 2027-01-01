@@ -312,3 +312,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/same-fence-same-field/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=same-fence-same-field
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Fields with the same fence have the same area.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Is That Graph a Hill? A Comic About Distance-Time Graphs (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A graph is a picture of the road.](../../static/img/pins/comics/is-that-graph-a-hill.jpg)
+
+- **Title** (73/100): Is That Graph a Hill? A Comic About Distance-Time Graphs (Free Printable)
+- **Description** (294/500): Zib's graph goes up, along and down, so Moss thinks it is a mountain. A short maths comic about distance-time graphs for Grades 7 to 9, with a dog. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “A graph is a picture of the road.”
+- **Link:** https://learnlattice.org/comics/is-that-graph-a-hill/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-that-graph-a-hill
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A graph is a picture of the road.
+- **Boards:** Free science and maths comics for middle school; Middle school math
