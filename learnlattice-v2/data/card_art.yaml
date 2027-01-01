@@ -7,6 +7,7 @@ pages:
   adding-fractions-with-paper-strips: maths--fraction-pie-abacus
   after-the-coal-criterion-d: earth--plug-wind-clipboard
   algebra-test-criterion-a: algebra--variable-x-equals-checklist
+  angles-and-shapes-test-criterion-a: maths--protractor-angle-checklist
   area-test-criterion-a: geometry--shapes-ruler-checklist
   averages-and-graphs-test-criterion-a: statistics--histogram-pie-checklist
   balancing-equations-with-bricks: chemistry--flame-flask-balance
@@ -281,10 +282,12 @@ pages:
   the-population-crash: ecology--bee-tree-bird
   the-power-of-doubling: algebra--percent-calculator-layers
   the-reaction-time-experiment: statistics--histogram-chart-clipboard
+  the-robot-pen-criterion-c: maths--pencil-triangle-right-chat
   the-robot-race-forces-challenge: physics--force-spring-weight
   the-rock-shaker-criterion-c: earth--rock-layers-wave-histogram
   the-rocks-and-plates-test-criterion-a: earth--volcano-rock-layers-checklist
   the-rusting-race: chemistry--flame-flask-stopwatch
+  the-safe-ladder-criterion-d: maths--ladder-protractor-balance
   the-savings-goal-calculator: maths--histogram-sigma-percent
   the-scaling-investigation: geometry--layers-ruler-graph
   the-scrapyard-electromagnet: physics--magnet-magnet-field-checklist

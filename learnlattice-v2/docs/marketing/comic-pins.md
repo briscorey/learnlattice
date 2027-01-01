@@ -352,3 +352,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/is-there-a-sea-of-lava-under-your-feet/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-there-a-sea-of-lava-under-your-feet
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The mantle is a sea of lava.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Do Longer Lines Make a Bigger Angle? A Comic About Angles (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Longer lines make a bigger angle.](../../static/img/pins/comics/do-longer-lines-make-a-bigger-angle.jpg)
+
+- **Title** (74/100): Do Longer Lines Make a Bigger Angle? A Comic About Angles (Free Printable)
+- **Description** (293/500): Two crocodiles open their mouths. Zib is sure that the big one has the bigger angle. A short maths comic about turns and angles for Grades 6 to 8. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Longer lines make a bigger angle.”
+- **Link:** https://learnlattice.org/comics/do-longer-lines-make-a-bigger-angle/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-longer-lines-make-a-bigger-angle
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: Longer lines make a bigger angle.
+- **Boards:** Free science and maths comics for middle school; Middle school math

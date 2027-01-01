@@ -56,6 +56,12 @@ maths:
       - {t: "Shape Shift game", u: /resources/transform-game/}
       - {t: "Practise transformations", u: /worksheets/geometry/transformations/online/}
       - {t: "Tessellation Explorer", u: /resources/grade-6-tessellation-explorer-investigation/}
+  - k: angles
+    t: "Angles"
+    icon: angle
+    next:
+      - {t: "Angles, step by step", u: /worked-examples/angles.html}
+      - {t: "Practise angles", u: /worksheets/geometry/angles/online/}
   - k: triangles
     t: "Triangles"
     icon: triangle-right

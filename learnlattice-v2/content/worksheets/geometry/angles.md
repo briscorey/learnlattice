@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze angles on a straight line, around a point, in a triangle and vertically opposite; silver isosceles triangles, quadrilaterals and algebraic angles (form and solve an equation); gold parallel lines: alternate, corresponding and co-interior angles with a reason, two-step chains and algebra"
 related:
+  - title: "Angles and shapes unit"
+    url: "/sequences/angles-unit/"
+    note: "A free seven-week Grades 6–8 unit, lesson by lesson"
+  - title: "Angle Explorer"
+    url: "/interactives/angles.html"
+    note: "Interactive: turns, lines, triangles and polygons"
   - title: "Area and perimeter generator"
     url: "/worksheets/geometry/area-and-perimeter/"
     note: "Rectangles to L-shapes, drawn to scale"

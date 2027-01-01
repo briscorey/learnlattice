@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Angle Explorer: Turns, Lines, Triangles and Polygons | LearnLattice</title><meta name="description" content="Free angles interactive for Grades 6 to 8. Turn an arm, cross two lines, tear the corners off a triangle, tilt a parallel line and fit tiles round a point."><!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head--><style>
+:where(.lls-main) *{margin:0;padding:0}.lls-main{background:var(--paper);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;align-items:center;padding:20px}h1{font-size:1.5rem;margin-bottom:4px}.sub{font-size:.95rem;color:var(--ink-muted);margin-bottom:20px;text-align:center;max-width:540px}
+.app{width:100%;max-width:980px}
+.pbx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pb-g{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:10px}
+.pb-g svg{display:block;width:100%;height:auto;touch-action:none}
+.pb-g text{font-family:var(--font);font-weight:700}
+.pb-v{cursor:grab}.pb-v:active{cursor:grabbing}
+.pb-side{display:grid;gap:12px}
+.pb-f{border-radius:14px;padding:10px 14px 12px;border:1.5px solid var(--b);background:var(--w)}
+.pb-f small{display:block;font-size:.86rem;font-weight:700;color:var(--c)}
+.pb-f b{display:block;font-family:var(--serif,Fraunces,Georgia,serif);font-size:1.35rem;line-height:1.3;color:var(--ink)}
+.pb-f span{display:block;font-size:.92rem;color:var(--ink)}
+.f1{--c:#8A1550;--b:#E99CC0;--w:#FDEAF3}.f2{--c:#174F80;--b:#9CC4EA;--w:#E6F1FC}.f3{--c:#8A4300;--b:#F0C084;--w:#FFF1DC}
+html.dark .f1{--c:#F8B7D5;--b:#8C3F66;--w:#3A1F2D}html.dark .f2{--c:#A9D2F7;--b:#37648C;--w:#1B2E40}html.dark .f3{--c:#F7CF98;--b:#86602C;--w:#382A17}
+.pb-s{background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
+.pb-s label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:700;font-size:.95rem}
+.pb-s output{font-weight:700;color:var(--accent)}
+.pb-s input{grid-column:1/-1;width:100%;height:26px;accent-color:#1C7A85}
+.pb-t{margin-top:16px;padding:14px 18px;border-radius:16px;border:2px dashed #C2185B;background:var(--card);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pb-t p{flex:1 1 260px;font-size:1rem;line-height:1.5}
+.pb-t button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 1rem var(--font);cursor:pointer}
+.pb-t button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.pb-n{font-weight:700}
+.info{margin-top:16px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;font-size:.98rem;color:var(--ink);line-height:1.6}
+@media (max-width:760px){.pbx{grid-template-columns:minmax(0,1fr)}}
+.tx-m{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 16px}.tx-m button{min-height:46px;padding:8px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.02rem var(--font);cursor:pointer}.tx-m button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.tx-m button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.tx-say{border-radius:14px;padding:12px 16px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:1.05rem;line-height:1.45}.tx-say.ok{border-color:#1F7A3D;background:#E1F4E6;color:#0F3D1E}html.dark .tx-say.ok{background:#17352A;color:#C9F0D4}
+[hidden]{display:none!important}
+.mx-w{font-weight:700;font-size:.95rem;display:block;margin-bottom:6px}.mx-c{display:flex;flex-wrap:wrap;gap:8px}.mx-c button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.mx-c button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.mx-c button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.cl-b{display:flex;gap:8px;flex-wrap:wrap}.cl-b button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.cl-b button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}.wx-t{display:flex;gap:10px;align-items:center}.wx-t label{flex:1}.wx-t button,.bc-go{min-height:44px;min-width:92px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.bc-r{display:flex;gap:10px}.bc-go{flex:1;min-height:64px;background:#A9E2CB;color:#1F2A2E;font-size:1.15rem;touch-action:manipulation}.bc-r .bc-c{flex:none;min-height:64px;background:var(--card);color:var(--ink);font-size:.98rem}.wx-t button:focus-visible,.bc-go:focus-visible{outline:3px solid #2E7A4C;outline-offset:3px}
+</style></head><body class="lls"><!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar--><main id="main" class="lls-main"><header class="lls-head lls-head--center"><svg class="ink-icon lls-head-icon lls-tone-teal" aria-hidden="true" focusable="false"><use href="/icons/v/angle.svg?v=200b6af0c4#angle"></use></svg><div><p class="lls-kicker">Geometry explainer</p><h1 class="lls-title">Angle Explorer</h1><p class="lls-lead sub">Turn an arm, cross two lines, tear the corners off a triangle and fit tiles round a point.</p></div></header>
+<div class="app" id="lines" style="scroll-margin-top:84px"><span id="triangle" style="position:absolute"></span><span id="parallel" style="position:absolute"></span><span id="polygon" style="position:absolute"></span><div class="tx-m" role="group" aria-label="Choose a view"><button type="button" id="m0" aria-pressed="true">Turn</button><button type="button" id="m1" aria-pressed="false">Lines</button><button type="button" id="m2" aria-pressed="false">Triangle</button><button type="button" id="m3" aria-pressed="false">Parallel</button><button type="button" id="m4" aria-pressed="false">Polygon</button></div>
+<div class="pbx"><div class="pb-g"><svg id="tx" viewBox="0 0 460 460" role="img" aria-labelledby="tx-alt"><title id="tx-alt">Angle Explorer</title><g id="txD"></g></svg></div>
+<div class="pb-side"><div class="pb-s" id="s0"><div role="group" aria-labelledby="aw0"><span class="mx-w" id="aw0">Show</span><div class="mx-c"><button type="button" data-p="0" aria-pressed="false">Numbers</button><button type="button" data-p="1" aria-pressed="false">Protractor</button><button type="button" data-p="2" aria-pressed="false">Hide the numbers</button></div></div><label for="a">Turn<output id="oa" for="a"></output><input id="a" type="range" min="0" max="360" step="1" value="50"></label><label for="l">Length of the arms<output id="ol" for="l"></output><input id="l" type="range" min="60" max="190" step="5" value="150"></label></div>
+<div class="pb-s" id="s1" hidden><div role="group" aria-labelledby="aw1"><span class="mx-w" id="aw1">The angles are</span><div class="mx-c"><button type="button" data-j="0" aria-pressed="false">On a line</button><button type="button" data-j="1" aria-pressed="false">Round a point</button><button type="button" data-j="2" aria-pressed="false">Where two lines cross</button></div></div><label for="x">Pink angle<output id="ox" for="x"></output><input id="x" type="range" min="10" max="170" step="1" value="65"></label><div id="yy"><label for="y">Blue angle<output id="oy" for="y"></output><input id="y" type="range" min="10" max="170" step="1" value="90"></label></div></div>
+<div class="pb-s" id="s2" hidden><label for="c">Pink corner<output id="oc" for="c"></output><input id="c" type="range" min="20" max="140" step="1" value="50"></label><label for="d">Yellow corner<output id="od" for="d"></output><input id="d" type="range" min="20" max="140" step="1" value="60"></label></div>
+<div class="pb-s" id="s3" hidden><div role="group" aria-labelledby="aw3"><span class="mx-w" id="aw3">Which pair?</span><div class="mx-c"><button type="button" data-q="0" aria-pressed="false">Corresponding</button><button type="button" data-q="1" aria-pressed="false">Alternate</button><button type="button" data-q="2" aria-pressed="false">Co-interior</button></div></div><label for="f">Turn the line that crosses<output id="of" for="f"></output><input id="f" type="range" min="40" max="140" step="1" value="65"></label><label for="g">Tilt the second line<output id="og" for="g"></output><input id="g" type="range" min="-15" max="15" step="1" value="0"></label></div>
+<div class="pb-s" id="s4" hidden><div role="group" aria-labelledby="aw4"><span class="mx-w" id="aw4">Look at</span><div class="mx-c"><button type="button" data-h="0" aria-pressed="false">Inside</button><button type="button" data-h="1" aria-pressed="false">Outside</button><button type="button" data-h="2" aria-pressed="false">Tiles</button></div></div><label for="n">Sides<output id="on" for="n"></output><input id="n" type="range" min="3" max="12" step="1" value="5"></label></div>
+<div class="pb-side" id="live"><div class="pb-f f1"><small id="k1"></small><b id="e1"></b><span id="t1"></span></div><div class="pb-f f2"><small id="k2"></small><b id="e2"></b><span id="t2"></span></div><div class="pb-f f3"><small id="k3"></small><b id="e3"></b><span id="t3"></span></div><div class="tx-say" id="say" aria-live="polite"></div></div></div></div>
+<div class="pb-t"><p id="msg" aria-live="polite"></p><span class="pb-n" id="cnt"></span><button type="button" id="go">New mission</button></div></div>
+<div class="ll-tabs"><button class="ll-tab on" data-t="explore" onclick='llTab("explore")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/magnifier.svg?v=f69b0f24f2#magnifier"></use></svg>Explore</button> <button class="ll-tab" data-t="practice" onclick='llTab("practice")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/pencil.svg?v=011a434594#pencil"></use></svg>Practice</button> <button class="ll-tab" data-t="extend" onclick='llTab("extend")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/rocket.svg?v=cd3d3887ee#rocket"></use></svg>Extend</button></div>
+<div class="ll-panel show" id="ll-explore"><div class="ll-extend"><div class="ll-ext-label">Try these with the pictures</div><div class="ll-ext-q">Turn: make the arms long and then short. Does the angle change?</div><div class="ll-ext-q">Lines: two lines cross. Turn one of them. Which angles always stay equal?</div><div class="ll-ext-q">Triangle: change the pink corner. What always stays the same at the bottom of the picture?</div><div class="ll-ext-q">Parallel: tilt the second line by 5°. Are the two angles still equal?</div></div></div>
+<div class="ll-panel" id="ll-practice"><div class="ll-quiz"><div class="ll-q"><p>1. Which angle is the largest?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">An acute angle</button><button class="ll-opt" onclick="llCheck(this,0)">A right angle</button><button class="ll-opt" onclick="llCheck(this,0)">An obtuse angle</button><button class="ll-opt" onclick="llCheck(this,1)">A reflex angle</button></div></div><div class="ll-q"><p>2. Two angles are on a straight line. One is 70°. How large is the other?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">20°</button><button class="ll-opt" onclick="llCheck(this,1)">110°</button><button class="ll-opt" onclick="llCheck(this,0)">70°</button><button class="ll-opt" onclick="llCheck(this,0)">290°</button></div></div><div class="ll-q"><p>3. Two corners of a triangle are 50° and 60°. How large is the third?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,1)">70°</button><button class="ll-opt" onclick="llCheck(this,0)">110°</button><button class="ll-opt" onclick="llCheck(this,0)">60°</button><button class="ll-opt" onclick="llCheck(this,0)">250°</button></div></div><div class="ll-q"><p>4. Two parallel lines are crossed by a third line. Which pair adds up to 180°?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">Corresponding angles</button><button class="ll-opt" onclick="llCheck(this,0)">Alternate angles</button><button class="ll-opt" onclick="llCheck(this,1)">Co-interior angles</button><button class="ll-opt" onclick="llCheck(this,0)">Vertically opposite angles</button></div></div><div class="ll-q"><p>5. Why do regular pentagons not fit round a point?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">They have too many sides</button><button class="ll-opt" onclick="llCheck(this,1)">108° does not go into 360° exactly</button><button class="ll-opt" onclick="llCheck(this,0)">Their sides are not equal</button><button class="ll-opt" onclick="llCheck(this,0)">Only squares fit round a point</button></div></div><div class="ll-score" id="llScore" role="status"></div></div></div>
+<div class="ll-panel" id="ll-extend"><div class="ll-extend"><div class="ll-ext-label">Extension challenges</div><div class="ll-ext-q">Triangle: one corner is 40° and the triangle is isosceles. There are two different triangles like this. Find both.</div><div class="ll-ext-q">Polygon: each outside turn of a regular polygon is 24°. How many sides does it have? The explorer stops at 12 sides, so you need a calculation.</div></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D=document.documentElement,mode=0,mis=null,won=0,sd='',S={p:0,a:50,l:150,j:0,x:65,y:90,c:50,d:60,q:0,f:65,g:0,h:0,n:5};
+var INK='#1F2A2E',RE='#F26B6B',AM='#FFC857',BL='#1F6FB2',PK='#C2185B',GR='#2E9E5B';
+function X_(x,y,s,z,a,c,q){return '<text x="'+f1(+x)+'" y="'+f1(+y)+'" font-size="'+z+'" text-anchor="'+(a||'middle')+'" fill="'+(c||'currentColor')+'"'+(q||'')+'>'+s+'</text>'}
+function B_(x,y,s,z,a,c){return X_(x,y,s,z,a,c,' font-weight="700"')}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||2.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function ci(x,y,r,f,z){return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="'+f+'"'+(z||'')+'/>'}
+function re(x,y,w,h,f,z){return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+f+'"'+(z||'')+'/>'}
+function dk(){return D.classList.contains('dark')}
+function put(k,a,b,c){$('k'+k).textContent=a;$('e'+k).textContent=b;$('t'+k).textContent=c||''}
+function say(s){if(s!==sd){sd=s;$('say').textContent=s}}
+function alt(s){$('tx-alt').textContent=s}
+function f1(v){return v.toFixed(1)}
+function nm(v){return String(v).replace('-','−')}
+function br(v){return v<0?'('+nm(v)+')':nm(v)}
+function blu(){return dk()?'#8FCBEE':BL}
+function pin(){return dk()?'#FF9CC4':PK}
+function grn(){return dk()?'#8BE0A8':'#1D7A43'}
+function pl(k,w){return k+' '+w+(k===1?'':'s')}
+var ST=' stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"';
+
+var P1='#F48FB1',Y1='#FFD24D',B1='#8CCBEA',G1='#A5D6A7',vis=50,was=0,RD=Math.PI/180;
+function pt(x,y,r,t){return [x+r*Math.cos(t*RD),y-r*Math.sin(t*RD)]}
+function sec(x,y,r,a,b_,f,w){var s=b_-a,p=pt(x,y,r,a),q=pt(x,y,r,b_);if(s>=359.9)return ci(x,y,r,f,' stroke="'+INK+'" stroke-width="'+(w||2.4)+'"');if(s<.1)return '';
+ if(Math.abs(s-90)<.01&&!w){var m=pt(x,y,r*.62*Math.SQRT2,a+45),u=pt(x,y,r*.62,a),v=pt(x,y,r*.62,b_);return '<path d="M'+x+' '+y+'L'+f1(u[0])+' '+f1(u[1])+'L'+f1(m[0])+' '+f1(m[1])+'L'+f1(v[0])+' '+f1(v[1])+'z" fill="'+f+'"'+ST+'/>'}
+ return '<path d="M'+f1(x)+' '+f1(y)+'L'+f1(p[0])+' '+f1(p[1])+'A'+r+' '+r+' 0 '+(s>180?1:0)+' 0 '+f1(q[0])+' '+f1(q[1])+'z" fill="'+f+'" stroke="'+INK+'" stroke-width="'+(w||2.4)+'" stroke-linejoin="round"/>'}
+function lb(x,y,r,a,b_,s,z){var q=pt(x,y,r,(a+b_)/2);return B_(q[0],q[1]+(z||18)*.35,s,z||18)}
+function lin(a,b_,w){return ln('M'+f1(a[0])+' '+f1(a[1])+'L'+f1(b_[0])+' '+f1(b_[1]),0,w||4)}
+function kind(a){return a===0?'no turn':a<90?'an acute angle':a===90?'a right angle':a<180?'an obtuse angle':a===180?'a straight line':a<360?'a reflex angle':'a full turn'}
+function d1(v){return Math.abs(v-Math.round(v))<.01?Math.round(v)+'°':v.toFixed(1)+'°'}
+/* 1. one arm turns */
+function T_(){
+ var a=S.a,x=230,y=S.p===1?212:236,h='',i,hd=S.p===2,q=pt(x,y,S.l,a);
+ if(S.p===1){h+=ci(x,y,176,dk()?'#26343A':'#fff',' stroke="currentColor" stroke-width="2"');for(i=0;i<360;i+=5){var u=pt(x,y,176,i),v=pt(x,y,i%10?170:i%30?165:158,i);h+=ln('M'+f1(u[0])+' '+f1(u[1])+'L'+f1(v[0])+' '+f1(v[1]),0,i%30?1.4:2.4)}for(i=0;i<360;i+=30){u=pt(x,y,i%90?198:197,i);h+=X_(u[0],u[1]+5,i,15)}}
+ h+=a===0?'':sec(x,y,Math.min(52,S.l-8),0,a,P1);
+ h+=lin([x,y],[x+S.l,y],6)+lin([x,y],q,6)+ci(q[0],q[1],9,BL,' stroke="#fff" stroke-width="3"')+ci(x,y,7,INK,' stroke="#fff" stroke-width="2"');
+ if(!hd&&a>0)h+=a<34?B_(x+80,y-44,a+'°',22):lb(x,y,82,0,a,a+'°',22);
+ h+=B_(230,452,hd?'How many degrees? Guess, then show the numbers.':a===360?'360° is one full turn':a+'° is '+kind(a),17);
+ $('oa').textContent=hd?'?':a+'°';$('ol').textContent=S.l>150?'long':S.l>100?'medium':'short';
+ put(1,'The angle',hd?'?':a+'°',hd?'the numbers are hidden':kind(a));
+ put(2,'Part of a full turn',hd?'?':Math.round(a/3.6)+'%',hd?'':'a full turn is 360°');
+ put(3,'Length of the arms',$('ol').textContent,'the length does not change the angle');
+ say(was===2&&!hd&&a!==vis?'You guessed without numbers. Now read the real angle.':hd?'Think first: is it more or less than a right angle?':a===180?'Half a turn makes a straight line.':a===90?'A right angle is a quarter of a turn. We draw it with a small square.':'An angle is the size of a turn. It is not the length of the lines.');
+ was=S.p;if(!hd)vis=a;
+ alt(hd?'Two arms that meet at a point. The numbers are hidden.':'Two arms that meet at a point. The angle is '+a+' degrees, '+kind(a)+'.');return h}
+/* 2. angles at a point */
+function L_(){
+ var j=S.j,x=230,y=j===0?270:215,a=S.x,h='',b_,c_;$('yy').hidden=j!==1;
+ if(j===1){if(a+S.y>340){S.y=340-a;$('y').value=S.y}b_=S.y;c_=360-a-b_;
+  h+=sec(x,y,62,0,a,P1)+sec(x,y,62,a,a+b_,B1)+sec(x,y,62,a+b_,360,Y1)+[0,a,a+b_].map(function(t){return lin([x,y],pt(x,y,175,t))}).join('')+lb(x,y,96,0,a,a+'°')+lb(x,y,96,a,a+b_,b_+'°')+lb(x,y,96,a+b_,360,c_+'°');
+  h+=B_(230,452,a+'° + '+b_+'° + '+c_+'° = 360°',20);put(1,'Pink angle',a+'°','you choose');put(2,'Blue angle',b_+'°','you choose');put(3,'Yellow angle',c_+'°','360° − '+a+'° − '+b_+'°');
+  say('The angles round a point make one full turn. They always add up to 360°.');alt('Three angles round a point: '+a+', '+b_+' and '+c_+' degrees.')}
+ else{b_=180-a;if(j===0){h+=sec(x,y,66,0,a,P1)+sec(x,y,66,a,180,B1)+lin([40,y],[420,y])+lin([x,y],pt(x,y,190,a))+lb(x,y,102,0,a,a+'°')+lb(x,y,102,a,180,b_+'°')+B_(230,360,a+'° + '+b_+'° = 180°',24);
+   put(1,'Pink angle',a+'°','you choose');put(2,'Blue angle',b_+'°','180° − '+a+'°');put(3,'Together','180°','half a turn');say('A straight line is half a turn. The angles on it always add up to 180°.');alt('Two angles on a straight line: '+a+' and '+b_+' degrees.')}
+  else{h+=sec(x,y,60,0,a,P1)+sec(x,y,60,a,180,B1)+sec(x,y,60,180,180+a,P1)+sec(x,y,60,180+a,360,B1)+lin([40,y],[420,y])+lin(pt(x,y,185,a),pt(x,y,185,a+180))+lb(x,y,94,0,a,a+'°')+lb(x,y,94,a,180,b_+'°')+lb(x,y,94,180,180+a,a+'°')+lb(x,y,94,180+a,360,b_+'°')+B_(230,452,'pink = pink, blue = blue',20);
+   put(1,'Pink angles',a+'° and '+a+'°','vertically opposite');put(2,'Blue angles',b_+'° and '+b_+'°','vertically opposite');put(3,'One pink and one blue','180°','they are on a straight line');say('Opposite angles are equal. Each one makes 180° with the same neighbour.');alt('Two lines cross. The four angles are '+a+', '+b_+', '+a+' and '+b_+' degrees.')}}
+ $('ox').textContent=a+'°';$('oy').textContent=S.y+'°';return h}
+/* 3. a triangle and its three corners */
+function R_(){
+ if(S.c+S.d>160){S.d=160-S.c;$('d').value=S.d}
+ var A=S.c,B=S.d,C=180-A-B,h='',t=Math.sin(B*RD)/Math.sin(C*RD),p=[[0,0],[1,0],[t*Math.cos(A*RD),t*Math.sin(A*RD)]],xs=p.map(function(v){return v[0]}),x0=Math.min.apply(0,xs),w=Math.max.apply(0,xs)-x0,k=Math.min(372/w,200/p[2][1]),ox=230-w*k/2,V=p.map(function(v){return [ox+(v[0]-x0)*k,246-v[1]*k]});
+ function r(m){return Math.max(20,Math.min(42,m))}
+ var s=[Math.hypot(V[1][0]-V[0][0],V[1][1]-V[0][1]),Math.hypot(V[2][0]-V[1][0],V[2][1]-V[1][1]),Math.hypot(V[0][0]-V[2][0],V[0][1]-V[2][1])];
+ h+='<path d="M'+V.map(function(v){return f1(v[0])+' '+f1(v[1])}).join('L')+'z" fill="'+(dk()?'#2B3B42':'#FFFDF5')+'"/>'+sec(V[0][0],V[0][1],r(Math.min(s[0],s[2])*.35),0,A,P1)+sec(V[1][0],V[1][1],r(Math.min(s[0],s[1])*.35),180-B,180,Y1)+sec(V[2][0],V[2][1],r(Math.min(s[1],s[2])*.35),180+A,360-B,B1)+ln('M'+V.map(function(v){return f1(v[0])+' '+f1(v[1])}).join('L')+'z',0,4);
+ [[0,1,C],[1,2,A],[2,0,B]].forEach(function(e,i){var eq=[A,B,C].filter(function(z){return z===e[2]}).length;if(eq>1){var u=V[e[0]],v=V[e[1]],mx=(u[0]+v[0])/2,my=(u[1]+v[1])/2,an=Math.atan2(v[1]-u[1],v[0]-u[0]);h+=ln('M'+f1(mx-9*Math.sin(an))+' '+f1(my+9*Math.cos(an))+'L'+f1(mx+9*Math.sin(an))+' '+f1(my-9*Math.cos(an)),pin(),4)}});
+ h+=B_(Math.max(24,V[0][0]-4),V[0][1]+26,A+'°',19)+B_(Math.min(436,V[1][0]+4),V[1][1]+26,B+'°',19)+B_(V[2][0],V[2][1]-10,C+'°',19);
+ h+=ln('M96 412H364',0,4)+sec(230,412,84,180-A,180,P1)+sec(230,412,84,B,180-A,B1)+sec(230,412,84,0,B,Y1)+X_(230,302,'Tear off the corners and put them together:',16)+B_(230,446,A+'° + '+B+'° + '+C+'° = 180°',20);
+ $('oc').textContent=A+'°';$('od').textContent=B+'°';
+ var e3=A===60&&B===60,is=A===B||B===C||A===C,mx=Math.max(A,B,C);
+ put(2,'Blue corner',C+'°','180° − '+A+'° − '+B+'°');put(1,'Sides',e3?'equilateral':is?'isosceles':'scalene',e3?'three equal sides':is?'two equal sides':'no equal sides');put(3,'Largest angle',mx+'°',mx===90?'a right-angled triangle':mx>90?'an obtuse triangle':'an acute triangle');
+ say(e3?'All three corners are 60°, and all three sides are equal.':is?'Two corners are equal, so two sides are equal. Look for the small pink marks.':'The three corners always make a straight line: 180°.');
+ alt('A triangle with corners of '+A+', '+B+' and '+C+' degrees. Under it, the three corners together make a straight line.');return h}
+/* 4. two lines and one that crosses them */
+function Q_(){
+ var t=S.f,g=S.g,q=S.q,h='',k=92/Math.tan(t*RD),U=[230+k,118],D_=[230-k,302],a=q===2?180-t:t,b_=t-g,R=52;
+ h+=q===0?sec(U[0],U[1],R,0,t,P1):q===1?sec(U[0],U[1],R,180,180+t,P1):sec(U[0],U[1],R,180+t,360,P1);h+=sec(D_[0],D_[1],R,g,t,a===b_?P1:B1);
+ h+=lin([20,118],[440,118])+lin(pt(D_[0],D_[1],(D_[0]-20)/Math.cos(g*RD),180+g),pt(D_[0],D_[1],(440-D_[0])/Math.cos(g*RD),g));
+ var e=112/Math.sin(t*RD);h+=lin(pt(U[0],U[1],Math.min(e,120),t),pt(D_[0],D_[1],Math.min(e,120),180+t));
+ if(g===0)h+=ln('M392 108l12 10l-12 10M392 292l12 10l-12 10',pin(),4);
+ h+=q===0?lb(U[0],U[1],84,0,t,a+'°'):q===1?lb(U[0],U[1],84,180,180+t,a+'°'):lb(U[0],U[1],84,180+t,360,a+'°');h+=lb(D_[0],D_[1],84,g,t,b_+'°');
+ var sm=a+b_;h+=B_(230,452,q===2?a+'° + '+b_+'° = '+sm+'°':a===b_?a+'° = '+b_+'°':a+'° and '+b_+'° are not equal',20);
+ $('of').textContent=t+'°';$('og').textContent=g?nm(g)+'°':'parallel';
+ put(1,'At the first line',a+'°','');put(2,'At the second line',b_+'°','');put(3,q===2?'Together':'Equal?',q===2?sm+'°':a===b_?'yes':'no',g?'the lines are not parallel':'the lines are parallel');
+ say(g?'The lines are not parallel now, so the rule does not work. They meet somewhere far away.':q===0?'Corresponding angles are in the same position at each line. They are equal.':q===1?'Alternate angles are between the lines, on different sides. They are equal.':'Co-interior angles are between the lines, on the same side. They add up to 180°.');
+ alt('Two '+(g?'lines that are not parallel':'parallel lines')+' and a line that crosses both. The two marked angles are '+a+' and '+b_+' degrees.');return h}
+/* 5. polygons */
+var NM=['','','','triangle','quadrilateral','pentagon','hexagon','heptagon','octagon','nonagon','decagon','hendecagon','dodecagon'],CL=[P1,Y1,B1,G1,'#F6B26B','#C9B1F0'];
+function G_(){
+ var n=S.n,I=180-360/n,x=230,y=198,h='',i,V=[],r,s;
+ if(S.h<2){r=S.h?118:166;for(i=0;i<n;i++)V.push(pt(x,y,r,-90-180/n+360*i/n));
+  var P_=function(v){return f1(v[0])+' '+f1(v[1])};
+  if(S.h===0){for(i=1;i<n-1;i++)h+='<path d="M'+P_(V[0])+'L'+P_(V[i])+'L'+P_(V[i+1])+'z" fill="'+CL[(i-1)%6]+'" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"/>';h+=ln('M'+V.map(P_).join('L')+'z',0,5);
+   h+=B_(230,410,(n-2)+(n===3?' triangle':' triangles')+' × 180° = '+(n-2)*180+'°',22)+X_(230,440,'all '+n+' corners together',16);
+   put(1,'Triangles inside',n-2,'always 2 less than the sides');put(2,'All corners together',km((n-2)*180)+'°','('+n+' − 2) × 180°');put(3,'One corner of a regular '+NM[n],d1(I),km((n-2)*180)+'° ÷ '+n);say('Cut the shape into triangles from one corner. Each triangle gives 180°.')}
+  else{for(i=0;i<n;i++){var a=V[i],b_=V[(i+1)%n],t=Math.atan2(a[1]-b_[1],b_[0]-a[0])/RD,ex=360/n,L=Math.max(34,62-n*2);h+=sec(b_[0],b_[1],L-10,t,t+ex,CL[i%6]);h+=lin(b_,pt(b_[0],b_[1],L,t),2.6)}h+=ln('M'+V.map(P_).join('L')+'z',0,5)+B_(230,y+7,d1(360/n)+' each',20);
+   h+=B_(230,410,n+' turns × '+d1(360/n)+' = 360°',22)+X_(230,440,'walk round the shape: one full turn',16);
+   put(1,'One outside turn',d1(360/n),'360° ÷ '+n);put(2,'All the turns','360°','one full turn, for every shape');put(3,'Inside and outside',d1(I)+' + '+d1(360/n),'180°, on a straight line');say('When you walk round any polygon, you turn 360° in total.')}}
+ else{s=Math.min(128,182*Math.sin(Math.PI/n));var c=Math.floor(360/I+1e-9),gap=360-c*I,j;y=192;
+  for(j=0;j<c;j++){var p=[x,y],d=j*I,W=[p];for(i=0;i<n-1;i++){p=pt(p[0],p[1],s,d);W.push(p);d+=360/n}h+='<path d="M'+W.map(function(v){return f1(v[0])+' '+f1(v[1])}).join('L')+'z" fill="'+CL[j%6]+'"'+ST+'/>'}
+  if(gap>.01)h+=sec(x,y,Math.min(s*.8,70),c*I,360,'#E8452C');h+=ci(x,y,6,INK,' stroke="#fff" stroke-width="2"');
+  h+=B_(230,410,c+' × '+d1(I)+' = '+d1(c*I),22)+X_(230,440,gap>.01?'the red gap is '+d1(gap):'no gap: these tiles fit',16);
+  put(1,'One corner',d1(I),'a regular '+NM[n]);put(2,'Tiles round the point',c,d1(c*I)+' used');put(3,'Gap',gap>.01?d1(gap):'0°',gap>.01?'these tiles cannot cover a floor':'these tiles cover a floor');
+  say(gap>.01?'The corners must make exactly 360° round the point. Here something is missing.':'The corners make exactly 360°. Bees use this with hexagons.')}
+ $('on').textContent=n;alt('A regular '+NM[n]+' with '+n+' sides. '+(S.h===0?'It is cut into '+(n-2)+' triangles.':S.h===1?'Each outside turn is '+d1(360/n)+'.':c+' of them meet at a point'+(gap>.01?', with a gap of '+d1(gap)+'.':', with no gap.')));return h}
+function km(v){return v.toLocaleString('en-US')}
+var V=[T_,L_,R_,Q_,G_],M=[[{t:'Make a right angle with short arms.',f:function(){return S.a===90&&S.l<=100}},{t:'Hide the numbers and make an angle of about 120°. Then show the numbers.',f:function(){return was===2&&S.p!==2&&S.a!==vis&&Math.abs(S.a-120)<=8}},{t:'Make a reflex angle that is exactly three quarters of a turn.',f:function(){return S.a===270}}],
+[{t:'Make two equal angles on a line.',f:function(){return S.j===0&&S.x===90}},{t:'Make three equal angles round a point.',f:function(){return S.j===1&&S.x===120&&S.y===120}},{t:'Two lines cross. Make the blue angles four times as large as the pink ones.',f:function(){return S.j===2&&S.x===36}}],
+[{t:'Make an equilateral triangle.',f:function(){return S.c===60&&S.d===60}},{t:'Make a right-angled triangle with two equal sides.',f:function(){return [S.c,S.d,180-S.c-S.d].sort(function(a,b){return a-b}).join()==='45,45,90'}},{t:'Make an isosceles triangle with one corner of 100°.',f:function(){return [S.c,S.d,180-S.c-S.d].sort(function(a,b){return a-b}).join()==='40,40,100'}}],
+[{t:'Make two alternate angles of 75°.',f:function(){return S.q===1&&S.f===75&&S.g===0}},{t:'Make two co-interior angles that are equal.',f:function(){return S.q===2&&S.f===90&&S.g===0}},{t:'Make two corresponding angles that are not equal.',f:function(){return S.q===0&&S.g!==0}}],
+[{t:'Find the shape whose corners add up to 900°.',f:function(){return S.h===0&&S.n===7}},{t:'Find the shape that turns 45° at each corner.',f:function(){return S.h===1&&S.n===8}},{t:'Find the tile with the most sides that leaves no gap.',f:function(){return S.h===2&&S.n===6}}]];
+var KS=["a", "l", "x", "y", "c", "d", "f", "g", "n"],GS=["p", "j", "q", "h"],N=V.length;
+function draw(){for(var k=0;k<N;k++){$('m'+k).setAttribute('aria-pressed',mode===k);$('s'+k).hidden=mode!==k}GS.forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.setAttribute('aria-pressed',+e.dataset[a]===S[a])})});
+ KS.forEach(function(k){$(k).value=S[k]});
+ if(mis&&!mis.d&&mis.f()){mis.d=1;won++;$('msg').textContent='Yes! '+mis.t;$('cnt').textContent=won+(won===1?' mission done':' missions done')}
+ $('txD').innerHTML=V[mode]()}
+function next(){var L_=M[mode],i=mis?L_.indexOf(mis):-1,k;for(k=1;k<=L_.length;k++){mis=L_[(i+k+L_.length)%L_.length];if(!mis.f())break}mis.d=0;$('msg').textContent='Mission: '+mis.t}
+function view(m){mode=m;mis=null;next();draw()}
+V.forEach(function(v,k){$('m'+k).onclick=function(){view(k)}});
+GS.forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.onclick=function(){S[a]=+e.dataset[a];draw()}})});
+KS.forEach(function(k){$(k).oninput=function(){S[k]=+this.value;draw()}});$('go').onclick=function(){next();draw()};
+var HH=["", "lines", "triangle", "parallel", "polygon"],h0=HH.indexOf(location.hash.slice(1));view(h0>0?h0:0);new MutationObserver(draw).observe(D,{attributes:true,attributeFilter:['class']});
+})();
+var llAnswered=0,llCorrect=0;function llCheck(e,n){e.classList.contains("correct")||e.classList.contains("wrong")||(e.parentElement.querySelectorAll(".ll-opt").forEach(function(e){e.style.pointerEvents="none",e.onclick.toString().includes(",1)")&&e.classList.add("correct")}),n||e.classList.add("wrong"),llAnswered++,n&&llCorrect++,document.getElementById("llScore").innerHTML="Score: <strong>"+llCorrect+"/"+llAnswered+"</strong>")}function llTab(e){document.querySelectorAll(".ll-tab").forEach(function(n){n.classList.toggle("on",n.dataset.t===e)}),document.querySelectorAll(".ll-panel").forEach(function(n){n.classList.toggle("show",n.id==="ll-"+e)})}
+</script></main><!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

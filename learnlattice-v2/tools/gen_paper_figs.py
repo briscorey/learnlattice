@@ -2251,7 +2251,156 @@ def rk_town():
     return svg(580, 248, b)
 
 
+def polar(x, y, r, t):
+    return x + r * math.cos(math.radians(t)), y - r * math.sin(math.radians(t))
+
+
+def wedge(x, y, r, a, b, fill="#FFE2A8", sq=True):
+    """The angle from a to b degrees (anticlockwise from the right) at (x, y). A right angle gets a small square."""
+    p, q = polar(x, y, r, a), polar(x, y, r, b)
+    if sq and abs(b - a - 90) < 0.01:
+        k = r * 0.66
+        p, m, q = polar(x, y, k, a), polar(x, y, k * math.sqrt(2), a + 45), polar(x, y, k, b)
+        return '<path d="M%g %gL%.1f %.1fL%.1f %.1fL%.1f %.1fz" fill="%s" stroke-width="1.8"/>' % (x, y, *p, *m, *q, fill)
+    return '<path d="M%g %gL%.1f %.1fA%g %g 0 %d 0 %.1f %.1fz" fill="%s" stroke-width="1.8"/>' % (x, y, *p, r, r, b - a > 180, *q, fill)
+
+
+def seg(a, b, w=3, extra=""):
+    return '<path d="M%.1f %.1fL%.1f %.1f" stroke-width="%g" %s/>' % (*a, *b, w, extra)
+
+
+def tick(a, b, n=1):
+    """A small mark across the middle of a side: equal sides have the same mark."""
+    mx, my, t = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.atan2(b[1] - a[1], b[0] - a[0])
+    return '<path d="M%.1f %.1fL%.1f %.1f" stroke-width="2.6"/>' % (mx - 9 * math.sin(t), my + 9 * math.cos(t), mx + 9 * math.sin(t), my - 9 * math.cos(t))
+
+
+def an_kinds():
+    """An acute angle of 40, a right angle, an obtuse angle of 130 and a reflex angle of 250 degrees."""
+    b = ""
+    for (x, y, t, n) in ((30, 110, 40, "A"), (200, 110, 90, "B"), (390, 110, 130, "C"), (560, 76, 250, "D")):
+        b += wedge(x, y, 30, 0, t) + seg((x, y), polar(x, y, 88, 0)) + seg((x, y), polar(x, y, 88 if t < 200 else 66, t)) + text(x + 44 if t != 250 else x + 44, 150, n, 20, weight=700)
+    return svg(670, 160, b)
+
+
+def an_protractor():
+    """A protractor with two scales on an angle of 125 degrees."""
+    x, y, r, b = 260, 210, 170, ""
+    b += '<path d="M%g %gA%g %g 0 0 1 %g %gz" fill="#EAF4FB"/>' % (x - r, y, r, r, x + r, y)
+    for t in range(0, 181, 5):
+        b += seg(polar(x, y, r, t), polar(x, y, r - (14 if t % 10 == 0 else 8), t), 2 if t % 10 == 0 else 1.2)
+        if t % 10 == 0 and 10 < t < 170:
+            for q, s in ((r - 24, t), (r - 46, 180 - t)):
+                u, v = polar(x, y, q, t)
+                b += '<g transform="rotate(%g %.1f %.1f)">' % (90 - t, u, v) + text(u, v + 4, str(s), 12.5, weight=700 if s == t else 400) + "</g>"
+    b += text(x + r - 21, y - 5, "0", 12.5, weight=700) + text(x - r + 23, y - 5, "180", 12.5, weight=700) + text(x + r - 56, y - 5, "180", 12.5) + text(x - r + 54, y - 5, "0", 12.5)
+    b += wedge(x, y, 38, 0, 125) + seg((x, y), polar(x, y, 236, 0), 4) + seg((x, y), polar(x, y, 205, 125), 4) + '<circle cx="%g" cy="%g" r="4.5" fill="%s"/>' % (x, y, INK)
+    return svg(520, 226, b)
+
+
+def an_three():
+    """A right angle, 145 and a round a point; an isosceles triangle with 40 at the top and b; a quadrilateral with 85, 110, 95 and c."""
+    x, y = 100, 104
+    b = wedge(x, y, 24, 0, 90) + wedge(x, y, 30, 90, 235, "#D6E6FA") + wedge(x, y, 26, 235, 360, "#FBD5E5")
+    b += "".join(seg((x, y), polar(x, y, 88, t)) for t in (0, 90, 235)) + text(*polar(x - 6, y + 6, 54, 162), "145\u00b0", 18) + text(*polar(x, y + 6, 46, 297), "a", 21, italic=True)
+    t, l, r = (320, 16), None, None
+    l, r = polar(*t, 170, 250), polar(*t, 170, 290)
+    b += wedge(*t, 40, 250, 290) + wedge(*l, 28, 0, 70, "#FBD5E5") + seg(t, l) + seg(t, r) + seg(l, r) + tick(t, l) + tick(t, r) + text(t[0], t[1] + 62, "40\u00b0", 17) + text(*polar(l[0] + 2, l[1] + 4, 42, 32), "b", 21, italic=True)
+    # a quadrilateral with the angles 85 (bottom left), 110, 95 and 70 (true angles)
+    p0, p1 = (480.0, 176.0), (600.0, 176.0)
+    d1, d2 = math.radians(85), math.radians(180 - 110)
+    p3 = (p0[0] + 156 * math.cos(d1), p0[1] - 156 * math.sin(d1))
+    h3 = 85 - (180 - 70)                       # direction of the top side: the angle at p3 is 70
+    ux, uy, vx, vy = math.cos(math.radians(h3)), -math.sin(math.radians(h3)), math.cos(d2), -math.sin(d2)
+    den = ux * (-vy) - uy * (-vx)
+    k = ((p1[0] - p3[0]) * (-vy) - (p1[1] - p3[1]) * (-vx)) / den
+    p2 = (p3[0] + k * ux, p3[1] + k * uy)
+    b += wedge(*p0, 24, 0, 85) + wedge(*p1, 22, 70, 180) + wedge(*p2, 22, 180 + h3, 250) + wedge(*p3, 26, 265, 360 + h3, "#FBD5E5")
+    b += seg(p0, p1) + seg(p1, p2) + seg(p2, p3) + seg(p3, p0) + text(p0[0] + 42, p0[1] - 14, "85\u00b0", 17) + text(p1[0] - 28, p1[1] - 26, "110\u00b0", 17) + text(p2[0] - 38, p2[1] + 16, "95\u00b0", 17) + text(p3[0] + 34, p3[1] + 42, "c", 21, italic=True)
+    return svg(690, 192, b)
+
+
+def an_two():
+    """Parallel lines with 68, d and e; a triangle ABC with AB = AC and the angle 125 outside at C."""
+    u, v, t = (196, 50), None, 68
+    v = (u[0] - 110 / math.tan(math.radians(t)), 160)
+    b = wedge(*u, 26, 180, 180 + t) + wedge(*v, 26, 0, t, "#FBD5E5") + wedge(*v, 20, t, 180, "#D6E6FA")
+    b += seg((20, 50), (300, 50)) + seg((20, 160), (300, 160)) + seg(polar(*u, 44, t), polar(*v, 40, 180 + t))
+    b += "".join('<path d="M262 %gl10 7l-10 7" stroke-width="2.4"/>' % (q - 7) for q in (50, 160))
+    b += text(u[0] - 46, u[1] + 30, "68\u00b0", 18) + text(v[0] + 42, v[1] - 14, "d", 21, italic=True) + text(v[0] - 24, v[1] - 26, "e", 21, italic=True)
+    B, C = (400.0, 160.0), (540.0, 160.0)
+    A = (470.0, 160 - 70 * math.tan(math.radians(55)))
+    b += wedge(*C, 30, 0, 125) + seg(B, (656, 160)) + seg(B, A) + seg(C, A) + tick(A, B) + tick(A, C)
+    b += text(470, A[1] - 10, "A", 20, weight=700) + text(390, 182, "B", 20, weight=700) + text(540, 184, "C", 20, weight=700) + text(650, 184, "D", 20, weight=700) + text(588, 140, "125\u00b0", 18)
+    return svg(680, 204, b)
+
+
+def an_clock():
+    """A clock at three o'clock."""
+    c, b = 110, '<circle cx="110" cy="110" r="100" fill="#FFF9E8" stroke-width="5"/>'
+    for i in range(12):
+        t = 90 - 30 * i
+        b += seg(polar(c, c, 94, t), polar(c, c, 84, t), 3)
+        x, y = polar(c, c, 69, t)
+        b += text(x, y + 7, str(i or 12), 20, weight=700)
+    return svg(220, 220, b + seg((c, c), (c, c - 54), 5) + seg((c, c), (c + 48, c), 8) + '<circle cx="110" cy="110" r="7" fill="%s"/>' % INK)
+
+
+def robot(x, y, t):
+    """The drawing robot, seen from above, looking in the direction t (degrees, anticlockwise from the right)."""
+    return ('<g transform="translate(%.1f %.1f) rotate(%g)">' % (x, y, -t) + rect(-26, -24, 15, 9, "#5B6B76", 4) + rect(-26, 15, 15, 9, "#5B6B76", 4) + rect(4, -24, 15, 9, "#5B6B76", 4) + rect(4, 15, 15, 9, "#5B6B76", 4)
+            + rect(-28, -18, 50, 36, "#C9B1F0", 11) + '<circle cx="12" cy="-8" r="5" fill="#fff"/><circle cx="12" cy="8" r="5" fill="#fff"/><path d="M26 -7l12 7l-12 7z" fill="#FFC857"/></g>')
+
+
+def rp_robot():
+    """F5, then R40, then forward again."""
+    p = (330, 42)
+    q = polar(*p, 190, -40)
+    b = seg((60, 42), p, 4) + seg(p, (520, 42), 2, 'stroke-dasharray="3 9"') + seg(p, q, 4) + wedge(*p, 74, -40, 0, "#FFE2A8") + '<circle cx="60" cy="42" r="6" fill="%s"/>' % INK
+    b += robot(165, 42, 0) + robot(*polar(*p, 142, -40), -40)
+    return svg(620, 172, b + text(60, 22, "start", 17) + text(240, 28, "F5: 5 cm", 19, weight=700) + text(414, 72, "R40", 19, "start", 700) + text(530, 30, "straight ahead", 16))
+
+
+def ladder_at(x, y, l, t, w=11):
+    """A ladder of length l from the foot (x, y), at t degrees."""
+    a, n = math.radians(t), int(l // 20)
+    dx, dy, ox, oy = math.cos(a), -math.sin(a), math.sin(a) * w / 2, math.cos(a) * w / 2
+    s = "".join('<path d="M%.1f %.1fL%.1f %.1f" stroke-width="2"/>' % (x + dx * l * (i + .6) / n - ox, y + dy * l * (i + .6) / n - oy, x + dx * l * (i + .6) / n + ox, y + dy * l * (i + .6) / n + oy) for i in range(n))
+    return s + "".join('<path d="M%.1f %.1fL%.1f %.1f" stroke-width="3.4"/>' % (x + k * ox, y + k * oy, x + dx * l + k * ox, y + dy * l + k * oy) for k in (-1, 1))
+
+
+def ld_wall():
+    """The school wall with a hook at 3.6 m and a gutter at 4.5 m; a ladder at 75 degrees. 44 px is 1 m."""
+    m, g, X, b = 46, 250, 330, ""
+    b += rect(X, g - 4.5 * m, 150, 4.5 * m, "#FFF3C9") + '<path d="M%g %gL%g %gH500V%gz" fill="#D9A58B"/>' % (X - 26, g - 4.5 * m, X + 30, g - 4.5 * m - 30, g - 4.5 * m)
+    b += '<path d="M%g %ga9 9 0 0 0 18 0z" fill="#AEB9C0"/>' % (X - 20, g - 4.5 * m)
+    b += "".join(rect(X + 46, g - y * m, 50, 44, "#D6E6FA") for y in (1.9, 3.9))
+    b += '<path d="M%g %gh-10q-6 0 -6 7q0 7 7 7" stroke-width="4"/>' % (X, g - 3.6 * m)
+    b += '<path d="M20 %gH500" stroke-width="3.4"/>' % g
+    L = 3.3
+    fx = X - 8 - L * m * math.cos(math.radians(75))
+    b += wedge(fx, g, 40, 0, 75) + ladder_at(fx, g, L * m, 75) + text(fx - 8, g - 20, "75\u00b0", 19, "end", 700)
+    for (x, h, s) in ((190, 3.6, "hook 3.6 m"), (70, 4.5, "gutter 4.5 m")):
+        y = g - h * m
+        b += '<path d="M%g %gV%gM%g %gl5 -9l5 9M%g %gl5 9l5 -9" stroke-width="2"/>' % (x, g, y, x - 5, y + 9, x - 5, g - 9) + '<path d="M%g %gH%g" stroke-width="1.4" stroke-dasharray="4 6"/>' % (x, y, X - 22) + text(x + 10, y + 26, s, 18, "start")
+    return svg(520, 268, b + text(480, g - 8, "", 10))
+
+
+def ld_three():
+    """Anna: 28 at the top. Ben: 104 outside at the foot. Cleo: 6 at the top (true angles)."""
+    b, g, L = "", 176, 150
+    for (X, t, n, s) in ((170, 62, "Anna", "28\u00b0"), (390, 76, "Ben", "104\u00b0"), (600, 84, "Cleo", "6\u00b0")):
+        fx = X - L * math.cos(math.radians(t))
+        top = (X, g - L * math.sin(math.radians(t)))
+        b += rect(X, 14, 26, g - 14, "#EFE3D3") + '<path d="M%g %gH%g" stroke-width="3.2"/>' % (X - 140, g, X + 26)
+        b += (wedge(fx, g, 30, t, 180) if n == "Ben" else wedge(*top, 52 if n == "Anna" else 74, 180 + t, 270)) + seg((fx, g), top, 5)
+        b += text(fx - 34, g - 30, s, 18, "end", 700) if n == "Ben" else (text(X - 34, top[1] + 84, s, 18, "end", 700) + '<path d="M%g %gL%g %g" stroke-width="1.4"/>' % (X - 32, top[1] + 74, X - (13 if n == "Anna" else 4), top[1] + (44 if n == "Anna" else 62)) if n == "Cleo" else text(X - 21, top[1] + 96, s, 18, "middle", 700))
+        b += text(X - 50, g + 26, n, 19, weight=700)
+    return svg(650, 210, b)
+
+
 FIGS = {
+    "an-kinds": an_kinds, "an-protractor": an_protractor, "an-three": an_three, "an-two": an_two, "an-clock": an_clock, "rp-robot": rp_robot, "ld-wall": ld_wall, "ld-three": ld_three,
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
     "bc-tubes": bc_tubes, "bc-cups": bc_cups, "bc-arc": bc_arc, "bc-path": bc_path, "bc-meter": bc_meter, "bc-day": bc_day, "bc-race": bc_race, "bc-caffeine": bc_caffeine,

@@ -326,6 +326,23 @@
     - { label: "Comic: Why is summer hot?", url: "/comics/why-is-summer-hot/" }
     - { label: "Phases of the Moon lab", url: "/labs/moon-phases/" }
     - { label: "The Space Test (Criterion A)", url: "/resources/space-test-criterion-a/" }
+- id: angles-and-shapes
+  title: Angles and shapes
+  subject: Mathematics
+  grades: [6, 7, 8]
+  colour: "#6D4BC3"
+  icon: "📐"
+  summary: "Words for angles and shapes: acute, obtuse, isosceles, parallel, corresponding, polygon and tessellate."
+  big_idea: "An angle is the size of a turn. Half a turn is 180° and a full turn is 360°, and everything else follows."
+  links:
+    - { label: "Angles and shapes unit (Grades 6 to 8)", url: "/sequences/angles-unit/" }
+    - { label: "Comic: Do longer lines make a bigger angle?", url: "/comics/do-longer-lines-make-a-bigger-angle/" }
+    - { label: "Angle Bounce game", url: "/games/angle-bounce/" }
+    - { label: "Angles worksheet generator", url: "/worksheets/geometry/angles/" }
+    - { label: "The Angles and Shapes Test (Criterion A)", url: "/resources/angles-and-shapes-test-criterion-a/" }
+    - { label: "Polygon Angles (Criterion B)", url: "/resources/criterion-b-assessment-geometric-investigation/" }
+    - { label: "The Robot Pen (Criterion C)", url: "/resources/the-robot-pen-criterion-c/" }
+    - { label: "The Safe Ladder (Criterion D)", url: "/resources/the-safe-ladder-criterion-d/" }
 - id: area-and-circles
   title: Area, perimeter and circles
   subject: Mathematics

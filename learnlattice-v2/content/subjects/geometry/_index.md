@@ -10,7 +10,7 @@ shelf_topic: "geometry"
 refresher: {id: "area-perimeter", label: "area and perimeter"}
 ---
 
-Want the lessons in order? [Area, perimeter and circles](/sequences/area-unit/) is a free seven-week unit for Grades 6–8, from fences and fields to the volume of a tin. [Transformations](/sequences/transformations-unit/) is a free six-week unit for Grades 7–8, with a comic, games, worksheets and printable assessments for Criteria A to D. For Grades 9–10, [Pythagoras and trigonometry](/sequences/trigonometry-unit/) takes seven weeks, from three squares to the sine and cosine rules.
+Want the lessons in order? [Angles and shapes](/sequences/angles-unit/) is a free seven-week unit for Grades 6–8, from a turn to a floor of tiles. [Area, perimeter and circles](/sequences/area-unit/) is a free seven-week unit for Grades 6–8, from fences and fields to the volume of a tin. [Transformations](/sequences/transformations-unit/) is a free six-week unit for Grades 7–8, with a comic, games, worksheets and printable assessments for Criteria A to D. For Grades 9–10, [Pythagoras and trigonometry](/sequences/trigonometry-unit/) takes seven weeks, from three squares to the sine and cosine rules.
 
 ## Free MYP Geometry Resources
 
