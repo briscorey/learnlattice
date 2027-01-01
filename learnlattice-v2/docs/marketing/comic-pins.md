@@ -342,3 +342,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/do-bigger-numbers-have-more-factors/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-bigger-numbers-have-more-factors
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A bigger number always has more factors.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Is There a Sea of Lava Under Your Feet? A Comic About Earth (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The mantle is a sea of lava.](../../static/img/pins/comics/is-there-a-sea-of-lava-under-your-feet.jpg)
+
+- **Title** (76/100): Is There a Sea of Lava Under Your Feet? A Comic About Earth (Free Printable)
+- **Description** (291/500): Zib digs a hole to find the lava. A short science comic about the crust and the mantle for Grades 6 to 8, with an apple, some putty and a big splash. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “The mantle is a sea of lava.”
+- **Link:** https://learnlattice.org/comics/is-there-a-sea-of-lava-under-your-feet/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-there-a-sea-of-lava-under-your-feet
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: The mantle is a sea of lava.
+- **Boards:** Free science and maths comics for middle school; Middle school science

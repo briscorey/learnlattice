@@ -267,7 +267,7 @@
           "practise": "/worksheets/science/physics/space-scale/"  # generator, G6-9 (was Tectonic Puzzle, score 73)
           "assess": "/resources/granite-or-basalt-cooling-crystals-challenge/"  # Summative Task, score 98, G6-7, B (owner_review)
         "subtopics":
-          - {"key": "rocks", "label": "Rocks and minerals", "match": 'rock|granite|basalt|crystal|volcano|mineral'}
+          - {"key": "rocks", "label": "Rocks and minerals", "match": 'rock|granite|basalt|crystal|volcano|mineral|sea of lava|earth explorer|earth numbers'}
           - {"key": "tectonics", "label": "Plate tectonics and earthquakes", "match": 'tecton|earthquake|seafloor|crust|continental|plate'}
           - {"key": "climate", "label": "Weather and climate", "match": 'climate|season|weather|atmospher|two bottles and a lamp|cool roof|ice on land|after the coal|global warming'}
           - {"key": "solar", "label": "Earth, Moon and the solar system", "gen_topics": ["Space"], "match": 'moon|solar system|planet|crater|orbit|satellite|weight|in space|space test|asteroid'}

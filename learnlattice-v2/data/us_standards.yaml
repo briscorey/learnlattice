@@ -117,7 +117,7 @@ groups:
       - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases], games: [moon-post], comics: [why-is-summer-hot, is-it-earths-shadow-on-the-moon]}
       - {code: "MS-ESS1-2", say: "Explain what gravity does in the solar system", also: "orbits weight mass", labs: [planet-weight]}
       - {code: "MS-ESS1-3", say: "Compare sizes and distances in the solar system", sheets: [space-scale]}
-      - {code: "MS-ESS2-1", say: "Model how rocks change", also: "rock cycle", labs: [crystals], games: [rock-road]}
+      - {code: "MS-ESS2-1", say: "Model how rocks change", also: "rock cycle", labs: [crystals], games: [rock-road], comics: [is-there-a-sea-of-lava-under-your-feet]}
       - {code: "MS-ESS3-5", say: "Ask what has made the world warmer", also: "climate change greenhouse", comics: [does-one-cold-day-end-global-warming]}
       - {code: "MS-ETS1-3", say: "Test designs and combine the best parts", also: "engineering design", labs: [water-filter]}
   - id: hs-sci

@@ -524,6 +524,7 @@ pages:
 - {page: "resources/the-reaction-time-experiment", type: task, score: 32, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-robot-race-forces-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/the-rock-shaker-criterion-c", type: task, score: 85, missing: [samples, hook, lab, words]}
+- {page: "resources/the-rocks-and-plates-test-criterion-a", type: task, score: 83, missing: [samples, hook, words, lab, kit]}
 - {page: "resources/the-rusting-race", type: task, score: 88, missing: [samples, words, lab]}
 - {page: "resources/the-savings-goal-calculator", type: task, score: 87, missing: [kit, hook, why, words]}
 - {page: "resources/the-scaling-investigation", type: task, score: 86, missing: [samples, hook, words]}
@@ -538,6 +539,7 @@ pages:
 - {page: "resources/the-sugar-detectives-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/the-sunrise-drink-diffusion-challenge", type: task, score: 98, missing: [seo]}
 - {page: "resources/the-tablet-test-criterion-b", type: task, score: 86, missing: [samples, hook, words]}
+- {page: "resources/the-town-under-the-volcano-criterion-d", type: task, score: 85, missing: [samples, hook, lab, words]}
 - {page: "resources/the-tray-tsunami-criterion-b", type: task, score: 83, missing: [samples, hook, pins, lab, words]}
 - {page: "resources/the-waves-test-criterion-a", type: task, score: 85, missing: [samples, hook, lab, words]}
 - {page: "resources/the-weighing-puzzle", type: thinking, score: 99, missing: [kit]}

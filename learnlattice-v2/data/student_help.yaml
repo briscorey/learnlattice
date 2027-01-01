@@ -198,11 +198,11 @@ science:
       - {t: "Reaction rates lab", u: /resources/reaction-rates-and-collision-theory-lab/}
       - {t: "The Rusting Race", u: /resources/the-rusting-race/}
   - k: plate-tectonics
-    t: "Tectonics"
+    t: "Rocks and plates"
     icon: volcano
     next:
       - {t: "Tectonic Puzzle game", u: /resources/tectonic-puzzle-game/}
-      - {t: "Reading Rocks", u: /resources/reading-rocks-earth-science-investigation/}
+      - {t: "Earth numbers step by step", u: /worked-examples/earth-numbers.html}
   - k: food-webs
     t: "Food Webs"
     icon: leaf
