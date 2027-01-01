@@ -1,0 +1,418 @@
+# Straight-line graphs: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Line Explorer, the graph comic, the straight-line graphs generator and the two lines papers. Translations need native-speaker review (review: true).
+
+- id: graph-line
+  term: graph
+  pos: noun
+  tier: 1
+  def: "A picture that shows how two numbers go together."
+  example: "The graph shows the cost for each hour."
+  family: [graphs]
+  picture: ln-graph
+  zh_hans: "图像"
+  zh_hant: "圖像"
+  ko: "그래프"
+  ja: "グラフ"
+  review: true
+
+- id: coordinate-grid
+  term: grid
+  pos: noun
+  tier: 1
+  def: "Lines that cross and make equal squares."
+  example: "Draw the line on the grid."
+  family: [grids]
+  picture: ln-grid
+  zh_hans: "方格"
+  zh_hant: "方格"
+  ko: "모눈"
+  ja: "方眼"
+  review: true
+
+- id: x-axis-line
+  term: x-axis
+  pos: noun
+  tier: 2
+  def: "The number line of a graph that goes from left to right."
+  example: "The time is on the x-axis."
+  family: [axis, axes, horizontal axis]
+  picture: ln-xax
+  zh_hans: "横轴"
+  zh_hant: "橫軸"
+  ko: "가로축"
+  ja: "横軸"
+  review: true
+
+- id: y-axis-line
+  term: y-axis
+  pos: noun
+  tier: 2
+  def: "The number line of a graph that goes up and down."
+  example: "The cost is on the y-axis."
+  family: [axis, axes, vertical axis]
+  picture: ln-yax
+  zh_hans: "纵轴"
+  zh_hant: "縱軸"
+  ko: "세로축"
+  ja: "縦軸"
+  review: true
+
+- id: origin-graph
+  term: origin
+  pos: noun
+  tier: 3
+  def: "The point (0, 0), where the two axes cross."
+  example: "The line y = 2x goes through the origin."
+  confusion: "The origin of a word is where it comes from."
+  picture: ln-orig
+  zh_hans: "原点"
+  zh_hant: "原點"
+  ko: "원점"
+  ja: "原点"
+  review: true
+
+- id: point-graph
+  term: point
+  pos: noun
+  tier: 1
+  def: "One exact place on a graph."
+  example: "The point (3, 2) is on the line."
+  family: [points]
+  confusion: "A point is also one mark in a game."
+  picture: ln-point
+  zh_hans: "点"
+  zh_hant: "點"
+  ko: "점"
+  ja: "点"
+  review: true
+
+- id: coordinates-graph
+  term: coordinates
+  pos: noun
+  tier: 3
+  def: "Two numbers that tell you where a point is: across, then up."
+  example: "The coordinates of A are (3, 2)."
+  family: [coordinate]
+  picture: ln-coord
+  zh_hans: "坐标"
+  zh_hant: "坐標"
+  ko: "좌표"
+  ja: "座標"
+  review: true
+
+- id: plot-graph
+  term: plot
+  pos: verb
+  tier: 2
+  def: "Put a point in its place on a graph."
+  example: "Plot the point (2, 5)."
+  family: [plots, plotted]
+  confusion: "The plot of a film is its story."
+  picture: ln-plot
+  zh_hans: "描点"
+  zh_hant: "描點"
+  ko: "점을 찍다"
+  ja: "点をとる"
+  review: true
+
+- id: straight-line
+  term: straight line
+  pos: phrase
+  tier: 1
+  def: "A line with no turns."
+  example: "The dots make a straight line."
+  family: [straight]
+  picture: ln-line
+  zh_hans: "直线"
+  zh_hant: "直線"
+  ko: "직선"
+  ja: "直線"
+  review: true
+
+- id: table-of-values
+  term: table of values
+  pos: phrase
+  tier: 2
+  def: "A table with numbers for x and the matching numbers for y."
+  example: "Complete the table of values for y = 2x + 1."
+  picture: ln-table
+  zh_hans: "数值表"
+  zh_hant: "數值表"
+  ko: "값의 표"
+  ja: "値の表"
+  review: true
+
+- id: gradient-line
+  term: gradient
+  pos: noun
+  tier: 3
+  def: "How steep a line is: up ÷ across."
+  example: "The gradient of the line is 3."
+  family: [gradients, slope]
+  confusion: "In the US, people say slope."
+  picture: ln-grad
+  zh_hans: "斜率"
+  zh_hant: "斜率"
+  ko: "기울기"
+  ja: "傾き"
+  review: true
+
+- id: steep-line
+  term: steep
+  pos: adjective
+  tier: 1
+  def: "Going up or down a lot in a short distance."
+  example: "The pink line is very steep."
+  family: [steeper, steepest]
+  picture: ln-steep
+  zh_hans: "陡的"
+  zh_hant: "陡的"
+  ko: "가파른"
+  ja: "急な"
+  review: true
+
+- id: flat-line
+  term: flat
+  pos: adjective
+  tier: 1
+  def: "Not going up and not going down."
+  example: "The flat part shows a stop."
+  family: [level]
+  picture: ln-flat
+  zh_hans: "平的"
+  zh_hant: "平的"
+  ko: "평평한"
+  ja: "平らな"
+  review: true
+
+- id: across-line
+  term: across
+  pos: adverb
+  tier: 1
+  def: "From left to right."
+  example: "Go 3 squares across."
+  picture: ln-across
+  zh_hans: "横向"
+  zh_hant: "橫向"
+  ko: "가로로"
+  ja: "横に"
+  review: true
+
+- id: positive-gradient
+  term: positive gradient
+  pos: phrase
+  tier: 2
+  def: "The line goes up from left to right."
+  example: "The cost has a positive gradient."
+  picture: ln-pos
+  zh_hans: "正斜率"
+  zh_hant: "正斜率"
+  ko: "양의 기울기"
+  ja: "正の傾き"
+  review: true
+
+- id: negative-gradient
+  term: negative gradient
+  pos: phrase
+  tier: 2
+  def: "The line goes down from left to right."
+  example: "The candle graph has a negative gradient."
+  picture: ln-neg
+  zh_hans: "负斜率"
+  zh_hant: "負斜率"
+  ko: "음의 기울기"
+  ja: "負の傾き"
+  review: true
+
+- id: y-intercept-line
+  term: y-intercept
+  pos: noun
+  tier: 3
+  def: "The place where a line crosses the y-axis."
+  example: "The y-intercept of y = 3x + 2 is 2."
+  family: [intercept]
+  picture: ln-yint
+  zh_hans: "纵截距"
+  zh_hant: "縱截距"
+  ko: "세로축 절편"
+  ja: "切片"
+  review: true
+
+- id: cross-line
+  term: cross
+  pos: verb
+  tier: 1
+  def: "Go over each other at one point."
+  example: "The two lines cross at (2, 7)."
+  family: [crosses, intersect, meet]
+  confusion: "Cross can also mean angry."
+  picture: ln-cross
+  zh_hans: "相交"
+  zh_hant: "相交"
+  ko: "만나다"
+  ja: "交わる"
+  review: true
+
+- id: equation-of-a-line
+  term: equation of a line
+  pos: phrase
+  tier: 3
+  def: "A rule that is true for every point on the line."
+  example: "The equation of a line can be y = 2x + 1."
+  family: [equations, y = mx + c]
+  picture: ln-eqn
+  zh_hans: "直线方程"
+  zh_hant: "直線方程式"
+  ko: "직선의 방정식"
+  ja: "直線の式"
+  review: true
+
+- id: parallel-lines
+  term: parallel
+  pos: adjective
+  tier: 3
+  def: "Always the same distance apart. The lines never meet."
+  example: "Parallel lines have the same gradient."
+  picture: ln-par
+  zh_hans: "平行的"
+  zh_hant: "平行的"
+  ko: "평행한"
+  ja: "平行な"
+  review: true
+
+- id: perpendicular-lines
+  term: perpendicular
+  pos: adjective
+  tier: 3
+  def: "Crossing at 90°."
+  example: "The two sides are perpendicular."
+  family: [at right angles]
+  picture: ln-perp
+  zh_hans: "垂直的"
+  zh_hant: "垂直的"
+  ko: "수직인"
+  ja: "垂直な"
+  review: true
+
+- id: horizontal-line
+  term: horizontal
+  pos: adjective
+  tier: 3
+  def: "Flat, from left to right, like the floor."
+  example: "A horizontal line has a gradient of 0."
+  picture: ln-hor
+  zh_hans: "水平的"
+  zh_hant: "水平的"
+  ko: "수평인"
+  ja: "水平な"
+  review: true
+
+- id: vertical-line
+  term: vertical
+  pos: adjective
+  tier: 3
+  def: "Straight up and down, like a wall."
+  example: "A vertical line has no gradient."
+  picture: ln-ver
+  zh_hans: "竖直的"
+  zh_hant: "鉛直的"
+  ko: "세로인"
+  ja: "縦の"
+  review: true
+
+- id: distance-time-graph
+  term: distance-time graph
+  pos: phrase
+  tier: 3
+  def: "A graph that shows how far you are after each minute or hour."
+  example: "The distance-time graph is flat when the bus stops."
+  picture: ln-dtg
+  zh_hans: "距离时间图"
+  zh_hant: "距離時間圖"
+  ko: "거리-시간 그래프"
+  ja: "距離と時間のグラフ"
+  review: true
+
+- id: start-value
+  term: start
+  pos: noun
+  tier: 1
+  def: "The number at the beginning, before anything is added."
+  example: "At the start, there are 2 tiles."
+  family: [starting value, starts]
+  picture: ln-start
+  zh_hans: "开始"
+  zh_hant: "開始"
+  ko: "시작"
+  ja: "はじめ"
+  review: true
+
+- id: each-time
+  term: each time
+  pos: phrase
+  tier: 1
+  def: "Again and again, by the same amount."
+  example: "The pattern grows by 3 each time."
+  family: [every time]
+  picture: ln-each
+  zh_hans: "每次"
+  zh_hant: "每次"
+  ko: "매번"
+  ja: "毎回"
+  review: true
+
+- id: per-hour
+  term: per hour
+  pos: phrase
+  tier: 2
+  def: "For each hour."
+  example: "The bike costs 4 euros per hour."
+  family: [for each hour, an hour]
+  picture: ln-per
+  zh_hans: "每小时"
+  zh_hant: "每小時"
+  ko: "시간당"
+  ja: "1時間につき"
+  review: true
+
+- id: fixed-charge
+  term: fixed charge
+  pos: phrase
+  tier: 3
+  def: "Money that you pay once. It does not change."
+  example: "The taxi has a fixed charge of 3 euros."
+  family: [starting price]
+  picture: ln-fixed
+  zh_hans: "固定费用"
+  zh_hant: "固定費用"
+  ko: "고정 요금"
+  ja: "固定料金"
+  review: true
+
+- id: same-price
+  term: the same
+  pos: phrase
+  tier: 1
+  def: "Not different."
+  example: "Both shops cost the same after 4 hours."
+  family: [same, equal]
+  picture: ln-same
+  zh_hans: "相同"
+  zh_hant: "相同"
+  ko: "똑같은"
+  ja: "同じ"
+  review: true
+
+- id: predict-line
+  term: predict
+  pos: verb
+  tier: 2
+  def: "Say what you think will happen, using what you know."
+  example: "Use the line to predict the cost for 8 hours."
+  family: [prediction, predicts]
+  picture: ln-pred
+  zh_hans: "预测"
+  zh_hant: "預測"
+  ko: "예측하다"
+  ja: "予想する"
+  review: true

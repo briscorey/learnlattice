@@ -44,7 +44,7 @@ maths:
   - {id: equations, shelf: algebra/equations, sheets: [solving-equations, equations-with-brackets, inequalities, simultaneous-equations], words: equations-and-inequalities, test: algebra, unit: algebra-unit, tags: ["Equations", "Simultaneous Equations"]}
   - {id: quadratics, shelf: algebra/equations, sheets: [quadratics], words: quadratics, learn: /resources/understand-factorising-expressions/, test: grade-10-maths, unit: quadratics-unit, comics: [is-x-plus-3-squared-x-squared-plus-9], tags: ["Quadratic", "Quadratics", "Second Differences"]}
   - {id: sequences, shelf: algebra/sequences, sheets: [nth-term], words: sequences-and-patterns, learn: /understand/growing-patterns/, tags: ["Sequences", "Linear Patterns", "Patterns", "Number Patterns"]}
-  - {id: graphs, shelf: algebra/graphs, sheets: [straight-line-graphs], test: grade-9-maths, tags: ["Linear Functions", "Linear Graphs", "Linear Relationships", "Gradient", "Y-Intercept"]}
+  - {id: graphs, shelf: algebra/graphs, sheets: [straight-line-graphs], words: straight-line-graphs, unit: graphs-unit, comics: [is-that-graph-a-hill], test: grade-8-maths, tags: ["Linear Functions", "Linear Graphs", "Linear Relationships", "Gradient", "Y-Intercept"]}
   - {id: area, shelf: geometry/area, sheets: [area-and-perimeter, circles], words: area-and-circles, unit: area-unit, comics: [same-fence-same-field], test: grade-7-maths, tags: ["Area", "Perimeter", "Circles", "Circumference", "Composite Shapes"]}
   - {id: angles, shelf: geometry/angles, sheets: [angles], tags: ["Angles", "Angle Properties"]}
   - {id: pythagoras, shelf: geometry/triangles, sheets: [pythagoras], words: triangles-and-trigonometry, test: grade-9-maths, unit: trigonometry-unit, tags: ["Pythagoras"]}

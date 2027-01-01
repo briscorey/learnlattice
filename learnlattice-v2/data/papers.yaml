@@ -197,7 +197,9 @@ sets:
     papers:
       - {criterion: A, slug: circles-and-cylinders-test-criterion-a, topic: "Circles and volume"}
       - {criterion: A, slug: transformations-test-criterion-a, topic: "Transformations"}
+      - {criterion: A, slug: straight-lines-test-criterion-a, topic: "Sequences and lines"}
       - {criterion: B, slug: the-scaling-investigation, topic: "Scale factor"}
+      - {criterion: B, slug: turn-the-line-criterion-b, topic: "Gradient"}
       - {criterion: C, slug: the-hot-chocolate-stall-criterion-c, topic: "Scatter graphs"}
       - {criterion: C, slug: the-goat-and-the-shed-criterion-c, topic: "Circles"}
       - {criterion: D, slug: summative-criterion-d-mural-paint-order, topic: "Proportion"}
@@ -941,3 +943,16 @@ pages:
     need: "Pen, pencil, ruler, compass and calculator."
     beside: [goat-field, goat-corner]
     space: {1: none, 2: line, 3: "lines 1", 4: none, 5: "lines 3", 6: "blank 8", 7: line, 8: "lines 2", 9: "work 1.4", 10: "blank 6.4", 11: "blank 5.4", 12: "blank 2", 13: "blank 14.6"}
+  straight-lines-test-criterion-a:
+    set: grade-8-maths
+    score: parts
+    need: "Pen, pencil and ruler. No calculator."
+    beside: [sl-points, sl-lines]
+    space: {1: "lines 2", 2: line, 3: "table 0.8", 4: none, 5: line, 6: line, 7: "work 1.8", 8: "work 1", 9: "work 1.6", 10: line, 11: "work 1.8", 12: "work 4", 13: "work 1.4", 14: "lines 2", 15: "work 2.6", 16: "blank 3.4", 17: "blank 6.4"}
+  turn-the-line-criterion-b:
+    set: grade-8-maths
+    score: marks
+    need: "Pen, pencil, ruler and one piece of spare paper. No calculator."
+    space: {1: "table 0.8", 2: "lines 2", 3: "lines 3", 4: "lines 4", 5: "table 0.9", 6: "lines 2", 7: "lines 3", 8: "lines 3", 9: "blank 7", 10: "blank 6", 11: "blank 6"}
+    break: ["The Problem", "Part B", "Part C", "Part D", "Part E"]
+    teacher_break: ["Part B"]

@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze reading coordinates from a grid, completing tables of values and \"is the point on the line?\"; silver the gradient from a drawn line and from two points (fractions and negatives), reading m and c from y = mx + c in either order and writing the equation from m and c or from a graph; gold the equation through two points, the line parallel to a given line through a point, the gradient of 2y = 6x + 4 and 3x + 2y = 8, and the equation of a falling line read from a grid"
 related:
+  - title: "Sequences and straight-line graphs unit"
+    url: "/sequences/graphs-unit/"
+    note: "A free seven-week Grades 7–9 unit, lesson by lesson"
+  - title: "Line Explorer"
+    url: "/interactives/lines.html"
+    note: "Interactive: gradient, y = mx + c and two prices"
   - title: "Understand coordinates"
     url: "/interactives/coordinates.html"
     note: "Interactive: across first, then up or down"

@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Line Explorer: Patterns, Gradient and y = mx + c | LearnLattice</title><meta name="description" content="Free straight-line graphs interactive for Grades 7 to 9. Grow a tile pattern, measure a gradient, hit the stars with y = mx + c and compare two bike shops."><!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head--><style>
+:where(.lls-main) *{margin:0;padding:0}.lls-main{background:var(--paper);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;align-items:center;padding:20px}h1{font-size:1.5rem;margin-bottom:4px}.sub{font-size:.95rem;color:var(--ink-muted);margin-bottom:20px;text-align:center;max-width:540px}
+.app{width:100%;max-width:980px}
+.pbx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pb-g{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:10px}
+.pb-g svg{display:block;width:100%;height:auto;touch-action:none}
+.pb-g text{font-family:var(--font);font-weight:700}
+.pb-v{cursor:grab}.pb-v:active{cursor:grabbing}
+.pb-side{display:grid;gap:12px}
+.pb-f{border-radius:14px;padding:10px 14px 12px;border:1.5px solid var(--b);background:var(--w)}
+.pb-f small{display:block;font-size:.86rem;font-weight:700;color:var(--c)}
+.pb-f b{display:block;font-family:var(--serif,Fraunces,Georgia,serif);font-size:1.35rem;line-height:1.3;color:var(--ink)}
+.pb-f span{display:block;font-size:.92rem;color:var(--ink)}
+.f1{--c:#8A1550;--b:#E99CC0;--w:#FDEAF3}.f2{--c:#174F80;--b:#9CC4EA;--w:#E6F1FC}.f3{--c:#8A4300;--b:#F0C084;--w:#FFF1DC}
+html.dark .f1{--c:#F8B7D5;--b:#8C3F66;--w:#3A1F2D}html.dark .f2{--c:#A9D2F7;--b:#37648C;--w:#1B2E40}html.dark .f3{--c:#F7CF98;--b:#86602C;--w:#382A17}
+.pb-s{background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
+.pb-s label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:700;font-size:.95rem}
+.pb-s output{font-weight:700;color:var(--accent)}
+.pb-s input{grid-column:1/-1;width:100%;height:26px;accent-color:#1C7A85}
+.pb-t{margin-top:16px;padding:14px 18px;border-radius:16px;border:2px dashed #C2185B;background:var(--card);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pb-t p{flex:1 1 260px;font-size:1rem;line-height:1.5}
+.pb-t button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 1rem var(--font);cursor:pointer}
+.pb-t button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.pb-n{font-weight:700}
+.info{margin-top:16px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;font-size:.98rem;color:var(--ink);line-height:1.6}
+@media (max-width:760px){.pbx{grid-template-columns:minmax(0,1fr)}}
+.tx-m{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 16px}.tx-m button{min-height:46px;padding:8px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.02rem var(--font);cursor:pointer}.tx-m button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.tx-m button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.tx-say{border-radius:14px;padding:12px 16px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:1.05rem;line-height:1.45}.tx-say.ok{border-color:#1F7A3D;background:#E1F4E6;color:#0F3D1E}html.dark .tx-say.ok{background:#17352A;color:#C9F0D4}
+[hidden]{display:none!important}
+.mx-w{font-weight:700;font-size:.95rem;display:block;margin-bottom:6px}.mx-c{display:flex;flex-wrap:wrap;gap:8px}.mx-c button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.mx-c button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.mx-c button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.cl-b{display:flex;gap:8px;flex-wrap:wrap}.cl-b button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.cl-b button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}.wx-t{display:flex;gap:10px;align-items:center}.wx-t label{flex:1}.wx-t button,.bc-go{min-height:44px;min-width:92px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.bc-r{display:flex;gap:10px}.bc-go{flex:1;min-height:64px;background:#A9E2CB;color:#1F2A2E;font-size:1.15rem;touch-action:manipulation}.bc-r .bc-c{flex:none;min-height:64px;background:var(--card);color:var(--ink);font-size:.98rem}.wx-t button:focus-visible,.bc-go:focus-visible{outline:3px solid #2E7A4C;outline-offset:3px}
+</style></head><body class="lls"><!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar--><main id="main" class="lls-main"><header class="lls-head lls-head--center"><svg class="ink-icon lls-head-icon lls-tone-purple" aria-hidden="true" focusable="false"><use href="/icons/v/graph.svg?v=93a8eea019#graph"></use></svg><div><p class="lls-kicker">Graphs explainer</p><h1 class="lls-title">Line Explorer</h1><p class="lls-lead sub">Grow a pattern, measure how steep a line is, hit the stars, and find the cheaper bike shop.</p></div></header>
+<div class="app" id="steep" style="scroll-margin-top:84px"><span id="rule" style="position:absolute"></span><span id="story" style="position:absolute"></span><div class="tx-m" role="group" aria-label="Choose a view"><button type="button" id="m0" aria-pressed="true">Patterns</button><button type="button" id="m1" aria-pressed="false">How steep?</button><button type="button" id="m2" aria-pressed="false">y = mx + c</button><button type="button" id="m3" aria-pressed="false">Two prices</button></div>
+<div class="pbx"><div class="pb-g"><svg id="tx" viewBox="0 0 460 460" role="img" aria-labelledby="tx-alt"><title id="tx-alt">Graph</title><g id="txD"></g></svg></div>
+<div class="pb-side"><div class="pb-s" id="s0"><label for="a">Tiles at the start<output id="oa" for="a"></output><input id="a" type="range" min="0" max="6" step="1" value="2"></label><label for="d">Tiles added for each picture<output id="od" for="d"></output><input id="d" type="range" min="1" max="5" step="1" value="3"></label><label for="n">Picture number<output id="on" for="n"></output><input id="n" type="range" min="1" max="10" step="1" value="4"></label></div>
+<div class="pb-s" id="s1" hidden><label for="px">Point P: across<output id="opx" for="px"></output><input id="px" type="range" min="0" max="10" step="1" value="2"></label><label for="py">Point P: up<output id="opy" for="py"></output><input id="py" type="range" min="0" max="10" step="1" value="2"></label><label for="qx">Point Q: across<output id="oqx" for="qx"></output><input id="qx" type="range" min="0" max="10" step="1" value="6"></label><label for="qy">Point Q: up<output id="oqy" for="qy"></output><input id="qy" type="range" min="0" max="10" step="1" value="8"></label><div role="group" aria-labelledby="lw1"><span class="mx-w" id="lw1">Show</span><div class="mx-c"><button type="button" data-k="0" aria-pressed="false">One triangle</button><button type="button" data-k="1" aria-pressed="false">One step at a time</button></div></div></div>
+<div class="pb-s" id="s2" hidden><label for="g">m, the gradient<output id="og" for="g"></output><input id="g" type="range" min="-4" max="4" step="0.5" value="1"></label><label for="c">c, where it crosses the y-axis<output id="oc" for="c"></output><input id="c" type="range" min="-5" max="5" step="1" value="0"></label><div role="group" aria-labelledby="lw2"><span class="mx-w" id="lw2">Add a second line</span><div class="mx-c"><button type="button" data-o="0" aria-pressed="false">No</button><button type="button" data-o="1" aria-pressed="false">Parallel</button><button type="button" data-o="2" aria-pressed="false">At 90°</button></div></div></div>
+<div class="pb-s" id="s3" hidden><label for="u">Blue Bikes: to start<output id="ou" for="u"></output><input id="u" type="range" min="0" max="20" step="1" value="6"></label><label for="v">Blue Bikes: each hour<output id="ov" for="v"></output><input id="v" type="range" min="1" max="8" step="0.5" value="2"></label><label for="w">Pink Wheels: to start<output id="ow" for="w"></output><input id="w" type="range" min="0" max="20" step="1" value="0"></label><label for="z">Pink Wheels: each hour<output id="oz" for="z"></output><input id="z" type="range" min="1" max="8" step="0.5" value="5"></label><label for="h">Hours that you ride<output id="oh" for="h"></output><input id="h" type="range" min="0" max="10" step="1" value="3"></label></div>
+<div class="pb-side" id="live"><div class="pb-f f1"><small id="k1"></small><b id="e1"></b><span id="t1"></span></div><div class="pb-f f2"><small id="k2"></small><b id="e2"></b><span id="t2"></span></div><div class="pb-f f3"><small id="k3"></small><b id="e3"></b><span id="t3"></span></div><div class="tx-say" id="say" aria-live="polite"></div></div></div></div>
+<div class="pb-t"><p id="msg" aria-live="polite"></p><span class="pb-n" id="cnt"></span><button type="button" id="go">New mission</button></div></div>
+<div class="ll-tabs"><button class="ll-tab on" data-t="explore" onclick='llTab("explore")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/magnifier.svg?v=f69b0f24f2#magnifier"></use></svg>Explore</button> <button class="ll-tab" data-t="practice" onclick='llTab("practice")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/pencil.svg?v=011a434594#pencil"></use></svg>Practice</button> <button class="ll-tab" data-t="extend" onclick='llTab("extend")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/rocket.svg?v=cd3d3887ee#rocket"></use></svg>Extend</button></div>
+<div class="ll-panel show" id="ll-explore"><div class="ll-extend"><div class="ll-ext-label">Try these with the pictures</div><div class="ll-ext-q">Patterns: change only the tiles at the start. What happens to the dots on the graph?</div><div class="ll-ext-q">How steep? Move Q one square to the right. Does the line get steeper or less steep?</div><div class="ll-ext-q">y = mx + c: change only c. What stays the same? Then change only m. What stays the same?</div><div class="ll-ext-q">Two prices: which shop do you choose for 2 hours, and which one for 8 hours?</div></div></div>
+<div class="ll-panel" id="ll-practice"><div class="ll-quiz"><div class="ll-q"><p>1. A pattern starts 4, 7, 10, 13. Which rule gives the tiles in picture n?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">n + 3</button><button class="ll-opt" onclick="llCheck(this,0)">4n + 3</button><button class="ll-opt" onclick="llCheck(this,1)">3n + 1</button><button class="ll-opt" onclick="llCheck(this,0)">3n + 4</button></div></div><div class="ll-q"><p>2. A line goes 3 squares across and 6 squares up. What is its gradient?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">3</button><button class="ll-opt" onclick="llCheck(this,1)">2</button><button class="ll-opt" onclick="llCheck(this,0)">½</button><button class="ll-opt" onclick="llCheck(this,0)">9</button></div></div><div class="ll-q"><p>3. Where does the line y = 5x − 2 cross the y-axis?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">At (0, 5)</button><button class="ll-opt" onclick="llCheck(this,0)">At (5, 0)</button><button class="ll-opt" onclick="llCheck(this,1)">At (0, −2)</button><button class="ll-opt" onclick="llCheck(this,0)">At (−2, 0)</button></div></div><div class="ll-q"><p>4. Which line is parallel to y = 3x + 1?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">y = x + 3</button><button class="ll-opt" onclick="llCheck(this,0)">y = −3x + 1</button><button class="ll-opt" onclick="llCheck(this,1)">y = 3x − 7</button><button class="ll-opt" onclick="llCheck(this,0)">y = 1x + 3</button></div></div><div class="ll-q"><p>5. A graph shows your distance from home. One part of it is flat. What does this mean?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">The road is flat</button><button class="ll-opt" onclick="llCheck(this,1)">You do not move away or come closer</button><button class="ll-opt" onclick="llCheck(this,0)">You ride very fast</button><button class="ll-opt" onclick="llCheck(this,0)">You are at home</button></div></div><div class="ll-score" id="llScore" role="status"></div></div></div>
+<div class="ll-panel" id="ll-extend"><div class="ll-extend"><div class="ll-ext-label">Extension challenges</div><div class="ll-ext-q">How steep? Put P at (2, 1) and Q at (6, 3). Find two other places for Q that give the same gradient. What do all these places have in common?</div><div class="ll-ext-q">Two prices: both shops cost the same after 4 hours. Find three different pairs of prices that do this. How can you find a pair without the sliders?</div></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D=document.documentElement,mode=0,S={a:2,d:3,n:4,px:2,py:2,qx:6,qy:8,k:0,g:1,c:0,o:0,u:6,v:2,w:0,z:5,h:3},mis=null,won=0,sd='';
+var INK='#1F2A2E',YE='#FFD75E',BL='#8FCBEE',OR='#D98A00',BU='#1F6FB2',PK='#C2185B';
+function X_(x,y,s,z,a,c,q){return '<text x="'+f1(+x)+'" y="'+f1(+y)+'" font-size="'+z+'" text-anchor="'+(a||'middle')+'" fill="'+(c||'currentColor')+'"'+(q||'')+'>'+s+'</text>'}
+function H_(x,y,s,z,a,c){return X_(x,y,s,z,a,c,' stroke="'+(dk()?'#1B2529':'#fff')+'" stroke-width="5" paint-order="stroke" stroke-linejoin="round" font-weight="700"')}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||2.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function ci(x,y,r,f,z){return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+r+'" fill="'+f+'"'+(z||'')+'/>'}
+function dk(){return D.classList.contains('dark')}
+function put(k,a,b,c){$('k'+k).textContent=a;$('e'+k).textContent=b;$('t'+k).textContent=c||''}
+function say(s){if(s!==sd){sd=s;$('say').textContent=s}}
+function f1(v){return v.toFixed(1)}
+function nm(v){return String(+v.toFixed(2)).replace('-','−')}
+function eu(v){return '€'+(v%1?v.toFixed(2):v)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fr(p,q){if(q<0){p=-p;q=-q}var k=gcd(Math.abs(p),q)||1;p/=k;q/=k;return (p<0?'−':'')+Math.abs(p)+(q===1?'':'/'+q)}
+function eq(m,c){var a=Math.abs(m);return 'y = '+(m===0?(c===0?'0':nm(c)):(m<0?'−':'')+(a===1?'':a===.5?'½':a%1?Math.floor(a)+'½':a)+'x'+(c?(c<0?' − ':' + ')+Math.abs(c):''))}
+function blu(){return dk()?'#8FCBEE':BU}
+function pin(){return dk()?'#FF9CC4':PK}
+function ora(){return dk()?'#F2B84B':'#B86E00'}
+function star(x,y,r){var p=[],i,a,q;for(i=0;i<10;i++){a=-Math.PI/2+i*Math.PI/5;q=i%2?r*.45:r;p.push(f1(x+q*Math.cos(a))+' '+f1(y+q*Math.sin(a)))}return '<path d="M'+p.join('L')+'z" fill="'+YE+'" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"/>'}
+/* squares from (x0, y0) to (x1, y1); gives the two functions that put a point on the screen */
+function grid(x0,x1,y0,y1,L,T,z){var h='',i,X=function(v){return L+(v-x0)*z},Y=function(v){return T+(y1-v)*z};
+ for(i=x0;i<=x1;i++)h+=ln('M'+f1(X(i))+' '+f1(Y(y0))+'V'+f1(Y(y1)),'#8C979E66',1.1);for(i=y0;i<=y1;i++)h+=ln('M'+f1(X(x0))+' '+f1(Y(i))+'H'+f1(X(x1)),'#8C979E66',1.1);
+ h+=ln('M'+f1(X(x0))+' '+f1(Y(0))+'H'+f1(X(x1)),0,2.6)+ln('M'+f1(X(0))+' '+f1(Y(y0))+'V'+f1(Y(y1)),0,2.6);
+ for(i=x0;i<=x1;i++)if(i&&i%2===0)h+=X_(X(i),Y(0)+17,nm(i),13);for(i=y0;i<=y1;i++)if(i&&i%2===0)h+=X_(X(0)-7,Y(i)+5,nm(i),13,'end');
+ h+=X_(X(0)-7,Y(0)+16,'0',13,'end')+X_(X(x1)+12,Y(0)+5,'x',16,0,0,' font-style="italic"')+X_(X(0),Y(y1)-8,'y',16,0,0,' font-style="italic"');
+ return {h:h,X:X,Y:Y}}
+/* the part of a line inside the squares */
+function cut(G,m,c,x0,x1,y0,y1,col,w,x){var p=[],q=[[x0,m*x0+c],[x1,m*x1+c]];if(m)q.push([(y0-c)/m,y0],[(y1-c)/m,y1]);q.forEach(function(u){if(u[0]>=x0-1e-9&&u[0]<=x1+1e-9&&u[1]>=y0-1e-9&&u[1]<=y1+1e-9)p.push(u)});if(p.length<2)return '';p.sort(function(a,b){return a[0]-b[0]});var a=p[0],b=p[p.length-1];return ln('M'+f1(G.X(a[0]))+' '+f1(G.Y(a[1]))+'L'+f1(G.X(b[0]))+' '+f1(G.Y(b[1])),col,w,x)}
+/* 1. patterns */
+function A(){
+ var h='',i,j,n=S.n,z=Math.min(27,410/(n+1.6),158/Math.max(S.a,S.d)),x=230-(n+(S.a?1.5:0))*z/2,y=186,T=S.d*n+S.a,ym=S.d*10+S.a,st=ym>40?10:ym>20?5:2,L=54,B=424,W=380,Hh=180,top=Math.ceil(ym/st)*st,Px=function(v){return L+W*v/10.4},Py=function(v){return B-Hh*v/top};
+ function tl(x,y,f){return '<rect x="'+f1(x+1)+'" y="'+f1(y+1)+'" width="'+f1(z-2)+'" height="'+f1(z-2)+'" rx="3" fill="'+f+'" stroke="'+INK+'" stroke-width="1.8"/>'}
+ for(j=0;j<S.a;j++)h+=tl(x,y-(j+1)*z,YE);if(S.a)x+=1.5*z;
+ for(i=0;i<n;i++)for(j=0;j<S.d;j++)h+=tl(x+i*z,y-(j+1)*z,i===n-1?'#F6AFCB':BL);
+ h+=X_(230,212,'picture '+n+': '+T+(T===1?' tile':' tiles'),17,0,0,' font-weight="700"');
+ for(i=0;i<=top;i+=st)h+=ln('M'+L+' '+f1(Py(i))+'H'+(L+W),'#8C979E55',1.2)+X_(L-8,Py(i)+5,i,13,'end');
+ h+=ln('M'+L+' '+f1(Py(top)-6)+'V'+B+'H'+(L+W),0,2.6);for(i=1;i<=10;i++)h+=X_(Px(i),B+17,i,13);h+=X_(L+W/2,454,'picture number',14);
+ h+=ln('M'+f1(Px(0))+' '+f1(Py(S.a))+'L'+f1(Px(10))+' '+f1(Py(ym)),'#8C979E',2,' stroke-dasharray="3 7"')+ci(Px(0),Py(S.a),6,YE,' stroke="'+INK+'" stroke-width="2"');
+ for(i=1;i<=10;i++)h+=ci(Px(i),Py(S.d*i+S.a),i===n?8:5,i===n?PK:i<n?BU:(dk()?'#1B2529':'#fff'),' stroke="'+(i===n?'#fff':blu())+'" stroke-width="2.2"');
+ $('oa').textContent=S.a;$('od').textContent=S.d;$('on').textContent=n;
+ var r=(S.d===1?'':S.d)+'n'+(S.a?' + '+S.a:'');
+ put(1,'Tiles in picture '+n,T,S.d+' × '+n+(S.a?' + '+S.a:''));put(2,'Rule for picture n',r,'add '+S.d+' each time, start with '+S.a);put(3,'Tiles in picture '+2*n,S.d*2*n+S.a,S.a?'not double: double would be '+2*T:'exactly double');
+ say(S.a?'The yellow tiles are there from the start. They come only once.':'No tiles at the start. Now double the picture means double the tiles.');
+ $('tx-alt').textContent='Picture '+n+' has '+S.a+' tiles at the start and '+n+' columns of '+S.d+' tiles, '+T+' tiles in total. The graph shows ten dots in a straight line.';return h}
+/* 2. how steep? */
+function B_(){
+ var G=grid(0,10,0,10,42,26,39),h=G.h,X=G.X,Y=G.Y,p=[S.px,S.py],q=[S.qx,S.qy],i,t;if(p[0]>q[0]){t=p;p=q;q=t}
+ var ax=q[0]-p[0],up=q[1]-p[1],m=ax?up/ax:null,dn=up<0;
+ if(ax){h+=cut(G,m,p[1]-m*p[0],0,10,0,10,pin(),4.5);
+  if(S.k&&up){for(i=0;i<ax;i++){var a=p[0]+i,y1=p[1]+m*i,y2=y1+m;h+='<path d="M'+f1(X(a))+' '+f1(Y(y1))+'H'+f1(X(a+1))+'V'+f1(Y(y2))+'z" fill="'+(i%2?YE:BL)+'" fill-opacity=".55"/>'+ln('M'+f1(X(a))+' '+f1(Y(y1))+'H'+f1(X(a+1)),ora(),4)+ln('M'+f1(X(a+1))+' '+f1(Y(y1))+'V'+f1(Y(y2)),blu(),4)}
+   h+=H_(X(p[0]+.5),Y(p[1])+(dn?-9:20),'1',16,0,ora())+H_(X(p[0]+1)+7,Y(p[1]+m/2)+5,nm(Math.round(Math.abs(m)*100)/100),16,'start',blu())}
+  else if(up){h+='<path d="M'+f1(X(p[0]))+' '+f1(Y(p[1]))+'H'+f1(X(q[0]))+'V'+f1(Y(q[1]))+'z" fill="'+YE+'" fill-opacity=".38"/>'+ln('M'+f1(X(p[0]))+' '+f1(Y(p[1]))+'H'+f1(X(q[0])),ora(),5)+ln('M'+f1(X(q[0]))+' '+f1(Y(p[1]))+'V'+f1(Y(q[1])),blu(),5)+H_(X((p[0]+q[0])/2),Y(p[1])+(dn?-10:22),ax+' across',17,0,ora())+H_(X(q[0])+(q[0]>7?-9:9),Y((p[1]+q[1])/2)+6,Math.abs(up)+(dn?' down':' up'),17,q[0]>7?'end':'start',blu())}}
+ else if(up)h+=ln('M'+f1(X(p[0]))+' '+f1(Y(0))+'V'+f1(Y(10)),pin(),4.5);
+ [['P',S.px,S.py],['Q',S.qx,S.qy]].forEach(function(u){h+=ci(X(u[1]),Y(u[2]),8,INK,' stroke="#fff" stroke-width="2.4"')+H_(X(u[1])-(u[1]?15:-16),Y(u[2])-(u[2]>9?-20:11),u[0],18)});
+ ['px','py','qx','qy'].forEach(function(k){$('o'+k).textContent=S[k]});
+ put(1,'Across',ax,'from x = '+p[0]+' to x = '+q[0]);put(2,dn?'Down':'Up',Math.abs(up),'from y = '+p[1]+' to y = '+q[1]);
+ var same=!ax&&!up;put(3,'Gradient',same?'?':ax?fr(up,ax):'none',same?'P and Q are the same point':ax?'up ÷ across = '+nm(up)+' ÷ '+ax+(up%ax?' = '+(Math.abs(up*100%ax)<1e-9?'':'about ')+nm(m):''):'we cannot divide by 0');
+ say(same?'Move one of the points.':!ax?'This line goes straight up. It has no gradient.':!up?'A flat line. Its gradient is 0.':dn?'The line goes down, so the gradient is negative.':m===1?'One across, one up. The gradient is 1.':m>1?'It goes up more than it goes across: a steep line.':'It goes across more than it goes up: not very steep.');
+ $('tx-alt').textContent='A line goes through P ('+S.px+', '+S.py+') and Q ('+S.qx+', '+S.qy+'). '+(ax?'From left to right it goes '+ax+' across and '+Math.abs(up)+(dn?' down':' up')+'. The gradient is '+fr(up,ax)+'.':'It has no gradient.');return h}
+/* 3. y = mx + c */
+function C(){
+ var G=grid(-6,6,-6,6,30,26,33.3),h=G.h,X=G.X,Y=G.Y,m=S.g,c=S.c,col=pin(),two='';
+ if(S.o===1){var c2=c>0?c-4:c+4;h+=cut(G,m,c2,-6,6,-6,6,blu(),4,' stroke-dasharray="10 8"');two=eq(m,c2)}
+ if(S.o===2){if(m){h+=cut(G,-1/m,c,-6,6,-6,6,blu(),4,' stroke-dasharray="10 8"');two='gradient '+(m%1?fr(-2,2*m):fr(-1,m))}else{h+=ln('M'+X(0)+' '+Y(-6)+'V'+Y(6),blu(),4,' stroke-dasharray="10 8"');two='no gradient'}}
+ h+=cut(G,m,c,-6,6,-6,6,col,5);
+ if(m&&Math.abs(c+m)<=6)h+=ln('M'+f1(X(0))+' '+f1(Y(c))+'H'+f1(X(1)),ora(),4.5)+ln('M'+f1(X(1))+' '+f1(Y(c))+'V'+f1(Y(c+m)),blu(),4.5);
+ if(mis&&mis.s)mis.s.forEach(function(u){h+=star(X(u[0]),Y(u[1]),14)});
+ h+=ci(X(0),Y(c),7,col,' stroke="#fff" stroke-width="2.4"');
+ $('og').textContent=nm(m);$('oc').textContent=nm(c);
+ put(1,'Your line',eq(m,c),'m = '+nm(m)+' and c = '+nm(c));put(2,'When x goes up by 1',m?'y goes '+(m>0?'up':'down')+' by '+nm(Math.abs(m)):'y stays the same','this is the gradient');put(3,S.o?'The blue line':'It crosses the y-axis at',S.o?two:'(0, '+nm(c)+')',S.o===1?'it has the same gradient':S.o===2?'the two lines cross at 90°':'this is the y-intercept');
+ say(S.o===1?'Parallel lines have the same m. Only c is different.':S.o===2?'Compare the two gradients. What do you get when you multiply them?':m===0?'m is 0, so the line is flat.':c===0?'c is 0, so the line goes through (0, 0).':'m turns the line. c moves it up or down.');
+ $('tx-alt').textContent='The line '+eq(m,c)+' on a grid from −6 to 6.'+(mis&&mis.s?' Stars at '+mis.s.map(function(u){return '('+nm(u[0])+', '+nm(u[1])+')'}).join(' and ')+'.':'');return h}
+/* 4. two prices */
+function E_(){
+ var L=54,B=402,W=380,Hh=360,h='',i,A_=S.u+S.v*S.h,P_=S.w+S.z*S.h,mx=Math.max(S.u+10*S.v,S.w+10*S.z),st=mx>60?20:mx>25?10:5,top=Math.ceil(mx/st)*st,Px=function(v){return L+W*v/10.3},Py=function(v){return B-Hh*v/top},q=S.v===S.z?null:(S.w-S.u)/(S.v-S.z);
+ for(i=0;i<=top;i+=st)h+=ln('M'+L+' '+f1(Py(i))+'H'+(L+W),'#8C979E55',1.2)+X_(L-8,Py(i)+5,i,13,'end');for(i=0;i<=10;i++)h+=ln('M'+f1(Px(i))+' '+B+'V'+f1(Py(top)),'#8C979E33',1.2)+X_(Px(i),B+18,i,13);
+ h+=ln('M'+L+' '+f1(Py(top)-6)+'V'+B+'H'+(L+W),0,2.6)+X_(L+W/2,438,'hours',15)+X_(L-30,28,'cost (€)',14,'start');
+ h+=ln('M'+f1(Px(S.h))+' '+B+'V'+f1(Math.min(Py(A_),Py(P_))),'#8C979E',2.4,' stroke-dasharray="5 6"')+ln('M'+f1(Px(0))+' '+f1(Py(S.u))+'L'+f1(Px(10))+' '+f1(Py(S.u+10*S.v)),blu(),5)+ln('M'+f1(Px(0))+' '+f1(Py(S.w))+'L'+f1(Px(10))+' '+f1(Py(S.w+10*S.z)),pin(),5);
+ if(q!==null&&q>=0&&q<=10)h+=star(Px(q),Py(S.u+S.v*q),13);
+ h+=ci(Px(S.h),Py(A_),8,BU,' stroke="#fff" stroke-width="2.4"')+ci(Px(S.h),Py(P_),8,PK,' stroke="#fff" stroke-width="2.4"');
+ $('ou').textContent=eu(S.u);$('ov').textContent=eu(S.v);$('ow').textContent=eu(S.w);$('oz').textContent=eu(S.z);$('oh').textContent=S.h+(S.h===1?' hour':' hours');
+ put(2,'Blue Bikes for '+S.h+(S.h===1?' hour':' hours'),eu(A_),eu(S.u)+' + '+eu(S.v)+' × '+S.h);put(1,'Pink Wheels for '+S.h+(S.h===1?' hour':' hours'),eu(P_),eu(S.w)+' + '+eu(S.z)+' × '+S.h);
+ var ok=q!==null&&q>=0;put(3,'The same price after',q===null?(S.u===S.w?'always':'never'):ok?nm(q)+(q===1?' hour':' hours'):'never',q===null?'the lines are '+(S.u===S.w?'the same':'parallel'):ok?'both cost '+(q%1?'about €'+(S.u+S.v*q).toFixed(2):eu(S.u+S.v*q)):'one shop is always cheaper');
+ say(A_===P_?'The same price at both shops.':(A_<P_?'Blue Bikes':'Pink Wheels')+' is cheaper for '+S.h+(S.h===1?' hour.':' hours.')+(ok&&q>0?(S.h<q?' After the star, it changes.':' Before the star, it was the other shop.'):''));
+ $('tx-alt').textContent='Two lines on a graph of cost and hours. Blue Bikes starts at '+eu(S.u)+' and adds '+eu(S.v)+' each hour. Pink Wheels starts at '+eu(S.w)+' and adds '+eu(S.z)+' each hour.'+(ok?' They cost the same after '+nm(q)+' hours.':'');return h}
+function gr(){return S.px===S.qx?null:(S.qy-S.py)/(S.qx-S.px)}
+function cr(){return S.v===S.z?null:(S.w-S.u)/(S.v-S.z)}
+var M=[[{t:'Make the pattern 5, 8, 11, 14. Then look at picture 7.',f:function(){return S.a===2&&S.d===3&&S.n===7}},{t:'Make a pattern where picture 10 has exactly double the tiles of picture 5.',f:function(){return S.a===0}},{t:'Make a pattern with 41 tiles in picture 10.',f:function(){return S.n===10&&S.d*10+S.a===41}}],
+[{t:'Make a line with a gradient of 2.',f:function(){return gr()===2}},{t:'Make a line that goes down, with a gradient of −½.',f:function(){return gr()===-.5}},{t:'Make a line with a gradient of ¾.',f:function(){return gr()===.75}}],
+[{t:'Hit both stars with one line.',s:[[0,1],[2,5]],f:function(){return S.g===2&&S.c===1}},{t:'Hit both stars. This line goes down.',s:[[-2,5],[4,2]],f:function(){return S.g===-.5&&S.c===4}},{t:'Draw a line that is parallel to y = 3x and crosses the y-axis at −4.',f:function(){return S.g===3&&S.c===-4}}],
+[{t:'Make both shops cost the same after 4 hours.',f:function(){return cr()===4}},{t:'Make two shops with prices that are never the same.',f:function(){return S.v===S.z&&S.u!==S.w}},{t:'Make Blue Bikes cheaper before 5 hours and Pink Wheels cheaper after 5 hours.',f:function(){return cr()===5&&S.v>S.z}}]];
+var KS=['a','d','n','px','py','qx','qy','g','c','u','v','w','z','h'];
+function draw(){[0,1,2,3].forEach(function(k){$('m'+k).setAttribute('aria-pressed',mode===k);$('s'+k).hidden=mode!==k});['k','o'].forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.setAttribute('aria-pressed',+e.dataset[a]===S[a])})});
+ KS.forEach(function(k){$(k).value=S[k]});
+ if(mis&&!mis.d&&mis.f()){mis.d=1;won++;$('msg').textContent='Yes! '+mis.t;$('cnt').textContent=won+(won===1?' mission done':' missions done')}
+ $('txD').innerHTML=[A,B_,C,E_][mode]()}
+function next(){var L_=M[mode],i=mis?L_.indexOf(mis):-1,k;for(k=1;k<=L_.length;k++){mis=L_[(i+k+L_.length)%L_.length];if(!mis.f())break}mis.d=0;$('msg').textContent='Mission: '+mis.t}
+function view(m){mode=m;mis=null;next();draw()}
+[0,1,2,3].forEach(function(k){$('m'+k).onclick=function(){view(k)}});
+['k','o'].forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.onclick=function(){S[a]=+e.dataset[a];draw()}})});
+KS.forEach(function(k){$(k).oninput=function(){S[k]=+this.value;draw()}});$('go').onclick=function(){next();draw()};
+view(/steep/.test(location.hash)?1:/rule/.test(location.hash)?2:/story/.test(location.hash)?3:0);new MutationObserver(draw).observe(D,{attributes:true,attributeFilter:['class']});
+})();
+var llAnswered=0,llCorrect=0;function llCheck(e,n){e.classList.contains("correct")||e.classList.contains("wrong")||(e.parentElement.querySelectorAll(".ll-opt").forEach(function(e){e.style.pointerEvents="none",e.onclick.toString().includes(",1)")&&e.classList.add("correct")}),n||e.classList.add("wrong"),llAnswered++,n&&llCorrect++,document.getElementById("llScore").innerHTML="Score: <strong>"+llCorrect+"/"+llAnswered+"</strong>")}function llTab(e){document.querySelectorAll(".ll-tab").forEach(function(n){n.classList.toggle("on",n.dataset.t===e)}),document.querySelectorAll(".ll-panel").forEach(function(n){n.classList.toggle("show",n.id==="ll-"+e)})}
+</script></main><!--lls-foot hub="/subjects/algebra/" label="Algebra"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/subjects/algebra/">Algebra</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

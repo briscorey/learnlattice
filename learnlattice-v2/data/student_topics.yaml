@@ -37,7 +37,7 @@ maths:
   - {id: brackets, t: "Expanding brackets", icon: brackets, colour: alg, see: {url: /resources/understand-expanding-brackets/, t: "See it as an area"}, words: expanding-brackets, practise: expanding-brackets, check: {url: /games/tile-garden/, t: "Tile Garden game"}}
   - {id: equations, t: "Equations", icon: variable-x, colour: alg, see: {help: algebra}, words: equations-and-inequalities, example: solving-linear-equation, practise: solving-equations, check: {quick: algebra}}
   - {id: sequences, t: "Sequences", icon: sequence, colour: alg, see: {help: sequences}, words: sequences-and-patterns, example: nth-term, practise: nth-term, check: {url: /resources/pattern-lab-game/, t: "Rule Machine game"}}
-  - {id: graphs, t: "Graphs", icon: graph, colour: num, see: {help: graph-reading}, example: distance-time-graphs, practise: straight-line-graphs, check: {quick: coordinates}}
+  - {id: graphs, t: "Graphs", icon: graph, colour: num, see: {help: lines}, words: straight-line-graphs, example: straight-lines, practise: straight-line-graphs, check: {quick: coordinates}}
   - {id: quadratics, t: "Quadratics", icon: parabola, colour: alg, see: {help: parabolas}, words: quadratics, practise: quadratics, check: {url: /games/topics/quadratics/, t: "Quadratics review games"}}
   - {id: area, t: "Area and perimeter", icon: shapes, colour: geo, see: {help: area-perimeter}, words: area-and-circles, example: area-and-circles, practise: area-and-perimeter, check: {url: /games/tiny-town/, t: "Tiny Town game"}}
   - {id: angles, t: "Angles", icon: angle, colour: geo, practise: angles, check: {url: /games/angle-bounce/, t: "Angle Bounce game"}}

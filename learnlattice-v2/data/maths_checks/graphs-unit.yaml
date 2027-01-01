@@ -1,0 +1,139 @@
+# Sequences and straight-line graphs unit (January 2027): the answers of the test and the Criterion B task.
+- page: resources/straight-lines-test-criterion-a
+  what: "Next numbers"
+  compute: "4+3*4"
+  fmt: "d"
+  expect: "16"
+  contains: ["16 and 19"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Table"
+  compute: "\", \".join(str(2*x+1) for x in range(4))"
+  fmt: ""
+  expect: "1, 3, 5, 7"
+  contains: ["1, 3, 5, 7."]
+- page: resources/straight-lines-test-criterion-a
+  what: "50th term"
+  compute: "4*50+1"
+  fmt: "d"
+  expect: "201"
+  contains: ["4 × 50 + 1 = 201"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Line L"
+  compute: "(3-1)/(4-0)"
+  fmt: ".1f"
+  expect: "0.5"
+  contains: ["2 ÷ 4 = ½"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Line M"
+  compute: "str((0-6)/(3-0)).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−2"
+  contains: ["−6 ÷ 3 = −2"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Two points: gradient"
+  compute: "(14-4)/(3-1)"
+  fmt: ".0f"
+  expect: "5"
+  contains: ["(14 − 4) ÷ (3 − 1) = 5"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Two points: c"
+  compute: "str(4-5*1).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−1"
+  contains: ["c = −1"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Point at 10"
+  compute: "5*10-1"
+  fmt: "d"
+  expect: "49"
+  contains: ["5 × 10 − 1 = 49"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Is 99 in it?"
+  compute: "(99-3)//4"
+  fmt: "d"
+  expect: "24"
+  contains: ["n = 24"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Picture 5"
+  compute: "3*5+2"
+  fmt: "d"
+  expect: "17"
+  contains: ["Picture 5 has 17 tiles"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Picture 10"
+  compute: "3*10+2"
+  fmt: "d"
+  expect: "32"
+  contains: ["3 × 10 + 2 = 32 tiles"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Candles: time"
+  compute: "(24-16)/(3-1)"
+  fmt: ".0f"
+  expect: "4"
+  contains: ["t = 4 hours"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Candles: height"
+  compute: "24-3*4"
+  fmt: "d"
+  expect: "12"
+  contains: ["16 − 4 = 12 cm"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Candles: longer"
+  compute: "16//1-24//3"
+  fmt: "d"
+  expect: "8"
+  contains: ["8 hours longer"]
+- page: resources/straight-lines-test-criterion-a
+  what: "Quick check: line"
+  compute: "str((0-8)/(4-0)).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−2"
+  contains: ["y = −2x + 8"]
+- page: resources/turn-the-line-criterion-b
+  what: "Product for pair 1"
+  compute: "str(2*-0.5).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−1"
+  contains: ["m × n = −1"]
+- page: resources/turn-the-line-criterion-b
+  what: "Partner of 2/3"
+  compute: "str(-1/(2/3)).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−1.5"
+  contains: ["−3/2, or −1.5"]
+- page: resources/turn-the-line-criterion-b
+  what: "Partner of 0.1"
+  compute: "str(-1/0.1).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−10"
+  contains: ["−4/3 and −10"]
+- page: resources/turn-the-line-criterion-b
+  what: "Partner of 2/5"
+  compute: "str(-1/(2/5)).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−2.5"
+  contains: ["−5/2, or −2.5"]
+- page: resources/turn-the-line-criterion-b
+  what: "Square: side PQ"
+  compute: "{0.5: '½'}[(3-1)/(5-1)]"
+  fmt: "s"
+  expect: "½"
+  contains: ["2 ÷ 4 = ½"]
+- page: resources/turn-the-line-criterion-b
+  what: "Square: side QR"
+  compute: "str((7-3)/(3-5)).replace('-', '−').removesuffix('.0')"
+  fmt: "s"
+  expect: "−2"
+  contains: ["4 ÷ (−2) = −2"]
+- page: resources/turn-the-line-criterion-b
+  what: "Closest point"
+  compute: "2.5/2.5"
+  fmt: ".0f"
+  expect: "1"
+  contains: ["x = 1 and y = 2"]
+- page: resources/turn-the-line-criterion-b
+  what: "Quick check: 4 across, 2 down"
+  compute: "{-0.5: '−½'}[-2/4]"
+  fmt: "s"
+  expect: "−½"
+  contains: ["−2 ÷ 4 = −½"]

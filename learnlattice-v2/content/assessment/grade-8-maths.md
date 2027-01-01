@@ -1,7 +1,7 @@
 ---
 title: "Grade 8 Maths Assessments: Criteria A, B, C and D"
-description: "Seven free Grade 8 maths assessments for MYP Criteria A, B, C and D: circles and volume, transformations, scale factor, scatter graphs and proportion. Print the student paper, mark with the teacher copy, or edit the Word version."
-lede: "Two tests, a surprising box, a hot chocolate stall, a hungry goat, a school mural and a new logo: at least one paper for each criterion. Print the student paper, mark with the teacher copy, or change it in Word. Everything is free."
+description: "Nine free Grade 8 maths assessments for MYP Criteria A, B, C and D: circles and volume, transformations, straight lines, scale factor, scatter graphs and proportion. Print the student paper, mark with the teacher copy, or edit the Word version."
+lede: "Three tests, a surprising box, a line that turns, a hot chocolate stall, a hungry goat, a school mural and a new logo: at least one paper for each criterion. Print the student paper, mark with the teacher copy, or change it in Word. Everything is free."
 url: "/assessment/grade-8-maths/"
 layout: "paper-set"
 set: "grade-8-maths"
@@ -18,7 +18,9 @@ You don't need them all. Choose the criterion you are reporting on and the topic
 |---|---|---|
 | A: The Circles and Cylinders Test | Circles, compound shapes and the volume of prisms | 50 minutes |
 | A: The Transformations Test | Translations, reflections, rotations and enlargements on a grid | 50 minutes |
+| A: The Straight Lines Test | The nth term, gradient, y = mx + c and parallel lines | 50 minutes |
 | B: The Scaling Investigation | Area, surface area and volume of a box | 1–2 lessons |
+| B: Turn the Line | How to find a gradient, also of a line that goes down | 60 minutes |
 | C: The Hot Chocolate Stall | Scatter graphs and the equation of a line | 50 minutes |
 | C: The Goat and the Shed | The area of a circle and of parts of a circle | 50 minutes |
 | D: The Mural Paint Order | Area, ratio, best buys and percentages | 60 minutes |
@@ -28,11 +30,11 @@ You don't need them all. Choose the criterion you are reporting on and the topic
 
 ### Which one works for group work?
 
-Paper B. Students can build the boxes with cubes and complete the tables together. For an individual grade, collect Parts C and D separately.
+The Scaling Investigation. Students can build the boxes with cubes and complete the tables together. For an individual grade, collect Parts C and D separately. In Turn the Line, pairs can share Part A and then work alone.
 
 ### How do I turn marks into a level?
 
-It depends on the paper, and each teacher copy shows how. The two tests and the two C papers have four parts of 8 marks, and each part matches a pair of levels. Paper B and One Logo, Three Sizes use a rubric. The Mural Paint Order has 34 marks and a table of levels. These guides are suggestions, not official IB conversions, so your judgement comes last.
+It depends on the paper, and each teacher copy shows how. The three tests and the two C papers have four parts of 8 marks, and each part matches a pair of levels. The Scaling Investigation and One Logo, Three Sizes use a rubric, and Turn the Line has marks and a rubric. The Mural Paint Order has 34 marks and a table of levels. These guides are suggestions, not official IB conversions, so your judgement comes last.
 
 ### Does the circles test give the formulas?
 
@@ -44,7 +46,7 @@ Yes. The [algebra set](/assessment/algebra/) has four papers for Grades 7–8.
 
 ### Is any of this in a full unit?
 
-Yes. The Transformations Test, Paper B and One Logo, Three Sizes are in the [transformations unit](/sequences/transformations-unit/), in teaching order. The Circles and Cylinders Test, Paper B and The Goat and the Shed are in the [area, perimeter and circles unit](/sequences/area-unit/).
+Yes. The Transformations Test, The Scaling Investigation and One Logo, Three Sizes are in the [transformations unit](/sequences/transformations-unit/), in teaching order. The Circles and Cylinders Test, The Scaling Investigation and The Goat and the Shed are in the [area, perimeter and circles unit](/sequences/area-unit/). The Straight Lines Test and Turn the Line are in the [sequences and straight-line graphs unit](/sequences/graphs-unit/).
 
 ### Can students find these online?
 
@@ -52,4 +54,4 @@ Yes, because the pages are public. For a paper that must be unseen, change the n
 
 ### Where can students practise first?
 
-The [circles](/worksheets/geometry/circles/), [transformations](/worksheets/geometry/transformations/), [scatter graphs](/worksheets/statistics/scatter-graphs/) and [proportion](/worksheets/number/proportion/) makers give a new worksheet every click, with answers.
+The [circles](/worksheets/geometry/circles/), [transformations](/worksheets/geometry/transformations/), [straight-line graphs](/worksheets/algebra/straight-line-graphs/), [scatter graphs](/worksheets/statistics/scatter-graphs/) and [proportion](/worksheets/number/proportion/) makers give a new worksheet every click, with answers.
