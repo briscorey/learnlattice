@@ -22,6 +22,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze ordering, + and − a positive number across zero, temperature rises and falls; silver adding and subtracting a negative, × and ÷ with the sign rules; gold mixed operations in order (brackets and powers first), temperature differences, bank balances, divers, lifts and freezers, and the mean"
 related:
+  - title: "Numbers below zero and factors unit"
+    url: "/sequences/numbers-unit/"
+    note: "A free seven-week Grades 6–7 unit, lesson by lesson"
   - title: "Understand negative numbers"
     url: "/interactives/negative-numbers.html"
     note: "Interactive: the number line, one jump at a time"

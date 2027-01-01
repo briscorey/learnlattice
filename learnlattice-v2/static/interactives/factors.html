@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Factor Explorer: Factor Pairs, Primes, HCF and LCM | LearnLattice</title><meta name="description" content="Free factors and multiples interactive for Grades 6 and 7. Put dots in rows, grow a factor tree, fill a Venn diagram and find when two lights flash together."><!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head--><style>
+:where(.lls-main) *{margin:0;padding:0}.lls-main{background:var(--paper);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;align-items:center;padding:20px}h1{font-size:1.5rem;margin-bottom:4px}.sub{font-size:.95rem;color:var(--ink-muted);margin-bottom:20px;text-align:center;max-width:540px}
+.app{width:100%;max-width:980px}
+.pbx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pb-g{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:10px}
+.pb-g svg{display:block;width:100%;height:auto;touch-action:none}
+.pb-g text{font-family:var(--font);font-weight:700}
+.pb-v{cursor:grab}.pb-v:active{cursor:grabbing}
+.pb-side{display:grid;gap:12px}
+.pb-f{border-radius:14px;padding:10px 14px 12px;border:1.5px solid var(--b);background:var(--w)}
+.pb-f small{display:block;font-size:.86rem;font-weight:700;color:var(--c)}
+.pb-f b{display:block;font-family:var(--serif,Fraunces,Georgia,serif);font-size:1.35rem;line-height:1.3;color:var(--ink)}
+.pb-f span{display:block;font-size:.92rem;color:var(--ink)}
+.f1{--c:#8A1550;--b:#E99CC0;--w:#FDEAF3}.f2{--c:#174F80;--b:#9CC4EA;--w:#E6F1FC}.f3{--c:#8A4300;--b:#F0C084;--w:#FFF1DC}
+html.dark .f1{--c:#F8B7D5;--b:#8C3F66;--w:#3A1F2D}html.dark .f2{--c:#A9D2F7;--b:#37648C;--w:#1B2E40}html.dark .f3{--c:#F7CF98;--b:#86602C;--w:#382A17}
+.pb-s{background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
+.pb-s label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:700;font-size:.95rem}
+.pb-s output{font-weight:700;color:var(--accent)}
+.pb-s input{grid-column:1/-1;width:100%;height:26px;accent-color:#1C7A85}
+.pb-t{margin-top:16px;padding:14px 18px;border-radius:16px;border:2px dashed #C2185B;background:var(--card);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pb-t p{flex:1 1 260px;font-size:1rem;line-height:1.5}
+.pb-t button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 1rem var(--font);cursor:pointer}
+.pb-t button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.pb-n{font-weight:700}
+.info{margin-top:16px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;font-size:.98rem;color:var(--ink);line-height:1.6}
+@media (max-width:760px){.pbx{grid-template-columns:minmax(0,1fr)}}
+.tx-m{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 16px}.tx-m button{min-height:46px;padding:8px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.02rem var(--font);cursor:pointer}.tx-m button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.tx-m button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.tx-say{border-radius:14px;padding:12px 16px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:1.05rem;line-height:1.45}.tx-say.ok{border-color:#1F7A3D;background:#E1F4E6;color:#0F3D1E}html.dark .tx-say.ok{background:#17352A;color:#C9F0D4}
+[hidden]{display:none!important}
+.mx-w{font-weight:700;font-size:.95rem;display:block;margin-bottom:6px}.mx-c{display:flex;flex-wrap:wrap;gap:8px}.mx-c button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.mx-c button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.mx-c button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.cl-b{display:flex;gap:8px;flex-wrap:wrap}.cl-b button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.cl-b button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}.wx-t{display:flex;gap:10px;align-items:center}.wx-t label{flex:1}.wx-t button,.bc-go{min-height:44px;min-width:92px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.bc-r{display:flex;gap:10px}.bc-go{flex:1;min-height:64px;background:#A9E2CB;color:#1F2A2E;font-size:1.15rem;touch-action:manipulation}.bc-r .bc-c{flex:none;min-height:64px;background:var(--card);color:var(--ink);font-size:.98rem}.wx-t button:focus-visible,.bc-go:focus-visible{outline:3px solid #2E7A4C;outline-offset:3px}
+</style></head><body class="lls"><!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar--><main id="main" class="lls-main"><header class="lls-head lls-head--center"><svg class="ink-icon lls-head-icon lls-tone-orange" aria-hidden="true" focusable="false"><use href="/icons/v/dots.svg?v=6c32be293a#dots"></use></svg><div><p class="lls-kicker">Number explainer</p><h1 class="lls-title">Factor Explorer</h1><p class="lls-lead sub">Put dots in rows, break a number into primes, and find out when two lights flash together.</p></div></header>
+<div class="app" id="tree" style="scroll-margin-top:84px"><span id="share" style="position:absolute"></span><span id="meet" style="position:absolute"></span><div class="tx-m" role="group" aria-label="Choose a view"><button type="button" id="m0" aria-pressed="true">Rows</button><button type="button" id="m1" aria-pressed="false">Tree</button><button type="button" id="m2" aria-pressed="false">Share</button><button type="button" id="m3" aria-pressed="false">Meet</button></div>
+<div class="pbx"><div class="pb-g"><svg id="tx" viewBox="0 0 460 460" role="img" aria-labelledby="tx-alt"><title id="tx-alt">Factor Explorer</title><g id="txD"></g></svg></div>
+<div class="pb-side"><div class="pb-s" id="s0"><label for="n">Number of dots<output id="on" for="n"></output><input id="n" type="range" min="1" max="60" step="1" value="12"></label><label for="r">Dots in each row<output id="or" for="r"></output><input id="r" type="range" min="1" max="12" step="1" value="5"></label></div>
+<div class="pb-s" id="s1" hidden><label for="t">Number<output id="ot" for="t"></output><input id="t" type="range" min="4" max="100" step="1" value="60"></label><div role="group" aria-labelledby="lw1"><span class="mx-w" id="lw1">How do you start?</span><div class="mx-c"><button type="button" data-k="0" aria-pressed="false">With the smallest prime</button><button type="button" data-k="1" aria-pressed="false">In the middle</button></div></div></div>
+<div class="pb-s" id="s2" hidden><label for="a">First number<output id="oa" for="a"></output><input id="a" type="range" min="2" max="60" step="1" value="24"></label><label for="b">Second number<output id="ob" for="b"></output><input id="b" type="range" min="2" max="60" step="1" value="36"></label></div>
+<div class="pb-s" id="s3" hidden><label for="c">The blue light flashes every<output id="oc" for="c"></output><input id="c" type="range" min="2" max="12" step="1" value="4"></label><label for="d">The yellow light flashes every<output id="od" for="d"></output><input id="d" type="range" min="2" max="12" step="1" value="6"></label></div>
+<div class="pb-side" id="live"><div class="pb-f f1"><small id="k1"></small><b id="e1"></b><span id="t1"></span></div><div class="pb-f f2"><small id="k2"></small><b id="e2"></b><span id="t2"></span></div><div class="pb-f f3"><small id="k3"></small><b id="e3"></b><span id="t3"></span></div><div class="tx-say" id="say" aria-live="polite"></div></div></div></div>
+<div class="pb-t"><p id="msg" aria-live="polite"></p><span class="pb-n" id="cnt"></span><button type="button" id="go">New mission</button></div></div>
+<div class="ll-tabs"><button class="ll-tab on" data-t="explore" onclick='llTab("explore")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/magnifier.svg?v=f69b0f24f2#magnifier"></use></svg>Explore</button> <button class="ll-tab" data-t="practice" onclick='llTab("practice")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/pencil.svg?v=011a434594#pencil"></use></svg>Practice</button> <button class="ll-tab" data-t="extend" onclick='llTab("extend")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/rocket.svg?v=cd3d3887ee#rocket"></use></svg>Extend</button></div>
+<div class="ll-panel show" id="ll-explore"><div class="ll-extend"><div class="ll-ext-label">Try these with the pictures</div><div class="ll-ext-q">Rows: make 12 dots. Which rows have no dots left over? Then try 13. What is different?</div><div class="ll-ext-q">Rows: try 16, 25 and 36. What is special about their shapes?</div><div class="ll-ext-q">Tree: choose 60 and change the first step. What changes, and what stays the same?</div><div class="ll-ext-q">Meet: two lights flash every 4 and 6 seconds. Why is the first time together not 24 seconds?</div></div></div>
+<div class="ll-panel" id="ll-practice"><div class="ll-quiz"><div class="ll-q"><p>1. Which number is a factor of 18?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">36</button><button class="ll-opt" onclick="llCheck(this,1)">6</button><button class="ll-opt" onclick="llCheck(this,0)">4</button><button class="ll-opt" onclick="llCheck(this,0)">12</button></div></div><div class="ll-q"><p>2. Which number is prime?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">1</button><button class="ll-opt" onclick="llCheck(this,0)">21</button><button class="ll-opt" onclick="llCheck(this,1)">29</button><button class="ll-opt" onclick="llCheck(this,0)">39</button></div></div><div class="ll-q"><p>3. What is 20 as a product of primes?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">4 × 5</button><button class="ll-opt" onclick="llCheck(this,0)">2 × 10</button><button class="ll-opt" onclick="llCheck(this,0)">2 × 5</button><button class="ll-opt" onclick="llCheck(this,1)">2 × 2 × 5</button></div></div><div class="ll-q"><p>4. What is the highest common factor of 12 and 20?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">2</button><button class="ll-opt" onclick="llCheck(this,1)">4</button><button class="ll-opt" onclick="llCheck(this,0)">60</button><button class="ll-opt" onclick="llCheck(this,0)">10</button></div></div><div class="ll-q"><p>5. Two buses leave together. One goes every 6 minutes and one every 8 minutes. When do they next leave together?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">After 14 minutes</button><button class="ll-opt" onclick="llCheck(this,0)">After 48 minutes</button><button class="ll-opt" onclick="llCheck(this,1)">After 24 minutes</button><button class="ll-opt" onclick="llCheck(this,0)">After 2 minutes</button></div></div><div class="ll-score" id="llScore" role="status"></div></div></div>
+<div class="ll-panel" id="ll-extend"><div class="ll-extend"><div class="ll-ext-label">Extension challenges</div><div class="ll-ext-q">Rows: which numbers up to 60 have exactly three factors? What do you call these numbers, and why do they have three?</div><div class="ll-ext-q">Share and Meet: choose two numbers. Multiply their highest common factor by their lowest common multiple. What do you get? Test it with three more pairs.</div></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D=document.documentElement,mode=0,mis=null,won=0,sd='',S={n:12,r:5,t:60,k:0,a:24,b:36,c:4,d:6};
+var INK='#1F2A2E',RE='#F26B6B',AM='#FFC857',BL='#1F6FB2',PK='#C2185B',GR='#2E9E5B';
+function X_(x,y,s,z,a,c,q){return '<text x="'+f1(+x)+'" y="'+f1(+y)+'" font-size="'+z+'" text-anchor="'+(a||'middle')+'" fill="'+(c||'currentColor')+'"'+(q||'')+'>'+s+'</text>'}
+function B_(x,y,s,z,a,c){return X_(x,y,s,z,a,c,' font-weight="700"')}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||2.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function ci(x,y,r,f,z){return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="'+f+'"'+(z||'')+'/>'}
+function re(x,y,w,h,f,z){return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+f+'"'+(z||'')+'/>'}
+function dk(){return D.classList.contains('dark')}
+function put(k,a,b,c){$('k'+k).textContent=a;$('e'+k).textContent=b;$('t'+k).textContent=c||''}
+function say(s){if(s!==sd){sd=s;$('say').textContent=s}}
+function alt(s){$('tx-alt').textContent=s}
+function f1(v){return v.toFixed(1)}
+function nm(v){return String(v).replace('-','−')}
+function br(v){return v<0?'('+nm(v)+')':nm(v)}
+function blu(){return dk()?'#8FCBEE':BL}
+function pin(){return dk()?'#FF9CC4':PK}
+function grn(){return dk()?'#8BE0A8':'#1D7A43'}
+function pl(k,w){return k+' '+w+(k===1?'':'s')}
+var ST=' stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"';
+
+function fac(n){var r=[],i;for(i=1;i<=n;i++)if(n%i===0)r.push(i);return r}
+function pri(n){var r=[],p=2;while(n>1){while(n%p===0){r.push(p);n/=p}p++}return r}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function pw(r){var h=[],i,c;for(i=0;i<r.length;i+=c){for(c=1;r[i+c]===r[i];c++);h.push(r[i]+(c>1?'⁰¹²³⁴⁵⁶'.charAt(c):''))}return h.join(' × ')}
+var PC={2:'#8EC5F0',3:'#FFD166',5:'#F7A1C0',7:'#9BDDB0',11:'#C9B6F2',13:'#FFB37A'};function pc(p){return PC[p]||'#CFD8DC'}
+/* 1. dots in rows */
+function A(){
+ var n=S.n,r=S.r,q=Math.floor(n/r),l=n%r,F=fac(n),rows=q+(l?1:0),z=Math.min(340/Math.max(r,1),262/Math.max(rows,1),40),x0=230-r*z/2,y0=14+(272-rows*z)/2,h='',i,sq=Math.sqrt(n)%1===0,P=F.length===2;
+ if(q)h+=re(x0-6,y0-6,r*z+12,q*z+12,l?'none':dk()?'#24452F':'#DDF5E4',' rx="12" stroke="'+(l?'#8C979E':GR)+'" stroke-width="3"'+(l?' stroke-dasharray="4 7"':''));
+ for(i=0;i<n;i++)h+=ci(x0+(i%r+.5)*z,y0+(Math.floor(i/r)+.5)*z+(i>=q*r?7:0),z*.37,i>=q*r?'#F2559A':l?AM:'#4CB674',' stroke="'+INK+'" stroke-width="'+(z<16?1.2:2)+'"');
+ h+=B_(230,324,l?pl(q,'row')+' of '+r+', and '+l+' left over':q+' × '+r+' = '+n,22,0,l?pin():grn());
+ /* the factor pairs, as a rainbow */
+ var w=Math.min(56,420/F.length),sx=230-F.length*w/2,Y=436;
+ for(i=0;i<F.length/2;i++){var a=sx+(i+.5)*w,b=sx+(F.length-i-.5)*w,hh=Math.min(66,(b-a)*.36);if(a<b)h+=ln('M'+f1(a)+' '+(Y-20)+'Q'+f1(a)+' '+f1(Y-20-hh)+' '+f1((a+b)/2)+' '+f1(Y-20-hh)+'T'+f1(b)+' '+(Y-20),[PK,BL,'#D98A00',GR,'#7A4FC9','#1C8C8C'][i%6],3.4)}
+ F.forEach(function(f,k){var on=f===r&&!l||f===q&&!l;h+=ci(sx+(k+.5)*w,Y,Math.min(17,w*.47),on?GR:dk()?'#26343A':'#fff',' stroke="currentColor" stroke-width="2"')+B_(sx+(k+.5)*w,Y+6,f,w<36?14:16,0,on?'#fff':0)});
+ $('on').textContent=n;$('or').textContent=r;
+ put(1,'Is '+r+' a factor of '+n+'?',l?'No':'Yes',l?l+' left over':r+' × '+q+' = '+n);put(2,'How many factors?',F.length,F.length<=8?F.join(', '):F.slice(0,4).join(', ')+', … '+F.slice(-2).join(', '));put(3,'What kind of number?',n===1?'1 is special':P?'prime':sq?'square':'not prime',n===1?'it has only one factor, so it is not prime':P?'exactly two factors: 1 and itself':sq?Math.sqrt(n)+' rows of '+Math.sqrt(n):'more than two factors');
+ say(n===1?'One dot has one row only.':P?'A prime number makes only one row, or one column.':sq?'A square number has an odd number of factors, because one pair has two equal numbers.':'Each arch joins a factor pair.');
+ alt(n+' dots with '+r+' in each row: '+(l?pl(q,'full row')+' and '+l+' left over':pl(q,'full row'))+'. The factors of '+n+' are '+F.join(', ')+'.');return h}
+/* 2. a factor tree */
+function T_(){
+ var n=S.t,P=pri(n),h='',leaf=[],nodes=[],edges=[],depth=0;
+ function grow(v,d){var me={v:v,d:d},q=pri(v),f;depth=Math.max(depth,d);if(q.length<2){me.x=leaf.length;me.p=1;leaf.push(me)}else{var F=fac(v);f=S.k?F[Math.floor((F.length-1)/2)]:q[0];me.p=0;var a=grow(f,d+1),b=grow(v/f,d+1);me.x=(a.x+b.x)/2;edges.push([me,a],[me,b])}nodes.push(me);return me}
+ grow(n,0);var w=Math.min(92,400/Math.max(leaf.length,1)),dy=Math.min(92,290/Math.max(depth,1)),x0=230-(leaf.length-1)*w/2,X=function(q){return x0+q.x*w},Y=function(q){return 44+q.d*dy};
+ edges.forEach(function(e){h+=ln('M'+f1(X(e[0]))+' '+f1(Y(e[0]))+'L'+f1(X(e[1]))+' '+f1(Y(e[1])),dk()?'#B58A5E':'#A8703F',5)});
+ nodes.forEach(function(q){h+=q.p?ci(X(q),Y(q),23,pc(q.v),ST)+B_(X(q),Y(q)+7,q.v,21,0,INK):re(X(q)-25,Y(q)-19,50,38,dk()?'#26343A':'#fff',' rx="10" stroke="currentColor" stroke-width="2.4"')+B_(X(q),Y(q)+7,q.v,20)});
+ var W=Math.min(54,400/P.length),s0=230-P.length*W/2;P.forEach(function(p,i){h+=re(s0+i*W+3,392,W-6,40,pc(p),' rx="9"'+ST)+B_(s0+(i+.5)*W,419,p,20,0,INK)});
+ h+=X_(230,452,P.length>1?'the same primes, however you start':'this number is prime: no branches',15);
+ $('ot').textContent=n;
+ put(1,n+' =',P.join(' × '),P.length>1?'only primes are left':'a prime number');put(2,'With powers',pw(P),/[²³⁴⁵⁶]/.test(pw(P))?'a small number counts the equal primes':'every prime is there once');put(3,'How many primes?',P.length,P.length>1?pl(P.filter(function(p,i){return P.indexOf(p)===i}).length,'different prime'):'the number itself');
+ say(P.length<2?n+' cannot be broken down.':'Coloured circles are prime. They are the ends of the branches.');
+ alt('A factor tree for '+n+'. The prime factors are '+P.join(', ')+'.');return h}
+/* 3. a Venn diagram of primes: highest common factor and lowest common multiple */
+function H_(){
+ var a=S.a,b=S.b,p=pri(a),q=pri(b).slice(),m=[],l=[],h='',g=gcd(a,b),L_=a*b/g;
+ p.forEach(function(v){var i=q.indexOf(v);if(i>=0){m.push(v);q.splice(i,1)}else l.push(v)});
+ h+='<circle cx="164" cy="196" r="134" fill="#8EC5F0" fill-opacity=".38" stroke="'+blu()+'" stroke-width="4"/><circle cx="296" cy="196" r="134" fill="#FFD166" fill-opacity=".38" stroke="'+(dk()?'#FFD166':'#B97A00')+'" stroke-width="4"/>'+B_(70,48,a,30,0,blu())+B_(390,48,b,30,0,dk()?'#FFD166':'#8A5A00');
+ function put_(A_,cx,c){A_.forEach(function(v,i){var k=c,x=cx+((i%k)-(Math.min(k,A_.length-Math.floor(i/k)*k)-1)/2)*46,y=196+(Math.floor(i/k)-(Math.ceil(A_.length/k)-1)/2)*48;h+=ci(x,y,20,pc(v),ST)+B_(x,y+7,v,19,0,INK)});if(!A_.length)h+=B_(cx,203,'1',19,0,0)}
+ put_(l,94,2);put_(m,230,m.length>3?2:1);put_(q,366,2);
+ h+=B_(230,366,'shared: '+(m.length?m.join(' × '):'only 1')+(m.length>1?' = '+g:''),18,0,grn())+X_(230,394,'everything, each circle once:',15)+B_(230,420,(l.concat(m,q)).join(' × '),17)+B_(230,446,'= '+L_,19,0,pin());
+ $('oa').textContent=a;$('ob').textContent=b;
+ put(1,'Highest common factor',g,m.length?'multiply the primes in the middle':'nothing is shared, so it is 1');put(2,'Lowest common multiple',L_,'multiply every prime in the picture once');put(3,a+' × '+b,a*b,g>1?'larger than the lowest common multiple: the shared primes count twice':'the same as the lowest common multiple');
+ say(g===1?'These two numbers share no primes.':g===a||g===b?'One number is a factor of the other.':'You can make '+g+' equal bags from '+a+' apples and '+b+' sweets, with nothing left over.');
+ alt('A Venn diagram of the prime factors of '+a+' and '+b+'. Shared: '+(m.join(', ')||'none')+'. Highest common factor '+g+', lowest common multiple '+L_+'.');return h}
+/* 4. two lights on a number square */
+function M_(){
+ var a=S.c,b=S.d,L_=a*b/gcd(a,b),h='',i,w=43,x,y,A_=blu(),k=Math.floor(60/L_);
+ h+=X_(230,20,'seconds',15);
+ for(i=1;i<=60;i++){x=15+((i-1)%10)*w;y=32+Math.floor((i-1)/10)*52;var u=i%a===0,v=i%b===0;
+  h+=re(x+2,y+2,w-4,48,u&&!v?'#8EC5F0':v&&!u?'#FFD166':dk()?'#26343A':'#fff',' rx="8" stroke="'+(u&&v?pin():'#8C979E')+'" stroke-width="'+(u&&v?4:1.4)+'"');
+  if(u&&v)h+='<path d="M'+(x+2)+' '+(y+42)+'V'+(y+10)+'q0 -8 8 -8H'+(x+w-10)+'z" fill="#8EC5F0"/><path d="M'+(x+w-2)+' '+(y+10)+'V'+(y+42)+'q0 8 -8 8H'+(x+10)+'z" fill="#FFD166"/>'+re(x+2,y+2,w-4,48,'none',' rx="8" stroke="'+PK+'" stroke-width="4"');
+  h+=(u||v?B_:X_)(x+w/2,y+32,i,u||v?18:14,0,u||v?INK:0)}
+ h+=re(22,362,24,24,'#8EC5F0',' rx="6"'+ST)+X_(54,380,'blue: every '+a,16,'start')+re(182,362,24,24,'#FFD166',' rx="6"'+ST)+X_(214,380,'yellow: every '+b,16,'start')+re(350,362,24,24,'none',' rx="6" stroke="'+pin()+'" stroke-width="4"')+X_(382,380,'both',16,'start');
+ h+=B_(230,426,L_<=60?'First time together: '+L_+' seconds':'Together after '+L_+' seconds: not on this page',21,0,pin());
+ $('oc').textContent=a+' seconds';$('od').textContent=b+' seconds';
+ put(1,'Lowest common multiple',L_,'the first number that is in both times tables');put(2,'Flashes until then',L_/a+' and '+L_/b,L_/a+' × '+a+' = '+L_+' and '+L_/b+' × '+b+' = '+L_);put(3,'In one minute',k?k===1?'1 time':k+' times':'never','together'+(k>1?': every '+L_+' seconds':''));
+ say(a===b?'The same light twice: always together.':L_===a*b?'These numbers share no factor, so you have to multiply them.':a*b+' is a common multiple too, but it is not the first one.');
+ alt('The numbers 1 to 60. Multiples of '+a+' are blue, multiples of '+b+' are yellow. They first meet at '+L_+'.');return h}
+var V=[A,T_,H_,M_],M=[[{t:'Find a prime number between 30 and 40.',f:function(){return S.n===31||S.n===37}},{t:'Find a number with exactly 10 factors.',f:function(){return fac(S.n).length===10}},{t:'Find a number above 20 with an odd number of factors.',f:function(){return S.n>20&&fac(S.n).length%2===1}}],
+[{t:'Find the number 2 × 2 × 2 × 3.',f:function(){return S.t===24}},{t:'Find a number with three different primes, each one once.',f:function(){return [30,42,66,70,78].indexOf(S.t)>=0}},{t:'Find a number with six primes.',f:function(){return pri(S.t).length===6}}],
+[{t:'Find two different numbers with a highest common factor of 15.',f:function(){return S.a!==S.b&&gcd(S.a,S.b)===15}},{t:'Find two numbers that are not prime and share no primes.',f:function(){return gcd(S.a,S.b)===1&&pri(S.a).length>1&&pri(S.b).length>1}},{t:'Find two numbers below 30 with a lowest common multiple of 60.',f:function(){return S.a<30&&S.b<30&&S.a*S.b/gcd(S.a,S.b)===60}}],
+[{t:'Make the lights meet for the first time after 24 seconds.',f:function(){return S.c*S.d/gcd(S.c,S.d)===24}},{t:'Make two different lights that meet five times in one minute.',f:function(){return S.c!==S.d&&S.c*S.d/gcd(S.c,S.d)===12&&!(S.c===4&&S.d===6)}},{t:'Make two lights that never meet in this minute.',f:function(){return S.c*S.d/gcd(S.c,S.d)>60}}]];
+var KS=["n", "r", "t", "a", "b", "c", "d"],GS=["k"],N=V.length;
+function draw(){for(var k=0;k<N;k++){$('m'+k).setAttribute('aria-pressed',mode===k);$('s'+k).hidden=mode!==k}GS.forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.setAttribute('aria-pressed',+e.dataset[a]===S[a])})});
+ KS.forEach(function(k){$(k).value=S[k]});
+ if(mis&&!mis.d&&mis.f()){mis.d=1;won++;$('msg').textContent='Yes! '+mis.t;$('cnt').textContent=won+(won===1?' mission done':' missions done')}
+ $('txD').innerHTML=V[mode]()}
+function next(){var L_=M[mode],i=mis?L_.indexOf(mis):-1,k;for(k=1;k<=L_.length;k++){mis=L_[(i+k+L_.length)%L_.length];if(!mis.f())break}mis.d=0;$('msg').textContent='Mission: '+mis.t}
+function view(m){mode=m;mis=null;next();draw()}
+V.forEach(function(v,k){$('m'+k).onclick=function(){view(k)}});
+GS.forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.onclick=function(){S[a]=+e.dataset[a];draw()}})});
+KS.forEach(function(k){$(k).oninput=function(){S[k]=+this.value;draw()}});$('go').onclick=function(){next();draw()};
+var HH=["", "tree", "share", "meet"],h0=HH.indexOf(location.hash.slice(1));view(h0>0?h0:0);new MutationObserver(draw).observe(D,{attributes:true,attributeFilter:['class']});
+})();
+var llAnswered=0,llCorrect=0;function llCheck(e,n){e.classList.contains("correct")||e.classList.contains("wrong")||(e.parentElement.querySelectorAll(".ll-opt").forEach(function(e){e.style.pointerEvents="none",e.onclick.toString().includes(",1)")&&e.classList.add("correct")}),n||e.classList.add("wrong"),llAnswered++,n&&llCorrect++,document.getElementById("llScore").innerHTML="Score: <strong>"+llCorrect+"/"+llAnswered+"</strong>")}function llTab(e){document.querySelectorAll(".ll-tab").forEach(function(n){n.classList.toggle("on",n.dataset.t===e)}),document.querySelectorAll(".ll-panel").forEach(function(n){n.classList.toggle("show",n.id==="ll-"+e)})}
+</script></main><!--lls-foot hub="/subjects/number-sense/" label="Number sense"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/subjects/number-sense/">Number sense</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

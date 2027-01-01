@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze factors in pairs, multiples and primes; silver prime factorisation with factor trees, and HCF and LCM with a Venn diagram; gold bigger numbers, index form, word problems (buses, bells, packs, ribbons, tiles) and the missing number from the HCF and LCM"
 related:
+  - title: "Numbers below zero and factors unit"
+    url: "/sequences/numbers-unit/"
+    note: "A free seven-week Grades 6–7 unit, lesson by lesson"
+  - title: "Factor Explorer"
+    url: "/interactives/factors.html"
+    note: "Interactive: rows, factor trees, HCF and LCM"
   - title: "Factorising generator"
     url: "/worksheets/algebra/factorising/"
     note: "The HCF again, with letters"

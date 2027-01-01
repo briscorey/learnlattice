@@ -1,12 +1,18 @@
-# The 32 topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
+# The topics of /students/help/ ("I don't understand..."): layouts/pages/student-help.html. `k` is the file in static/interactives/ and
 # the #link (/students/help/#algebra). `next`: two places to go after it.
 maths:
   - k: negative-numbers
     t: "Negative Numbers"
     icon: number-line
     next:
-      - {t: "Algebra balance scale", u: /interactives/algebra.html}
-      - {t: "Equations step by step", u: /worked-examples/solving-linear-equation.html}
+      - {t: "Numbers, step by step", u: /worked-examples/numbers.html}
+      - {t: "Practise negative numbers", u: /worksheets/number/negative-numbers/online/}
+  - k: factors
+    t: "Factors and multiples"
+    icon: dots
+    next:
+      - {t: "HCF and LCM, step by step", u: /worked-examples/numbers.html}
+      - {t: "Practise factors and multiples", u: /worksheets/number/factors-and-multiples/online/}
   - k: fractions
     t: "Fractions"
     icon: fraction

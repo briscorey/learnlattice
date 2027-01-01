@@ -26,6 +26,7 @@ pages:
   btc-the-tax-collector: maths--percent-calculator-abacus
   btc-the-water-jug-problem: maths--abacus-number-line-sigma
   build-a-volcano: earth--volcano-rock-layers-globe
+  burgers-and-buns-criterion-d: maths--cup-dots-balance
   bus-or-tram-criterion-d: statistics--histogram-clock-scales
   camping-stove-fuels-criterion-c: chemistry--flame-flask-thermometer
   can-you-find-a-planet: space--planet-star-telescope
@@ -256,6 +257,7 @@ pages:
   the-hot-chocolate-stall-criterion-c: statistics--cup-scatter-thermometer
   the-invisible-thread-ecology-investigation: ecology--bee-tree-bird
   the-leaky-food-chain: biology--thermometer-flame-bee
+  the-lift-log-criterion-c: maths--number-line-graph-chat
   the-little-wind-turbine-criterion-b: physics--wind-ruler-bolt
   the-mathematics-of-gerrymandering: statistics--histogram-chart-clipboard
   the-million-dollar-question-number-sense: maths--abacus-number-line-graph
@@ -266,6 +268,7 @@ pages:
   the-monty-hall-problem: statistics--dice-pair-spinner-histogram
   the-number-line-walk: maths--number-line-plus-minus-abacus
   the-number-that-broke-mathematics: maths--ratio-map-square-root
+  the-numbers-test-criterion-a: maths--number-line-dots-checklist
   the-orange-grove-criterion-d: statistics--tree-testtube-balance
   the-outdoor-film-night-criterion-d: statistics--film-rain-balance
   the-paper-bridge-challenge: physics--force-spring-weight
@@ -289,6 +292,7 @@ pages:
   the-sock-drawer-criterion-c: statistics--dice-pair-pencil-balance
   the-squash-test: chemistry--particles-molecule-flask
   the-staircase-problem-algebra-investigation: algebra--parabola-coordinate-grid-sequence
+  the-star-maker-criterion-b: maths--star-dots-thinking
   the-sugar-curve-criterion-c: biology--drop-graph-clipboard
   the-sugar-detectives-criterion-d: biology--cup-testtube-checklist
   the-sunrise-drink-diffusion-challenge: chemistry--particles-molecule-checklist

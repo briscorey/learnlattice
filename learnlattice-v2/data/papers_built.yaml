@@ -53,6 +53,12 @@ bread-from-the-air-criterion-d:
   student_pages: 7
   teacher_kb: 150
   teacher_pages: 3
+burgers-and-buns-criterion-d:
+  source: 1e6c2462bdc5a2d0
+  student_kb: 174
+  student_pages: 5
+  teacher_kb: 135
+  teacher_pages: 3
 bus-or-tram-criterion-d:
   source: 405437c5a394b398
   student_kb: 184
@@ -509,6 +515,12 @@ the-hot-chocolate-stall-criterion-c:
   student_pages: 5
   teacher_kb: 165
   teacher_pages: 3
+the-lift-log-criterion-c:
+  source: 25f0db60d88e8222
+  student_kb: 220
+  student_pages: 5
+  teacher_kb: 164
+  teacher_pages: 4
 the-little-wind-turbine-criterion-b:
   source: 8a530d899efae2ec
   student_kb: 177
@@ -532,6 +544,12 @@ the-moles-test-criterion-a:
   student_kb: 201
   student_pages: 6
   teacher_kb: 158
+  teacher_pages: 3
+the-numbers-test-criterion-a:
+  source: c8f7f180d42a618b
+  student_kb: 178
+  student_pages: 5
+  teacher_kb: 159
   teacher_pages: 3
 the-orange-grove-criterion-d:
   source: b0888e7c2475006c
@@ -598,6 +616,12 @@ the-sock-drawer-criterion-c:
   student_kb: 200
   student_pages: 5
   teacher_kb: 167
+  teacher_pages: 3
+the-star-maker-criterion-b:
+  source: 78ed610ae5d8cd79
+  student_kb: 237
+  student_pages: 5
+  teacher_kb: 151
   teacher_pages: 3
 the-sugar-curve-criterion-c:
   source: 7b44fc685d3c5f59

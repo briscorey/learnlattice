@@ -61,6 +61,11 @@ pages:
   the-sock-drawer-criterion-c: chance
   the-orange-grove-criterion-d: chance
   the-number-line-walk: negative-numbers
+  the-numbers-test-criterion-a: negative-numbers
+  the-lift-log-criterion-c: negative-numbers
+  the-star-maker-criterion-b: factors
+  burgers-and-buns-criterion-d: factors
+  btc-the-locker-problem: factors
   the-fountain-criterion-c: parabolas
   the-pizza-problem: area-perimeter
   the-power-of-doubling: sequences

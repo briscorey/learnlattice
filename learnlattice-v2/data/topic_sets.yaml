@@ -32,9 +32,9 @@ science:
   - {id: climate, shelf: earth-space/climate, words: climate, test: climate, unit: climate-unit, comics: [does-one-cold-day-end-global-warming], tags: ["Climate", "Climate Change", "Greenhouse Effect"]}
   - {id: space, shelf: earth-space/solar, labs: [moon-phases, planet-weight], sheets: [space-scale], words: space, comics: [why-is-summer-hot, is-it-earths-shadow-on-the-moon], test: earth-and-space, unit: space-unit, tags: ["Solar System", "Space Science", "Stars", "Exoplanets", "Moon Phases", "Orbits", "Astronomy", "Planetary Science", "Light-Year", "Seasons", "Axial Tilt"]}
 maths:
-  - {id: negatives, shelf: number/negatives, sheets: [negative-numbers], comics: [below-zero]}
-  - {id: order, shelf: number/negatives, sheets: [order-of-operations]}
-  - {id: factors, shelf: number/factors, sheets: [factors-and-multiples], tags: ["Factors", "Prime Factorisation", "Highest Common Factor"]}
+  - {id: negatives, shelf: number/negatives, sheets: [negative-numbers], words: negative-numbers-and-factors, comics: [below-zero], test: grade-6-maths, unit: numbers-unit, tags: ["Negative Numbers"]}
+  - {id: order, shelf: number/negatives, sheets: [order-of-operations], unit: numbers-unit}
+  - {id: factors, shelf: number/factors, sheets: [factors-and-multiples], words: negative-numbers-and-factors, comics: [do-bigger-numbers-have-more-factors], test: grade-6-maths, unit: numbers-unit, tags: ["Factors", "Multiples", "Prime Factorisation", "Highest Common Factor"]}
   - {id: indices, name: Index laws and standard form, sheets: [indices-and-logarithms, standard-form], learn: /resources/understand-index-laws/, tags: ["Powers", "Index Laws", "Indices", "Standard Form", "Scientific Notation", "Powers of Ten"]}
   - {id: fractions, shelf: fractions-ratio/fractions, sheets: [fractions, decimals, recurring-decimals], words: fractions-decimals-percentages, learn: /resources/understand-fractions-decimals-and-percentages/, unit: fractions-unit, comics: [does-a-half-plus-a-third-make-two-fifths, divide-by-a-half-and-get-more, longer-is-not-bigger], tags: ["Fractions", "Decimals", "Recurring Decimals", "Equivalent Fractions"]}
   - {id: percentages, shelf: fractions-ratio/percentages, sheets: [percentages, percentage-change], words: fractions-decimals-percentages, learn: /resources/understand-compound-interest/, unit: fractions-unit, tags: ["Percentages", "Percentage Change", "Compound Interest", "VAT", "Multipliers", "Compound Growth"]}

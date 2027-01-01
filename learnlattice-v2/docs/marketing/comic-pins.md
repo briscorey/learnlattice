@@ -332,3 +332,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/why-dont-we-fall-through-the-floor/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=why-dont-we-fall-through-the-floor
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: If atoms are nearly empty, solid things cannot hold us up.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Do Bigger Numbers Have More Factors? A Comic About Primes (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A bigger number always has more factors.](../../static/img/pins/comics/do-bigger-numbers-have-more-factors.jpg)
+
+- **Title** (74/100): Do Bigger Numbers Have More Factors? A Comic About Primes (Free Printable)
+- **Description** (286/500): Zib bakes 13 cookies and no box fits. A short maths comic about factors and prime numbers for Grades 6 and 7, with a crunchy answer. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “A bigger number always has more factors.”
+- **Link:** https://learnlattice.org/comics/do-bigger-numbers-have-more-factors/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=do-bigger-numbers-have-more-factors
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: A bigger number always has more factors.
+- **Boards:** Free science and maths comics for middle school; Middle school math
