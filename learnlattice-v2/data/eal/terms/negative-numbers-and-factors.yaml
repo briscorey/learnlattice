@@ -1,0 +1,430 @@
+# Negative numbers and factors: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the two number explorers, the two comics, the number worksheet makers and the four papers. Translations need native-speaker review (review: true).
+
+- id: negative-number
+  term: negative number
+  pos: phrase
+  tier: 3
+  def: "A number less than zero."
+  example: "−3 is a negative number."
+  family: [negative numbers, minus]
+  confusion: "A negative person often says no. That is a different meaning."
+  picture: nb-neg
+  zh_hans: "负数"
+  zh_hant: "負數"
+  ko: "음수"
+  ja: "負の数"
+  review: true
+
+- id: positive-number
+  term: positive number
+  pos: phrase
+  tier: 3
+  def: "A number greater than zero."
+  example: "7 is a positive number."
+  family: [positive numbers]
+  picture: nb-pos
+  zh_hans: "正数"
+  zh_hant: "正數"
+  ko: "양수"
+  ja: "正の数"
+  review: true
+
+- id: zero-number
+  term: zero
+  pos: noun
+  tier: 1
+  def: "The number 0. It is not positive and not negative."
+  example: "The temperature is zero today."
+  family: [nought, nil]
+  picture: nb-zero
+  zh_hans: "零"
+  zh_hant: "零"
+  ko: "영"
+  ja: "ゼロ"
+  review: true
+
+- id: whole-number-integer
+  term: whole number
+  pos: phrase
+  tier: 1
+  def: "A number with no part after the decimal point, such as −2, 0 or 5."
+  example: "6 is a whole number, but 6.5 is not."
+  family: [whole numbers, integer, integers]
+  picture: nb-whole
+  zh_hans: "整数"
+  zh_hant: "整數"
+  ko: "정수"
+  ja: "整数"
+  review: true
+
+- id: number-line-numbers
+  term: number line
+  pos: phrase
+  tier: 3
+  def: "A line that shows numbers in order."
+  example: "Find −4 on the number line."
+  family: [number lines]
+  picture: nb-line
+  zh_hans: "数轴"
+  zh_hant: "數線"
+  ko: "수직선"
+  ja: "数直線"
+  review: true
+
+- id: less-than-sign
+  term: less than
+  pos: phrase
+  tier: 1
+  def: "Smaller, or lower on the number line."
+  example: "−8 is less than −3."
+  family: [smaller, lower]
+  picture: nb-less
+  zh_hans: "小于"
+  zh_hant: "小於"
+  ko: "보다 작다"
+  ja: "より小さい"
+  review: true
+
+- id: greater-than-sign
+  term: greater than
+  pos: phrase
+  tier: 1
+  def: "Larger, or higher on the number line."
+  example: "−1 is greater than −5."
+  family: [larger, higher]
+  picture: nb-more
+  zh_hans: "大于"
+  zh_hant: "大於"
+  ko: "보다 크다"
+  ja: "より大きい"
+  review: true
+
+- id: opposite-number
+  term: opposite
+  pos: noun
+  tier: 3
+  def: "The number at the same distance on the other side of zero."
+  example: "The opposite of 5 is −5."
+  family: [opposites]
+  confusion: "The shop opposite the school is across the street from it."
+  picture: nb-opp
+  zh_hans: "相反数"
+  zh_hant: "相反數"
+  ko: "반대 수"
+  ja: "反数"
+  review: true
+
+- id: difference-numbers
+  term: difference
+  pos: noun
+  tier: 3
+  def: "How far apart two numbers are."
+  example: "The difference between −2 and 3 is 5."
+  family: [differences]
+  confusion: "In everyday English, a difference is a way in which two things are not the same."
+  picture: nb-diff
+  zh_hans: "差"
+  zh_hant: "差"
+  ko: "차"
+  ja: "差"
+  review: true
+
+- id: subtract-numbers
+  term: subtract
+  pos: verb
+  tier: 1
+  def: "To take one number away from another number."
+  example: "Subtract 6 from 4 and you get −2."
+  family: [subtracts, subtraction, take away, minus]
+  picture: nb-sub
+  zh_hans: "减去"
+  zh_hant: "減去"
+  ko: "빼다"
+  ja: "ひく"
+  review: true
+
+- id: above-below-zero
+  term: below zero
+  pos: phrase
+  tier: 1
+  def: "Less than 0 on the number line or on a thermometer."
+  example: "It is five degrees below zero."
+  family: [above zero, freezing]
+  picture: nb-below
+  zh_hans: "零下"
+  zh_hant: "零下"
+  ko: "영하"
+  ja: "零度より下"
+  review: true
+
+- id: calculation
+  term: calculation
+  pos: noun
+  tier: 3
+  def: "Numbers and signs that you use to find an answer."
+  example: "Write the calculation 3 − 8 = −5."
+  family: [calculations, calculate]
+  picture: nb-calc
+  zh_hans: "计算"
+  zh_hant: "計算"
+  ko: "계산"
+  ja: "計算"
+  review: true
+
+- id: order-of-operations-numbers
+  term: order of operations
+  pos: phrase
+  tier: 2
+  def: "The rule that says which part of a calculation you do first."
+  example: "The order of operations says: brackets first."
+  family: [priority]
+  picture: nb-order
+  zh_hans: "运算顺序"
+  zh_hant: "運算順序"
+  ko: "연산 순서"
+  ja: "計算の順序"
+  review: true
+
+- id: brackets-numbers
+  term: brackets
+  pos: noun
+  tier: 1
+  def: "The signs ( ). Do the part inside them first."
+  example: "Work out the brackets first."
+  family: [parentheses]
+  picture: nb-brac
+  zh_hans: "括号"
+  zh_hant: "括號"
+  ko: "괄호"
+  ja: "かっこ"
+  review: true
+
+- id: factor-number
+  term: factor
+  pos: noun
+  tier: 3
+  def: "A whole number that divides another number with nothing left over."
+  example: "4 is a factor of 12."
+  family: [factors]
+  confusion: "In science, a factor is something that can change a result."
+  picture: nb-fac
+  zh_hans: "因数"
+  zh_hant: "因數"
+  ko: "약수"
+  ja: "約数"
+  review: true
+
+- id: factor-pair-numbers
+  term: factor pair
+  pos: phrase
+  tier: 3
+  def: "Two factors that multiply to give the number."
+  example: "3 and 4 are a factor pair of 12."
+  family: [factor pairs]
+  picture: nb-pair
+  zh_hans: "因数对"
+  zh_hant: "因數對"
+  ko: "약수 쌍"
+  ja: "約数のペア"
+  review: true
+
+- id: multiple-number
+  term: multiple
+  pos: noun
+  tier: 3
+  def: "A number in the times table of another number."
+  example: "20 is a multiple of 5."
+  family: [multiples]
+  picture: nb-mult
+  zh_hans: "倍数"
+  zh_hant: "倍數"
+  ko: "배수"
+  ja: "倍数"
+  review: true
+
+- id: prime-number
+  term: prime number
+  pos: phrase
+  tier: 3
+  def: "A number with exactly two factors: 1 and itself."
+  example: "7 is a prime number."
+  family: [prime, primes]
+  picture: nb-prime
+  zh_hans: "质数"
+  zh_hant: "質數"
+  ko: "소수"
+  ja: "素数"
+  review: true
+
+- id: factor-tree
+  term: factor tree
+  pos: phrase
+  tier: 3
+  def: "A drawing that breaks a number into smaller factors until all are prime."
+  example: "Draw a factor tree for 60."
+  family: [factor trees]
+  picture: nb-tree
+  zh_hans: "因数树"
+  zh_hant: "因數樹"
+  ko: "소인수분해 나무"
+  ja: "因数の木"
+  review: true
+
+- id: product-number
+  term: product
+  pos: noun
+  tier: 3
+  def: "The answer when you multiply."
+  example: "The product of 4 and 5 is 20."
+  family: [products]
+  confusion: "In a shop, a product is something that you can buy."
+  picture: nb-prod
+  zh_hans: "积"
+  zh_hant: "積"
+  ko: "곱"
+  ja: "積"
+  review: true
+
+- id: power-number
+  term: power
+  pos: noun
+  tier: 3
+  def: "A short way to write a number multiplied by itself."
+  example: "2³ is a power of 2. It means 2 × 2 × 2."
+  family: [powers, index, exponent]
+  confusion: "Power also means energy or control."
+  picture: nb-pow
+  zh_hans: "幂"
+  zh_hant: "冪"
+  ko: "거듭제곱"
+  ja: "累乗"
+  review: true
+
+- id: square-number-factors
+  term: square number
+  pos: phrase
+  tier: 3
+  def: "A whole number multiplied by itself."
+  example: "9 is a square number, because 3 × 3 = 9."
+  family: [square numbers, squared]
+  picture: nb-sq
+  zh_hans: "平方数"
+  zh_hant: "平方數"
+  ko: "제곱수"
+  ja: "平方数"
+  review: true
+
+- id: common-numbers
+  term: common
+  pos: adjective
+  tier: 2
+  def: "Shared. In both lists."
+  example: "3 is a common factor of 6 and 9."
+  family: [in common]
+  confusion: "In everyday English, common means that you see it often."
+  picture: nb-com
+  zh_hans: "共同的"
+  zh_hant: "共同的"
+  ko: "공통의"
+  ja: "共通の"
+  review: true
+
+- id: highest-common-factor-numbers
+  term: highest common factor
+  pos: phrase
+  tier: 3
+  def: "The largest number that divides both numbers with nothing left over."
+  example: "The highest common factor of 12 and 18 is 6."
+  family: [HCF, GCF, greatest common factor]
+  picture: nb-hcf
+  zh_hans: "最大公因数"
+  zh_hant: "最大公因數"
+  ko: "최대공약수"
+  ja: "最大公約数"
+  review: true
+
+- id: lowest-common-multiple
+  term: lowest common multiple
+  pos: phrase
+  tier: 3
+  def: "The smallest number that is in both times tables."
+  example: "The lowest common multiple of 4 and 6 is 12."
+  family: [LCM, least common multiple]
+  picture: nb-lcm
+  zh_hans: "最小公倍数"
+  zh_hant: "最小公倍數"
+  ko: "최소공배수"
+  ja: "最小公倍数"
+  review: true
+
+- id: left-over-number
+  term: left over
+  pos: phrase
+  tier: 1
+  def: "Still there after you share or make equal rows."
+  example: "Two sweets are left over."
+  family: [remainder, remaining]
+  picture: nb-left
+  zh_hans: "剩下的"
+  zh_hant: "剩下的"
+  ko: "남은"
+  ja: "余り"
+  review: true
+
+- id: row-column
+  term: row
+  pos: noun
+  tier: 1
+  def: "Things in a line from left to right."
+  example: "There are five dots in each row."
+  family: [rows, column]
+  confusion: "To row also means to move a boat with your arms."
+  picture: nb-row
+  zh_hans: "行"
+  zh_hant: "橫列"
+  ko: "가로줄"
+  ja: "横の列"
+  review: true
+
+- id: divide-numbers
+  term: divide
+  pos: verb
+  tier: 1
+  def: "To share a number into equal parts."
+  example: "Divide 24 by 6 and you get 4."
+  family: [divides, division]
+  picture: nb-div
+  zh_hans: "除以"
+  zh_hant: "除以"
+  ko: "나누다"
+  ja: "わる"
+  review: true
+
+- id: pack-number
+  term: pack
+  pos: noun
+  tier: 1
+  def: "A number of things that you buy together."
+  example: "There are ten pens in one pack."
+  family: [packs, packet]
+  picture: nb-pack
+  zh_hans: "包"
+  zh_hant: "包"
+  ko: "묶음"
+  ja: "パック"
+  review: true
+
+- id: together-time
+  term: at the same time
+  pos: phrase
+  tier: 1
+  def: "Together, at one moment."
+  example: "The two buses leave at the same time."
+  family: [together]
+  picture: nb-same
+  zh_hans: "同时"
+  zh_hant: "同時"
+  ko: "동시에"
+  ja: "同時に"
+  review: true

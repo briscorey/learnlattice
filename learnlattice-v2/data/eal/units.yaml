@@ -323,6 +323,24 @@
     - { label: "Circles worksheet generator", url: "/worksheets/geometry/circles/" }
     - { label: "Comic: Same fence, same field?", url: "/comics/same-fence-same-field/" }
     - { label: "The Goat and the Shed (Criterion C)", url: "/resources/the-goat-and-the-shed-criterion-c/" }
+- id: negative-numbers-and-factors
+  title: Negative numbers and factors
+  subject: Mathematics
+  grades: [6, 7]
+  colour: "#0F7A74"
+  icon: "➖"
+  summary: "Words for numbers below zero and for factors: negative, opposite, difference, factor, multiple, prime and product."
+  big_idea: "Every number has a place on the number line, and every number is built from primes."
+  links:
+    - { label: "Numbers below zero and factors unit (Grades 6 to 7)", url: "/sequences/numbers-unit/" }
+    - { label: "Comic: Below zero", url: "/comics/below-zero/" }
+    - { label: "Comic: Do bigger numbers have more factors?", url: "/comics/do-bigger-numbers-have-more-factors/" }
+    - { label: "Negative numbers worksheet generator", url: "/worksheets/number/negative-numbers/" }
+    - { label: "Factors and multiples worksheet generator", url: "/worksheets/number/factors-and-multiples/" }
+    - { label: "The Numbers Test (Criterion A)", url: "/resources/the-numbers-test-criterion-a/" }
+    - { label: "The Star Maker (Criterion B)", url: "/resources/the-star-maker-criterion-b/" }
+    - { label: "The Lift Log (Criterion C)", url: "/resources/the-lift-log-criterion-c/" }
+    - { label: "Burgers and Buns (Criterion D)", url: "/resources/burgers-and-buns-criterion-d/" }
 - id: straight-line-graphs
   title: Straight-line graphs
   subject: Mathematics

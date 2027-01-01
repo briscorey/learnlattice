@@ -1,0 +1,206 @@
+# Numbers below zero and factors unit (January 2027): the answers of the four papers.
+- page: resources/the-numbers-test-criterion-a
+  what: "Order"
+  compute: "\", \".join(str(v) for v in sorted([3,-7,0,-2,5])).replace(\"-\",\"−\")"
+  fmt: ""
+  expect: "−7, −2, 0, 3, 5"
+- page: resources/the-numbers-test-criterion-a
+  what: "Factors of 12"
+  compute: "\", \".join(str(i) for i in range(1,13) if 12%i==0)"
+  fmt: ""
+  expect: "1, 2, 3, 4, 6, 12"
+- page: resources/the-numbers-test-criterion-a
+  what: "Two subtract seven"
+  compute: "str(2-7).replace('-', '−')"
+  fmt: "s"
+  expect: "−5"
+  contains: ["2 − 7 = −5"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Night"
+  compute: "str(5-11).replace('-', '−')"
+  fmt: "s"
+  expect: "−6"
+  contains: ["5 − 11 = −6"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Difference"
+  compute: "4-(-12)"
+  fmt: "d"
+  expect: "16"
+  contains: ["16 degrees"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Brackets"
+  compute: "(3+5)*2-3**2"
+  fmt: "d"
+  expect: "7"
+  contains: ["16 − 9 = 7"]
+- page: resources/the-numbers-test-criterion-a
+  what: "HCF of 18 and 30"
+  compute: "math.gcd(18,30)"
+  fmt: "d"
+  expect: "6"
+  contains: ["highest common factor is 6"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Buses"
+  compute: "12*15//math.gcd(12,15)"
+  fmt: "d"
+  expect: "60"
+  contains: ["10:00"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Diver"
+  compute: "str(-6+4-9).replace('-', '−')"
+  fmt: "s"
+  expect: "−11"
+  contains: ["−11 m"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Diver goes up"
+  compute: "-2-(-11)"
+  fmt: "d"
+  expect: "9"
+  contains: ["9 m"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Quiz"
+  compute: "[r for r in range(11) if 5*r-2*(10-r)==22][0]"
+  fmt: "d"
+  expect: "6"
+  contains: ["30 − 8 = 22"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Quiz with 0 points"
+  compute: "len([r for r in range(11) if 5*r-2*(10-r)==0])"
+  fmt: "d"
+  expect: "0"
+  contains: ["0 is not possible"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Chairs"
+  compute: "\", \".join(str(n) for n in range(1,60) if n%4==1 and n%6==1 and n%5==0)"
+  fmt: ""
+  expect: "25"
+  contains: ["there are 25 chairs"]
+- page: resources/the-numbers-test-criterion-a
+  what: "Quick check"
+  compute: "[n for n in range(2,99) if n%3==1 and n%5==1][0]"
+  fmt: "d"
+  expect: "16"
+- page: resources/the-star-maker-criterion-b
+  what: "Pegs used"
+  compute: "\", \".join(str(12//math.gcd(12,j)) for j in range(1,7))"
+  fmt: ""
+  expect: "12, 6, 4, 3, 12, 2"
+- page: resources/the-star-maker-criterion-b
+  what: "Twelve divided by the pegs"
+  compute: "\", \".join(str(math.gcd(12,j)) for j in range(1,7))"
+  fmt: ""
+  expect: "1, 2, 3, 4, 1, 6"
+- page: resources/the-star-maker-criterion-b
+  what: "10 pegs, jump 4"
+  compute: "10//math.gcd(10,4)"
+  fmt: "d"
+  expect: "5"
+  contains: ["10 ÷ 2 = 5 pegs"]
+- page: resources/the-star-maker-criterion-b
+  what: "15 pegs"
+  compute: "\", \".join(str(j) for j in range(1,8) if math.gcd(15,j)==1).replace(\", 7\",\" and 7\")"
+  fmt: ""
+  expect: "1, 2, 4 and 7"
+- page: resources/the-star-maker-criterion-b
+  what: "24 pegs"
+  compute: "len([j for j in range(2,12) if math.gcd(24,j)==1])"
+  fmt: "d"
+  expect: "3"
+  contains: ["there are 3 stars"]
+- page: resources/the-star-maker-criterion-b
+  what: "Most shapes"
+  compute: "max(range(20,31),key=lambda n:len([j for j in range(1,(n+1)//2) if math.gcd(n,j)==1]))"
+  fmt: "d"
+  expect: "29"
+- page: resources/the-star-maker-criterion-b
+  what: "Shapes with 29 pegs"
+  compute: "len([j for j in range(1,15) if math.gcd(29,j)==1])"
+  fmt: "d"
+  expect: "14"
+  contains: ["14 different shapes"]
+- page: resources/the-star-maker-criterion-b
+  what: "Shapes with 23 pegs"
+  compute: "len([j for j in range(1,12) if math.gcd(23,j)==1])"
+  fmt: "d"
+  expect: "11"
+  contains: ["11 shapes"]
+- page: resources/the-star-maker-criterion-b
+  what: "20 pegs"
+  compute: "\", \".join(str(j) for j in range(2,10) if math.gcd(20,j)==1).replace(\", 9\",\" or 9\")"
+  fmt: ""
+  expect: "3, 7 or 9"
+- page: resources/the-lift-log-criterion-c
+  what: "The log"
+  compute: "\", \".join(str(v) for v in [5, 5-7, 5-7+2, 5-7+2-3]).replace(\"-\",\"−\")"
+  fmt: ""
+  expect: "5, −2, 0, −3"
+- page: resources/the-lift-log-criterion-c
+  what: "Trip"
+  compute: "abs(6-(-3))+abs(-1-6)"
+  fmt: "d"
+  expect: "16"
+  contains: ["9 + 7 = 16"]
+- page: resources/the-lift-log-criterion-c
+  what: "Sam"
+  compute: "str(-2+5-6+1).replace('-', '−')"
+  fmt: "s"
+  expect: "−2"
+  contains: ["−3 + 1 = −2"]
+- page: resources/the-lift-log-criterion-c
+  what: "Leo"
+  compute: "3-(-4)"
+  fmt: "d"
+  expect: "7"
+  contains: ["4 + 3 = 7"]
+- page: resources/burgers-and-buns-criterion-d
+  what: "People"
+  compute: "84+8"
+  fmt: "d"
+  expect: "92"
+  contains: ["84 + 8 = 92"]
+- page: resources/burgers-and-buns-criterion-d
+  what: "Matches"
+  compute: "\", \".join(str(n) for n in range(1,121) if n%10==0 and n%8==0).replace(\", 120\",\" and 120\")"
+  fmt: ""
+  expect: "40, 80 and 120"
+- page: resources/burgers-and-buns-criterion-d
+  what: "Plan 1"
+  compute: "-(-92//10)*4.5+-(-92//8)*2"
+  fmt: ".0f"
+  expect: "69"
+  contains: ["45 + 24 = €69"]
+- page: resources/burgers-and-buns-criterion-d
+  what: "Plan 2"
+  compute: "12*4.5+15*2"
+  fmt: ".0f"
+  expect: "84"
+  contains: ["54 + 30 = €84"]
+- page: resources/burgers-and-buns-criterion-d
+  what: "Second burgers"
+  compute: "92/10"
+  fmt: ".1f"
+  expect: "9.2"
+- page: resources/burgers-and-buns-criterion-d
+  what: "Plan 3"
+  compute: "-(-102//10)*4.5+-(-102//8)*2"
+  fmt: ".2f"
+  expect: "75.50"
+  contains: ["49.50 + 26 = €75.50"]
+- page: resources/burgers-and-buns-criterion-d
+  what: "Plan 3, buns left over"
+  compute: "13*8-102"
+  fmt: "d"
+  expect: "2"
+  contains: ["104, with 2 left over"]
+- page: resources/burgers-and-buns-criterion-d
+  what: "Plan 2, left over"
+  compute: "120-102"
+  fmt: "d"
+  expect: "18"
+  contains: ["120 − 102 = 18"]
+- page: resources/burgers-and-buns-criterion-d
+  what: "Money left"
+  compute: "80-75.5"
+  fmt: ".2f"
+  expect: "4.50"
+  contains: ["€4.50 left"]

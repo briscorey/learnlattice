@@ -2104,6 +2104,77 @@ def at_party():
     return svg(620, 232, b + text(124, 222, "a city party", 18) + text(450, 222, "a hospital scanner", 18))
 
 
+def nt_thermo():
+    """A thermometer that lies down, from -10 to 10, with the liquid at -4."""
+    u, x0, b = 25, 330, ""
+    X = lambda v: x0 + v * u
+    b += rect(X(-10) - 34, 30, 20 * u + 52, 30, "#fff", 15) + '<circle cx="%g" cy="45" r="25" fill="#8FC7EE"/>' % (X(-10) - 42)
+    b += '<path d="M%g 45H%g" stroke="#8FC7EE" stroke-width="15"/>' % (X(-10) - 36, X(-4))
+    for v in range(-10, 11):
+        b += '<path d="M%g 66v%g" stroke-width="%g"/>' % (X(v), 14 if v % 5 == 0 else 8, 2.6 if v % 5 == 0 else 1.6)
+        if v % 5 == 0:
+            b += text(X(v), 102, str(v).replace("-", "\u2212"), 19)
+    return svg(640, 112, b + text(622, 102, "\u00b0C", 17, "end"))
+
+
+def pegs(cx, cy, r, n, jump=0, num=True, name=""):
+    """A circle of n pegs, numbered from 0 at the top, with the string for one jump."""
+    P = lambda i, q=r: (cx + q * math.sin(2 * math.pi * i / n), cy - q * math.cos(2 * math.pi * i / n))
+    b = '<circle cx="%g" cy="%g" r="%g" stroke="#C6D0D6" stroke-width="1.6"/>' % (cx, cy, r)
+    if jump:
+        k, pts = 0, []
+        while True:
+            pts.append("%g,%g" % P(k))
+            k = (k + jump) % n
+            if not k:
+                break
+        b += '<polygon points="%s" fill="%s" fill-opacity=".5" stroke="#A3195B" stroke-width="3"/>' % (" ".join(pts), "#F6D3E4")
+    for i in range(n):
+        b += '<circle cx="%g" cy="%g" r="5" fill="%s" stroke="none"/>' % (*P(i), INK)
+        if num:
+            x, y = P(i, r + 17)
+            b += text(x, y + 6, str(i), 15, weight=700 if i == 0 else 400)
+    return b + (text(cx, cy + r + 50, name, 18, weight=700) if name else "")
+
+
+def sm_example():
+    return svg(560, 246, pegs(140, 112, 78, 8, 3, name="8 pegs, jump 3") + pegs(420, 112, 78, 8, 2, name="8 pegs, jump 2"))
+
+
+def sm_blank():
+    return svg(620, 462, "".join(pegs(104 + (k % 3) * 206, 104 + (k // 3) * 230, 72, 12, name="Jump %d" % (k + 1)) for k in range(6)))
+
+
+def sm_ten():
+    return svg(560, 246, pegs(140, 112, 78, 10, name="10 pegs") + pegs(420, 112, 78, 10, name="10 pegs (to try again)"))
+
+
+def ll_hotel():
+    """A hotel with the floors -4 to 8 and a lift at the street, floor 0."""
+    h, b = 17, '<rect x="2" y="%g" width="436" height="%g" fill="#EFE3D3" stroke="none"/>' % (20 + 9 * 17, 4 * 17 + 8)
+    for v in range(-4, 9):
+        y = 20 + (8 - v) * h
+        b += rect(130, y, 180, h, "#D6E6FA" if v > 0 else "#FFE9B8" if v == 0 else "#DDD5CC") + text(118, y + 14, str(v).replace("-", "\u2212"), 15, "end", 700 if v == 0 else 400)
+        b += rect(256, y, 40, h, "#fff")
+        if v > 0:
+            b += "".join(rect(144 + i * 34, y + 4, 20, 9, "#fff", 0, 'stroke-width="1.4"') for i in range(3))
+    b += rect(260, 20 + 8 * h + 3, 32, h - 6, "#FFC857", 3) + '<path d="M276 %gv%g" stroke-width="1.8"/>' % (20 + 8 * h + 3, h - 6)
+    b += '<path d="M2 %gH130M310 %gH438" stroke-width="3.4"/>' % (20 + 9 * h, 20 + 9 * h) + text(324, 20 + 9 * h - 8, "street", 17, "start") + text(324, 20 + 11 * h + 12, "car park", 17, "start") + text(324, 20 + 4 * h, "rooms", 17, "start")
+    return svg(440, 255, b)
+
+
+def bb_packs():
+    """A pack of 10 veggie burgers and a pack of 8 buns."""
+    b = rect(24, 20, 236, 104, "#F6E3C5", 12) + rect(330, 20, 196, 104, "#FFF3D1", 12)
+    for i in range(10):
+        x, y = 54 + (i % 5) * 44, 50 + (i // 5) * 44
+        b += '<ellipse cx="%g" cy="%g" rx="17" ry="14" fill="#A8703F"/><path d="M%g %gh4m6 4h4m-12 5h4" stroke="#E8C79B" stroke-width="2.4"/>' % (x, y, x - 8, y - 4)
+    for i in range(8):
+        x, y = 360 + (i % 4) * 45, 50 + (i // 4) * 44
+        b += '<path d="M%g %gq0 -18 18 -18t18 18z" fill="#E9A95B"/><path d="M%g %gh36q0 9 -9 9h-18q-9 0 -9 -9z" fill="#F3C98B"/>' % (x - 18, y + 3, x - 18, y + 5)
+    return svg(550, 158, b + text(142, 148, "10 veggie burgers, \u20ac4.50", 18) + text(428, 148, "8 buns, \u20ac2.00", 18))
+
+
 FIGS = {
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,
     "pb-spins": lambda: pb_tree(("red", "blue"), ("red", "blue"), ("0.6", "A"), ("0.6", "0.4", "0.6", "B"), 540), "pb-keep": lambda: pb_tree(("green", "yellow"), ("green", "yellow"), ("5/8", "3/8"), ("", "", "", ""), 560), "pb-venn": pb_venn, "pb-dog": pb_dog, "pb-grove": pb_grove,
@@ -2155,6 +2226,7 @@ FIGS = {
     "sl-tiles": sl_tiles, "sl-candles": sl_candles,
     "tl-pairs": tl_pairs, "tl-draw": tl_draw, "tl-axes": lambda: on_lines(-6, 6, -6, 6, u=24), "tl-triangle": tl_triangle,
     "at-atom": at_atom, "at-table": at_table, "at-target": at_target, "at-gap": at_gap, "at-party": at_party,
+    "nt-thermo": nt_thermo, "sm-example": sm_example, "sm-blank": sm_blank, "sm-ten": sm_ten, "ll-hotel": ll_hotel, "bb-packs": bb_packs,
     "ratio-counters": ratio_counters, "ratio-photo": ratio_photo, "ratio-jugs": ratio_jugs, "fold-sheet": fold_sheet,
     **TF, "one-logo": one_logo,
     "cell-cubes": lambda: cubes((1, 2, 3)), "cell-cubes-b": lambda: cubes((1, 2, 4)),

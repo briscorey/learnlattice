@@ -18,7 +18,7 @@ groups:
       - {code: "6.RP.A.3c", say: "Find a percent of a number", also: "percents percentages", sheets: [percentages, pie-charts], games: [market-day]}
       - {code: "6.NS.A.1", say: "Divide fractions by fractions", also: "dividing fractions", sheets: [fractions], comics: [divide-by-a-half-and-get-more]}
       - {code: "6.NS.B.3", say: "Add, subtract, multiply and divide decimals", sheets: [decimals]}
-      - {code: "6.NS.B.4", say: "Find the GCF and the LCM", also: "greatest common factor least common multiple prime factorization", sheets: [factors-and-multiples], games: [prime-reactor]}
+      - {code: "6.NS.B.4", say: "Find the GCF and the LCM", also: "greatest common factor least common multiple prime factorization", sheets: [factors-and-multiples], games: [prime-reactor], comics: [do-bigger-numbers-have-more-factors]}
       - {code: "6.NS.C.5", say: "Use negative numbers in real life", also: "integers", sheets: [negative-numbers], games: [deep-dive]}
       - {code: "6.NS.C.7", say: "Put numbers in order on a number line, negatives too", also: "integers comparing decimals ordering absolute value", sheets: [negative-numbers], comics: [below-zero, longer-is-not-bigger]}
       - {code: "6.NS.C.8", say: "Plot points in all four quadrants", also: "coordinate plane", games: [treasure-dig]}

@@ -22,6 +22,9 @@ curriculum:
   - label: "Levels"
     value: "Bronze two operations, × and ÷ before + and −, and left to right when they share a step; silver brackets and powers; gold nested brackets, fraction bars as grouping symbols and \"insert brackets to make it true\""
 related:
+  - title: "Numbers below zero and factors unit"
+    url: "/sequences/numbers-unit/"
+    note: "A free seven-week Grades 6–7 unit, lesson by lesson"
   - title: "Substitution generator"
     url: "/worksheets/algebra/substitution/"
     note: "BIDMAS again, with letters"

@@ -14,6 +14,8 @@ seo_title: "Number Sense: MYP Maths Lessons and Investigations"
 
 Number sense is the foundation of mathematical thinking. Our resources build deep understanding of how numbers work, not just fluency with procedures.
 
+Want the lessons in order? [Numbers below zero and factors](/sequences/numbers-unit/) is a free seven-week unit for Grades 6–7, with comics, games, worksheets and printable assessments for Criteria A to D.
+
 ### Topics Covered
 
 Our number sense resources cover place value and estimation, operations with integers and decimals, exponents and powers, scientific notation ([The Million Dollar Question](/resources/the-million-dollar-question-number-sense/) and [How Many Grains of Rice](/resources/how-many-grains-of-rice/)), irrational numbers ([The Number That Broke Mathematics](/resources/the-number-that-broke-mathematics/)), factors and square numbers ([The Locker Problem](/resources/btc-the-locker-problem/)), and number systems including binary.
