@@ -8,6 +8,7 @@ lab: "reaction-time"
 weight: 56
 grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10"]
 topic: "Biology · nervous system"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does a distraction affect your reaction time?"
 mission_hint: "Make at least three catches with no second job and three with one. Use the same device and the same hand every time."

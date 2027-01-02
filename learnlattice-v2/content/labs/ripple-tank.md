@@ -8,6 +8,7 @@ lab: "ripple-tank"
 weight: 52
 grades: ["Grade 8", "Grade 9", "Grade 10"]
 topic: "Physics · waves"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the frequency of a wave affect its wavelength?"
 mission_hint: "Freeze the waves. Fit the ruler from one bright band to another, count the waves between, and record. Do this for at least five frequencies."

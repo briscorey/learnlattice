@@ -1,6 +1,11 @@
 {{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/labs-hub.css" "/css/labs-hub.css" }}">{{ end }}
 {{ define "main" }}
-{{ $labs := .Pages.ByWeight }}
+{{- /* the first 12 cards: some of every science, old and new; the others follow by weight */ -}}
+{{ $front := slice "roller-coaster" "predator-prey" "earthquake" "titration" "reaction-rates" "ripple-tank" "osmosis" "seasons" "circuits" "reaction-time" "separating-mixtures" "outbreak" }}
+{{ $labs := slice }}
+{{ range $front }}{{ with $.Site.GetPage (printf "/labs/%s" .) }}{{ $labs = $labs | append . }}{{ end }}{{ end }}
+{{ range .Pages.ByWeight }}{{ if not (in $front .File.ContentBaseName) }}{{ $labs = $labs | append . }}{{ end }}{{ end }}
+{{ $quest := 0 }}{{ range $labs }}{{ if .Params.challenges }}{{ $quest = add $quest 1 }}{{ end }}{{ end }}
 {{ $subjects := slice
   (dict "key" "chemistry" "name" "Chemistry" "icon" "flask")
   (dict "key" "biology" "name" "Biology" "icon" "dna")
@@ -9,7 +14,7 @@
 }}
 {{ $counts := dict }}
 {{ range $subjects }}{{ $k := .key }}{{ $n := 0 }}{{ range $labs }}{{ if hasPrefix (lower (.Params.topic | default "")) $k }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $counts = merge $counts (dict $k $n) }}{{ end }}
-{{ $featured := slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "microscope" "moon-phases" }}
+{{ $featured := slice "roller-coaster" "ripple-tank" "predator-prey" "titration" }}
 
 <div class="lh">
 
@@ -27,7 +32,7 @@
     </div>
     <div class="lh-actions labs-hero-actions-orn">
       <a class="lh-btn lh-btn-go" href="#lh-grid">Find a lab</a>{{ partial "orn.html" (dict "name" "arrow" "tone" "pink" "page" .) }}
-      <a class="lh-btn" href="/labs/{{ index $featured 0 }}/">Try Reaction Rates ▶</a>
+      <a class="lh-btn" href="/labs/{{ index $featured 0 }}/">Try the roller coaster ▶</a>
     </div>
   </div>
   <div class="lh-hero-art" aria-hidden="true">
@@ -55,6 +60,7 @@
     {{ range $subjects }}
     <button type="button" class="lh-chip c-{{ .key }}" data-subject="{{ .key }}" aria-pressed="false" id="{{ .key }}">{{ partial "icon.html" .icon }} {{ .name }} <i>{{ index $counts .key }}</i></button>
     {{ end }}
+    <button type="button" class="lh-chip c-quest" data-subject="quest" aria-pressed="false">{{ partial "icon.html" "star" }} With challenges <i>{{ $quest }}</i></button>
   </div>
   <div class="lh-filters lh-grades" role="group" aria-label="Filter by grade">
     <span class="lh-filter-label">Grade</span>
@@ -69,10 +75,10 @@
     {{ $subj := "physics" }}{{ range $subjects }}{{ if hasPrefix (lower $topic) .key }}{{ $subj = .key }}{{ end }}{{ end }}
     {{ $slug := .File.ContentBaseName }}
     {{ $parts := split $topic " · " }}
-    <a class="lh-card c-{{ $subj }}" href="{{ .RelPermalink }}" data-subject="{{ $subj }}" data-grades="{{ delimit (.Params.grades | default slice) "|" }}" data-text="{{ lower (printf "%s %s %s" .Title $topic .Description) }}">
+    <a class="lh-card c-{{ $subj }}" href="{{ .RelPermalink }}" data-subject="{{ $subj }}"{{ if .Params.challenges }} data-quest{{ end }} data-grades="{{ delimit (.Params.grades | default slice) "|" }}" data-text="{{ lower (printf "%s %s %s" .Title $topic .Description) }}">
       <span class="lh-thumb">
         <img src="/img/labs/{{ $slug }}.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
-        <span class="lh-play" aria-hidden="true">▶</span>
+        <span class="lh-play" aria-hidden="true">▶</span>{{ with .Params.challenges }}<span class="lh-new">{{ partial "icon.html" "star" }} {{ . }} challenges</span>{{ end }}
       </span>
       <span class="lh-body">
         <span class="lh-tags">
@@ -148,7 +154,7 @@
   function apply(){
     var shown=0, cap=!all&&state.subject==='all'&&!state.grade&&!state.text;
     cards.forEach(function(c){
-      var ok=(state.subject==='all'||c.dataset.subject===state.subject)
+      var ok=(state.subject==='all'||c.dataset.subject===state.subject||(state.subject==='quest'&&'quest' in c.dataset))
         &&(!state.grade||c.dataset.grades.split('|').indexOf(state.grade)>-1)
         &&(!state.text||c.dataset.text.indexOf(state.text)>-1);
       if(ok) shown++; c.hidden=!ok||(cap&&shown>CAP);
@@ -168,7 +174,7 @@
   apply();
   function fromHash(){
     var h=location.hash.slice(1);
-    if(['chemistry','biology','physics','earth'].indexOf(h)>-1){
+    if(['chemistry','biology','physics','earth','quest'].indexOf(h)>-1){
       state.subject=h; apply();
       var g=document.getElementById('lh-grid'); if(g) g.scrollIntoView({block:'start'});
     }

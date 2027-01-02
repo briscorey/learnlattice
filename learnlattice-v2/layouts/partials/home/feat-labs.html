@@ -3,7 +3,7 @@
 {{- $topicCount := dict -}}
 {{- range $labs -}}{{- $t := index (split (.Params.topic | default "Other") " ") 0 -}}{{- $topicCount = merge $topicCount (dict $t (add (index $topicCount $t | default 0) 1)) -}}{{- end -}}
 {{- $picks := slice -}}
-{{- range slice "reaction-rates" "osmosis" "pendulum" "electrolysis" "moon-phases" "chromatography" -}}{{- $s := . -}}{{- with site.GetPage (printf "/labs/%s" $s) -}}{{- $picks = $picks | append (dict "p" . "s" $s) -}}{{- end -}}{{- end -}}
+{{- range slice "roller-coaster" "reaction-rates" "predator-prey" "ripple-tank" "earthquake" "osmosis" -}}{{- $s := . -}}{{- with site.GetPage (printf "/labs/%s" $s) -}}{{- $picks = $picks | append (dict "p" . "s" $s) -}}{{- end -}}{{- end -}}
 <section class="hf-band hf-labs" id="labs" aria-labelledby="hf-labs-h">
   <div class="hf-in">
     <header class="hf-head hf-rv">

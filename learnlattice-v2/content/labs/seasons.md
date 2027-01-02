@@ -8,6 +8,7 @@ lab: "seasons"
 weight: 59
 grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9"]
 topic: "Earth and space · seasons"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the month affect the number of hours of daylight in a town?"
 mission_hint: "Keep the town and the tilt the same. Record at least six months, with June and December. Then change the town."

@@ -8,6 +8,7 @@ lab: "upthrust"
 weight: 51
 grades: ["Grade 7", "Grade 8", "Grade 9"]
 topic: "Physics · forces"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the volume of an object under water affect the upthrust on it?"
 mission_hint: "Use one object and one liquid. Record in air first, then at five or more volumes under the liquid."

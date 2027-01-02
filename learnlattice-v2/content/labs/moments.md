@@ -8,6 +8,7 @@ lab: "moments"
 weight: 49
 grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10"]
 topic: "Physics · forces"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the size of a weight affect how far it must be from the pivot to balance a beam?"
 mission_hint: "Keep the left side the same. Balance it with at least four different weights on the right, and record each time."

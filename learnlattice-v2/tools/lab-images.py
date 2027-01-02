@@ -147,9 +147,9 @@ def main():
                 os.path.join(OG, s + ".jpg"), "JPEG", quality=84, optimize=True)
             print("ok", s)
         if not want:  # hub card for /labs/
-            with open(os.path.join(THUMBS, "microscope.webp"), "rb") as f:
+            with open(os.path.join(THUMBS, "roller-coaster.webp"), "rb") as f:
                 bench = base64.b64encode(f.read()).decode()
-            card.set_content(card_html("Virtual Science Labs", "All sciences", ["6", "9"], bench))
+            card.set_content(card_html("Virtual Science Labs", "All sciences", ["6", "10"], bench))
             card.evaluate("document.fonts.ready"); card.wait_for_timeout(200)
             Image.open(io.BytesIO(card.screenshot())).convert("RGB").save(
                 os.path.join(OG, "_hub.jpg"), "JPEG", quality=84, optimize=True)

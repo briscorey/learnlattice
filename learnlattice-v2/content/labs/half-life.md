@@ -8,6 +8,7 @@ lab: "half-life"
 weight: 53
 grades: ["Grade 9", "Grade 10"]
 topic: "Physics · radioactivity"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the count rate of a radioactive sample change with time?"
 mission_hint: "Measure the background first. Then count one source until the run ends, and keep the tube in the same place."

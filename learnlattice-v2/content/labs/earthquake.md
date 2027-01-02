@@ -8,6 +8,7 @@ lab: "earthquake"
 weight: 60
 grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10"]
 topic: "Earth and space · plate tectonics"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the distance from an earthquake affect the time between the P wave and the S wave?"
 mission_hint: "Use earthquakes 1, 2 and 3 first, because you know where they began. Record at least six readings from different stations."

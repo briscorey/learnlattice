@@ -8,6 +8,7 @@ lab: "solubility"
 weight: 55
 grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10"]
 topic: "Chemistry · solutions"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does temperature affect the mass of a salt that dissolves in 100 g of water?"
 mission_hint: "Start cold and go up. Add salt until only a few grains are left, then record. Too much solid? Filter it, then add one small spoon. Do this at four or more temperatures."

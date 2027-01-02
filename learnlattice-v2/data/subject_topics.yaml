@@ -207,10 +207,10 @@
           "practise": "/worksheets/science/physics/speed-distance-time/"  # generator, G6-8, the forces and motion unit
           "assess": "/resources/keep-it-hot-insulation-challenge/"  # Summative Task, score 100, G6-7, B (owner_review)
         "subtopics":
-          - {"key": "forces", "label": "Forces and motion", "gen_topics": ["Motion"], "match": 'force|motion|speed|friction|newton|gravity|falling|feather|pendulum|ramp|spring|machine|lift|bridge|egg drop|robot race|bouncing|accelerat|kinematic|body in motion'}
+          - {"key": "forces", "label": "Forces and motion", "gen_topics": ["Motion"], "match": 'force|motion|speed|friction|newton|gravity|falling|feather|pendulum|ramp|spring|machine|lift|bridge|egg drop|robot race|bouncing|accelerat|kinematic|body in motion|balancing a beam'}
           - {"key": "energy", "label": "Energy and heat", "gen_topics": ["Energy"], "match": 'energy|heat|insulat|thermal|hot\b|warm|cold|streaming|snowman|jumper'}
           - {"key": "electricity", "label": "Electricity and magnetism", "gen_topics": ["Electricity"], "match": 'electric|circuit|resistance of a wire|ohm|magnet|current|voltage'}
-          - {"key": "waves", "label": "Waves, light and sound", "match": 'wave|light|sound|refract|reflect|shadow|optic|music|noise|oscillo|frequency|aquarium|tsunami|quiet the sea'}
+          - {"key": "waves", "label": "Waves, light and sound", "match": 'wave|light|sound|refract|reflect|shadow|optic|music|noise|oscillo|frequency|aquarium|tsunami|quiet the sea|\blens'}
           - {"key": "density", "label": "Density and pressure", "gen_topics": ["Density"], "match": 'densit|float|sink|pressure|ears pop|bike pump'}
         "disciplines": ["Physics"]
         "lab_prefix": ["Physics"]
@@ -248,10 +248,10 @@
           "assess": "/resources/salt-in-the-fields-criterion-d/"  # Summative Task, score 100, G7-8, D (Dead or Alive is the subject pick)
         "subtopics":
           - {"key": "cells", "label": "Cells and living things", "gen_topics": ["Cells"], "match": 'cell|microscop|magnif|osmosis|mitosis|alive|living'}
-          - {"key": "body", "label": "Body systems and health", "match": 'body|heart|breath|blood|exercise|nutrition|food tests?|lunchbox|sugar|digest|disease|bacteria|superbug|antibiotic|enzyme|catalase|respiration|yeast|microorganism|sweat|reflex|homeosta|control loops|energy drink|goalkeeper|kidney|mystery samples'}
+          - {"key": "body", "label": "Body systems and health", "match": 'body|heart|breath|blood|exercise|nutrition|food tests?|lunchbox|sugar|digest|disease|bacteria|superbug|antibiotic|enzyme|catalase|respiration|yeast|microorganism|sweat|reflex|homeosta|control loops|energy drink|goalkeeper|kidney|mystery samples|reaction time|outbreak'}
           - {"key": "plants", "label": "Plants and photosynthesis", "match": 'plant|photosynth|seed race|seeds after|germinat'}
           - {"key": "genetics", "label": "Genetics and evolution", "gen_topics": ["Genetics"], "match": 'genet|genome|inherit|punnett|evolution|natural selection|adapt|beaks|moths|parents|\bpea\b'}
-          - {"key": "ecosystems", "label": "Ecosystems", "match": 'ecolog|ecosystem|habitat|food web|population|quadrat|biodivers|decompos|schoolyard|heat island|salt in the fields|human impact|before and after|invisible thread|otters|food chain|beaver|daisies by the path|rabbits'}
+          - {"key": "ecosystems", "label": "Ecosystems", "match": 'ecolog|ecosystem|habitat|food web|population|quadrat|biodivers|decompos|schoolyard|heat island|salt in the fields|human impact|before and after|invisible thread|otters|food chain|beaver|daisies by the path|rabbits|predator'}
         "disciplines": ["Biology", "Ecology"]
         "lab_prefix": ["Biology"]
         "gen_branches": ["Biology"]

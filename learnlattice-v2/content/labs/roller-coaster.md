@@ -8,6 +8,7 @@ lab: "roller-coaster"
 weight: 50
 grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10"]
 topic: "Physics · energy transfer"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the height of the first hill affect the speed of the cart at the bottom?"
 mission_hint: "Change only the height of the first hill. Run the cart from at least five heights between 4 m and 20 m."

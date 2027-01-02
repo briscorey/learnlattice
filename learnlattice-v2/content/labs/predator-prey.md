@@ -8,6 +8,7 @@ lab: "predator-prey"
 weight: 57
 grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10"]
 topic: "Biology · ecology"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the number of foxes affect the number of rabbits over time?"
 mission_hint: "Keep 300 rabbits at the start and 600 mm of rain. Run 30 years with 0, 4, 12 and 20 foxes. One year takes one second."

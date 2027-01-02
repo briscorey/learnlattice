@@ -8,6 +8,7 @@ lab: "outbreak"
 weight: 58
 grades: ["Grade 8", "Grade 9", "Grade 10"]
 topic: "Biology · health and disease"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the share of vaccinated people affect how many people fall ill?"
 mission_hint: "Keep the bug and the meetings the same. Do three runs for at least five vaccinated shares, and work out each mean."

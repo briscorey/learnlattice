@@ -8,6 +8,7 @@ lab: "titration"
 weight: 54
 grades: ["Grade 9", "Grade 10"]
 topic: "Chemistry · acids and alkalis"
+challenges: 3
 criteria: ["B", "C"]
 question: "How does the concentration of an acid affect the volume of sodium hydroxide solution that neutralises 25.0 cm³ of it?"
 mission_hint: "Do a quick rough run, then repeat slowly until two titres agree within 0.10 cm³. Do this for at least three concentrations."
