@@ -163,7 +163,7 @@ All four are for Grades 9–10. They are on one page, with student papers and te
 - **Grade 10 classes:** use the extension challenges of the Climate Explorer. Students find how much the balance moves for each 1% of reflected sunlight.
 - **Short of time:** leave out week 3 and the heat island lesson. That is a unit of about five weeks.
 - **A smaller question for Criterion D:** [The Wind Farm on the Hill](/resources/the-wind-farm-on-the-hill-criterion-d/) asks about one village, for Grades 8–10.
-- **What comes before:** week 6 of the [waves and sound unit](/sequences/waves-unit/) introduces infrared radiation.
+- **What comes before:** the [energy and heat unit](/sequences/energy-unit/) for Grades 6–8 covers conduction, convection and radiation. Week 6 of the [waves and sound unit](/sequences/waves-unit/) introduces infrared radiation.
 - **For maths and science together:** [The Carbon Footprint Calculator](/resources/the-carbon-footprint-calculator/) uses rates and units for real journeys.
 - **Multilingual learners:** the [word bank](/eal/climate/) has pictures, simple meanings and read-aloud. *Record*, *reflect* and *store* have a different everyday meaning.
 - **New data every year:** NASA and NOAA publish the values for the last year in January. Ask students to add the new dot by hand.

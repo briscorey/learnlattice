@@ -295,6 +295,24 @@
     - { label: "Comic: Does adding the same keep the taste?", url: "/comics/does-adding-the-same-keep-the-taste/" }
     - { label: "The Paper That Keeps Its Shape (Criterion B)", url: "/resources/the-paper-that-keeps-its-shape/" }
     - { label: "The Ratio Test (Criterion A)", url: "/resources/ratio-test-criterion-a/" }
+- id: energy-and-heat
+  title: Energy and heat
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#B4570C"
+  icon: "🔥"
+  summary: "Words for energy and heat: store, transfer, joule, kinetic, temperature, conduction, convection, radiation, insulator and wasted."
+  big_idea: "Energy moves from one store to another, and from hot to cold. It is never lost, but a lot of it spreads out."
+  links:
+    - { label: "Energy and heat unit (Grades 6 to 8)", url: "/sequences/energy-unit/" }
+    - { label: "Comic: Will a coat melt the snowman?", url: "/comics/will-a-coat-melt-the-snowman/" }
+    - { label: "Comic: Why does metal feel colder?", url: "/comics/why-does-metal-feel-colder/" }
+    - { label: "Insulation virtual lab", url: "/labs/insulation/" }
+    - { label: "Game: Energy Relay", url: "/games/energy-relay/" }
+    - { label: "The Energy and Heat Test (Criterion A)", url: "/resources/the-energy-and-heat-test-criterion-a/" }
+    - { label: "Keep the Soup Hot (Criterion B)", url: "/resources/keep-it-hot-insulation-challenge/" }
+    - { label: "Ice in a Jumper (Criterion C)", url: "/resources/ice-in-a-jumper-criterion-c/" }
+    - { label: "Warm Homes for Winter (Criterion D)", url: "/resources/warm-homes-for-winter-criterion-d/" }
 - id: rocks-and-plates
   title: Rocks and plates
   subject: Science

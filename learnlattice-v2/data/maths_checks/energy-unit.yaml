@@ -1,0 +1,81 @@
+# Energy and heat unit (January 2027): the answers of the test and the Criterion C task.
+- page: resources/the-energy-and-heat-test-criterion-a
+  what: "Motor: wasted energy"
+  compute: "200-150"
+  fmt: ".0f"
+  expect: "50"
+  contains: ["200 − 150 = 50 J"]
+- page: resources/the-energy-and-heat-test-criterion-a
+  what: "Motor: useful percentage"
+  compute: "150/200*100"
+  fmt: ".0f"
+  expect: "75"
+  contains: ["= 75%"]
+- page: resources/the-energy-and-heat-test-criterion-a
+  what: "Cup P, first 10 minutes"
+  compute: "80-62"
+  fmt: ".0f"
+  expect: "18"
+  contains: ["80 − 62 = 18 °C"]
+- page: resources/the-energy-and-heat-test-criterion-a
+  what: "Cup Q, first 10 minutes"
+  compute: "80-71"
+  fmt: ".0f"
+  expect: "9"
+  contains: ["80 − 71 = 9 °C"]
+- page: resources/the-energy-and-heat-test-criterion-a
+  what: "Cup P, second 10 minutes"
+  compute: "62-50"
+  fmt: ".0f"
+  expect: "12"
+  contains: ["then by 12 °C"]
+- page: resources/the-energy-and-heat-test-criterion-a
+  what: "Cup P, last 10 minutes"
+  compute: "50-41"
+  fmt: ".0f"
+  expect: "9"
+  contains: ["then by 9 °C"]
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Mean for 0 layers"
+  compute: "(42+40+44)/3"
+  fmt: ".0f"
+  expect: "42"
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Mean for 1 layer"
+  compute: "(63+60+66)/3"
+  fmt: ".0f"
+  expect: "63"
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Mean for 2 layers"
+  compute: "(78+81+78)/3"
+  fmt: ".0f"
+  expect: "79"
+  contains: ["= 79 min"]
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Mean for 3 layers without the anomaly"
+  compute: "(90+92)/2"
+  fmt: ".0f"
+  expect: "91"
+  contains: ["= 91 min"]
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Mean for 3 layers with the anomaly"
+  compute: "(90+61+92)/3"
+  fmt: ".0f"
+  expect: "81"
+  contains: ["= 81 min"]
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Mean for 4 layers"
+  compute: "(99+97+101)/3"
+  fmt: ".0f"
+  expect: "99"
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Mean for 5 layers"
+  compute: "(104+106+102)/3"
+  fmt: ".0f"
+  expect: "104"
+- page: resources/ice-in-a-jumper-criterion-c
+  what: "Minutes of the third layer"
+  compute: "91-79"
+  fmt: ".0f"
+  expect: "12"
+  contains: ["21, 16, 12, 8 and 5 minutes"]

@@ -167,6 +167,12 @@ granite-or-basalt-cooling-crystals-challenge:
   student_pages: 6
   teacher_kb: 123
   teacher_pages: 3
+ice-in-a-jumper-criterion-c:
+  source: 4812379df0ab275c
+  student_kb: 199
+  student_pages: 7
+  teacher_kb: 155
+  teacher_pages: 3
 ice-on-land-ice-at-sea-criterion-c:
   source: 3545ab44e506a4fd
   student_kb: 208
@@ -473,6 +479,12 @@ the-eggshell-test-criterion-c:
   student_pages: 7
   teacher_kb: 155
   teacher_pages: 3
+the-energy-and-heat-test-criterion-a:
+  source: 5b5f5b0ed820daec
+  student_kb: 225
+  student_pages: 5
+  teacher_kb: 164
+  teacher_pages: 3
 the-energy-drink-law-criterion-d:
   source: d6714e7c6469dd73
   student_kb: 197
@@ -712,6 +724,12 @@ turn-the-line-criterion-b:
   student_kb: 250
   student_pages: 6
   teacher_kb: 153
+  teacher_pages: 3
+warm-homes-for-winter-criterion-d:
+  source: 77ec1214ca665d77
+  student_kb: 214
+  student_pages: 7
+  teacher_kb: 114
   teacher_pages: 3
 which-fractions-terminate:
   source: 6eef609057aa7988

@@ -84,9 +84,12 @@ sets:
     url: /assessment/energy-and-waves/
     groups: true  # two topics: the page shows one heading and four small cards for each
     papers:
+      - {criterion: A, slug: the-energy-and-heat-test-criterion-a, topic: "Energy"}
       - {criterion: A, slug: energy-and-waves-test-criterion-a, topic: "Energy"}
       - {criterion: B, slug: keep-it-hot-insulation-challenge, topic: "Energy"}
       - {criterion: B, slug: the-little-wind-turbine-criterion-b, topic: "Energy"}
+      - {criterion: C, slug: ice-in-a-jumper-criterion-c, topic: "Energy"}
+      - {criterion: D, slug: warm-homes-for-winter-criterion-d, topic: "Energy"}
       - {criterion: D, slug: the-wind-farm-on-the-hill-criterion-d, topic: "Energy"}
       - {criterion: A, slug: the-waves-test-criterion-a, topic: "Waves and sound"}
       - {criterion: B, slug: the-tray-tsunami-criterion-b, topic: "Waves and sound"}
@@ -1054,3 +1057,22 @@ pages:
     need: "Pen, pencil, ruler, protractor and calculator."
     space: {1: "lines 4", 2: "lines 4", 3: "blank 9", 4: "blank 11", 5: "blank 12.5", 6: "blank 4.5", 7: "lines 7", 8: "lines 6", 9: "lines 10"}
     break: ["The Situation", "Part C", "Part D", "Part E"]
+  the-energy-and-heat-test-criterion-a:
+    set: energy
+    score: parts
+    need: "Pen and calculator."
+    space: {1: none, 2: none, 3: none, 4: none, 5: none, 6: "lines 4", 7: "lines 4", 8: "lines 6", 9: line, 10: "lines 2", 11: "work 1.2", 12: "lines 2", 13: "lines 3", 14: "lines 8", 15: "lines 8"}
+  ice-in-a-jumper-criterion-c:
+    set: energy
+    score: strands
+    strands: ["Present data", "Interpret", "Hypothesis", "Method", "Improve"]
+    need: "Pen, pencil, ruler and calculator."
+    space: {1: "lines 5", 2: "blank 8", 3: "blank 4", 4: "grid 14", 5: "lines 6", 6: "lines 8", 7: "lines 5", 8: "lines 8", 9: "lines 10", 10: "lines 10"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  warm-homes-for-winter-criterion-d:
+    set: energy
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator. A laptop for the virtual lab."
+    space: {1: "lines 2", 2: "lines 2", 3: "lines 3", 4: "lines 8", 5: "lines 6", 6: "blank 4", 7: "lines 10", 8: "lines 4", 9: "lines 24", 10: "lines 3", 11: "lines 8"}
+    break: ["The Situation", "Source A", "Part A", "Part B", "Part C", "Part D"]
