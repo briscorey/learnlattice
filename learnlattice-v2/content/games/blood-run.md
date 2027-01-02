@@ -10,7 +10,7 @@ mode: topic
 name: "Blood Run"
 line: "Steer the blood, feed the organs, find the way back."
 subject: science
-topic_id: life
+topic_id: body
 grades: ["Grade 7", "Grade 8", "Grade 9"]
 minutes: 10
 players: "One student, a pair, or the whole class on the board"

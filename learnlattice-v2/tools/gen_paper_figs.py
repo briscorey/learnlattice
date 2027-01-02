@@ -2519,7 +2519,64 @@ def pw_pin():
     return svg(500, 124, b)
 
 
+def bd_organs():
+    """The front of a body with four organs: A the lungs, B the heart, C the stomach, D the small intestine."""
+    b = '<path d="M262 104c-8 16 -24 20 -52 24c-30 4 -44 22 -46 52l-8 168M358 104c8 16 24 20 52 24c30 4 44 22 46 52l8 168M262 104c2 -10 2 -18 0 -26M358 104c-2 -10 -2 -18 0 -26M206 200c4 60 8 92 4 150M414 200c-4 60 -8 92 -4 150" fill="none" stroke-width="3"/>'
+    b += '<path d="M310 6c36 0 52 24 52 46s-20 50 -52 50s-52 -28 -52 -50s16 -46 52 -46z" fill="#FFF6E3" stroke-width="3"/>'
+    b += '<path d="M310 104V150M310 150L288 164M310 150L332 164" stroke-width="7"/><path d="M310 104V150M310 150L288 164M310 150L332 164" stroke="#CFE6F7" stroke-width="3.4"/>'
+    b += '<path d="M296 148c-26 -14 -56 16 -60 56c-2 24 2 36 16 34c16 -2 26 -14 44 -14zM324 148c26 -14 56 16 60 56c2 24 -2 36 -16 34c-16 -2 -26 -14 -44 -14z" fill="#F7C6CF"/>'
+    b += '<path d="M316 224c-18 -12 -26 -26 -20 -38c6 -10 18 -8 22 0c6 -8 20 -8 24 2c4 14 -8 26 -26 36z" fill="#E0566B"/>'
+    b += '<path d="M316 246c0 -8 10 -8 12 0c2 10 14 2 26 4c20 4 16 36 -6 42c-20 6 -40 -2 -46 8c-4 -16 12 -26 14 -56z" fill="#F5C26B"/>'
+    b += '<path d="M282 306c20 -8 48 -8 62 2c10 10 -8 16 -24 12c-20 -4 -40 2 -38 12c4 10 24 4 38 4c16 0 30 2 26 12c-6 10 -44 8 -62 4" stroke-width="13"/><path d="M282 306c20 -8 48 -8 62 2c10 10 -8 16 -24 12c-20 -4 -40 2 -38 12c4 10 24 4 38 4c16 0 30 2 26 12c-6 10 -44 8 -62 4" stroke="#F3B9A0" stroke-width="8.4"/>'
+    b += label(252, 190, 110, 150, "A") + label(326, 200, 512, 150, "B") + label(346, 268, 512, 250, "C") + label(290, 334, 110, 320, "D")
+    return svg(620, 364, b)
+
+
+def bd_jar():
+    """A model of the chest: a bottle with no base, two balloons on a tube and a rubber sheet. Left: at rest. Right: the sheet is pulled down."""
+    b = ""
+    for k in (0, 1):
+        x = 150 + k * 300
+        b += '<path d="M%g 212V110C%g 78 %g 74 %g 60V30H%gV60C%g 74 %g 78 %g 110V212" fill="#F1F8FC"/>' % (x - 84, x - 84, x - 24, x - 24, x + 24, x + 24, x + 84, x + 84)
+        b += '<path d="M%g 10V92M%g 92L%g 112M%g 92L%g 112" stroke-width="11"/><path d="M%g 10V92M%g 92L%g 112M%g 92L%g 112" stroke="#fff" stroke-width="6"/>' % (x, x, x - 32, x, x + 32, x, x, x - 32, x, x + 32)
+        b += rect(x - 26, 26, 52, 20, "#C98A4B", 4) + '<path d="M%g 10V58" stroke-width="11"/><path d="M%g 8V60" stroke="#fff" stroke-width="6"/>' % (x, x)
+        rx, ry = ((16, 24) if k == 0 else (30, 42))
+        for s in (-1, 1):
+            b += '<ellipse cx="%g" cy="%g" rx="%g" ry="%g" fill="#F7C6CF"/>' % (x + s * 36, 112 + ry, rx, ry)
+        b += ('<path d="M%g 212H%g" stroke="#C0392B" stroke-width="7"/>' % (x - 86, x + 86)) if k == 0 else ('<path d="M%g 212Q%g 272 %g 212" stroke="#C0392B" stroke-width="7"/><path d="M%g 246V282M%g 272l9 11l9 -11" stroke-width="3.4"/>' % (x - 86, x, x + 86, x, x - 9))
+        b += '<path d="M%g 204v16M%g 204v16" stroke-width="6"/>' % (x - 84, x + 84)
+    b += text(32, 168, "balloon", 17) + '<path d="M58 156L98 142" stroke-width="1.8"/>' + text(300, 236, "rubber sheet", 17) + '<path d="M252 226L238 216M348 226L362 220" stroke-width="1.8"/>'
+    b += text(150, 264, "1", 22, weight=700) + text(494, 282, "2", 22, weight=700)
+    return svg(600, 294, b)
+
+
+def bd_flow():
+    """Blood flow in litres each minute, at rest and in hard exercise: muscles 1.2 and 12, gut 1.4 and 0.6, brain 0.7 and 0.7."""
+    X, b = (lambda v: 148 + v * 32), ""
+    for v in range(0, 13, 2):
+        b += '<path d="M%g 14V158" stroke="#D5DCE0" stroke-width="1.4"/>' % X(v) + text(X(v), 178, str(v), 16)
+    for i, (n, a, c) in enumerate((("muscles", 1.2, 12), ("gut", 1.4, 0.6), ("brain", 0.7, 0.7))):
+        y = 16 + i * 47
+        b += text(136, y + 25, n, 19, "end", 700) + rect(X(0), y, a * 32, 17, "#8FC7EE") + rect(X(0), y + 19, c * 32, 17, "#E0566B")
+        b += text(X(a) + 8, y + 15, "%g" % a, 16, "start", 700) + text(X(c) + 8, y + 34, "%g" % c, 16, "start", 700)
+    b += '<path d="M148 8V158H552" stroke-width="2.8"/>' + text(340, 200, "blood flow (litres each minute)", 17)
+    b += rect(388, 76, 18, 18, "#8FC7EE") + text(414, 91, "at rest", 17, "start") + rect(388, 106, 18, 18, "#E0566B") + text(414, 121, "in hard exercise", 17, "start")
+    return svg(580, 208, b)
+
+
+def bl_bags():
+    """One bag of donated blood goes into a machine. Three bags come out: red cells, platelets and plasma."""
+    bag = lambda x, y, c, k=1: '<path d="M%g %gh%gq10 0 10 10v%gq0 14 -14 14h%gq-14 0 -14 -14v%gq0 -10 10 -10z" fill="%s"/>' % (x - 34 * k, y, 68 * k, 74 * k, -68 * k - 0, -74 * k, c) + '<path d="M%g %gv-14M%g %gv14" stroke-width="5"/>' % (x, y, x + 4, y + 98 * k)
+    b = bag(70, 50, "#C0314A") + text(70, 192, "one donation", 18, weight=700)
+    b += '<path d="M128 100h44M162 91l11 9l-11 9" stroke-width="3.4"/>' + '<circle cx="232" cy="100" r="50" fill="#EEF3F6" stroke-width="3"/><circle cx="232" cy="100" r="12" fill="#8D9AA2"/><path d="M200 76a40 40 0 0 1 52 -12M264 124a40 40 0 0 1 -52 12M244 54l9 10l-13 5M220 146l-9 -10l13 -5"/>' + text(232, 178, "it spins", 17) + text(232, 198, "very fast", 17)
+    b += '<path d="M292 100h40M322 91l11 9l-11 9" stroke-width="3.4"/>'
+    for i, (c, n) in enumerate((("#9E1B32", "red cells"), ("#F7E3A1", "platelets"), ("#F5C26B", "plasma"))):
+        b += bag(392 + i * 104, 62, c, .82) + text(392 + i * 104, 192, n, 18, weight=700)
+    return svg(660, 210, b)
+
+
 FIGS = {
+    "bd-organs": bd_organs, "bd-jar": bd_jar, "bd-flow": bd_flow, "bl-bags": bl_bags,
     "pw-cube": pw_cube, "pw-square": pw_square, "pw-objects": pw_objects, "pw-line": pw_line, "pw-pin": pw_pin,
     "en-stores": en_stores, "en-flow": en_flow, "en-cool": en_cool, "en-box": en_box, "en-jumper": en_jumper,
     "an-kinds": an_kinds, "an-protractor": an_protractor, "an-three": an_three, "an-two": an_two, "an-clock": an_clock, "rp-robot": rp_robot, "ld-wall": ld_wall, "ld-three": ld_three,

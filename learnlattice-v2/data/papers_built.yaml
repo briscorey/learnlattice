@@ -149,6 +149,12 @@ energy-and-waves-test-criterion-a:
   student_pages: 5
   teacher_kb: 172
   teacher_pages: 3
+exercise-and-heart-rate-criterion-c:
+  source: c42e69d9b5bd1f26
+  student_kb: 204
+  student_pages: 7
+  teacher_kb: 210
+  teacher_pages: 6
 forces-test-criterion-a:
   source: 0a473b92eeef52a2
   student_kb: 209
@@ -220,6 +226,12 @@ lines-and-triangles-test-criterion-a:
   student_kb: 195
   student_pages: 5
   teacher_kb: 163
+  teacher_pages: 3
+lunchbox-detectives-food-tests-challenge:
+  source: 0ce475757385eb08
+  student_kb: 190
+  student_pages: 6
+  teacher_kb: 119
   teacher_pages: 3
 magnets-at-the-recycling-centre-criterion-d:
   source: ea8effd9a6b17739
@@ -430,6 +442,18 @@ the-beaver-question-criterion-d:
   student_kb: 178
   student_pages: 6
   teacher_kb: 150
+  teacher_pages: 3
+the-blood-bus-criterion-d:
+  source: 4cfbcb967627ac14
+  student_kb: 196
+  student_pages: 7
+  teacher_kb: 146
+  teacher_pages: 3
+the-body-at-work-test-criterion-a:
+  source: 69a0e4004d2a8720
+  student_kb: 220
+  student_pages: 5
+  teacher_kb: 164
   teacher_pages: 3
 the-body-control-test-criterion-a:
   source: f6fb0a48d1b71b53

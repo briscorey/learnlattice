@@ -122,7 +122,14 @@ science:
     icon: cell
     next:
       - {t: "Cell City game", u: /resources/cell-explorer-game/}
-      - {t: "Body Systems Inquiry", u: /resources/grade-6-body-systems-inquiry-companion-investigation-pack/}
+      - {t: "From Cell to Body", u: /resources/from-cell-to-body-levels-of-organisation/}
+  - k: body
+    t: "Body systems"
+    icon: heart-organ
+    next:
+      - {t: "Body numbers step by step", u: /worked-examples/body-numbers.html}
+      - {t: "Blood Run game", u: /games/blood-run/}
+      - {t: "Body words", u: /eal/body-at-work/}
   - k: genetics
     t: "Genetics"
     icon: dna

@@ -382,3 +382,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/is-two-cubed-the-same-as-two-times-three/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-two-cubed-the-same-as-two-times-three
 - **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: 2³ means 2 × 3.
 - **Boards:** Free science and maths comics for middle school; Middle school math
+
+## Is Your Blood Blue Inside? A Comic About Veins (Free Printable)
+
+![Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Blood in your veins is blue.](../../static/img/pins/comics/is-your-blood-blue-inside.jpg)
+
+- **Title** (63/100): Is Your Blood Blue Inside? A Comic About Veins (Free Printable)
+- **Description** (297/500): Zib sees blue lines under the skin and thinks that blood is blue. A short science comic about blood, oxygen and light for Grades 6 to 8, with a torch test. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “Blood in your veins is blue.”
+- **Link:** https://learnlattice.org/comics/is-your-blood-blue-inside/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-your-blood-blue-inside
+- **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Blood in your veins is blue.
+- **Boards:** Free science and maths comics for middle school; Middle school science

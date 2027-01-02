@@ -207,7 +207,7 @@ Maya used the [Exercise and Heart Rate virtual lab](/labs/heart-rate/) to test t
 
 On three different days she sat still, then exercised for 3 minutes (walking, jogging or sprinting), then sat down to recover for 5 minutes. Every minute she counted her pulse for 15 seconds. The reading at 0 minutes was taken just before she started, while she was resting.
 
-**Key words:** pulse, heart rate, beats per minute (bpm), resting heart rate, peak, rise, recovery, anomaly (a result that does not fit the pattern), oxygen, respiration (releasing energy from food in cells), prediction (what you think will happen).
+**Key words:** pulse (the beat that you can feel in your wrist or neck), heart rate (how many times the heart beats in one minute, written as bpm), resting heart rate (the heart rate when you sit still), peak (the highest value), rise (how much a value goes up), recovery (the time after exercise when the body goes back to normal), anomaly (a result that does not fit the pattern), oxygen (a gas that cells need), respiration (releasing energy from food in cells), prediction (what you think will happen).
 
 ### Safety
 

@@ -216,7 +216,7 @@ Your job is to design an investigation to check the poster's claims, using four 
 | Biuret solution | protein | blue | lilac or purple |
 | Ethanol emulsion test | fat | clear | cloudy white |
 
-**Key words:** nutrient (a substance living things need to grow), starch (a carbohydrate in foods such as bread and rice), sugar, protein (a large molecule that living things build and use), fat, reagent (a chemical used in a test), colour change, water bath (a tank of water kept at one temperature), control (a test without the change, to compare with), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), repeat (do the same measurement again), prediction (what you think will happen).
+**Key words:** nutrient (a substance living things need to grow), starch (a carbohydrate in foods such as bread and rice), sugar (a small, sweet carbohydrate), protein (a large molecule that living things build and use), fat (a store of energy, for example in oil), reagent (a chemical used in a test), water bath (a tank of water kept at one temperature), control (a test without the change, to compare with), independent variable (what you change), dependent variable (what you measure), controlled variable (what you keep the same), repeat (do the same measurement again), prediction (what you think will happen).
 
 ### The Virtual Lab
 

@@ -178,6 +178,6 @@ All four are for Grades 9–10. They are on one page, with student papers and te
 - **Grade 10 classes:** keep week 7, and use the extension challenges of the [Kidney Explorer](/interactives/kidneys.html). The kidneys are not in The Body Control Test, so the review games are a good way to check them.
 - **Short of time:** leave out weeks 3 and 7. That is a unit of about six weeks.
 - **No test tubes or strips:** show the practicals once at the front. Students read the thermometers, and you write the strip results on cards.
-- **What comes before:** the [cells unit](/sequences/cells-unit/) has the parts of a cell and how things move in and out of it.
+- **What comes before:** [the body at work](/sequences/body-unit/) for Grades 6–8 covers the heart, the lungs and the blood. The [cells unit](/sequences/cells-unit/) has the parts of a cell and how things move in and out of it.
 - **For maths and science together:** [The Reaction Time Experiment](/resources/the-reaction-time-experiment/) in week 3 is a statistics lesson too.
 - **Multilingual learners:** the [word bank](/eal/body-control/) has pictures, simple meanings and read-aloud. *Reaction*, *balance* and *feedback* have a different everyday meaning.
