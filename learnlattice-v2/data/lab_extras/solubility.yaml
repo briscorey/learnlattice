@@ -1,0 +1,30 @@
+sample:
+  caption: "One group's readings for potassium nitrate, and three for sodium chloride"
+  columns: ["Salt", "Temperature (°C)", "Mass dissolved in 100 g of water (g)"]
+  rows:
+    - ["Potassium nitrate", "20", "32.5"]
+    - ["Potassium nitrate", "40", "63.8"]
+    - ["Potassium nitrate", "60", "109.8"]
+    - ["Potassium nitrate", "80", "171.2"]
+    - ["Sodium chloride", "20", "36.6"]
+    - ["Sodium chloride", "50", "37.7"]
+    - ["Sodium chloride", "80", "38.8"]
+  plot: {xcol: 1, ycol: 2}
+  look_for:
+    - "The potassium nitrate curve gets steeper: 31 g more dissolves from 20 to 40 °C, but 61 g more from 60 to 80 °C."
+    - "The sodium chloride curve is almost flat: about 2 g more from 20 to 80 °C."
+    - "At 20 °C the two salts are close, so one temperature is not enough to compare them."
+    - "Readings are up to about 1 g too high, because the last small spoon does not fully dissolve."
+differentiation:
+  support:
+    - "Use the large spoon first. Change to the small spoon when you are near the answer."
+    - "Go up in temperature, never down, so that you do not have too much solid in the beaker."
+    - "Sentence starter: When the water is hotter, ... potassium nitrate dissolves. For sodium chloride, ..."
+  challenge:
+    - "Predict the mass of potassium nitrate that dissolves at 50 °C from your curve, then test it."
+    - "Which salt is better for growing crystals by cooling? Which one needs evaporation? Use your curves."
+  eal:
+    - {word: "solubility", simple: "the most that can dissolve in an amount of water", icon: "⚖️"}
+    - {word: "saturated", simple: "holding as much as it can, so no more dissolves", icon: "🧂"}
+    - {word: "crystal", simple: "a solid with flat sides and a regular shape", icon: "💎"}
+    - {word: "filter", simple: "use paper to hold back a solid and let liquid go through", icon: "☕"}

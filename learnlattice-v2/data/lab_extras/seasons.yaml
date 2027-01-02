@@ -1,0 +1,30 @@
+sample:
+  caption: "One group's results for London (51.5° N) with the real tilt of 23.4°"
+  columns: ["Month (1 to 12)", "Latitude", "Daylight (hours)", "Sun at noon (°)", "Distance to the Sun (million km)"]
+  rows:
+    - ["1", "51.5° N", "8.4", "17", "147.2"]
+    - ["3", "51.5° N", "11.9", "37", "148.8"]
+    - ["5", "51.5° N", "15.6", "57", "151.2"]
+    - ["6", "51.5° N", "16.6", "62", "152.0"]
+    - ["8", "51.5° N", "14.6", "52", "151.5"]
+    - ["10", "51.5° N", "10.7", "30", "149.2"]
+    - ["12", "51.5° N", "7.9", "15", "147.2"]
+  plot: {xcol: 0, ycol: 2}
+  look_for:
+    - "The line rises to June and falls to December. Sydney gives the opposite shape: 9.9 hours in June and 14.4 hours in December."
+    - "In March and September, London and Sydney are both close to 12 hours (from 11.9 to 12.7)."
+    - "London has its shortest days when the Earth is nearest to the Sun, so distance cannot explain the seasons."
+    - "With a tilt of 0°, the line is flat: about 12 hours in every month."
+differentiation:
+  support:
+    - "Use London only, and record January, March, June, September and December."
+    - "Look at the circle on the globe. Gold is day and blue is night. Which part is longer?"
+    - "Sentence starter: In June, London has ... hours of daylight because the north of the Earth leans ... the Sun."
+  challenge:
+    - "On 15 June the Sun is straight overhead at about 23° N. Use this to predict its height at noon in a town at 40° N, then check. (It is 73°.)"
+    - "Find the latitude closest to the equator where the Sun does not set on 15 June. How does it compare with 90° minus the tilt?"
+  eal:
+    - {word: "axis", simple: "the line that the Earth spins around", icon: "🌐"}
+    - {word: "tilt", simple: "to lean to one side", icon: "📐"}
+    - {word: "latitude", simple: "how far north or south of the equator a place is", icon: "📍"}
+    - {word: "daylight", simple: "the time from sunrise to sunset", icon: "🌅"}

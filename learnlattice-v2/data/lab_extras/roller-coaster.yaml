@@ -1,0 +1,29 @@
+sample:
+  caption: "One group's readings: empty cart, no friction"
+  columns: ["First hill (m)", "Cart", "Friction", "Gate speed (m/s)"]
+  rows:
+    - ["4", "empty", "none", "8.9"]
+    - ["5", "empty", "none", "9.8"]
+    - ["8", "empty", "none", "12.5"]
+    - ["10", "empty", "none", "14.0"]
+    - ["15", "empty", "none", "17.1"]
+    - ["20", "empty", "none", "19.8"]
+  plot: {xcol: 0, ycol: 3}
+  look_for:
+    - "A higher first hill gives a faster cart, but the graph is a curve that gets less steep."
+    - "Going from 5 m to 20 m, four times the height, doubles the speed."
+    - "A full cart gives the same speeds as an empty cart, within about 0.1 or 0.2 m/s."
+    - "With a lot of friction, the speed from 10 m falls from 14.0 to about 11.9 m/s. The total in the energy tank does not change."
+differentiation:
+  support:
+    - "Use only the empty cart with no friction, and the heights 5, 10, 15 and 20 m."
+    - "Pause the run halfway down. Point to the tank and say which layer gets smaller and which gets bigger."
+    - "Sentence starter: When the first hill is higher, the cart has more energy in its ... store, so at the gate ..."
+  challenge:
+    - "Predict the gate speed from 12 m with no friction. Show your working, then test it."
+    - "With a lot of friction, calculate the energy in the thermal store at the gate for three start heights. Why does a higher hill lose more?"
+  eal:
+    - {word: "gravitational store", simple: "the energy that something has because it is high up", icon: "⛰️"}
+    - {word: "kinetic store", simple: "the energy that something has because it moves", icon: "🏃"}
+    - {word: "friction", simple: "a force that slows things that rub or roll", icon: "🛑"}
+    - {word: "light gate", simple: "a sensor that uses a beam of light to measure speed", icon: "🚦"}

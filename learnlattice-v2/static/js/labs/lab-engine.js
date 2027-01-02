@@ -7,7 +7,7 @@
  *     title, mode: 'timed' | 'steps',
  *     controls: [{id, label, type: 'select'|'range', options:[{v,label}], min, max, step, unit, value}],
  *     maxTime, autoRecordEvery,               // timed labs
- *     actions: [{id, label}],                 // buttons that change the state (steps labs)
+ *     actions: [{id, label}],                 // buttons that change the state (steps labs); press: true acts when the button goes down
  *     init(params) -> state,
  *     step(state, dt, params) -> state,        // timed labs: advance by dt seconds
  *     act(state, actionId, params) -> state,   // steps labs
@@ -23,6 +23,8 @@
  *     set(state, id, value, params) -> state,   // a grabbed thing has a new value (already clamped and snapped to step)
  *     controls: [{..., live: true}],            // this control changes the running experiment; it does not reset it
  *     onLive(state, id, params) -> state,       // called after a live control changes
+ *     // a handle may also have size (bench units across) and rearm: true (moving it after a finished run sets up the next run)
+ *     graph: {..., yStep: 4},                   // distance between the lines of the y-axis
  *     challenges: [{text, hint, test(rows, state, params) -> bool, done}],  // rows: [{trial, series, vals}], checked after every
  *                              // reading, action and drag; done: one sentence shown when it is solved
  *     graph: {..., fit: 'line' | 'origin'},     // adds a "Best-fit line" button (gradient, and intercept for 'line')
@@ -218,7 +220,15 @@
     }
     (spec.actions || []).forEach(function (a) {
       var b = el('button', { type: 'button', class: 'lab-btn' + (a.primary ? ' lab-btn-go' : '') }, bar, a.label);
-      b.addEventListener('click', function () { doAction(a.id); if (a.record) record(false); });
+      var go = function () { doAction(a.id); if (a.record) record(false); }, pressed = false;
+      // press: true acts the moment the button goes down (reaction times); the click that follows is then ignored
+      if (a.press) {
+        b.style.touchAction = 'manipulation';
+        b.addEventListener('pointerdown', function (e) { if (b.disabled || e.button) return; pressed = true; go(); });
+        b.addEventListener('keydown', function (e) { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat && !b.disabled) go(); });
+        b.addEventListener('keyup', function (e) { if (e.key === ' ') e.preventDefault(); });
+      }
+      b.addEventListener('click', function () { if (pressed) { pressed = false; return; } go(); });
       a._btn = b;
     });
     var recBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-rec', 'data-icon': '✚' }, bar, 'Record reading');
@@ -408,6 +418,7 @@
       v = Math.max(h.min, Math.min(h.max, h.min + Math.round((v - h.min) / h.step) * h.step)); v = +v.toFixed(6);
       if (v === h.value) return;
       state = spec.set(state, h.id, v, params) || state;
+      if (h.rearm && finished) reset();
       draw(); syncActions(); wake(); if (REDUCED || !pRunning) drawParticles(0);
     }
     function grabbed(id) { return spec.drag(state, params).filter(function (h) { return h.id === id; })[0]; }
@@ -436,7 +447,7 @@
         }
         b.hidden = false; b.disabled = !!h.off;
         b.style.left = h.x / 6.4 + '%'; b.style.top = h.y / 4 + '%';
-        if (h.size) b.style.width = b.style.height = h.size / 6.4 + '%';
+        if (h.size) b.style.width = h.size / 6.4 + '%';
         b.setAttribute('aria-label', h.label); b.setAttribute('aria-valuemin', h.min); b.setAttribute('aria-valuemax', h.max); b.setAttribute('aria-valuenow', h.value); b.setAttribute('aria-valuetext', h.text || String(h.value));
       });
       for (var id in grabEls) if (!seen[id]) grabEls[id].hidden = true;
@@ -502,7 +513,7 @@
       var xmin = spec.graph.xMin || 0, ymin = spec.graph.yMin != null ? spec.graph.yMin : 0;
       pts.forEach(function (p) { xmax = Math.max(xmax, p.vals[gx]); ymax = Math.max(ymax, p.vals[gy]); ymin = Math.min(ymin, p.vals[gy]); });
       live.forEach(function (q) { xmax = Math.max(xmax, q[0]); ymax = Math.max(ymax, q[1]); ymin = Math.min(ymin, q[1]); });
-      var xs = niceStep(xmax - xmin || 1, 6), ys = niceStep(ymax - ymin || 1, 5);
+      var xs = niceStep(xmax - xmin || 1, 6), ys = spec.graph.yStep || niceStep(ymax - ymin || 1, 5);
       xmax = Math.ceil(xmax / xs) * xs || xs; ymax = Math.ceil(ymax / ys - 1e-9) * ys || ys;
       ymin = Math.floor(ymin / ys + 1e-9) * ys;
       var X = function (v) { return L + (v - xmin) / (xmax - xmin) * (R - L); };
@@ -673,6 +684,7 @@
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();
+        if (!pRunning && now - lastPart > 250) { lastPart = now; drawParticles(0); }   // paused or reduced motion: still shows the run
       } else if (spec.ambient && now - lastAmb > Math.max(33, gap)) { lastAmb = now; draw(); }
       if (pRunning) {
         partDt += dt;
