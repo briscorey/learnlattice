@@ -121,7 +121,7 @@ function make(z){
 const no=(kind,feedback)=>({correct:false,kind,feedback});
 const Q2='Squaring means multiplying a number by itself: 5² = 5 × 5, not 5 × 2.',G='That is one of the sides you were given. The hypotenuse is the longest side: longer than both of them.';
 function check(q,s0){
-  var s=String(s0==null?'':s0).toLowerCase().replace(/[−–—]/g,'-').replace(/[≈~]/g,'=').replace(/(?<![a-z])(cm|mm|km|m|centimetres?|millimetres?|metres?|meters?|kilometres?|units?)(?![a-z])/g,' ')
+  var s=String(s0==null?'':s0).toLowerCase().replace(/[−–—]/g,'-').replace(/[≈~]/g,'=').replace(/(^|[^a-z])(cm|mm|km|m|centimetres?|millimetres?|metres?|meters?|kilometres?|units?)(?![a-z])/g,'$1 ')
     .replace(/^[a-z ]*=/,'').replace(/\s+/g,' ').trim();
   if(!s) return no('parse','Type your answer first.');
   if(/√|sqrt|root/.test(s)) return no('parse','Work out the square root on your calculator and type the decimal.');

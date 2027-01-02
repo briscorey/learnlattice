@@ -1,6 +1,6 @@
 {{ define "head" }}
 {{ partial "eal-hub/head.html" . }}
-{{- with .Params.faq }}
+{{- with partial "eal-hub/faq.html" . }}
 <script type="application/ld+json">
 {{- $qs := slice -}}
 {{- range . }}{{ $qs = $qs | append (slice (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a))) }}{{ end -}}
@@ -17,7 +17,7 @@
 <section class="eh-hero eh-hero-slim eh-wrap" aria-labelledby="eh-title">
   <div class="eh-hero-copy">
     <h1 id="eh-title">EAL support for MYP maths and science</h1>
-    <p class="eh-lead">Keep the grade-level task. Add the language help <em>beside it</em>. For EAL, ELL and multilingual learners in Grades 6 to 9.</p>
+    <p class="eh-lead">Keep the grade-level task. Add the language help <em>beside it</em>. For EAL, ELL and multilingual learners in {{ partial "grades/range-text.html" . }}.</p>
     {{ partial "eal-hub/lang.html" . }}
   </div>
   <div class="eh-hero-art eh-three" aria-hidden="true">
@@ -93,7 +93,7 @@
   <h3 class="eh-src-h" id="sources">Where the evidence comes from</h3>
   {{ partial "eal-hub/sources.html" (slice "walqui" "bell-science" "eef" "murphy" "moraru" "polakova" "spencer-2021") }}
   </details>
-  {{ with .Params.faq }}
+  {{ with partial "eal-hub/faq.html" . }}
   <details class="eh-why" id="faq"><summary><h2 id="faq-h">EAL, ELL and multilingual learners: questions teachers ask</h2></summary>
     <div class="eh-faq">{{ range . }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}</div>
   </details>

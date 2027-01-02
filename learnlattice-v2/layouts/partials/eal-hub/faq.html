@@ -1,0 +1,10 @@
+{{- /* The questions of /eal/ (front matter `faq`) with the unit numbers filled in from data/eal/units.yaml, so they never get old:
+       {units} {science} {maths}. Returns the list of {q, a}. */ -}}
+{{- $u := partial "eal-hub/units.html" . -}}
+{{- $s := len (where $u "subject" "Science") -}}{{- $m := len (where $u "subject" "Mathematics") -}}
+{{- $out := slice -}}
+{{- range .Params.faq -}}
+  {{- $a := replace (replace (replace .a "{units}" (string (len $u))) "{science}" (string $s)) "{maths}" (string $m) -}}
+  {{- $out = $out | append (dict "q" .q "a" $a) -}}
+{{- end -}}
+{{- return $out -}}

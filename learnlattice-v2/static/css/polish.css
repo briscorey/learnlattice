@@ -8,8 +8,8 @@
 
 /* 1 ── Tags, not pills */
 .chip, .ex-grade, .search-chip, .exf-chip, .flip-tag, .rcp, .qtype, .bl-kicker-label, .soi-quick-tag, .ll-update-badge, .chk-bar,
-.sd-tool-badge, .sd-help-pill, .vocab-topic-btn, .resource-list-label, .resource-list-type, .topic-pill, .filter-pill, .sr-tag,
-.gl-pill, .hp-stuck-pill, .cb-pill, .ll-share a, .btn-primary, .btn-secondary, .soi-toc a {
+.sd-tool-badge, .sd-help-pill, .vocab-topic-btn, .resource-list-label, .resource-list-type, .topic-pill, .sr-tag,
+.gl-pill, .hp-stuck-pill, .soi-toc a {
   border-radius: 3px 5px 4px 6px / 5px 3px 6px 4px !important;
 }
 .chip, .ex-grade, .flip-tag, .qtype, .soi-quick-tag, .sd-tool-badge, .resource-list-label, .resource-list-type, .sr-tag {
@@ -18,6 +18,10 @@
 .chip:nth-child(3n+1), .flip-tag, .ex-grade:nth-child(2n) { transform: rotate(-.6deg); }
 .chip:nth-child(3n+2) { transform: rotate(.5deg); }
 .ll-share a { box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-pen) 22%, transparent) !important; }
+
+/* Buttons and filters are round everywhere, and both button kinds have the same height and centred words */
+.cb-pill, .filter-pill, .ll-share a { border-radius: 999px; }
+.btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; text-align: center; }
 
 /* 2 ── Flat ink offsets instead of soft glows */
 .rs-student-tools, .stuck-fab, .resource-content blockquote, .blog-single-body blockquote, blockquote.micro-reveal, .cmap-container,

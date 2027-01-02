@@ -209,7 +209,7 @@
     }
     var resetBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '↺' }, bar, 'Reset');
     var tools = el('div', { class: 'lab-tools' }, bar);
-    var linkBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '🔗', title: 'Copy a link that opens this lab with these settings' }, tools, 'Copy link');
+    var linkBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '🔗', title: 'Copy a link that opens this lab with these settings' }, tools, 'Copy my setup');
     var fsBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '⛶', title: 'Full screen, for projecting to the class' }, tools, 'Full screen');
 
     var results = el('div', { class: 'lab-results' }, root);
@@ -533,7 +533,7 @@
     });
     linkBtn.addEventListener('click', function () {
       var u = new URL(location.href); u.searchParams.set('lab', JSON.stringify(params)); u.hash = '';
-      copyText(u.toString(), linkBtn, 'Copy link', 'Link copied', 'Copy this link:');
+      copyText(u.toString(), linkBtn, 'Copy my setup', 'Link copied', 'Copy this link:');
     });
     fsBtn.addEventListener('click', function () {
       var host = root.closest('.labs-main') || root;

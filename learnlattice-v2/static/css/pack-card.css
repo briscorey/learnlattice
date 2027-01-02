@@ -96,7 +96,10 @@ html.dark .pk-card{background:
   background:color-mix(in srgb,var(--pk-card) 70%,transparent);border:1px solid var(--pk-line);font-size:14.5px;line-height:1.45;color:var(--pk-muted)}
 .pk-top-badge{flex:none;padding:4px 9px;border-radius:999px;background:var(--pk-gold-w);color:var(--pk-gold);font:700 12px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;white-space:nowrap}
 
-.pk-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* the main button fills its own row, the others stand in two equal columns; with only two buttons they share one row */
+.pk-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px;margin-top:22px}
+.pk-actions>.pk-btn{width:100%;min-width:0;box-sizing:border-box}
+.pk-actions>.pk-btn--dl:first-child:nth-last-child(n+3),.pk-actions>.pk-btn:last-child:nth-child(2n+4){grid-column:1/-1}
 .pk-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:9px 22px;border-radius:999px;border:2px solid var(--ink-pen,#1F2A2E);text-decoration:none!important;
   font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
 .pk-btn span{display:flex;flex-direction:column;gap:3px;line-height:1.1}
@@ -105,6 +108,7 @@ html.dark .pk-card{background:
 .pk-btn--dl{background:var(--pk-c);color:var(--pk-on);box-shadow:4px 4px 0 var(--wash-yellow,#FBE27D)}
 .pk-btn--dl:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wash-yellow,#FBE27D)}
 .pk-btn--open{background:var(--pk-card);color:var(--pk-ink)}
+.pk-btn>svg:last-child:not(.ink-icon){flex:none;margin-left:auto}
 .pk-btn--open small{color:var(--pk-muted);opacity:1}
 .pk-btn--open svg{color:var(--pk-c)}
 .pk-btn--open:hover{background:color-mix(in srgb,var(--pk-c) 10%,var(--pk-card))}
@@ -155,24 +159,39 @@ html.dark .pk-card{background:
 .pk-visual--spot .pk-spot{width:100%;max-width:420px;height:auto}
 html.dark .pk-visual--spot{box-shadow:7px 7px 0 var(--pk-w)}
 
+/* ── Foot of the page: topic row, related resources and games, all on the left edge of the opening card ── */
+.rs-foot{box-sizing:border-box;width:calc(100% - 48px);max-width:1240px;margin:0 auto 40px}
+.rs-foot>*{max-width:none!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.rs-foot .related-resources{margin-top:38px}
+.rs-foot h2{margin:0 0 12px;font:700 1.45rem/1.2 'Fraunces','Fraunces Fallback',serif}
+.rs-foot .related-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rs-foot .related-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rs-foot .related-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* the lesson itself and its teacher notes stand on the same edge */
+.resource-single .rs-layout{max-width:1288px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
+.resource-single .tn-container{max-width:none!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.resource-single .tn-wrapper{max-width:none!important;margin-left:0!important;margin-right:0!important}
+
 /* ── Mobile: stacked ────────────────────────────── */
 @media (max-width:900px){
   .pk{padding:0 14px;margin-top:14px}
-  .pk-card{grid-template-columns:1fr;grid-template-areas:"head" "vis" "body";grid-template-rows:none;padding:22px 18px 22px;border-radius:24px;row-gap:18px}
+  .pk-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "body" "vis";grid-template-rows:none;padding:22px 18px 22px;border-radius:24px;row-gap:18px}
   .pk-title{font-size:clamp(28px,7.6vw,36px)}
   .pk-lede{font-size:16px;margin-top:10px}
   .pk-crumbs{display:none}
   .pk-steps li{font-size:16px}
-  .pk-actions{flex-direction:column}
-  .pk-btn{justify-content:center;width:100%}
-  .pk-btn--open{justify-content:space-between}
-  .pk-btn--dl{justify-content:flex-start}
+  .pk-actions{max-width:none}
+  /* the paper button comes right after the three steps; the materials and the level line (nothing to tap in them) follow it */
+  .pk-body{display:flex;flex-direction:column}.pk-body>*{flex:none}
+  .pk-body>:is(.pk-label--mats,.pk-mats,.pk-top){order:1}.pk-body>.ks{order:2;align-self:flex-start}
+  .pk-actions{margin-top:18px}
   .pk-visual--spot{padding:22px 14px 12px}
   .pk-visual--spot .pk-spot{max-width:240px}
-  .pk--res .pk-btn{justify-content:flex-start}
-  .pk--res .pk-btn>svg:last-child:not(.ink-icon){margin-left:auto}
   .pk-full-summary{width:calc(100% - 28px);padding:14px 16px}
-  .pk~.eal-panel{width:calc(100% - 28px)}
+  .pk~.eal-panel,.rs-foot{width:calc(100% - 28px)}
+  .rs-foot .related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pk-tools{padding:0 14px}
+  .resource-single .rs-layout{padding-left:14px!important;padding-right:14px!important}
 }
-
+@media (max-width:640px){.pk-actions,.rs-foot .related-grid{grid-template-columns:minmax(0,1fr)}}

@@ -6,7 +6,7 @@ html.dark .ws{--bronze:#EDB06A;--bronze-w:rgba(237,176,106,.14);--silver:#B9C7D8
   --ok:#8FD1A8;--ok-w:rgba(143,209,168,.14);--no:#F39AC4;--no-w:rgba(243,154,196,.14);--hint:#8CBDEB;--hint-w:rgba(140,189,235,.14)}
 html.dark .ws .newsletter-cta{--paper:#1E2A26}
 .ws-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.ws .breadcrumbs{margin:22px 0 12px;padding:0;background:none;border:0;box-shadow:none}
+.ws .breadcrumbs{margin:16px 0 10px;padding:0;background:none;border:0;box-shadow:none}
 .ws-m{font-family:'Fraunces',Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
 .ws-m i{font-style:italic;padding:0 .02em}
 .ws-m sup{font-size:.68em;line-height:0;vertical-align:.5em}
@@ -21,19 +21,19 @@ html.dark .ws-hero{background:radial-gradient(circle at 8% 20%,rgba(140,189,235,
 .ws-hero h1{font-family:'Fraunces',serif;font-size:clamp(30px,4.2vw,48px);line-height:1.06;letter-spacing:-.025em;margin:0 0 10px;max-width:900px}
 .ws-promise{font-size:18px;line-height:1.55;color:var(--mh-muted);margin:0 0 16px;max-width:720px}
 .ws-honest{margin:0;font-size:15px;color:var(--mh-ink);max-width:720px}
-.ws-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.ws-chips li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--mh-card);border:2px solid var(--alg-w);color:var(--alg)}
-.ws-chips li:nth-child(2){color:var(--num);border-color:var(--num-w)}.ws-chips li:nth-child(3){color:var(--geo);border-color:var(--geo-w)}
-.ws-chips .ws-chip-lv{background:linear-gradient(90deg,var(--bronze-w),var(--silver-w),var(--gold-w));color:var(--mh-ink);border-color:transparent}
+/* generator pages (.ws-hero--gen) keep the hero low, so that Print is on the first screen of a laptop */
+.ws-hero--gen{padding:18px 34px}.ws-hero--gen h1{font-size:clamp(28px,3.1vw,42px)}.ws-hero--gen .ws-promise{margin-bottom:0;font-size:17px}.ws-hero--gen .mh-kicker{justify-self:start}
 /* hero with an animated diagram (layouts/partials/worksheets/visual-<skill>.html adds .ws-vis; styles in ws-<skill>.css) */
-.ws-hero--vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,430px);column-gap:36px;align-items:center}
+.ws-hero--vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);grid-template-rows:1fr auto auto auto 1fr;column-gap:36px;align-items:center}
 .ws-hero--vis>*:not(.ws-vis):not(.mh-symbols){grid-column:1}
-.ws-hero--vis>.ws-vis{grid-column:2;grid-row:1/span 4}
-@media (max-width:900px){.ws-hero--vis{display:block}.ws-hero--vis>.ws-vis{margin-top:20px}}
+.ws-hero--vis>.mh-kicker{align-self:end}
+.ws-hero--vis>.ws-vis{grid-column:2;grid-row:1/span 5}
+.ws-vis-below .ws-vis{margin:22px auto 0;max-width:560px}
+@media (max-width:900px){.ws-hero--vis{display:block}.ws-hero--vis>.ws-vis,.ws-hero--gen .mh-symbols{display:none}}
 
 /* ── Generator: controls panel + paper stage ───── */
-.ws-gen{max-width:1200px;margin:22px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(300px,370px) 1fr;gap:24px;align-items:start}
-.ws-panel{position:sticky;top:84px;display:grid;gap:14px;padding:20px;border-radius:24px;background:var(--mh-card);border:1px solid var(--mh-line);
+.ws-gen{max-width:1200px;margin:18px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(300px,370px) 1fr;gap:24px;align-items:start}
+.ws-panel{position:sticky;top:84px;display:grid;gap:12px;padding:16px 18px 18px;border-radius:24px;background:var(--mh-card);border:1px solid var(--mh-line);
   box-shadow:0 2px 0 rgba(0,0,0,.03),0 12px 30px rgba(31,42,46,.08)}
 .ws-panel-h{font-family:'Fraunces',serif;font-size:22px;margin:0}
 .ws-field{border:0;margin:0;padding:0;min-width:0;display:grid;gap:6px}
@@ -242,6 +242,7 @@ html.dark .ws-how li::before{color:#141c26}
 @media (max-width:640px){
   .ws-wrap,.ws-gen{padding:0 12px}
   .ws-hero{padding:24px 18px;border-radius:22px}
+  .ws-hero--gen{padding:16px 18px 18px}.ws-hero--gen .mh-kicker{margin-bottom:10px;font-size:12px;letter-spacing:.03em}.ws-hero--gen .ws-promise{font-size:16px;line-height:1.45}
   .ws-promise{font-size:16px}
   .ws-panel{padding:16px;border-radius:20px}
   .ws-row{grid-template-columns:1fr 1fr}
