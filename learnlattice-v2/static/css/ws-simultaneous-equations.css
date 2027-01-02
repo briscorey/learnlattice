@@ -6,7 +6,7 @@
 :root{--ss-1:#1F6FB2;--ss-2:#D9480F;--ss-p:#7B3FBF;--ss-o:#9C36B5;--ss-x:#0C8599;--ss-s:#C2255C;--ss-k:#2E7A4C;--ss-m:#A16207;
   --ss-grid:#DCE3E6;--ss-ax:#1F2A2E;--ss-lab:#5C6366;--ss-paper:#fff}
 html.dark .ws-preview--online{--ss-1:#8CBDEB;--ss-2:#FFA472;--ss-p:#C4A3F0;--ss-o:#E599F7;--ss-x:#66D9E8;--ss-s:#F39AC4;--ss-k:#8FD1A8;--ss-m:#F2C14E;
-  --ss-grid:#334155;--ss-ax:#E8EEF4;--ss-lab:#A9B4BC;--ss-paper:#1e293b}
+  --ss-grid:#3E5048;--ss-ax:#E8EEF4;--ss-lab:#A9B4BC;--ss-paper:#27362F}
 .wss-r1{--k:var(--ss-1)}.wss-r2{--k:var(--ss-2)}.wss-ro{--k:var(--ss-o)}.wss-rx{--k:var(--ss-x)}.wss-rs{--k:var(--ss-s)}.wss-rk{--k:var(--ss-k)}.wss-rm{--k:var(--ss-m)}.wss-rp{--k:var(--ss-p)}
 
 /* ── equations: ① blue, ② orange; a system is stacked behind a brace ── */
@@ -69,7 +69,7 @@ html.dark .ws-preview--online{--ss-1:#8CBDEB;--ss-2:#FFA472;--ss-p:#C4A3F0;--ss-
 .wss-vis .wss-g{width:min(100%,15em)}
 .wss-fin .ws-m{font-size:1.08em;font-weight:700;color:var(--ss-k)}
 .wss-fin small{font:400 .78em 'Atkinson Hyperlegible',sans-serif;color:#5C6366}
-html.dark .ws-preview--online .wss-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+html.dark .ws-preview--online .wss-chip{background:color-mix(in srgb,var(--k) 18%,#27362F)}
 html.dark .ws-preview--online .wss-line small,html.dark .ws-preview--online .wss-fin small{color:#A9B4BC}
 
 /* ── online: x and y boxes (a row per pair); the engine's own answer field stays hidden and is filled from them ── */
@@ -94,7 +94,7 @@ html.dark .ws-preview--online .wss-line small,html.dark .ws-preview--online .wss
 /* ── hero: x + y = 7 and x − y = 1, added, then the crossing point (4, 3) ── */
 .wsq-sim{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--e1:#1F6FB2;--e2:#D9480F;--p:#7B3FBF;--g:#DCE3E6;--ok:#2E7A4C;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(123,63,191,.2);box-shadow:0 10px 30px rgba(123,63,191,.12)}
-html.dark .wsq-sim{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--e1:#8CBDEB;--e2:#FFA472;--p:#C4A3F0;--g:#334155;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+html.dark .wsq-sim{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--e1:#8CBDEB;--e2:#FFA472;--p:#C4A3F0;--g:#3E5048;--ok:#8FD1A8;border-color:#3E5048;box-shadow:none}
 .wsq-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wsq-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--p);background:color-mix(in srgb,var(--p) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wsq-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

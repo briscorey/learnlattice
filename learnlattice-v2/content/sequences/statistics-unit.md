@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP averages and data unit for Grades 7–8: s
 date: 2026-12-30
 url: "/sequences/statistics-unit/"
 layout: "unit"
+share_image: "img/og/units/statistics.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["statistics unit", "statistics unit plan", "averages and data unit", "averages unit", "data handling unit"]
 math: false

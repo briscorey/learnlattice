@@ -55,7 +55,7 @@ html.dark { --on-accent: #14201C; }
 .rs-related-games h3, html.dark .nav-link.active, html.dark .er-card-type { color: var(--rose); }
 html.dark :is(.resource-tag, .blog-card-tag, .nav-search kbd, .resource-list-type) { color: #CBD5E1 !important; }
 html.dark :is(.filter-pill.active, .cb-pill.active, .bl-filter.on, .ab-btn.sel, .prac-filter-active, .vocab-filter.active, .rs-tk-tabs-sidebar .rs-tk-tab.active) { background: var(--teal) !important; border-color: var(--teal) !important; color: var(--on-accent) !important; }
-html.dark .resource-thumb .formula { background: #1E293B; color: var(--teal); }
+html.dark .resource-thumb .formula { background: #27362F; color: var(--teal); }
 html.dark :is(.tn-myth, .tn-diff-exceeding .tn-diff-label) { color: var(--ll-bad); }
 html.dark :is(.tn-truth, .tn-diff-approaching .tn-diff-label) { color: var(--ll-good); }
 html.dark .tn-diff-meeting .tn-diff-label { color: var(--amber); }
@@ -134,8 +134,8 @@ html.dark .blog-single-body > blockquote:first-of-type, html.dark .resource-cont
 /* the note stays paper-yellow in dark mode, so its bold/italic words keep the dark pen (they were near-white on yellow) */
 html.dark .blog-single-body > blockquote:first-of-type :is(strong, em, b, i, a), html.dark .resource-content > blockquote:first-of-type :is(strong, em, b, i, a) { color: #1F2A2E !important; }
 
-/* Pills: squarer, quieter */
-.filter-pill, .topic-pill, .gl-pill, .cb-pill, .ll-crit, .resource-list-label, .resource-list-type { border-radius: 3px !important; }
+/* Tags: squarer, quieter (filters and buttons stay round) */
+.topic-pill, .gl-pill, .ll-crit, .resource-list-label, .resource-list-type { border-radius: 3px !important; }
 
 /* ── Hand-inked icons ──────────────────────────────────────────────────── */
 .ink-icon { width: 1.6em; height: 1.6em; display: inline-block; vertical-align: middle; color: var(--icon-ink, var(--ink-pen)); flex-shrink: 0; overflow: visible; }
@@ -184,7 +184,7 @@ html.dark footer, .dark footer { background: var(--paper-deep) !important; borde
 .nb-labs{--chem:#C0186A;--bio:#2E7A4C;--phy:#1F6FB2;--earth:#A0550C;position:relative;margin:36px 0 8px;padding:30px 28px 28px;border-radius:28px;overflow:hidden;
   background:radial-gradient(circle at 8% 10%,rgba(192,24,106,.16),transparent 40%),radial-gradient(circle at 95% 0%,rgba(31,111,178,.2),transparent 45%),radial-gradient(circle at 60% 110%,rgba(46,122,76,.18),transparent 45%),linear-gradient(135deg,#FFF8EE,#F1F7FD);
   border:1px solid rgba(31,111,178,.14)}
-html.dark .nb-labs{--chem:#F39AC4;--bio:#8FD1A8;--phy:#8CBDEB;--earth:#EDB06A;background:linear-gradient(135deg,#141c26,#1a2433);border-color:#334155}
+html.dark .nb-labs{--chem:#F39AC4;--bio:#8FD1A8;--phy:#8CBDEB;--earth:#EDB06A;background:linear-gradient(135deg,#22332D,#26382F);border-color:#3E5048}
 .nb-labs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
 .nb-labs-k{display:inline-block;margin:0 0 10px;font:700 12px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,var(--chem),#7B3FBF,var(--phy))}
 .nb-labs h2{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;margin:0}
@@ -194,7 +194,7 @@ html.dark .nb-labs-all{background:transparent}
 .nb-labs-all:hover{background:var(--phy);color:#fff}
 .nb-labs-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .nb-lab{--c:var(--phy);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;border:1px solid rgba(0,0,0,.06);border-top:5px solid var(--c);box-shadow:0 6px 18px rgba(31,42,46,.08);transition:transform .2s,box-shadow .2s}
-html.dark .nb-lab{background:#1e293b;border-color:#334155;border-top-color:var(--c)}
+html.dark .nb-lab{background:#27362F;border-color:#3E5048;border-top-color:var(--c)}
 .nb-lab:nth-child(odd){transform:rotate(-1deg)}.nb-lab:nth-child(even){transform:rotate(1deg)}
 .nb-lab:hover{transform:translateY(-5px) rotate(0);box-shadow:0 16px 32px rgba(31,42,46,.16)}
 .nb-lab-chem{--c:var(--chem)}.nb-lab-bio{--c:var(--bio)}.nb-lab-earth{--c:var(--earth)}

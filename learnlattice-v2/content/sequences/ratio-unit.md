@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP ratio and proportion unit for Grades 6–7
 date: 2026-12-31
 url: "/sequences/ratio-unit/"
 layout: "unit"
+share_image: "img/og/units/ratio.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["ratio unit", "ratio unit plan", "ratio and proportion unit", "proportion unit", "ratios and rates unit"]
 math: false

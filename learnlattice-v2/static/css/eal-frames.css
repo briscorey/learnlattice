@@ -89,8 +89,9 @@ html.dark .ef-card[data-level="3"]{--lv:#B48AE8}
 .ef-level{font-family:'Atkinson Hyperlegible',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff;background:var(--lv)}
 html.dark .ef-level{color:#0f172a}
 .ef-crit{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-self:start}
-.ef-tag{--c:#1F6FB2;font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.ef-tag{--c:#1F6FB2;font-size:.82rem;font-weight:800;padding:3px 8px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,var(--ef-card));color:color-mix(in srgb,var(--c) 72%,#1F2A2E);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
 html.dark .ef-tag{color:color-mix(in srgb,var(--c) 45%,#fff)}
+.ef-tag.is-other{background:none;border-style:dashed}/* the criteria of the subject not chosen: quieter, still easy to read */
 .ef-meaning{grid-column:1/-1;margin:2px 0 0;font-size:1.08rem;font-weight:700;line-height:1.45;color:var(--ef-ink)}
 .ef-tip{grid-column:1/-1;margin:2px 0 0;font-size:.9rem;color:var(--ef-muted);line-height:1.5}
 .ef-tip b{color:var(--ef-ink)}
@@ -104,7 +105,7 @@ html.dark .ef-tag{color:color-mix(in srgb,var(--c) 45%,#fff)}
 .ef-tier-h{font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.82rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
 .ef-t1 .ef-tier-h{color:var(--t1)!important}
 .ef-t2 .ef-tier-h{color:var(--t2)!important}
-.ef-t3 .ef-tier-h{color:var(--t3)!important}
+.ef-t3 .ef-tier-h{color:color-mix(in srgb,var(--t3) 70%,var(--ef-ink))!important}
 .ef-tier-h small{font-weight:700;text-transform:none;letter-spacing:0;color:var(--ef-muted);font-size:.8rem}
 .ef-meter{display:inline-flex;gap:3px}
 .ef-meter i{width:8px;height:16px;border-radius:3px;background:currentColor}

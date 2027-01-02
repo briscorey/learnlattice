@@ -1,5 +1,5 @@
 {{/* ── Related Resources: Internal linking for SEO ── */}}
-{{/* Shows 3-5 related resources based on shared subjects, tags, and year levels */}}
+{{/* Shows one row of four related resources (never one card alone), based on shared subjects, tags, and year levels */}}
 
 {{ $current := . }}
 {{ $subject := "" }}
@@ -45,17 +45,17 @@
   {{ end }}
 {{ end }}
 
-{{/* Sort by score descending and take top 5 */}}
+{{/* Sort by score descending and take the top 4 */}}
 {{ $sorted := sort $scored "score" "desc" }}
 {{ $related := slice }}
-{{ range first 5 $sorted }}
+{{ range first 4 $sorted }}
   {{ $related = $related | append .page }}
 {{ end }}
 
 {{ if gt (len $related) 0 }}
 <section class="related-resources" aria-labelledby="related-heading">
   <h2 id="related-heading">Related Resources</h2>
-  <div class="related-grid">
+  <div class="related-grid related-grid--{{ len $related }}">
     {{ range $related }}
     <a href="{{ .RelPermalink }}" class="related-card">
       <span class="related-subject">{{ with index (.Params.subjects | default slice) 0 }}{{ . }}{{ end }}</span>

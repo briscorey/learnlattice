@@ -1,18 +1,42 @@
-{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}">{{ partial "units/css.html" . }}{{ end }}
 {{ define "main" }}
-{{- /* Teaching sequences from front matter `sequences` (content/sequences/_index.md).
+{{- /* The unit library: every whole unit as a picture card (data/units.yaml, partials/units), with subject and grade buttons
+       (without JavaScript every card shows), then the short maths sequences from front matter `sequences`, closed.
+       /sequences/#science, #maths and #grade-7 open the page with that choice made.
        A step whose page is missing fails the build, so a merge or deletion cannot leave a dead step. */ -}}
-<div class="mh">
-<section class="mh-hero mh-hero--branch" aria-labelledby="mh-h">
-  <div class="mh-symbols" aria-hidden="true"><i>π</i><i>𝑥²</i><i>△</i><i>σ</i><i>¾</i><i>√</i></div>
-  <div class="mh-hero-copy">
-    <p class="mh-kicker">Plan a unit · MYP maths</p>
-    <h1 id="mh-h">{{ .Title }} <span class="mh-h-sub">tasks in teaching order</span></h1>
-    {{ with .Description }}<p class="mh-lead">{{ . }}</p>{{ end }}
-  </div>
-  <a class="mh-branch b-algebra" href="/subjects/mathematics/" style="min-width:220px"><span class="mh-branch-i" aria-hidden="true">𝑥</span><b>All maths tasks</b><span>Filter by grade, criterion, type and topic</span></a>
-</section>
-{{ with .Content }}<div class="mh-content" style="margin-top:28px">{{ . }}</div>{{ end }}
+{{- $U := partialCached "units/data.html" site "units" -}}{{- $n := len $U.all -}}
+<style>
+.ul{max-width:1240px;margin:0 auto;padding:0 20px;box-sizing:border-box}.mh.ul{--n:5}
+.ul-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:30px;align-items:center;margin:26px 0 0;padding:34px 44px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:16px;background:color-mix(in srgb,var(--wash-yellow,#FBE27D) 42%,var(--surface-card,#fff));box-shadow:8px 8px 0 var(--wash-pink,#F5B8D3)}
+.ul-k{margin:0 0 8px;font:700 15px/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--ink)}.ul-head h1{margin:0 0 12px;font:700 clamp(34px,4.4vw,54px)/1.04 'Fraunces','Fraunces Fallback',serif;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}.ul-head p.ul-l{margin:0;font-size:18.5px;line-height:1.5;color:var(--ink);max-width:34em}
+.ul-pics{position:relative;height:216px}.ul-pics img{position:absolute;width:212px;height:auto;border:2px solid #1F2A2E;border-radius:8px;box-shadow:4px 4px 0 rgba(31,42,46,.22)}.ul-pics img:nth-child(1){left:0;top:18px;transform:rotate(-5deg)}.ul-pics img:nth-child(2){right:0;top:0;transform:rotate(4deg)}.ul-pics img:nth-child(3){left:110px;bottom:0;transform:rotate(-1deg)}
+html.dark .ul-head{background:color-mix(in srgb,var(--wash-yellow,#FBE27D) 13%,var(--surface-card));box-shadow:8px 8px 0 color-mix(in srgb,var(--wash-pink,#F5B8D3) 40%,#1f2a2e)}
+.ul-f{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:30px 0 4px}.ul-f[hidden]{display:none}.ul-f div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ul-f span{font-weight:700;margin-right:2px}
+.ul-f button{min-height:44px;min-width:44px;padding:6px 16px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:999px;background:var(--surface-card,#fff);color:var(--ink);font:700 16px/1.2 'Atkinson Hyperlegible',sans-serif;cursor:pointer}.ul-f button:hover{background:var(--wash-yellow,#FBE27D);color:#1F2A2E}.ul-f button[aria-pressed=true]{background:#1F2A2E;color:#fff}html.dark .ul-f button[aria-pressed=true]{background:#FBE27D;color:#1F2A2E;border-color:#FBE27D}.ul-f button{scroll-margin-top:120px}.ul-f button:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}
+.ul-g{margin:30px 0 0;scroll-margin-top:80px}.ul-g h2{margin:0 0 16px;font:700 30px/1.15 'Fraunces','Fraunces Fallback',serif;color:var(--ink)}.ul-g h2 small{margin-left:8px;font:400 17px/1 'Atkinson Hyperlegible',sans-serif;color:var(--ink-light)}.ul [hidden]{display:none!important}
+@media (min-width:1081px){.ul [data-ask]{grid-column:span var(--s)}}.ul-ask{display:grid;place-content:center;gap:4px;height:100%;min-height:150px;box-sizing:border-box;padding:18px;border:2px dashed var(--ink-light);border-radius:12px;text-align:center;color:var(--ink)!important;text-decoration:none!important}.ul-ask b{font:700 18.5px/1.2 'Fraunces',serif}.ul-ask small{font-size:14.5px;color:var(--ink-light)}.ul-ask:hover{border-style:solid;background:var(--surface-card)}
+.ul-short{margin:44px 0 50px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:12px;background:var(--surface-card,#fff)}.ul-short>summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:16px 20px;cursor:pointer;font:700 21px/1.25 'Fraunces','Fraunces Fallback',serif;color:var(--ink)}.ul-short>summary small{font:400 16px/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--ink-light)}.ul-short>summary svg{width:30px;height:30px;flex:none}.ul-short>div{padding:0 20px 20px}.ul-short .mh-sec{margin-top:22px;padding:0}
+@media (max-width:900px){.ul-head{grid-template-columns:minmax(0,1fr);padding:26px 22px}.ul-pics{display:none}}@media (max-width:640px){.ul{padding:0 14px}.ul-head{margin-top:14px;padding:20px 18px;box-shadow:5px 5px 0 var(--wash-pink,#F5B8D3)}.ul-f{margin-top:22px;gap:10px}.ul-f button{padding:6px 13px}}
+@media print{.ul-f{display:none}}
+</style>
+<div class="mh ul" data-ul>
+<header class="ul-head"><div>
+  <p class="ul-k">Free MYP maths and science · Grades 6 to 10 · no login</p>
+  <h1>Whole units, ready to teach</h1>
+  <p class="ul-l">{{ $n }} units with every lesson in order: starters, labs, practice, key words and assessment tasks. Pick one, then change what you like.</p></div>
+  <div class="ul-pics" aria-hidden="true">{{ range slice "electricity" "area" "space" }}<img src="/img/units/{{ . }}.webp" alt="" width="600" height="375" decoding="async">{{ end }}</div>
+</header>
+<div class="ul-f" data-ul-f hidden>
+  <div role="group" aria-label="Subject"><button type="button" data-s="" aria-pressed="true">All</button><button type="button" data-s="science" aria-pressed="false">Science</button><button type="button" data-s="maths" aria-pressed="false">Maths</button></div>
+  <div role="group" aria-label="Grade"><span aria-hidden="true">Grade</span>{{ range seq 6 10 }}<button type="button" id="grade-{{ . }}" data-g="{{ . }}" aria-pressed="false" aria-label="Grade {{ . }}">{{ . }}</button>{{ end }}</div>
+  <span role="status" data-ul-n></span>
+</div>
+{{- range slice (dict "k" "science" "t" "Science units") (dict "k" "maths" "t" "Maths units") }}{{ $l := index $U .k }}
+<section class="ul-g" id="{{ .k }}" aria-labelledby="ul-{{ .k }}"><h2 id="ul-{{ .k }}">{{ .t }} <small data-ul-c>{{ len $l }}</small></h2>
+<ul class="uns">{{ range $l }}{{ partial "units/card.html" . }}{{ end }}<li data-ask style="--s:{{ sub 5 (mod (len $l) 5) }}"><a class="ul-ask" href="/about/#contact"><b>Which unit next?</b><small>Tell me the topic and the grade.</small></a></li></ul></section>
+{{- end }}
+<details class="ul-short" id="short"><summary>{{ partial "icon.html" "ladder" }}<span>Only two or three weeks? <small>{{ len .Params.sequences }} short maths sequences</small></span></summary><div>
+{{ with .Content }}<div class="mh-content">{{ . }}</div>{{ end }}
 {{ range $si, $s := .Params.sequences }}
 <section class="mh-sec mh-seq b-{{ $s.branch }}" aria-labelledby="seq-{{ $si }}">
   <div class="mh-sec-head"><div>
@@ -39,5 +63,17 @@
   </ol>
 </section>
 {{ end }}
+</div></details>
 </div>
+<script>
+(function(){var r=document.querySelector('[data-ul]'),f=r.querySelector('[data-ul-f]'),s='',g='';f.hidden=false;
+function q(x,o){return Array.prototype.slice.call((o||r).querySelectorAll(x))}
+function draw(first){var t=0;q('.ul-g').forEach(function(b){var c=0;q('li[data-g]',b).forEach(function(l){var ok=(!s||l.dataset.s===s)&&(!g||l.dataset.g.split(' ').indexOf(g)>-1);l.hidden=!ok;if(ok)c++});
+q('[data-ask]',b)[0].hidden=!!g;q('[data-ul-c]',b)[0].textContent=c;b.hidden=!c;t+=c});
+q('button',f).forEach(function(b){b.setAttribute('aria-pressed',String('s' in b.dataset?b.dataset.s===s:b.dataset.g===g))});
+q('[data-ul-n]')[0].textContent=(s||g)?t+(t===1?' unit':' units'):''}
+function hash(){var h=location.hash.slice(1),m=h.match(/^grade-(\d+)$/);if(h==='short'){q('#short')[0].open=true;return}if(h==='science'||h==='maths'){s=h;g=''}else if(m){g=m[1];s=''}else return;draw()}
+f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if('s' in b.dataset)s=b.dataset.s;else g=b.dataset.g===g?'':b.dataset.g;draw()});
+addEventListener('hashchange',hash);hash()})();
+</script>
 {{ end }}

@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP trigonometry unit for Grades 9–10: Pytha
 date: 2026-12-30
 url: "/sequences/trigonometry-unit/"
 layout: "unit"
+share_image: "img/og/units/trigonometry.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["trigonometry unit", "pythagoras unit", "trigonometry unit plan", "right triangles unit", "pythagoras and trigonometry unit"]
 math: false

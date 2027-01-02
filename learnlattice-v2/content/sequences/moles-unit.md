@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP moles unit for Grades 9–10: molar mass, 
 date: 2026-12-30
 url: "/sequences/moles-unit/"
 layout: "unit"
+share_image: "img/og/units/moles.jpg"
 search_subjects: ["Chemistry", "Science"]
 search_terms: ["moles unit", "moles unit plan", "stoichiometry unit", "quantitative chemistry unit", "the mole unit"]
 math: false

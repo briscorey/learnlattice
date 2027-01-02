@@ -1,7 +1,7 @@
 {{/*
   header.html
   ─────────────────────────────────────────────────────────────
-  Renders site nav: seven top items (hugo.toml [menu]) with their dropdowns
+  Renders site nav: eight top items (hugo.toml [menu]) with their dropdowns
   (hugo.toml params.nav_dropdowns). A subject menu item with `topic` takes
   its label, link and line from data/subject_topics.yaml; `group` starts a
   heading (Assessment menu: Assess, Plan). Each dropdown is a disclosure:
@@ -28,7 +28,7 @@
 {{ range site.Data.subject_topics.subjects }}{{ $s := . }}{{ range .topics }}{{ $topics = merge $topics (dict .key (dict "label" .label "url" (index .see_all 0) "description" .subtitle)) }}{{ end }}{{ end }}
 
 <nav role="navigation" aria-label="Main navigation">
-  <a class="nav-brand" href="/">
+  <a class="nav-brand" href="/" aria-label="LearnLattice home">
     {{ partial "logo.html" . }}
     <span class="nav-title">Learn<span class="nav-title-accent">Lattice</span></span>
   </a>
@@ -63,7 +63,7 @@
     </button>
   </div>
 
-  {{- /* Seven items on small laptops (961 to 1149 px): tighter, still one line. Here and not in the CSS bundle, so the inlined critical CSS of every page type stays current. */}}
+  {{- /* Eight items on small laptops (961 to 1149 px): tighter, still one line. Here and not in the CSS bundle, so the inlined critical CSS of every page type stays current. */}}
   <style>@media (min-width:961px) and (max-width:1149px){nav .nav-links{gap:4px!important}nav .nav-link{font-size:14px}}@media (min-width:1200px) and (max-width:1239px){nav .nav-links{gap:5px!important}}</style>
   <div class="nav-panel" id="site-menu">
     <ul class="nav-links" role="list">

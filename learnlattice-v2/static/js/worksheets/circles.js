@@ -112,7 +112,7 @@ function make(z){
 const no=(kind,feedback)=>({correct:false,kind,feedback});
 function clean(s){
   return String(s==null?'':s).toLowerCase().replace(/[−–—]/g,'-').replace(/pi/g,'π').replace(/÷/g,'/').replace(/[≈~]/g,'=')
-    .replace(/(?<![a-z])(sq(uare|\.)? ?)?(cm|mm|km|m|centimetres?|millimetres?|metres?|meters?|units?)(²|\^2|2(?!\d)|\b)(?![a-z])/g,' ').replace(/²/g,'')
+    .replace(/(^|[^a-z])(sq(uare|\.)? ?)?(cm|mm|km|m|centimetres?|millimetres?|metres?|meters?|units?)(²|\^2|2(?!\d)|\b)(?![a-z])/g,'$1 ').replace(/²/g,'')
     .replace(/^[a-z ]*=/,'').replace(/\s+/g,' ').trim();
 }
 // a + bπ: "36π", "5π + 10", "10 + 5π", "25π/4", "6.25 π", "π"

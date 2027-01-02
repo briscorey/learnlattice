@@ -95,4 +95,7 @@
     card.querySelector('.hc-season-go').firstChild.textContent = d.go + ' ';
     var dl = root.querySelector('.hc-dl-season'); if (dl) dl.textContent = 'The ' + d.label;
   }
+  /* a teacher who saved pages before finds the way back beside the picker (keep.js writes this list; it stays in the browser) */
+  var sh = root.querySelector('[data-hc-shelf]');
+  if (sh) try { var kept = JSON.parse(localStorage.getItem('ll-keep') || '[]').length; if (kept) { sh.textContent = 'My shelf (' + kept + ')'; sh.hidden = false; } } catch (e) {}
 })();

@@ -4,7 +4,7 @@
    (static/js/worksheets/proportion.js) and the animated hero (layouts/partials/worksheets/visual-proportion.html).
    Direct proportion is blue, inverse orange, the constant (k, the same product) green. */
 :root{--pp-a:#1F6FB2;--pp-b:#E8590C;--pp-c:#2B9348;--pp-d:#C2255C;--pp-m:#A16207;--pp-p:#7B3FBF;--pp-g:#5C6366;--pp-ink:#1F2A2E;--pp-grid:#DCE3E6}
-html.dark .ws-preview--online{--pp-a:#8CBDEB;--pp-b:#FFA472;--pp-c:#8FD1A8;--pp-d:#F39AC4;--pp-m:#F2C14E;--pp-p:#C4A3F0;--pp-g:#A9B4BC;--pp-ink:#E8EEF4;--pp-grid:#334155}
+html.dark .ws-preview--online{--pp-a:#8CBDEB;--pp-b:#FFA472;--pp-c:#8FD1A8;--pp-d:#F39AC4;--pp-m:#F2C14E;--pp-p:#C4A3F0;--pp-g:#A9B4BC;--pp-ink:#E8EEF4;--pp-grid:#3E5048}
 .wpp-a{--k:var(--pp-a)}.wpp-b{--k:var(--pp-b)}
 .wpp-rd,.wpp-rf{--k:var(--pp-a)}.wpp-ri,.wpp-ru{--k:var(--pp-b)}.wpp-rk,.wpp-rc{--k:var(--pp-c)}.wpp-ro,.wpp-rr{--k:var(--pp-p)}.wpp-rs,.wpp-rm{--k:var(--pp-m)}.wpp-rp{--k:var(--pp-d)}
 
@@ -56,7 +56,7 @@ html.dark .ws-oq .wpp-ask{color:#A9B4BC}
 .wpp-hr:nth-child(2) i{background:#FFF1E6}
 .wpp-same b{background:var(--pp-c)!important}.wpp-same i{background:#E3F4EA!important;color:#1D6B37}
 .wpp-diff b{background:var(--pp-g)!important}.wpp-diff i{background:#F4F5F6!important;color:#5C6366;font-weight:400!important;font-size:.9em}
-html.dark .ws-preview--online .wpp-tr i,html.dark .ws-preview--online .wpp-hr i{background:#1e293b;color:var(--pp-ink)}
+html.dark .ws-preview--online .wpp-tr i,html.dark .ws-preview--online .wpp-hr i{background:#27362F;color:var(--pp-ink)}
 
 /* the area model: workers × days, the same number of squares both times (half squares striped) */
 .wpp-am{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:.2em 0 .3em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -90,7 +90,7 @@ html.dark .ws-preview--online .wpp-tr i,html.dark .ws-preview--online .wpp-hr i{
 /* ── hero: direct (a line through the origin) beside inverse (a curve) ── */
 .wpv{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--a:#1F6FB2;--b:#E8590C;--c:#2B9348;--p:#7B3FBF;--grid:#DCE3E6;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12)}
-html.dark .wpv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--a:#8CBDEB;--b:#FFA472;--c:#8FD1A8;--p:#C4A3F0;--grid:#334155;border-color:#334155;box-shadow:none}
+html.dark .wpv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--a:#8CBDEB;--b:#FFA472;--c:#8FD1A8;--p:#C4A3F0;--grid:#3E5048;border-color:#3E5048;box-shadow:none}
 .wpv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wpv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--a);background:color-mix(in srgb,var(--a) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wpv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

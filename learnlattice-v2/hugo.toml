@@ -214,7 +214,7 @@ summaryLength = 30
       title = "Unit planning hub"
       icon = "compass"
       url = "/unit-planning/"
-      description = "Concepts, contexts, unit plans"
+      description = "Concepts, contexts, questions"
     [[params.nav_dropdowns.items]]
       title = "Statement of inquiry"
       icon = "pen"
@@ -309,30 +309,35 @@ summaryLength = 30
     url = "/subjects/science/"
     weight = 2
   [[menu.main]]
-    name = "Virtual labs"
+    name = "Units"
+    identifier = "units"
+    url = "/sequences/"
+    weight = 3
+  [[menu.main]]
+    name = "Labs"
     identifier = "labs"
     url = "/labs/"
-    weight = 3
+    weight = 4
   [[menu.main]]
     name = "Games"
     identifier = "games"
     url = "/games/"
-    weight = 4
+    weight = 5
   [[menu.main]]
     name = "Assessment"
     identifier = "assessment"
     url = "/assessment/"
-    weight = 5
+    weight = 6
   [[menu.main]]
     name = "EAL"
     identifier = "eal"
     url = "/eal/"
-    weight = 6
+    weight = 7
   [[menu.main]]
     name = "Students"
     identifier = "students"
     url = "/students/"
-    weight = 7
+    weight = 8
 
 [permalinks]
   [permalinks.taxonomy]

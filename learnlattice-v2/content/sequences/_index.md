@@ -1,7 +1,8 @@
 ---
-title: "Maths Teaching Sequences"
-seo_title: "MYP Maths Teaching Sequences for Grades 6 to 9 | LearnLattice"
-description: "Six ready-made MYP maths sequences: four or five LearnLattice tasks in teaching order, from a low-floor opener to an assessed task."
+title: "Whole MYP Units for Maths and Science"
+seo_title: "Free MYP Units: Maths and Science, Grades 6 to 10 | LearnLattice"
+description: "Free MYP maths and science units for Grades 6 to 10, with every lesson in order: starters, labs, practice, key words and assessment tasks. No login."
+share_image: "img/og/units/_hub.jpg"
 layout: "sequences"
 type: "pages"
 sequences:
@@ -62,9 +63,5 @@ sequences:
       - { page: "/worked-examples/pythagoras.html", title: "Pythagoras' theorem", why: "Worked example: finding a missing side." }
       - { page: "/resources/three-act-the-basketball-court", why: "Apply it in a 3-Act task (Criteria C and D)." }
 ---
-
-**Seventeen science units.** [Cells](/sequences/cells-unit/), [Electricity and magnets](/sequences/electricity-unit/), [Genetics](/sequences/genetics-unit/), [Ecosystems](/sequences/ecosystems-unit/), [Particles and mixtures](/sequences/particles-unit/), [Atoms and the periodic table](/sequences/atoms-unit/), [Acids and alkalis](/sequences/acids-unit/), [Space](/sequences/space-unit/), [Rocks, volcanoes and moving plates](/sequences/rocks-unit/), [Energy and heat](/sequences/energy-unit/), [Moles](/sequences/moles-unit/), [Waves and sound](/sequences/waves-unit/) and [Energy and climate](/sequences/climate-unit/) take seven weeks. [Body control](/sequences/body-control-unit/), [Forces and motion](/sequences/forces-unit/), [Light and the electromagnetic spectrum](/sequences/light-unit/) and [Chemical reactions](/sequences/reactions-unit/) take eight. Genetics is for Grades 8–10, Moles, Waves, Body control and Climate are for Grades 9–10, Ecosystems, Space, Rocks and Energy and heat are for Grades 6–8, Particles and mixtures is for Grades 6–7, Atoms is for Grades 8–9 and the others are for Grades 7–9. Every unit has worksheets, a word mat and printable assessments for all four criteria, and eleven of them have virtual labs.
-
-**Thirteen whole maths units.** [Powers, roots and standard form](/sequences/powers-unit/) is seven weeks for Grades 7–9, from a box of cookies to the way to the Sun. [Angles and shapes](/sequences/angles-unit/) is seven weeks for Grades 6–8, from two hungry crocodiles to a safe ladder. [Numbers below zero and factors](/sequences/numbers-unit/) is seven weeks for Grades 6–7, from a cold town to a picnic where nothing fits. [Fractions, decimals and percentages](/sequences/fractions-unit/) is a seven-week unit for Grades 6–7, from fair shares to a market stall. [Ratio and proportion](/sequences/ratio-unit/) is seven weeks for Grades 6–7 as well, from a jug of lemonade to a week in Japan. [Area, perimeter and circles](/sequences/area-unit/) is seven weeks for Grades 6–8, from a field of sheep to a tin of soup. [Sequences and straight-line graphs](/sequences/graphs-unit/) is seven weeks for Grades 7–9, from a pattern of tiles to the cheaper taxi. [Averages and data](/sequences/statistics-unit/) takes seven weeks too, for Grades 7–8. [Transformations](/sequences/transformations-unit/) is six weeks of slides, flips, turns and enlargements for Grades 7–8. [Quadratics](/sequences/quadratics-unit/) is a seven-week unit for Grades 9–10, from double brackets to the formula. [Pythagoras and trigonometry](/sequences/trigonometry-unit/) takes seven weeks as well, for Grades 9–10, with one lesson outside. [Probability](/sequences/probability-unit/) is seven weeks for Grades 9–10, from ten spins to a test that can be wrong. [Expressions, equations and sequences](/sequences/algebra-unit/) strings the algebra explainers, worksheet generators, investigations and assessment tasks into a seven-week Grades 7–8 unit, lesson by lesson, with the MYP framing done for you.
 
 Each sequence starts with a task every student can begin, builds the idea over a few lessons and ends with an assessed task or an extension. Swap steps to fit your unit; every task works on its own too. For more tasks, use the filters on the [Mathematics hub](/subjects/mathematics/).

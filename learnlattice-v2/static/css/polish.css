@@ -8,8 +8,8 @@
 
 /* 1 ── Tags, not pills */
 .chip, .ex-grade, .search-chip, .exf-chip, .flip-tag, .rcp, .qtype, .bl-kicker-label, .soi-quick-tag, .ll-update-badge, .chk-bar,
-.sd-tool-badge, .sd-help-pill, .vocab-topic-btn, .resource-list-label, .resource-list-type, .topic-pill, .filter-pill, .sr-tag,
-.gl-pill, .hp-stuck-pill, .cb-pill, .ll-share a, .btn-primary, .btn-secondary, .soi-toc a {
+.sd-tool-badge, .sd-help-pill, .vocab-topic-btn, .resource-list-label, .resource-list-type, .topic-pill, .sr-tag,
+.gl-pill, .hp-stuck-pill, .soi-toc a {
   border-radius: 3px 5px 4px 6px / 5px 3px 6px 4px !important;
 }
 .chip, .ex-grade, .flip-tag, .qtype, .soi-quick-tag, .sd-tool-badge, .resource-list-label, .resource-list-type, .sr-tag {
@@ -18,6 +18,10 @@
 .chip:nth-child(3n+1), .flip-tag, .ex-grade:nth-child(2n) { transform: rotate(-.6deg); }
 .chip:nth-child(3n+2) { transform: rotate(.5deg); }
 .ll-share a { box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-pen) 22%, transparent) !important; }
+
+/* Buttons and filters are round everywhere, and both button kinds have the same height and centred words */
+.cb-pill, .filter-pill, .ll-share a { border-radius: 999px; }
+.btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; text-align: center; }
 
 /* 2 ── Flat ink offsets instead of soft glows */
 .rs-student-tools, .stuck-fab, .resource-content blockquote, .blog-single-body blockquote, blockquote.micro-reveal, .cmap-container,
@@ -106,7 +110,7 @@
 .rc-type::before { content: "·"; margin-right: 8px; color: var(--ink-muted); }
 .rc-formula { margin: 0 0 8px !important; padding: 6px 10px; border-left: 3px solid var(--sc, var(--teal)); background: var(--surface-warm, #F6F3EA); border-radius: 0 6px 6px 0; font: 400 .8rem/1.45 'JetBrains Mono', 'Atkinson Hyperlegible', monospace !important; color: var(--ink) !important; flex: none !important; overflow-wrap: anywhere; }
 .rc-inkcard .resource-meta { margin-top: auto; }
-html.dark .rc-inkcard .resource-thumb.rc-art { background: var(--paper, #16201C) !important; border-bottom-color: #334155; }
+html.dark .rc-inkcard .resource-thumb.rc-art { background: var(--paper, #16201C) !important; border-bottom-color: #3E5048; }
 html.dark .rc-formula { background: rgba(148,163,184,.1); }
 @media (prefers-reduced-motion: reduce) { .rc-art .art-card { transition: none; } .rc-inkcard:hover .art-card { transform: none; } }
 /* /assessment/: the four criterion cards in one row on wide screens, so D is not left alone */

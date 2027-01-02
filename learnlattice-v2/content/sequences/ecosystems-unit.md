@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP Science unit on ecosystems for Grades 6–
 date: 2026-12-31
 url: "/sequences/ecosystems-unit/"
 layout: "unit"
+share_image: "img/og/units/ecosystems.jpg"
 search_subjects: ["Biology", "Science"]
 search_terms: ["ecosystems unit", "ecosystems unit plan", "ecology unit", "food webs unit", "ecology unit plan"]
 math: false

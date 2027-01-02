@@ -7,6 +7,7 @@ seo_description: "Free six-week MYP transformations unit for Grades 7–8: trans
 date: 2026-12-30
 url: "/sequences/transformations-unit/"
 layout: "unit"
+share_image: "img/og/units/transformations.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["transformations unit", "transformations unit plan", "geometry unit", "reflection rotation translation unit", "transformation geometry"]
 math: false

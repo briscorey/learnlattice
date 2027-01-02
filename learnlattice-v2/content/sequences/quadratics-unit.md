@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP quadratics unit for Grades 9–10: factori
 date: 2026-12-30
 url: "/sequences/quadratics-unit/"
 layout: "unit"
+share_image: "img/og/units/quadratics.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["quadratics unit", "quadratic equations unit", "quadratics unit plan", "quadratic functions unit", "parabola unit", "grade 10 unit plan"]
 math: false

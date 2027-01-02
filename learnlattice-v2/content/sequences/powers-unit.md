@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP powers unit, Grades 7–9: index laws, roo
 date: 2027-01-02
 url: "/sequences/powers-unit/"
 layout: "unit"
+share_image: "img/og/units/powers.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["powers unit", "indices unit", "exponents unit", "standard form unit", "scientific notation unit", "powers and roots unit plan", "index laws unit"]
 math: false

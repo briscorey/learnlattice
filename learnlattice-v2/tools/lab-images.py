@@ -34,7 +34,7 @@ ACT = {"sound-waves": ["Strike the fork"], "electromagnet": ["Switch on and dip 
        "quadrats": ["Place 5 quadrats"] * 2, "inheritance": ["Grow 20 seeds"],
        "antacid": ["Add 5 cm³ acid"] * 2, "gas-pressure": ["Push in 5 cm³"] * 3}
 
-# Settings for labs whose first screen is not the best photo (the same ?lab= link as the Copy link button)
+# Settings for labs whose first screen is not the best photo (the same ?lab= link as the Copy my setup button)
 SETUP = {"reflection": {"i": 40}, "lenses": {"u": 25, "s": 16.5}, "colour": {"filt": "green", "obj": "tomato"}, "infrared": {"place": "past"}}
 
 COLOURS = {"chemistry": ("#C0186A", "#FCE4F0"), "biology": ("#2E7A4C", "#DFF3E6"),

@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP climate change unit for Grades 9–10: gre
 date: 2026-12-31
 url: "/sequences/climate-unit/"
 layout: "unit"
+share_image: "img/og/units/climate.jpg"
 search_subjects: ["Earth Science", "Physics", "Science"]
 search_terms: ["climate unit", "climate change unit", "energy and climate unit", "greenhouse effect unit", "climate unit plan", "global warming unit"]
 math: false

@@ -1,10 +1,34 @@
-{{- /* /comics/: every comic, then how to use one in a lesson. */ -}}
+{{- /* /comics/: every comic on a shelf for its subject, then how to use one in a lesson. A new comic finds its shelf from
+       search_subjects (science) or topic_set (maths: "shape" below; everything else is Number and algebra).
+       On a phone a shelf scrolls sideways and "See all" opens it as a list. Without JavaScript every shelf is there. */ -}}
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/comics.css") }}{{ end }}
 {{ define "main" }}
+{{- $shape := slice "angles" "area" "transformations" "pythagoras" "averages" "probability" "graphs" -}}
+{{- $shelves := slice
+  (dict "id" "number" "s" "maths" "t" "Number and algebra" "k" "#FFC93C")
+  (dict "id" "shape" "s" "maths" "t" "Shape, graphs and data" "k" "#FF8FB4")
+  (dict "id" "physics" "s" "science" "t" "Physics" "k" "#7CC8F5")
+  (dict "id" "chemistry" "s" "science" "t" "Chemistry" "k" "#C2A8EF")
+  (dict "id" "biology" "s" "science" "t" "Biology" "k" "#7CC98F")
+  (dict "id" "earth" "s" "science" "t" "Earth and space" "k" "#F6AC80") -}}
+{{- $of := dict "Physics" "physics" "Chemistry" "chemistry" "Biology" "biology" "Earth Science" "earth" "Space Science" "earth" -}}
+{{- $on := newScratch -}}
+{{- range .Pages.ByWeight -}}
+  {{- $s := index .Params.search_subjects 0 -}}
+  {{- $id := cond (eq $s "Mathematics") (cond (in $shape .Params.topic_set) "shape" "number") (index $of $s | default "") -}}
+  {{- if not $id -}}{{- errorf "comics: no shelf for %q (search_subjects starts with %q)" .Title $s -}}{{- end -}}
+  {{- $on.Add $id (slice .) -}}
+{{- end -}}
 <div class="cmx">
-{{ partial "page-hero.html" (dict "page" . "tone" "amber" "kicker" "Free · 2 minutes each · prints on one page" "title" "Maths and science comics" "lead" "Zib jumps to the wrong idea. Moss asks the good question. Each comic fixes one mistake that students often make." "art" "students") }}
-<ul class="cm-cards">{{ range .Pages.ByWeight }}{{ partial "comics/card.html" . }}{{ end }}
-  <li><a class="cm-card cm-card--ask" href="/about/#contact"><b>Which wrong idea next?</b><span>Tell me a mistake that your students often make. It may become a comic.</span></a></li></ul>
+{{ partial "page-hero.html" (dict "page" . "tone" "amber" "kicker" "Free · 2 minutes each · prints on one page" "title" "Maths and science comics" "lead" "Zib jumps to the wrong idea. Moss asks the good question. Each comic fixes one mistake that students often make." "pic" (dict "src" "/img/comics/zib-and-moss.svg" "w" 340 "h" 236)) }}
+<div class="cm-pick" role="group" aria-label="Show comics for"><button type="button" data-cm="" aria-pressed="true">All {{ len .Pages }}</button><button type="button" data-cm="maths" aria-pressed="false">Maths</button><button type="button" data-cm="science" aria-pressed="false">Science</button></div>
+{{ range $x := $shelves }}{{ with $on.Get $x.id }}
+<section class="cm-shelf" data-s="{{ $x.s }}" style="--k:{{ $x.k }}" aria-labelledby="cm-{{ $x.id }}">
+  <div class="cm-sh"><h2 id="cm-{{ $x.id }}">{{ $x.t }}</h2><span class="cm-n">{{ len . }} comics</span>{{ if gt (len .) 1 }}<button type="button" class="cm-all" aria-expanded="false" aria-controls="cm-{{ $x.id }}-l" aria-label="See all {{ len . }}: {{ $x.t }}">See all {{ len . }}</button>{{ end }}</div>
+  <div class="cm-row" id="cm-{{ $x.id }}-l"><ul class="cm-cards">{{ range . }}{{ partial "comics/card.html" . }}{{ end }}</ul></div>
+</section>
+{{- end }}{{ end }}
+<p class="cm-askrow"><a class="cm-card cm-card--ask" href="/about/#contact"><b>Which wrong idea next?</b><span>Tell me a mistake that your students often make. It may become a comic.</span></a></p>
 <section class="cm-how" aria-labelledby="cm-how-h"><h2 id="cm-how-h">Three ways to use one</h2>
 <ul>
   <li style="--k:#FFC93C"><b>Start a lesson</b><span>Show it on the board. Stop where the teacher note says and ask what comes next.</span></li>
@@ -14,4 +38,14 @@
 <p class="cm-post"><a href="/blog/common-misconceptions-maths-science-comics/">All ten wrong ideas on one page, with a question to ask for each</a></p></section>
 </div>
 {{ partial "newsletter.html" . }}
+<script>(function(){
+  var all=function(q){return [].slice.call(document.querySelectorAll(q))},pick=all('.cm-pick button'),shelves=all('.cm-shelf'),small=matchMedia('(max-width:640px)');
+  function show(s){pick.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cm===s))});shelves.forEach(function(x){x.hidden=!!s&&x.dataset.s!==s})}
+  pick.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.cm);var u=new URL(location.href);if(b.dataset.cm)u.searchParams.set('subject',b.dataset.cm);else u.searchParams.delete('subject');history.replaceState(null,'',u)})});
+  /* a row that scrolls sideways is a named stop for the keyboard (arrow keys move it); an open list is not */
+  function rows(){shelves.forEach(function(x){var r=x.querySelector('.cm-row');if(small.matches&&!x.classList.contains('is-open')){r.tabIndex=0;r.setAttribute('role','region');r.setAttribute('aria-label',x.querySelector('h2').textContent+', scrolls sideways')}else{r.removeAttribute('tabindex');r.removeAttribute('role');r.removeAttribute('aria-label')}})}
+  all('.cm-all').forEach(function(b){var t=b.textContent,l=b.getAttribute('aria-label');b.addEventListener('click',function(){var x=b.closest('.cm-shelf'),on=x.classList.toggle('is-open');b.setAttribute('aria-expanded',String(on));b.textContent=on?'Show less':t;b.setAttribute('aria-label',on?'Show less: '+x.querySelector('h2').textContent:l);rows();if(!on)x.scrollIntoView({block:'nearest'})})});
+  var q=new URLSearchParams(location.search).get('subject')||'';if(/^math/.test(q))show('maths');else if(q==='science')show(q);
+  rows();small.addEventListener('change',rows);
+})()</script>
 {{ end }}

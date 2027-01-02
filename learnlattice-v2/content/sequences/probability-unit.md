@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP probability unit for Grades 9–10: tree d
 date: 2026-12-31
 url: "/sequences/probability-unit/"
 layout: "unit"
+share_image: "img/og/units/probability.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["probability unit", "probability unit plan", "tree diagrams unit", "conditional probability unit", "combined probability unit"]
 math: false

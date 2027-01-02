@@ -1,19 +1,21 @@
+{{- /* The "page not found" page: Moss and Zib with a map (picture made by tools/comics/moss-map.js), one main way out and three others. */ -}}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/page-hero.css" "/css/page-hero.css" }}">
+<style>.nf{padding:34px 40px 36px}.nf-hand{margin:0 0 4px;font:600 26px/1.2 'Caveat','Caveat Fallback',cursive;color:var(--ink-light)}.nf-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:500px;margin:22px 0 18px}.nf-go a{font-size:16px;padding:10px 16px}.nf-key{margin:0;font-size:15px;color:var(--ink-light)}.nf-key kbd{padding:2px 8px;background:var(--surface-card);border:1px solid var(--border);border-radius:4px;font-size:14px}.nf .ph-art{display:block;width:min(40%,420px)}.nf-wrap{padding-bottom:64px}
+@media (max-width:640px){.nf{flex-direction:column-reverse;align-items:stretch;padding:18px}.nf .ph-art{width:min(100%,250px);margin:0 auto}.nf-hand{font-size:23px}.nf-go{gap:10px}.nf-go a{font-size:15px;padding:10px 6px}}@media (hover:none){.nf-key{display:none}}</style>{{ end }}
 {{ define "main" }}
-
-<section style="padding: 120px 24px 80px; text-align: center; max-width: 560px; margin: 0 auto;">
-  <div style="max-width:260px;margin:0 auto 4px">{{ partial "art.html" (dict "name" "not-found" "page" .) }}</div>
-  <div style="font-family: 'Caveat', 'Caveat Fallback', cursive; font-size: 1.5rem; color: var(--ink-muted); margin-bottom: 6px;">Error 404: this trail goes off the map</div>
-  <h1 style="font-family: 'Fraunces', serif; font-size: 1.8rem; color: var(--ink); margin-bottom: 12px;">This page doesn't exist</h1>
-  <p style="font-size: 1rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 32px;">The resource you're looking for may have moved or been renamed. Try one of these instead:</p>
-  
-  <div style="display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto;">
-    <a href="/resources/" class="btn-primary" style="text-align: center;">Find a resource</a>
-    <a href="/subjects/mathematics/" class="btn-secondary" style="text-align: center;">MYP Mathematics</a>
-    <a href="/subjects/science/" class="btn-secondary" style="text-align: center;">MYP Science</a>
-    <a href="/" class="btn-secondary" style="text-align: center;">Back to Home</a>
+<div class="ph-wrap nf-wrap"><section class="ph ph--green nf" aria-labelledby="nf-h">
+  <div class="ph-copy">
+    <p class="nf-hand">Error 404: this trail goes off the map</p>
+    <h1 id="nf-h">This page doesn't exist</h1>
+    <p class="ph-lead">The resource you're looking for may have moved or been renamed. Try one of these instead:</p>
+    <div class="nf-go">
+      <a href="/resources/" class="btn-primary">Find a resource</a>
+      <a href="/subjects/mathematics/" class="btn-secondary">MYP Mathematics</a>
+      <a href="/subjects/science/" class="btn-secondary">MYP Science</a>
+      <a href="/" class="btn-secondary">Back to Home</a>
+    </div>
+    <p class="nf-key">Or press <kbd>Ctrl K</kbd> (<kbd>⌘K</kbd> on a Mac) to search.</p>
   </div>
-
-  <p style="margin-top: 32px; font-size: 0.82rem; color: var(--ink-muted);">Or press <kbd style="padding: 2px 8px; background: var(--surface-warm); border: 1px solid var(--border); border-radius: 4px; font-size: 0.78rem;">⌘K</kbd> to search.</p>
-</section>
-
+  <span class="ph-art">{{ partial "visual/moss-map.html" . }}</span>
+</section></div>
 {{ end }}

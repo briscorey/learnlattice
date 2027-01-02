@@ -7,7 +7,7 @@
 :root{--en-m:#7B3FBF;--en-v:#C2255C;--en-h:#1F6FB2;--en-t:#B4570C;--en-e:#0B7285;--en-d:#C92A2A;--en-a:#2E7A4C;--en-un:#D6336C;--en-ink:#1F2A2E;--en-paper:#fff;
   --en-kf:#7B3FBF;--en-ks:#1F6FB2;--en-kc:#B4570C;--en-kr:#0B7285;--en-kk:#2B8A3E;--en-ku:#A61E4D;
   --en-sky:#DDF0FC;--en-room:#FFF4E0;--en-lab:#EEF3FB;--en-grass:#A9DDA0;--en-road:#C3CBD3;--en-floor:#E7C9A0;--en-town:#CFD8C4;--en-water:#7FC8EC;--en-snow:#F8FCFF;--en-court:#8CC9B4;--en-bench:#CBB8E4}
-html.dark .ws-preview--online{--en-m:#C4A3F0;--en-v:#F7A8C4;--en-h:#8CBDEB;--en-t:#FFB072;--en-e:#66D9E8;--en-d:#FF9A92;--en-a:#8FD1A8;--en-un:#F39AC4;--en-ink:#E8EEF4;--en-paper:#1e293b;
+html.dark .ws-preview--online{--en-m:#C4A3F0;--en-v:#F7A8C4;--en-h:#8CBDEB;--en-t:#FFB072;--en-e:#66D9E8;--en-d:#FF9A92;--en-a:#8FD1A8;--en-un:#F39AC4;--en-ink:#E8EEF4;--en-paper:#27362F;
   --en-kf:#C4A3F0;--en-ks:#8CBDEB;--en-kc:#FFB072;--en-kr:#66D9E8;--en-kk:#8FD1A8;--en-ku:#F39AC4;
   --en-sky:#20394f;--en-room:#3a3226;--en-lab:#28344a;--en-grass:#2f5b38;--en-road:#46525f;--en-floor:#5d4a30;--en-town:#46543f;--en-water:#1f5f82;--en-snow:#4b5c6e;--en-court:#2b5f50;--en-bench:#4b3d66}
 
@@ -92,7 +92,7 @@ html.dark .ws-preview--online .enj-tk2{stroke:#A992F5}
 .enj-row{display:grid;grid-template-columns:6.8em minmax(0,1fr);align-items:baseline;column-gap:.55em}
 .enj-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;
   background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html.dark .ws-preview--online .enj-chip{background:color-mix(in srgb,var(--k,#A9B4BC) 22%,#1e293b)}
+html.dark .ws-preview--online .enj-chip{background:color-mix(in srgb,var(--k,#A9B4BC) 22%,#27362F)}
 .enj-line{white-space:normal}
 .enj-fin{display:block}
 .enj-fin .ws-m{font-size:1.08em;font-weight:700}
@@ -111,7 +111,7 @@ html.dark .ws-preview--online .enj-fin .enj-a{background:#1d3b2b}
 /* ── hero: a roller coaster car trades potential energy for kinetic energy ── */
 .env{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--p:#1F6FB2;--e:#0B7285;--v:#C2255C;--h:#1F6FB2;--ln:#1F6FB2;--sky:#DDF0FC;--gr:#A9DDA0;--tk:#7048E8;--slot:rgba(31,42,46,.08);
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.2);box-shadow:0 10px 30px rgba(31,111,178,.12)}
-html.dark .env{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--p:#8CBDEB;--e:#66D9E8;--v:#F7A8C4;--h:#8CBDEB;--ln:#8CBDEB;--sky:#20394f;--gr:#2f5b38;--tk:#A992F5;--slot:rgba(232,238,244,.1);border-color:#334155;box-shadow:none}
+html.dark .env{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--p:#8CBDEB;--e:#66D9E8;--v:#F7A8C4;--h:#8CBDEB;--ln:#8CBDEB;--sky:#20394f;--gr:#2f5b38;--tk:#A992F5;--slot:rgba(232,238,244,.1);border-color:#3E5048;box-shadow:none}
 .env-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px;color:var(--ink)}
 .env-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ln);background:color-mix(in srgb,var(--ln) 13%,transparent);padding:5px 9px;border-radius:999px}
 .env-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

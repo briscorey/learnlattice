@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP fractions, decimals and percentages unit f
 date: 2026-12-30
 url: "/sequences/fractions-unit/"
 layout: "unit"
+share_image: "img/og/units/fractions.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["fractions unit", "fractions unit plan", "fractions decimals percentages unit", "percentages unit", "number unit plan"]
 math: false

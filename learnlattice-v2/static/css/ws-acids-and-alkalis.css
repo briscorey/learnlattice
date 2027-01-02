@@ -4,7 +4,7 @@
    the base) is blue and the second (from the acid) is pink. Colours live on :root so printed sheets keep them; the paper preview
    stays white in dark mode and the online page follows the site theme. Hero: layouts/partials/worksheets/visual-acids-and-alkalis.html */
 :root{--ac-b:#1F6FB2;--ac-a:#C0186A;--ac-ok:#2E7A4C;--ac-ink:#1F2A2E;--ac-grid:#DDE3E6;--ac-lab:#4A5357;--ac-paper:#fff;--ac-cv:#7B4FC9;--ac-gd:#C2410C;--ac-bf:#DCEBFA;--ac-af:#FBE0EC}
-html.dark .ws-preview--online{--ac-b:#8CBDEB;--ac-a:#F39AC4;--ac-ok:#8FD1A8;--ac-ink:#E8EEF4;--ac-grid:#334155;--ac-lab:#B7C1C8;--ac-paper:#1e293b;--ac-cv:#C4A3F0;--ac-gd:#FFA472;--ac-bf:#1F3F63;--ac-af:#5A2038}
+html.dark .ws-preview--online{--ac-b:#8CBDEB;--ac-a:#F39AC4;--ac-ok:#8FD1A8;--ac-ink:#E8EEF4;--ac-grid:#3E5048;--ac-lab:#B7C1C8;--ac-paper:#27362F;--ac-cv:#C4A3F0;--ac-gd:#FFA472;--ac-bf:#1F3F63;--ac-af:#5A2038}
 .wac-rp{--k:var(--ac-b)}.wac-ra{--k:var(--ac-a)}
 
 /* ── question, options, answer ── */
@@ -53,7 +53,7 @@ html.dark .ws-preview--online{--ac-b:#8CBDEB;--ac-a:#F39AC4;--ac-ok:#8FD1A8;--ac
 .wac-row{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline;column-gap:.55em}
 .wac-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;
   background:color-mix(in srgb,var(--k,#5C6366) 14%,#fff);color:var(--k,#5C6366);text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html.dark .ws-preview--online .wac-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+html.dark .ws-preview--online .wac-chip{background:color-mix(in srgb,var(--k) 18%,#27362F)}
 .wac-line{white-space:normal}
 .wac-fin{display:block}
 .wac-vis{margin:.15em 0 .3em}
@@ -74,7 +74,7 @@ html.dark .ws-preview--online .wac-chip{background:color-mix(in srgb,var(--k) 18
 /* ── hero: alkali into acid, drop by drop ── */
 .wach{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--c:#C0186A;--lab:#4A5357;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(192,24,106,.2);box-shadow:0 10px 30px rgba(192,24,106,.1)}
-html.dark .wach{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--c:#F39AC4;--lab:#B7C1C8;border-color:#334155;box-shadow:none}
+html.dark .wach{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--c:#F39AC4;--lab:#B7C1C8;border-color:#3E5048;box-shadow:none}
 .wach-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;color:var(--ink)}
 .wach-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wach-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

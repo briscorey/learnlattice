@@ -1,0 +1,7 @@
+{{- /* A row of unit cards with a link to the library. Call:
+       {{ partial "units/row.html" (dict "page" . "items" $items "title" "Whole science units" "more" "See all 17" "url" "/sequences/#science" "id" "units") }} */ -}}
+{{- partial "units/css.html" .page -}}
+<div class="un-row"{{ with .id }} id="{{ . }}"{{ end }}>
+<style>.un-row{margin:34px 0}.un-row-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin:0 0 14px}.un-row-h h2{margin:0;font:700 28px/1.2 'Fraunces','Fraunces Fallback',serif;color:var(--ink)}.un-row-h a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:5px}@media (max-width:640px){.un-row-h h2{font-size:24px}}</style>
+<div class="un-row-h"><h2>{{ .title }}</h2><a href="{{ .url }}">{{ .more }}</a></div>
+<ul class="uns uns--row">{{ range first 5 .items }}{{ partial "units/card.html" . }}{{ end }}</ul></div>

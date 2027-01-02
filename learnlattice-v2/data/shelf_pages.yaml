@@ -46,7 +46,7 @@
       "tone": "p"
       "items":
         - {"url": "/unit-planning/", "label": "Unit planning"}
-        - {"url": "/sequences/", "label": "Teaching sequences", "note": "including full units on [numbers](/sequences/numbers-unit/), [powers](/sequences/powers-unit/), [algebra](/sequences/algebra-unit/), [straight-line graphs](/sequences/graphs-unit/), [fractions](/sequences/fractions-unit/), [ratio](/sequences/ratio-unit/), [angles](/sequences/angles-unit/), [area](/sequences/area-unit/), [data](/sequences/statistics-unit/), [transformations](/sequences/transformations-unit/), [quadratics](/sequences/quadratics-unit/), [trigonometry](/sequences/trigonometry-unit/) and [probability](/sequences/probability-unit/)"}
+        - {"url": "/sequences/", "label": "Whole units", "note": "every lesson in order, and six short sequences"}
         - {"url": "/year-levels/", "label": "Year levels", "note": "everything for one grade"}
         - {"url": "/concept-map/", "label": "Concept map"}
     - "title": "Also useful"
@@ -107,23 +107,7 @@
       "items":
         - {"url": "/unit-planning/", "label": "Unit planning"}
         - {"url": "/year-levels/", "label": "Year levels", "note": "everything for one grade"}
-        - {"url": "/sequences/light-unit/", "label": "Full light unit", "note": "eight weeks in teaching order, Grades 7–9"}
-        - {"url": "/sequences/forces-unit/", "label": "Full forces unit", "note": "eight weeks in teaching order, Grades 7–9"}
-        - {"url": "/sequences/electricity-unit/", "label": "Full electricity unit", "note": "seven weeks in teaching order, Grades 7–9"}
-        - {"url": "/sequences/waves-unit/", "label": "Full waves and sound unit", "note": "seven weeks in teaching order, Grades 9–10"}
-        - {"url": "/sequences/ecosystems-unit/", "label": "Full ecosystems unit", "note": "seven weeks in teaching order, Grades 6–8"}
-        - {"url": "/sequences/space-unit/", "label": "Full space unit", "note": "seven weeks in teaching order, Grades 6–8"}
-        - {"url": "/sequences/rocks-unit/", "label": "Full rocks and plates unit", "note": "seven weeks in teaching order, Grades 6–8"}
-        - {"url": "/sequences/cells-unit/", "label": "Full cells unit", "note": "seven weeks in teaching order, Grades 7–9"}
-        - {"url": "/sequences/genetics-unit/", "label": "Full genetics unit", "note": "seven weeks in teaching order, Grades 8–10"}
-        - {"url": "/sequences/body-control-unit/", "label": "Full body control unit", "note": "eight weeks in teaching order, Grades 9–10"}
-        - {"url": "/sequences/energy-unit/", "label": "Full energy and heat unit", "note": "seven weeks in teaching order, Grades 6–8"}
-        - {"url": "/sequences/climate-unit/", "label": "Full energy and climate unit", "note": "seven weeks in teaching order, Grades 9–10"}
-        - {"url": "/sequences/particles-unit/", "label": "Full particles and mixtures unit", "note": "seven weeks in teaching order, Grades 6–7"}
-        - {"url": "/sequences/atoms-unit/", "label": "Full atoms and periodic table unit", "note": "seven weeks in teaching order, Grades 8–9"}
-        - {"url": "/sequences/reactions-unit/", "label": "Full chemical reactions unit", "note": "eight weeks in teaching order, Grades 7–9"}
-        - {"url": "/sequences/acids-unit/", "label": "Full acids and alkalis unit", "note": "seven weeks in teaching order, Grades 7–9"}
-        - {"url": "/sequences/moles-unit/", "label": "Full moles unit", "note": "seven weeks in teaching order, Grades 9–10"}
+        - {"url": "/sequences/#science", "label": "Whole science units", "note": "every lesson in order"}
         - {"url": "/blog/five-myp-science-investigations/", "label": "Five investigations to run this week", "note": "for teachers new to MYP science"}
         - {"url": "/eal/", "label": "EAL hub", "note": "word pages and [model lab reports](/eal/writing-guides/)"}
         - {"url": "/assessment/comments/", "label": "Report comment bank"}

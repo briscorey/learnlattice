@@ -7,7 +7,7 @@
 :root{--sp-fil:#0C8599;--sp-eva:#D9480F;--sp-cry:#7B3FBF;--sp-mag:#D9363E;--sp-sie:#A65F00;--sp-dec:#1C6FD1;--sp-dis:#4C5BD4;--sp-chr:#C2255C;--sp-fra:#2E7A4C;--sp-sol:#1098AD;
   --sp-ink:#1F2A2E;--sp-mute:#5C6366;--sp-paper:#fff;--sp-gl:#6B7A86;--sp-liq:#A5D8FF;--sp-sand:#E3B866;--sp-ok:#2E7A4C}
 html.dark .ws-preview--online{--sp-fil:#66D9E8;--sp-eva:#FFA94D;--sp-cry:#C4A3F0;--sp-mag:#FF8A8F;--sp-sie:#F5B84A;--sp-dec:#8CBDEB;--sp-dis:#A5B4FC;--sp-chr:#F783AC;--sp-fra:#8FD1A8;--sp-sol:#66D9E8;
-  --sp-ink:#E8EEF4;--sp-mute:#A9B4BC;--sp-paper:#1e293b;--sp-gl:#A9B4BC;--sp-liq:#1971C2;--sp-sand:#C99A45;--sp-ok:#8FD1A8}
+  --sp-ink:#E8EEF4;--sp-mute:#A9B4BC;--sp-paper:#27362F;--sp-gl:#A9B4BC;--sp-liq:#1971C2;--sp-sand:#C99A45;--sp-ok:#8FD1A8}
 .wsp-rfil,.wsp-t-fil{--k:var(--sp-fil)}.wsp-reva,.wsp-t-eva{--k:var(--sp-eva)}.wsp-rcry,.wsp-t-cry{--k:var(--sp-cry)}.wsp-rmag,.wsp-t-mag{--k:var(--sp-mag)}
 .wsp-rsie,.wsp-t-sie{--k:var(--sp-sie)}.wsp-t-dec{--k:var(--sp-dec)}.wsp-rdis,.wsp-t-dis{--k:var(--sp-dis)}.wsp-rchr,.wsp-t-chr{--k:var(--sp-chr)}.wsp-t-fra{--k:var(--sp-fra)}.wsp-rsol{--k:var(--sp-sol)}
 .wsp-p-size{--k:var(--sp-sie)}.wsp-p-sol{--k:var(--sp-sol)}.wsp-p-bp{--k:var(--sp-eva)}.wsp-p-mag{--k:var(--sp-mag)}.wsp-p-den{--k:var(--sp-dec)}
@@ -35,7 +35,7 @@ html.dark .ws-preview--online .wsp-tq{color:#141c26}
 .wsp-row{display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:baseline;column-gap:.55em}
 .wsp-chip{justify-self:start;max-width:100%;box-sizing:border-box;padding:.1em .55em;border-radius:999px;font:700 .72em/1.3 'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em;text-align:center;
   background:color-mix(in srgb,var(--k,#5C6366) 15%,#fff);color:var(--k,#5C6366);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html.dark .ws-preview--online .wsp-chip{background:color-mix(in srgb,var(--k) 18%,#1e293b)}
+html.dark .ws-preview--online .wsp-chip{background:color-mix(in srgb,var(--k) 18%,#27362F)}
 .wsp-say{min-width:0;font-family:'Atkinson Hyperlegible',sans-serif;font-size:.94em;color:var(--sp-ink);line-height:1.55;white-space:normal}
 .wsp-say>b{color:var(--k);font-family:'Fraunces',Georgia,serif}
 .wsp-why{display:block;font-size:.9em;color:var(--sp-mute)}
@@ -97,7 +97,7 @@ html.dark .ws-preview--online .wsp-seg{color:#141c26}
 /* ── hero: iron, sand and salt in three steps ── */
 .wsv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--gl:#6B7A86;--liq:#A5D8FF;--sand:#E3B866;--mag:#D9363E;--fil:#0C8599;--eva:#D9480F;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(12,133,153,.2);box-shadow:0 10px 30px rgba(12,133,153,.12)}
-html.dark .wsv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--gl:#A9B4BC;--liq:#1971C2;--sand:#C99A45;--mag:#FF8A8F;--fil:#66D9E8;--eva:#FFA94D;border-color:#334155;box-shadow:none}
+html.dark .wsv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--gl:#A9B4BC;--liq:#1971C2;--sand:#C99A45;--mag:#FF8A8F;--fil:#66D9E8;--eva:#FFA94D;border-color:#3E5048;box-shadow:none}
 .wsv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wsv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fil);background:color-mix(in srgb,var(--fil) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wsv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

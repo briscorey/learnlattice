@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP unit on atoms and the periodic table, Grad
 date: 2027-01-01
 url: "/sequences/atoms-unit/"
 layout: "unit"
+share_image: "img/og/units/atoms.jpg"
 search_subjects: ["Chemistry", "Science"]
 search_terms: ["atoms unit", "atomic structure unit plan", "periodic table unit", "elements unit", "atoms and elements unit plan", "grade 8 chemistry unit"]
 math: false

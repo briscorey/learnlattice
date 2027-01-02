@@ -5,7 +5,7 @@
    Colours live on :root so printed sheets keep them. */
 :root{--ci-r:#E8590C;--ci-d:#1F6FB2;--ci-pi:#7B3FBF;--ci-a:#2E7A4C;--ci-un:#D6336C;--ci-sh:#E3F4F1;--ci-ln:#0C8599;--ci-ink:#1F2A2E;--ci-paper:#fff;
   --ci-kf:#7B3FBF;--ci-ks:#1F6FB2;--ci-kc:#C2410C;--ci-kr:#0C8599}
-html.dark .ws-preview--online{--ci-r:#FFA472;--ci-d:#8CBDEB;--ci-pi:#C4A3F0;--ci-a:#8FD1A8;--ci-un:#F39AC4;--ci-sh:#16323a;--ci-ln:#66D9E8;--ci-ink:#E8EEF4;--ci-paper:#1e293b;
+html.dark .ws-preview--online{--ci-r:#FFA472;--ci-d:#8CBDEB;--ci-pi:#C4A3F0;--ci-a:#8FD1A8;--ci-un:#F39AC4;--ci-sh:#16323a;--ci-ln:#66D9E8;--ci-ink:#E8EEF4;--ci-paper:#27362F;
   --ci-kf:#C4A3F0;--ci-ks:#8CBDEB;--ci-kc:#FFA472;--ci-kr:#66D9E8}
 
 /* ── question: the shape beside the words ── */
@@ -61,7 +61,7 @@ html.dark .ws-preview--online .wci-fin .wci-a{background:#1d3b2b}
 /* ── hero: radius, diameter, circumference unrolled, area as π squares ── */
 .wcv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--r:#E8590C;--d:#1F6FB2;--p:#7B3FBF;--e:#2E7A4C;--sh:#E3F4F1;--ln:#0C8599;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(12,133,153,.2);box-shadow:0 10px 30px rgba(12,133,153,.12)}
-html.dark .wcv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--r:#FFA472;--d:#8CBDEB;--p:#C4A3F0;--e:#8FD1A8;--sh:#16323a;--ln:#66D9E8;border-color:#334155;box-shadow:none}
+html.dark .wcv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--r:#FFA472;--d:#8CBDEB;--p:#C4A3F0;--e:#8FD1A8;--sh:#16323a;--ln:#66D9E8;border-color:#3E5048;box-shadow:none}
 .wcv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wcv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ln);background:color-mix(in srgb,var(--ln) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wcv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP Science unit on space for Grades 6–8: se
 date: 2026-12-31
 url: "/sequences/space-unit/"
 layout: "unit"
+share_image: "img/og/units/space.jpg"
 search_subjects: ["Space Science", "Science"]
 search_terms: ["space unit", "space unit plan", "solar system unit", "earth moon and sun unit", "seasons and moon phases unit", "astronomy unit"]
 math: false

@@ -90,6 +90,9 @@
     {{- end }}
     {{- end }}
   </div>
+  {{- with index (partialCached "units/data.html" site "units") (cond (eq $key "mathematics") "maths" $key) }}
+  {{ partial "units/row.html" (dict "page" $ "items" . "title" (printf "Whole %s units, ready to teach" $short) "more" (printf "See all %d %s units" (len .) $short) "url" (printf "/sequences/#%s" (cond (eq $key "mathematics") "maths" $key)) "id" "units") }}
+  {{- end }}
 </section>
 {{- end }}
 

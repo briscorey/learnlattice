@@ -11,7 +11,7 @@ nav .nav-dropdown-item .nav-dropdown-title{font-weight:700}
 nav .nav-dropdown-item:hover,nav .nav-dropdown-item:focus-visible{background:color-mix(in srgb,var(--dd) 9%,transparent)!important}
 nav .nav-dropdown-item:hover .nav-dd-icon,nav .nav-dropdown-item:focus-visible .nav-dd-icon{transform:scale(1.08) rotate(-4deg)}
 nav .nav-dropdown-item:hover .nav-dropdown-title{color:var(--dd)}
-html.dark .nav-dd-icon{background:color-mix(in srgb,var(--dd) 22%,#1e293b)}
+html.dark .nav-dd-icon{background:color-mix(in srgb,var(--dd) 22%,#27362F)}
 html.dark .nav-dd-icon>svg{--icon-accent:color-mix(in srgb,var(--dd) 60%,#fff);--icon-wash-o:.5}
 
 /* feature card (Virtual Labs) */
@@ -22,8 +22,8 @@ html.dark .nav-dd-icon>svg{--icon-accent:color-mix(in srgb,var(--dd) 60%,#fff);-
 .nav-dd-feature-k{align-self:flex-start;font:700 11px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#C0186A,#7B3FBF)}
 .nav-dd-feature b{font-family:'Fraunces','Fraunces Fallback','Fraunces Fallback Times',serif;font-size:16px;line-height:1.2}
 .nav-dd-feature>span:last-child{font-size:12px;line-height:1.45;color:var(--ink-muted)}
-html.dark .nav-dd-feature{background:linear-gradient(150deg,rgba(243,154,196,.14),rgba(140,189,235,.12));border-color:#334155;color:#e2e8f0}
-html.dark .nav-dd-feature img{border-color:#1e293b}
+html.dark .nav-dd-feature{background:linear-gradient(150deg,rgba(243,154,196,.14),rgba(140,189,235,.12));border-color:#3E5048;color:#e2e8f0}
+html.dark .nav-dd-feature img{border-color:#27362F}
 
 /* worksheet generators band in the Mathematics menu (layouts/partials/worksheets/nav-menu.html) */
 .nav-dd-ws{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;padding:8px 6px 2px;border-top:1px dashed var(--border)}

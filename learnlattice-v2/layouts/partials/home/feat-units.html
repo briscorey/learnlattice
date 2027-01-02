@@ -1,0 +1,16 @@
+{{- /* Feature 01: the whole units. Five picture cards (data/units.yaml) that change with the month, and the library. */ -}}
+{{- $U := partialCached "units/data.html" site "units" -}}{{- $m := int now.Month -}}
+{{- $s := len $U.science -}}{{- $t := len $U.maths -}}{{- partial "units/css.html" . -}}
+<section class="hf-band hf-units" id="units" aria-labelledby="hf-units-h">
+  <div class="hf-in">
+    <header class="hf-head hf-rv">
+      <p class="hf-k"><span>01</span> Whole units</p>
+      <h2 id="hf-units-h"><span class="hf-big">{{ len $U.all }}</span> units, with every lesson in order.</h2>
+      <p class="hf-dek">Six to eight weeks each: starters, labs, practice, key words and assessment tasks. Start at week 1, or take one lesson.</p>
+      <p class="hf-more"><a href="/sequences/">See every unit</a></p>
+    </header>
+    <ul class="uns uns--row">
+      {{- range slice (index $U.science (mod (mul $m 3) $s)) (index $U.maths (mod (mul $m 2) $t)) (index $U.science (mod (add (mul $m 3) 7) $s)) (index $U.maths (mod (add (mul $m 2) 5) $t)) (index $U.science (mod (add (mul $m 3) 12) $s)) }}{{ partial "units/card.html" . }}{{ end }}
+    </ul>
+  </div>
+</section>

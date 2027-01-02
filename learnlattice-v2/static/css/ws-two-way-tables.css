@@ -4,7 +4,7 @@
    (static/js/worksheets/two-way-tables.js), and the animated hero (layouts/partials/worksheets/visual-two-way-tables.html).
    Every number is printed in ink, so a sheet printed in black and white still works. */
 :root{--tw-ink:#1F2A2E;--tw-mute:#5C6366;--tw-a:#2E7A4C;--tw-s:#1F6FB2;--tw-o:#C0186A;--tw-paper:#fff;--tw-A:#1971C2;--tw-B:#E64980;--tw-line:#D5DCDD}
-html.dark .ws-preview--online{--tw-ink:#E8EEF4;--tw-mute:#A9B4BC;--tw-a:#8FD1A8;--tw-s:#8CBDEB;--tw-o:#F39AC4;--tw-paper:#1e293b;--tw-A:#74C0FC;--tw-B:#F783AC;--tw-line:#334155}
+html.dark .ws-preview--online{--tw-ink:#E8EEF4;--tw-mute:#A9B4BC;--tw-a:#8FD1A8;--tw-s:#8CBDEB;--tw-o:#F39AC4;--tw-paper:#27362F;--tw-A:#74C0FC;--tw-B:#F783AC;--tw-line:#3E5048}
 .wtw-ra{--k:var(--tw-a)}.wtw-rs{--k:var(--tw-s)}.wtw-ro{--k:var(--tw-o)}
 
 /* ── question ── */
@@ -37,7 +37,7 @@ html.dark .ws-preview--online{--tw-ink:#E8EEF4;--tw-mute:#A9B4BC;--tw-a:#8FD1A8;
 html.dark .ws-preview--online .wtw-ch{background:#3a1f2e;color:#F39AC4}
 html.dark .ws-preview--online .wtw-rh{background:#1d3348;color:#8CBDEB}
 html.dark .ws-preview--online .wtw-tab .wtw-tc,html.dark .ws-preview--online .wtw-tab i.wtw-t{background:#273449;color:#E8EEF4}
-html.dark .ws-preview--online .wtw-tab i.wtw-gap{background:#1e293b;color:#F39AC4;box-shadow:inset 0 0 0 2px #9c3a68}
+html.dark .ws-preview--online .wtw-tab i.wtw-gap{background:#27362F;color:#F39AC4;box-shadow:inset 0 0 0 2px #9c3a68}
 html.dark .ws-preview--online .wtw-tab i.wtw-hl{background:#8a6d00;color:#fff}
 html.dark .ws-preview--online .wtw-tab i.wtw-dn{box-shadow:inset 0 0 0 2.5px #74C0FC}
 
@@ -69,7 +69,7 @@ html.dark .ws-preview--online .wtw-lb{fill:#F39AC4}
 
 /* ── hero: a lunch table with three gaps, filled line by line, then a "given that" probability ── */
 .wtwh{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--b:#C0186A;--u:#1971C2;--hl:#FFE066;--t:#F6F7F8;position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(192,24,106,.2);box-shadow:0 10px 30px rgba(192,24,106,.12)}
-html.dark .wtwh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--b:#F39AC4;--u:#74C0FC;--hl:#8a6d00;--t:#273449;border-color:#334155;box-shadow:none}
+html.dark .wtwh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--b:#F39AC4;--u:#74C0FC;--hl:#8a6d00;--t:#273449;border-color:#3E5048;box-shadow:none}
 .wtwh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wtwh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--b);background:color-mix(in srgb,var(--b) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wtwh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

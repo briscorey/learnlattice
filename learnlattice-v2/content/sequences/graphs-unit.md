@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP unit on sequences and straight-line graphs
 date: 2027-01-01
 url: "/sequences/graphs-unit/"
 layout: "unit"
+share_image: "img/og/units/graphs.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["straight-line graphs unit", "straight line graphs unit plan", "linear graphs unit", "linear functions unit", "gradient unit", "y = mx + c unit", "sequences unit"]
 math: false

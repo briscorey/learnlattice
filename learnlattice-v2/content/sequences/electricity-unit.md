@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP Science unit on circuits, electricity at h
 date: 2026-12-29
 url: "/sequences/electricity-unit/"
 layout: "unit"
+share_image: "img/og/units/electricity.jpg"
 search_subjects: ["Physics", "Science"]
 search_terms: ["electricity unit", "electricity unit plan", "circuits unit", "magnets unit"]
 math: false
