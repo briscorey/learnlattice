@@ -5,7 +5,6 @@ seo_description: "Free MYP maths and science resources for the global context of
 seo_title: "Globalization and Sustainability: MYP Global Context Lessons"
 ---
 
-## ♻️ Globalization and Sustainability
 
 The interconnection of human-made systems and their impact on the planet. Resources in this context use data analysis, modelling, and ecological science to explore environmental challenges and sustainable solutions.
 

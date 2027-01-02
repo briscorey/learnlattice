@@ -5,7 +5,6 @@ seo_description: "Free MYP maths and science resources for the global context of
 seo_title: "Scientific and Technical Innovation: MYP Global Context"
 ---
 
-## 🔬 Scientific and Technical Innovation
 
 How humans use their understanding of scientific principles to develop new technologies and solve problems. Resources in this context explore how mathematical and scientific knowledge drives invention, engineering, and technological change.
 

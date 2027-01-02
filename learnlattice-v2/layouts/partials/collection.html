@@ -1,0 +1,13 @@
+{{- /* A long collection, kept short (key concept and global context pages): six cards of different kinds, then every page as a
+       plain link in a closed list, by type. Call: {{ partial "collection.html" (dict "pages" $pages "title" "Mathematics" "noun" "maths") }} */ -}}
+{{- $pick := slice -}}{{- $types := slice -}}{{- $by := newScratch -}}
+{{- range .pages -}}{{- $t := index (.Params.resource_types | default (slice "Investigation")) 0 -}}{{- $by.SetInMap "t" $t (append . (index ($by.Get "t" | default dict) $t | default slice)) -}}{{- if not (in $types $t) -}}{{- $types = $types | append $t -}}{{- if lt (len $pick) 6 -}}{{- $pick = $pick | append . -}}{{- end -}}{{- end -}}{{- end -}}
+{{- range .pages -}}{{- if and (lt (len $pick) 6) (not (in $pick .)) -}}{{- $pick = $pick | append . -}}{{- end -}}{{- end -}}
+<div class="concept-subject-block">
+  <h2>{{ .title }}</h2>
+  <div class="resources-grid">{{ range $pick }}{{ partial "resource-card.html" . }}{{ end }}</div>
+  {{- if gt (len .pages) (len $pick) }}
+  <details class="coll"><summary><span>See all {{ len .pages }} {{ .noun }} resources</span></summary>
+    {{- $g := $by.Get "t" }}{{ range sort $types }}<h3>{{ . }}</h3><ul>{{ range sort (index $g .) "Title" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+  </details>{{ end }}
+</div>

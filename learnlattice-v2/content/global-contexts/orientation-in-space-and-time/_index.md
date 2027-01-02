@@ -5,7 +5,6 @@ seo_description: "Free MYP maths and science resources for the global context of
 seo_title: "Orientation in Space and Time: MYP Global Context Lessons"
 ---
 
-## 🌍 Orientation in Space and Time
 
 Our place in the universe, in history, and in relation to physical space. Resources explore scale, measurement, navigation, geological time, space exploration, and the mathematics of distance and position.
 

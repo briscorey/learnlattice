@@ -37,12 +37,6 @@
   {{ $hasMaths := and (not (eq (.Params.layout | default "") "game")) (or (in $mathSrc "$$") (in $mathSrc "\\(")) }}
   {{ if eq .Params.math true }}{{ $hasMaths = true }}{{ else if eq .Params.math false }}{{ $hasMaths = false }}{{ end }}
   {{ .Store.Set "hasMaths" $hasMaths }}
-  {{ if $hasMaths }}
-  {{/* Third-party origin only where it is used (a preconnect on every page wasted a connection on slow networks) */}}
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"></noscript>
-  {{ end }}
   {{ block "head" . }}{{ end }}
   <script>(function(){try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()</script>
 </head>
@@ -60,8 +54,7 @@
 
   <!-- KaTeX auto-render (only on pages that contain maths) -->
   {{ if .Store.Get "hasMaths" }}
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(', right:'\\)',display:false}],throwOnError:false});"></script>
+  <script defer src="{{ partialCached "asset.html" "/js/maths.js" "/js/maths.js" }}" data-css="{{ partialCached "asset.html" "/js/vendor/katex/katex.min.css" "/js/vendor/katex/katex.min.css" }}" data-katex="{{ partialCached "asset.html" "/js/vendor/katex/katex.min.js" "/js/vendor/katex/katex.min.js" }}" data-render="{{ partialCached "asset.html" "/js/vendor/katex/auto-render.min.js" "/js/vendor/katex/auto-render.min.js" }}"></script>
   {{ end }}
 
 <script src="{{ partialCached "asset.html" "/js/nav.js" "/js/nav.js" }}" defer></script>

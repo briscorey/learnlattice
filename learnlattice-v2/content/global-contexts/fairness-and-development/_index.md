@@ -5,7 +5,6 @@ seo_description: "Free MYP maths and science resources for the global context of
 seo_title: "Fairness and Development: MYP Global Context Lessons"
 ---
 
-## ⚖️ Fairness and Development
 
 Equity, justice, and the distribution of resources. Resources explore statistics of inequality, mathematical modelling of access and opportunity, and the science of public health and resource allocation.
 

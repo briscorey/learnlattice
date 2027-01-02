@@ -33,27 +33,9 @@
     {{ $mathPages := where $pages "Params.subjects" "intersect" (slice "Mathematics") }}
     {{ $sciPages := where $pages "Params.subjects" "intersect" (slice "Science" "Biology" "Chemistry" "Physics" "Earth Science" "Ecology" "Space Science") }}
 
-    {{ if gt (len $mathPages) 0 }}
-    <div class="concept-subject-block">
-      <h2>Mathematics</h2>
-      <div class="resources-grid">
-        {{ range $mathPages }}
-          {{ partial "resource-card.html" . }}
-        {{ end }}
-      </div>
-    </div>
-    {{ end }}
+    {{ with $mathPages }}{{ partial "collection.html" (dict "pages" . "title" "Mathematics" "noun" "maths") }}{{ end }}
 
-    {{ if gt (len $sciPages) 0 }}
-    <div class="concept-subject-block">
-      <h2>Science</h2>
-      <div class="resources-grid">
-        {{ range $sciPages }}
-          {{ partial "resource-card.html" . }}
-        {{ end }}
-      </div>
-    </div>
-    {{ end }}
+    {{ with $sciPages }}{{ partial "collection.html" (dict "pages" . "title" "Science" "noun" "science") }}{{ end }}
 
     {{/* Related concepts link */}}
     <div class="concept-related">
@@ -81,4 +63,4 @@
 </section>
 {{ end }}
 
-{{ define "head" }}{{ partial "art-css.html" . }}{{ end }}
+{{ define "head" }}{{ partial "art-css.html" . }}<style>.coll{margin:20px 0 34px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:12px;background:var(--surface-card,#fff);box-shadow:5px 5px 0 var(--wash-blue,#A9D3F5)}.coll>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:12px 20px;cursor:pointer;font:700 19px/1.3 'Fraunces','Fraunces Fallback',serif;color:var(--ink);list-style:none}.coll>summary::-webkit-details-marker{display:none}.coll>summary::after{content:"+";font:700 28px/1 'Atkinson Hyperlegible',sans-serif}.coll[open]>summary::after{content:"\2212"}.coll>summary:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}.coll h3{margin:14px 20px 4px;font-size:17px}.coll ul{columns:2;column-gap:34px;margin:0;padding:0 20px 14px;list-style:none}.coll li{break-inside:avoid;margin:0}.coll li a{display:block;padding:7px 0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;line-height:1.35}html.dark .coll{box-shadow:5px 5px 0 color-mix(in srgb,var(--wash-blue,#A9D3F5) 40%,#1f2a2e)}@media (max-width:700px){.coll ul{columns:1}.coll li a{padding:10px 0}}</style>{{ end }}

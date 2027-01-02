@@ -4,7 +4,6 @@ description: "Free MYP resources in the Global Context of Personal and Cultural 
 seo_title: "Personal and Cultural Expression: MYP Global Context Lessons"
 ---
 
-## 🎨 Personal and Cultural Expression
 
 How we express ideas, feelings, and culture through creative and intellectual work. Resources explore the mathematics of art, music, and design, and the science behind cultural practices and aesthetic experiences.
 

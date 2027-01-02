@@ -77,6 +77,11 @@ jobs:
         if: always()
         run: python3 tools/gen_paper_thumbs.py --check
 
+      - name: Inside a Cell shows the same cell as Cell City (tools/gen_cell_explorer.js)
+        if: always()
+        working-directory: learnlattice-v2
+        run: node tools/gen_cell_explorer.js --check
+
       - name: EAL Word word mats match data/eal (static/downloads/eal, tools/gen_eal_mats.py)
         if: always()
         run: python3 tools/gen_eal_mats.py --check -v

@@ -4,7 +4,6 @@ seo_title: "Change: MYP Maths and Science Concept Lessons | LearnLattice"
 description: "Free MYP resources on the key concept of Change: rates, sequences, growth and decay in maths, and reactions, evolution and energy transfer in science."
 ---
 
-## 📈 Change
 
 Transformation over time or conditions. In mathematics, change appears as rates, sequences, growth, and decay. In science, change drives chemical reactions, evolution, geological processes, and energy transfer.
 
