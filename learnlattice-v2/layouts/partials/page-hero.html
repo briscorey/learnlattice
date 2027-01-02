@@ -1,6 +1,6 @@
 {{- /* The soft colour panel at the top of a page, as on /assessment/ and the grade pages, for pages with their own layout.
        Call: {{ partial "page-hero.html" (dict "page" . "kicker" "Free · no login" "title" "..." "lead" "..." "art" "assessment" "back" (dict "u" "/key-concepts/" "t" "All key concepts") "badge" "B" "more" <safe HTML>) }}
-       art: a name in layouts/partials/art; icon: an ink icon instead; badge: one letter instead. Styles: static/css/page-hero.css. */ -}}
+       art: a name in layouts/partials/art; pic: a picture file instead (dict "src" "/img/x.svg" "w" 340 "h" 236); icon: an ink icon instead; badge: one letter instead. Styles: static/css/page-hero.css. */ -}}
 {{- if not (.page.Store.Get "phCss") -}}{{- .page.Store.Set "phCss" true -}}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/page-hero.css" "/css/page-hero.css" }}">{{- end }}
 <div class="ph-wrap"><div class="ph{{ with .tone }} ph--{{ . }}{{ end }}">
   <div class="ph-copy">
@@ -11,5 +11,5 @@
     {{ partial "checked-by.html" .page }}
     {{ with .more }}<div class="ph-more">{{ . | safeHTML }}</div>{{ end }}
   </div>
-  {{ if .badge }}<span class="ph-badge" aria-hidden="true">{{ .badge }}</span>{{ else if .icon }}<span class="ph-icon" aria-hidden="true">{{ partial "icon.html" .icon }}</span>{{ else if .art }}<span class="ph-art" aria-hidden="true">{{ partial "art-use.html" (dict "name" .art "page" .page) }}</span>{{ end }}
+  {{ if .badge }}<span class="ph-badge" aria-hidden="true">{{ .badge }}</span>{{ else if .icon }}<span class="ph-icon" aria-hidden="true">{{ partial "icon.html" .icon }}</span>{{ else if .pic }}<span class="ph-art ph-art--pic" aria-hidden="true"><img src="{{ partialCached "asset.html" .pic.src .pic.src }}" alt="" width="{{ .pic.w }}" height="{{ .pic.h }}"></span>{{ else if .art }}<span class="ph-art" aria-hidden="true">{{ partial "art-use.html" (dict "name" .art "page" .page) }}</span>{{ end }}
 </div></div>

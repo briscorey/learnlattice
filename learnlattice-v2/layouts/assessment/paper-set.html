@@ -2,7 +2,9 @@
      each paper (/assessment/grade-10-maths/: papers carry `topic`, which names the jump links and the cards).
      Front matter: layout "paper-set", set: a key of data/papers.yaml `sets`. The cards come from the data, so a new paper
      appears here on its own. `groups: true` (/assessment/chemistry/): several topics with A to D each, so one heading and a grid
-     of small cards for each topic. PDFs and page pictures: tools/gen_papers.py. */ -}}
+     of small cards for each topic. PDFs and page pictures: tools/gen_papers.py, small copies: tools/gen_paper_thumbs.py.
+     On a phone: short cards (small picture left, three buttons in one row), and the two long blocks below the cards are folded
+     (.pst-fold: open in the HTML and on a laptop, closed by a small script on a phone). */ -}}
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}
 <style>
 .pst{max-width:1180px;margin:0 auto;padding:22px 24px 40px;color:var(--ink)}
@@ -36,7 +38,24 @@
 .pst-more{margin:12px 0 0!important;font-size:.98rem!important}.pst-more a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pst-body{max-width:800px;margin:34px 0 0;font-size:1.06rem;line-height:1.65}.pst-body h2{font:700 1.6rem/1.2 'Fraunces','Fraunces Fallback',serif;margin:32px 0 8px}.pst-body h3{font-size:1.12rem;margin:20px 0 4px}.pst-body a{color:var(--teal)}.pst-body table{border-collapse:collapse;width:100%}.pst-body th,.pst-body td{border:1px solid var(--border);padding:8px 11px;text-align:left}
 .pst .psx{padding:0;margin-top:36px}
-@media (max-width:760px){.pst-l{flex:none}.pst{padding:16px 16px 34px}.pst-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 16px 20px 18px}.pst-pages{height:244px;width:210px;margin:0 auto}.pst-pages img{width:128px}.pst-b a{flex:1 1 100%}.pst-two{grid-template-columns:minmax(0,1fr)}.pst-two .pst-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 16px 20px 18px}.pst-two .pst-pages{height:172px;width:140px}}
+.pst-fold>summary{display:none}
+@media (max-width:760px){.pst-l{flex:none}.pst{padding:16px 16px 34px}.pst-two{grid-template-columns:minmax(0,1fr)}
+/* a phone: the small paper on the left, the words on the right, one row of buttons below */
+.pst-card,.pst-two .pst-card{grid-template-columns:86px minmax(0,1fr);gap:0 14px;align-items:start;margin:0 0 16px;padding:15px 14px 8px 13px;border-left-width:7px;border-radius:16px}.pst-two .pst-card{margin:0}
+.pst-pages,.pst-two .pst-pages{grid-row:1/span 4;width:86px;height:126px;margin:3px 0 0}.pst-pages img,.pst-two .pst-pages img{width:74px;border-width:1.2px}.pst-pages img:nth-child(1),.pst-two .pst-pages img:nth-child(1){left:11px;top:13px}.pst-pages img:nth-child(2),.pst-two .pst-pages img:nth-child(2){left:6px;top:8px}.pst-pages img:nth-child(3){left:1px;top:4px}
+.pst-c{display:contents}.pst-c>*{grid-column:2;min-width:0}
+.pst-card .pst-k{align-items:flex-start;gap:8px;margin:0 0 5px;font-size:.92rem;line-height:1.3}.pst-k .pst-l{width:23px;height:23px;font-size:.86rem}
+.pst-card :is(h2,h3){margin:0 0 5px;font-size:1.24rem;line-height:1.18}
+.pst-card .pst-hook{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin:0 0 7px;font-size:.97rem;line-height:1.42}
+.pst-cn{display:none}.pst-chips{display:block;margin:0 0 11px}.pst-chips li{display:inline;white-space:nowrap;padding:0;background:none;color:var(--ink-light);font-size:.88rem;line-height:1.35}.pst-chips li:not(:last-child)::after{content:" · "}
+.pst-c>.pst-b,.pst-c>.pst-more{grid-column:1/-1}.pst-b,.pst-two .pst-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.pst-b a,.pst-two .pst-b a{min-height:48px;padding:5px 2px;border-radius:11px;align-items:center;text-align:center;font-size:.88rem}.pst-b a small{font-size:.84rem}.pst-b small span{display:none}
+.pst-more{margin:0!important}.pst-more a{display:inline-flex;align-items:center;min-height:44px}
+.pst-jump:has(li:nth-child(7)){display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;gap:9px;margin:14px -16px 0;padding:4px 16px 8px;overflow-x:auto;scroll-padding:16px;scroll-snap-type:x proximity}.pst-jump:has(li:nth-child(7)) li{scroll-snap-align:start}
+.pst-hero{margin-bottom:18px}
+.pst-fold{margin:14px 0 0;border:1.5px solid var(--ink-pen,#1F2A2E);border-radius:10px;background:var(--surface-card);box-shadow:4px 4px 0 #A9D3F5}.pst-fold~.pst-fold{box-shadow:4px 4px 0 #D9C6F5}
+.pst-fold>summary{display:block;position:relative;padding:14px 48px 14px 16px;font:700 1.18rem/1.25 'Fraunces','Fraunces Fallback',serif;color:var(--ink);cursor:pointer;list-style:none}.pst-fold>summary::-webkit-details-marker{display:none}.pst-fold>summary span{display:block;margin-top:2px;font:400 .97rem/1.35 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;color:var(--ink-light)}
+.pst-fold>summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;margin-top:-8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.pst-fold[open]>summary::after{margin-top:-2px;transform:rotate(-135deg)}.pst-fold>summary:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px;border-radius:8px}
+.pst-fold .pst-body{margin:0;padding:0 16px 16px}.pst-fold .pst-body h2:first-child{margin-top:6px}.pst .pst-fold .psx{margin:0;padding:4px 12px 12px}}
 @media (prefers-reduced-motion:reduce){.pst-pages img,.pst-b a{transition:none}.pst-b a:hover{transform:none}}
 </style>{{ end }}
 {{ define "main" }}
@@ -61,16 +80,16 @@
   {{- if (index site.Data.papers.pages $slug).b }}{{ $vb = $vb | append $slug }}{{ end }}
   {{- $name := index (split (index (split $p.Title ": MYP") 0) " (Grade") 0 }}
   <section class="pst-card" id="{{ $id }}" data-c="{{ $c }}" aria-labelledby="pst-{{ $id }}">
-    <a class="pst-pages" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ range slice 3 2 1 }}<img src="/img/papers/pages/{{ $slug }}-{{ . }}.webp" width="196" height="277" alt="" {{ if ne $c "A" }}loading="lazy" {{ end }}decoding="async">{{ end }}</a>
-    <div>
-      <p class="pst-k"><span class="pst-l">{{ $c }}</span>{{ if not $set.groups }}{{ with $topic }}{{ . }} · {{ end }}{{ end }}Criterion {{ $c }}: {{ index $names $c }}</p>
+    <a class="pst-pages" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ range slice 3 2 1 }}<img src="/img/papers/mid/{{ $slug }}-{{ . }}.webp" width="196" height="277" alt="" {{ if ne $c "A" }}loading="lazy" {{ end }}decoding="async">{{ end }}</a>
+    <div class="pst-c">
+      <p class="pst-k"><span class="pst-l">{{ $c }}</span><span>{{ if not $set.groups }}{{ with $topic }}{{ . }} · {{ end }}{{ end }}Criterion {{ $c }}<span class="pst-cn">: {{ index $names $c }}</span></span></p>
       {{ $h := cond (eq $set.groups true) "h3" "h2" }}{{ printf "<%s id=\"pst-%s\">" $h $id | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $name }}</a>{{ printf "</%s>" $h | safeHTML }}
-      <p>{{ $p.Params.hook }}</p>
+      <p class="pst-hook">{{ $p.Params.hook }}</p>
       <ul class="pst-chips"><li>{{ partial "grades/label.html" (partial "grades/of.html" $p) }}</li>{{ with $p.Params.duration }}<li>{{ . }}</li>{{ end }}<li>{{ $b.student_pages }} pages</li></ul>
       <div class="pst-b">
-        <a class="pst-main" href="/downloads/papers/{{ $slug }}-student.pdf" download data-paper="student">Student paper<small>PDF, ready to print</small></a>
-        <a href="/downloads/papers/{{ $slug }}-teacher.pdf" download data-paper="teacher">Teacher copy<small>PDF, answers and rubric</small></a>
-        {{ with $p.Params.pack_docx }}<a href="{{ . }}" download>Edit it<small>Word document</small></a>{{ end }}
+        <a class="pst-main" href="/downloads/papers/{{ $slug }}-student.pdf" download data-paper="student">Student paper<small>PDF<span>, ready to print</span></small></a>
+        <a href="/downloads/papers/{{ $slug }}-teacher.pdf" download data-paper="teacher">Teacher copy<small>PDF<span>, answers and rubric</span></small></a>
+        {{ with $p.Params.pack_docx }}<a href="{{ . }}" download>Edit it<small>Word<span> document</span></small></a>{{ end }}
       </div>
       <p class="pst-more"><a href="{{ $p.RelPermalink }}">Look inside and see the teaching notes</a></p>
     </div>
@@ -79,9 +98,12 @@
   {{ if $t }}</div>{{ end }}
   {{- end }}
   {{ range $vb }}{{ $p := site.GetPage (printf "/resources/%s" .) }}{{ partial "version-b.html" (dict "slug" . "name" (index (split $p.Title ": MYP") 0)) }}{{ end }}
-  <div class="pst-body">{{ .Content }}</div>
+  <details class="pst-fold" open><summary>{{ if $set.groups }}Which one do I need?{{ else }}How to use the set{{ end }} <span>and questions teachers ask</span></summary>
+  <div class="pst-body">{{ .Content }}</div></details>
   {{ partial "topic-row.html" (dict "page" .) }}
-  {{ partial "paper-sets.html" (dict "page" . "skip" .Params.set) }}
+  <details class="pst-fold" open><summary>More sets <span>for other grades and topics</span></summary>
+  {{ partial "paper-sets.html" (dict "page" . "skip" .Params.set) }}</details>
+  <script>(function(){var m=matchMedia('(max-width:760px)'),d=document.querySelectorAll('.pst-fold');function f(){d.forEach(function(e){e.open=!m.matches||!!(location.hash.length>1&&e.querySelector('[id="'+CSS.escape(decodeURIComponent(location.hash.slice(1)))+'"]'))})}f();m.addEventListener('change',f);addEventListener('beforeprint',function(){d.forEach(function(e){e.open=true})})})()</script>
 </article>
 {{ end }}
 {{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/rubric-pack.js" "/js/rubric-pack.js" }}" defer></script>{{ end }}

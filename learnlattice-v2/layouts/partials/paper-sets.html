@@ -30,7 +30,7 @@
       {{- /* a set named after a grade says its topics; a set named after a topic says its grades */ -}}
       {{- $small := $s.grades }}{{ if hasPrefix $s.title "Grade" }}{{ $small = slice }}{{ range $s.papers }}{{ $small = $small | append .topic }}{{ end }}{{ $small = delimit $small " · " }}{{ end }}
       <a class="psx-c" href="{{ $s.url }}">
-        <span class="psx-f" aria-hidden="true" style="--n:{{ len $show }}">{{ range $i, $p := $show }}<img src="/img/papers/pages/{{ $p.slug }}-1.webp" alt="" width="66" height="93" loading="lazy" decoding="async" style="--i:{{ $i }}">{{ end }}</span>
+        <span class="psx-f" aria-hidden="true" style="--n:{{ len $show }}">{{ range $i, $p := $show }}<img src="/img/papers/thumb/{{ $p.slug }}-1.webp" alt="" width="66" height="93" loading="lazy" decoding="async" style="--i:{{ $i }}">{{ end }}</span>
         <span><b>{{ $s.title }}</b><small>{{ $small }}</small><span class="psx-l">{{ range $show }}<i style="--c:{{ index $col .criterion }}">{{ .criterion }}</i>{{ end }}</span></span>
       </a>
       {{- end }}

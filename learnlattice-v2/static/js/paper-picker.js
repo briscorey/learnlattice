@@ -10,7 +10,7 @@
     }
     function fill(li) {                  // picture and PDF links; the first six papers have them in the HTML
       var b = li.querySelector('b'), slug = li.querySelector('.ppk-l div>a').getAttribute('href').split('/')[2], span = li.querySelector('span');
-      if (!b.firstElementChild) { var i = new Image(74, 105); i.alt = ''; i.src = '/img/papers/pages/' + slug + '-1.webp'; b.appendChild(i); }
+      if (!b.firstElementChild) { var i = new Image(74, 105); i.alt = ''; i.src = '/img/papers/thumb/' + slug + '-1.webp'; b.appendChild(i); }
       if (!span) {
         span = document.createElement('span');
         [['student', 'Student PDF'], ['teacher', 'Answers']].forEach(function (k) { var a = document.createElement('a'); a.href = '/downloads/papers/' + slug + '-' + k[0] + '.pdf'; a.textContent = k[1]; span.appendChild(a); });
