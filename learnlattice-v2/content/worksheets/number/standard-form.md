@@ -22,6 +22,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze large numbers into and out of standard form and \"is it in standard form?\"; silver small numbers with negative powers, writing 23 × 10⁴ and 0.6 × 10⁻³ properly and ordering four numbers given in standard form; gold multiplying and dividing in standard form, adjusting the answer when the first number is not between 1 and 10, and light, rice, paper and cell contexts"
 related:
+  - title: "Powers, roots and standard form unit"
+    url: "/sequences/powers-unit/"
+    note: "A free seven-week Grades 7–9 unit, lesson by lesson"
+  - title: "Power Explorer"
+    url: "/interactives/powers.html"
+    note: "Interactive: powers, laws, roots and standard form"
   - title: "Standard form explained"
     url: "/resources/understand-standard-form/"
     note: "Explainer for Grades 8–9"

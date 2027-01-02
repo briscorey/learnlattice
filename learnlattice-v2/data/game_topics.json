@@ -4013,6 +4013,180 @@
    }
   ]
  },
+ "indices": {
+  "id": "indices",
+  "name": "Powers and standard form",
+  "subject": "maths",
+  "icon": "number-line",
+  "tone": "purple",
+  "grades": "7 to 9",
+  "cats": [
+   "Powers",
+   "Index laws",
+   "Zero and below",
+   "Roots",
+   "Standard form"
+  ],
+  "n": 15,
+  "makers": 5,
+  "words": [
+   {
+    "t": "power",
+    "d": "A short way to write a number that is multiplied by itself."
+   },
+   {
+    "t": "index",
+    "d": "The small raised number in 5³."
+   },
+   {
+    "t": "base",
+    "d": "The large number in 5³. You multiply this one."
+   },
+   {
+    "t": "squared",
+    "d": "Multiplied by itself, like 6 × 6."
+   },
+   {
+    "t": "cubed",
+    "d": "Three of the same number multiplied: 2 × 2 × 2."
+   },
+   {
+    "t": "square root",
+    "d": "For 49 it is 7. It undoes squaring."
+   },
+   {
+    "t": "cube root",
+    "d": "For 27 it is 3."
+   },
+   {
+    "t": "standard form",
+    "d": "A number from 1 to less than 10, times a power of 10."
+   },
+   {
+    "t": "decimal point",
+    "d": "The dot after the whole number."
+   },
+   {
+    "t": "million",
+    "d": "A thousand thousands: 1,000,000."
+   },
+   {
+    "t": "billion",
+    "d": "A thousand millions: 1,000,000,000."
+   },
+   {
+    "t": "double",
+    "d": "To multiply by 2."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Powers",
+    "l": 1,
+    "q": "What does the small 4 in 3<sup>4</sup> tell you?",
+    "a": "How many 3s to multiply",
+    "x": "3 × 3 × 3 × 3: four 3s."
+   },
+   {
+    "c": "Powers",
+    "l": 2,
+    "q": "There are 8 streets. Each street has 8 houses, and each house has 8 cats. How many cats?",
+    "a": "512",
+    "x": "8<sup>3</sup> = 512."
+   },
+   {
+    "c": "Powers",
+    "l": 3,
+    "q": "3<sup>□</sup> = 81. What number is in the box?",
+    "a": "4",
+    "x": "Multiply 3s until you reach 81. You need 4."
+   },
+   {
+    "c": "Index laws",
+    "l": 1,
+    "q": "Simplify 3<sup>8</sup> × 3<sup>5</sup>.",
+    "a": "3<sup>13</sup>",
+    "x": "8 + 5 = 13, so the answer is 3<sup>13</sup>."
+   },
+   {
+    "c": "Index laws",
+    "l": 2,
+    "q": "Why is 5<sup>2</sup> × 5<sup>3</sup> equal to 5<sup>5</sup>?",
+    "a": "Two 5s and three 5s are five 5s",
+    "x": "(5 × 5) × (5 × 5 × 5) has five 5s."
+   },
+   {
+    "c": "Index laws",
+    "l": 3,
+    "q": "Mei says 2<sup>3</sup> + 2<sup>3</sup> = 2<sup>6</sup>. Is she right?",
+    "a": "No: it is 16, or 2<sup>4</sup>",
+    "x": "8 + 8 = 16 = 2<sup>4</sup>."
+   },
+   {
+    "c": "Zero and below",
+    "l": 1,
+    "q": "The pattern is 8, 4, 2, ... for 2<sup>3</sup>, 2<sup>2</sup>, 2<sup>1</sup>. What is next?",
+    "a": "1, because 2 ÷ 2 = 1",
+    "x": "Each step divides by 2."
+   },
+   {
+    "c": "Zero and below",
+    "l": 2,
+    "q": "You are at 2<sup>−1</sup> on the ladder of powers of 2. You go one step up. What do you do?",
+    "a": "Multiply by 2",
+    "x": "One step up is × 2, and one step down is ÷ 2."
+   },
+   {
+    "c": "Zero and below",
+    "l": 3,
+    "q": "Write 2<sup>5</sup> ÷ 2<sup>6</sup> as a single power.",
+    "a": "2<sup>−1</sup>",
+    "x": "5 − 6 = −1."
+   },
+   {
+    "c": "Roots",
+    "l": 1,
+    "q": "Find √49.",
+    "a": "7",
+    "x": "7 × 7 = 49."
+   },
+   {
+    "c": "Roots",
+    "l": 2,
+    "q": "Three equal numbers multiplied make 1000. What is the number?",
+    "a": "10",
+    "x": "10 × 10 × 10 = 1000."
+   },
+   {
+    "c": "Roots",
+    "l": 3,
+    "q": "A square carpet has an area of 121 m². What is the distance all the way round, in metres?",
+    "a": "44",
+    "x": "One side is √121 = 11 m, and 4 × 11 = 44."
+   },
+   {
+    "c": "Standard form",
+    "l": 1,
+    "q": "Write 6.5 × 10<sup>3</sup> as an ordinary number.",
+    "a": "6500",
+    "x": "Move the point 3 places to the right."
+   },
+   {
+    "c": "Standard form",
+    "l": 2,
+    "q": "Write 0.00053 in standard form.",
+    "a": "5.3 × 10<sup>−4</sup>",
+    "x": "The point moves 4 places, and the number is small: −4."
+   },
+   {
+    "c": "Standard form",
+    "l": 3,
+    "q": "Calculate (4 × 10<sup>7</sup>) × (2 × 10<sup>2</sup>).",
+    "a": "8 × 10<sup>9</sup>",
+    "x": "4 × 2 = 8 and 7 + 2 = 9."
+   }
+  ]
+ },
  "fractions": {
   "id": "fractions",
   "name": "Fractions",

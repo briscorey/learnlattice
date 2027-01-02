@@ -13,6 +13,12 @@ maths:
     next:
       - {t: "HCF and LCM, step by step", u: /worked-examples/numbers.html}
       - {t: "Practise factors and multiples", u: /worksheets/number/factors-and-multiples/online/}
+  - k: powers
+    t: "Powers and standard form"
+    icon: square-root
+    next:
+      - {t: "Powers, step by step", u: /worked-examples/powers.html}
+      - {t: "Practise standard form", u: /worksheets/number/standard-form/online/}
   - k: fractions
     t: "Fractions"
     icon: fraction

@@ -15,8 +15,8 @@
 .ppk .ppk-l li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: .8rem; align-items: start; margin: 0; padding: .7rem; border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); border-left: 6px solid var(--c); border-radius: 10px; }
 .ppk .ppk-l li::before { content: none; } .ppk .ppk-l li[hidden], .ppk [hidden] { display: none; }
 .ppk-l > li > b { display: block; min-height: 105px; } .ppk .ppk-l img { display: block; width: 74px; height: auto; margin: 0; border: 1px solid #9AA8AE; border-radius: 3px; background: #fff; }
-.ppk a.ppk-t { display: block; color: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.25; text-decoration: none; } .ppk a.ppk-t:hover { text-decoration: underline; }
-.ppk-t i { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: .4rem; border-radius: 6px; background: var(--c); color: #fff; font-style: normal; font-size: .9rem; }
+.ppk a.ppk-l div>a { display: block; color: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.25; text-decoration: none; } .ppk a.ppk-l div>a:hover { text-decoration: underline; }
+.ppk-l div>a i { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: .4rem; border-radius: 6px; background: var(--c); color: #fff; font-style: normal; font-size: .9rem; }
 .ppk-l small { display: block; margin: .3rem 0 .5rem; font-size: .92rem; line-height: 1.35; color: var(--ink-light); }
 .ppk-l span { display: flex; flex-wrap: wrap; gap: .4rem; }
 .ppk .ppk-l span a { display: inline-flex; align-items: center; min-height: 44px; padding: .1rem .65rem; border: 1.5px solid var(--c); border-radius: 8px; color: inherit; font-size: .93rem; font-weight: 700; text-decoration: none; }

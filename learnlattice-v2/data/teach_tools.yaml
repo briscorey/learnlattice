@@ -69,6 +69,8 @@
   - {"title": "Straight lines, step by step", "url": "/worked-examples/straight-lines.html", "kind": "worked-example", "subject": "mathematics", "topic": "algebra", "grades": [7, 8, 9], "score": 60, "date": "2027-01-01"}
   - {"title": "Parabola explorer", "url": "/interactives/parabolas.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [9, 10], "score": 70, "date": "2026-12-30"}
   - {"title": "Reading graphs", "url": "/interactives/graph-reading.html", "kind": "explainer", "subject": "mathematics", "topic": "algebra", "grades": [6, 7, 8], "grades_inferred": true, "score": 55, "date": "2026-03-30"}
+  - {"title": "Power Explorer", "url": "/interactives/powers.html", "kind": "explainer", "subject": "mathematics", "topic": "number", "grades": [7, 8, 9], "score": 70, "date": "2027-01-02"}
+  - {"title": "Powers, step by step", "url": "/worked-examples/powers.html", "kind": "worked-example", "subject": "mathematics", "topic": "number", "grades": [7, 8, 9], "score": 60, "date": "2027-01-02"}
   - {"title": "Negative Numbers Explorer", "url": "/interactives/negative-numbers.html", "kind": "explainer", "subject": "mathematics", "topic": "number", "grades": [6, 7], "score": 70, "date": "2027-01-01"}
   - {"title": "Factor Explorer", "url": "/interactives/factors.html", "kind": "explainer", "subject": "mathematics", "topic": "number", "grades": [6, 7], "score": 70, "date": "2027-01-01"}
   - {"title": "Negative numbers and factors, step by step", "url": "/worked-examples/numbers.html", "kind": "worked-example", "subject": "mathematics", "topic": "number", "grades": [6, 7], "score": 60, "date": "2027-01-01"}

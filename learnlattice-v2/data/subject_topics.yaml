@@ -83,7 +83,7 @@
         "subtopics":
           - {"key": "negatives", "label": "Negatives and order of operations", "match": 'negative|integer|bidmas|order of operations|number line|place value|whole number|lift log|below zero'}
           - {"key": "factors", "label": "Factors, multiples and primes", "match": 'factor|multiple|prime|locker|star maker|burgers|\bnim\b|irrational|number theory'}
-          - {"key": "powers", "label": "Powers and standard form", "gen_topics": ["Powers and standard form"], "match": 'power|indices|\bindex|standard form|exponential|doubling|light-year|grains of rice|logarithm'}
+          - {"key": "powers", "label": "Powers and standard form", "gen_topics": ["Powers and standard form"], "match": 'power|indices|\bindex|standard form|exponential|doubling|light-year|grains of rice|logarithm|museum wall|strong password|two-cubed'}
           - {"key": "money", "label": "Money and interest", "match": 'money|financ|interest|budget|currency|exchange rate|savings|discount|market|\btax|dollar|carbon footprint'}
           - {"key": "estimation", "label": "Estimation and units", "match": 'estimat|\bunits?\b|convert|conversion|measurement|capture|fill a classroom'}
           - {"key": "puzzles", "label": "Logic puzzles", "match": 'logic|strategy|river|water jug|chessboard|always, sometimes|folding|prison|broken calculator|puzzle'}

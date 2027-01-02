@@ -510,6 +510,7 @@ pages:
 - {page: "resources/the-mobile-phone-plan-problem", type: task, score: 100, missing: []}
 - {page: "resources/the-moles-test-criterion-a", type: task, score: 85, missing: [samples, hook, words, lab]}
 - {page: "resources/the-monty-hall-problem", type: task, score: 100, missing: []}
+- {page: "resources/the-museum-wall-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-number-line-walk", type: thinking, score: 35, missing: [answers, pack, sheet, summary, visual]}
 - {page: "resources/the-number-that-broke-mathematics", type: task, score: 50, missing: [pack, samples, summary, visual, marking]}
 - {page: "resources/the-numbers-test-criterion-a", type: task, score: 85, missing: [samples, hook, words, kit]}
@@ -524,6 +525,7 @@ pages:
 - {page: "resources/the-planet-that-breaks-the-pattern-criterion-c", type: task, score: 86, missing: [samples, hook, lab, words]}
 - {page: "resources/the-population-crash", type: task, score: 32, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-power-of-doubling", type: task, score: 100, missing: []}
+- {page: "resources/the-powers-and-roots-test-criterion-a", type: task, score: 85, missing: [samples, hook, words, kit]}
 - {page: "resources/the-reaction-time-experiment", type: task, score: 32, missing: [pack, rubric, samples, sheet, summary]}
 - {page: "resources/the-robot-pen-criterion-c", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-robot-race-forces-challenge", type: task, score: 98, missing: [seo]}
@@ -540,6 +542,7 @@ pages:
 - {page: "resources/the-squash-test", type: task, score: 96, missing: [lab, words]}
 - {page: "resources/the-staircase-problem-algebra-investigation", type: task, score: 81, missing: [samples, marking, rubric]}
 - {page: "resources/the-star-maker-criterion-b", type: task, score: 87, missing: [samples, hook, words]}
+- {page: "resources/the-strong-password-criterion-d", type: task, score: 87, missing: [samples, hook, words]}
 - {page: "resources/the-sugar-curve-criterion-c", type: task, score: 85, missing: [samples, hook, lab, words]}
 - {page: "resources/the-sugar-detectives-criterion-d", type: task, score: 100, missing: []}
 - {page: "resources/the-sunrise-drink-diffusion-challenge", type: task, score: 98, missing: [seo]}

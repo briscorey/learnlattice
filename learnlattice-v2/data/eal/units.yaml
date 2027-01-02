@@ -344,6 +344,23 @@
     - { label: "Comic: Why is summer hot?", url: "/comics/why-is-summer-hot/" }
     - { label: "Phases of the Moon lab", url: "/labs/moon-phases/" }
     - { label: "The Space Test (Criterion A)", url: "/resources/space-test-criterion-a/" }
+- id: powers-and-roots
+  title: Powers and roots
+  subject: Mathematics
+  grades: [7, 8, 9]
+  colour: "#6D4BC3"
+  icon: "🚀"
+  summary: "Words for powers, roots and standard form: base, index, squared, square root, index law, reciprocal and power of ten."
+  big_idea: "The small number tells you how many times to use the large one. With 10, this writes the largest and smallest sizes."
+  links:
+    - { label: "Powers, roots and standard form unit (Grades 7 to 9)", url: "/sequences/powers-unit/" }
+    - { label: "Comic: Is 2³ the same as 2 × 3?", url: "/comics/is-two-cubed-the-same-as-two-times-three/" }
+    - { label: "Powers review games", url: "/games/topics/indices/" }
+    - { label: "Standard form worksheet generator", url: "/worksheets/number/standard-form/" }
+    - { label: "The Powers and Roots Test (Criterion A)", url: "/resources/the-powers-and-roots-test-criterion-a/" }
+    - { label: "The Power of Doubling (Criterion B)", url: "/resources/the-power-of-doubling/" }
+    - { label: "The Museum Wall (Criterion C)", url: "/resources/the-museum-wall-criterion-c/" }
+    - { label: "The Strong Password (Criterion D)", url: "/resources/the-strong-password-criterion-d/" }
 - id: angles-and-shapes
   title: Angles and shapes
   subject: Mathematics

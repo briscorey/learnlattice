@@ -1,0 +1,425 @@
+# Powers and roots: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Power Explorer, the cookie comic, the two worksheet makers and the powers papers. Translations need native-speaker review (review: true).
+
+- id: power-index
+  term: power
+  pos: noun
+  tier: 2
+  def: "A short way to write a number that is multiplied by itself."
+  example: "The power 2³ means 2 × 2 × 2."
+  family: [powers]
+  confusion: "In science, power is how much energy is used each second."
+  picture: pw-pow
+  zh_hans: "幂"
+  zh_hant: "冪"
+  ko: "거듭제곱"
+  ja: "累乗"
+  review: true
+
+- id: base-power
+  term: base
+  pos: noun
+  tier: 2
+  def: "The large number in a power. You multiply this number."
+  example: "In 5³ the base is 5."
+  family: [bases]
+  confusion: "The base of a triangle is its bottom side."
+  picture: pw-bas
+  zh_hans: "底数"
+  zh_hant: "底數"
+  ko: "밑"
+  ja: "底"
+  review: true
+
+- id: index-power
+  term: index
+  pos: noun
+  tier: 3
+  def: "The small raised number. It tells you how many bases to multiply."
+  example: "In 5³ the index is 3."
+  family: [indices, exponent, exponents]
+  confusion: "The index of a book is a list of words at the end."
+  picture: pw-ind
+  zh_hans: "指数"
+  zh_hant: "指數"
+  ko: "지수"
+  ja: "指数"
+  review: true
+
+- id: squared-powers
+  term: squared
+  pos: adjective
+  tier: 2
+  def: "Multiplied by itself."
+  example: "Six squared is 36."
+  family: [square, squares]
+  picture: pw-sqd
+  zh_hans: "平方的"
+  zh_hant: "平方的"
+  ko: "제곱한"
+  ja: "2乗の"
+  review: true
+
+- id: cubed
+  term: cubed
+  pos: adjective
+  tier: 2
+  def: "Three of the same number multiplied together."
+  example: "Two cubed is 8."
+  family: [cube, cubes]
+  picture: pw-cub
+  zh_hans: "立方的"
+  zh_hant: "立方的"
+  ko: "세제곱한"
+  ja: "3乗の"
+  review: true
+
+- id: square-number-powers
+  term: square number
+  pos: phrase
+  tier: 2
+  def: "The answer when a whole number is multiplied by itself."
+  example: "The number 49 is a square number."
+  family: [square numbers]
+  picture: pw-sqn
+  zh_hans: "平方数"
+  zh_hant: "平方數"
+  ko: "제곱수"
+  ja: "平方数"
+  review: true
+
+- id: cube-number
+  term: cube number
+  pos: phrase
+  tier: 3
+  def: "The answer when three of the same whole number are multiplied."
+  example: "The number 27 is a cube number."
+  family: [cube numbers]
+  picture: pw-cbn
+  zh_hans: "立方数"
+  zh_hant: "立方數"
+  ko: "세제곱수"
+  ja: "立方数"
+  review: true
+
+- id: square-root-powers
+  term: square root
+  pos: phrase
+  tier: 3
+  def: "The number that gives your number when you multiply it by itself."
+  example: "The square root of 49 is 7."
+  family: [square roots, root]
+  confusion: "The root of a plant is under the ground."
+  picture: pw-sqr
+  zh_hans: "平方根"
+  zh_hant: "平方根"
+  ko: "제곱근"
+  ja: "平方根"
+  review: true
+
+- id: cube-root
+  term: cube root
+  pos: phrase
+  tier: 3
+  def: "The number that you cube to get your number."
+  example: "The cube root of 27 is 3."
+  family: [cube roots]
+  picture: pw-cbr
+  zh_hans: "立方根"
+  zh_hant: "立方根"
+  ko: "세제곱근"
+  ja: "立方根"
+  review: true
+
+- id: index-law
+  term: index law
+  pos: phrase
+  tier: 3
+  def: "A rule for powers with the same base."
+  example: "The first index law says: multiply and add the indices."
+  family: [index laws, laws of indices]
+  picture: pw-law
+  zh_hans: "指数法则"
+  zh_hant: "指數法則"
+  ko: "지수법칙"
+  ja: "指数法則"
+  review: true
+
+- id: single-power
+  term: single power
+  pos: phrase
+  tier: 2
+  def: "One base with one index."
+  example: "Write 2³ × 2⁴ as a single power."
+  picture: pw-sgp
+  zh_hans: "一个幂"
+  zh_hant: "一個冪"
+  ko: "하나의 거듭제곱"
+  ja: "一つの累乗"
+  review: true
+
+- id: negative-index
+  term: negative index
+  pos: phrase
+  tier: 3
+  def: "An index below zero. It means one over the power."
+  example: "The negative index in 2⁻³ gives 1/8."
+  family: [negative indices]
+  picture: pw-neg
+  zh_hans: "负指数"
+  zh_hant: "負指數"
+  ko: "음의 지수"
+  ja: "負の指数"
+  review: true
+
+- id: reciprocal-powers
+  term: reciprocal
+  pos: noun
+  tier: 3
+  def: "One divided by the number."
+  example: "The reciprocal of 4 is 1/4."
+  family: [reciprocals]
+  picture: pw-rec
+  zh_hans: "倒数"
+  zh_hant: "倒數"
+  ko: "역수"
+  ja: "逆数"
+  review: true
+
+- id: standard-form
+  term: standard form
+  pos: phrase
+  tier: 3
+  def: "A number from 1 to less than 10, multiplied by a power of 10."
+  example: "In standard form, 4,500 is 4.5 × 10³."
+  family: [scientific notation]
+  picture: pw-std
+  zh_hans: "标准形式（科学记数法）"
+  zh_hant: "標準形式（科學記號）"
+  ko: "과학적 표기법"
+  ja: "標準形（科学的記数法）"
+  review: true
+
+- id: power-of-ten
+  term: power of ten
+  pos: phrase
+  tier: 2
+  def: "A number such as 10, 100 or 1,000."
+  example: "The number 10⁶ is a power of ten."
+  family: [powers of ten]
+  picture: pw-p10
+  zh_hans: "10的幂"
+  zh_hant: "10的冪"
+  ko: "10의 거듭제곱"
+  ja: "10の累乗"
+  review: true
+
+- id: ordinary-number
+  term: ordinary number
+  pos: phrase
+  tier: 2
+  def: "A number that is written with all its digits."
+  example: "Write 3 × 10⁴ as an ordinary number."
+  family: [ordinary numbers]
+  picture: pw-ord
+  zh_hans: "普通写法的数"
+  zh_hant: "普通寫法的數"
+  ko: "일반적인 수"
+  ja: "普通の数"
+  review: true
+
+- id: decimal-point-powers
+  term: decimal point
+  pos: phrase
+  tier: 2
+  def: "The dot after the whole number."
+  example: "The decimal point moves three places."
+  family: [decimal]
+  picture: pw-dpt
+  zh_hans: "小数点"
+  zh_hant: "小數點"
+  ko: "소수점"
+  ja: "小数点"
+  review: true
+
+- id: digit
+  term: digit
+  pos: noun
+  tier: 1
+  def: "One of the signs 0 to 9."
+  example: "The number 450 has three digits."
+  family: [digits]
+  picture: pw-dig
+  zh_hans: "数字"
+  zh_hant: "數字"
+  ko: "숫자"
+  ja: "数字"
+  review: true
+
+- id: thousand
+  term: thousand
+  pos: noun
+  tier: 1
+  def: "1,000. It is 10 × 10 × 10."
+  example: "A thousand metres is one kilometre."
+  family: [thousands]
+  picture: pw-tho
+  zh_hans: "千"
+  zh_hant: "千"
+  ko: "천"
+  ja: "千"
+  review: true
+
+- id: million
+  term: million
+  pos: noun
+  tier: 1
+  def: "1,000,000. It is a thousand thousands."
+  example: "A million seconds is about 12 days."
+  family: [millions]
+  picture: pw-mil
+  zh_hans: "百万"
+  zh_hant: "百萬"
+  ko: "백만"
+  ja: "百万"
+  review: true
+
+- id: billion
+  term: billion
+  pos: noun
+  tier: 2
+  def: "1,000,000,000. It is a thousand millions."
+  example: "A billion seconds is about 32 years."
+  family: [billions]
+  confusion: "In some languages, a similar word means a million millions."
+  picture: pw-bil
+  zh_hans: "十亿"
+  zh_hant: "十億"
+  ko: "십억"
+  ja: "10億"
+  review: true
+
+- id: double-number
+  term: double
+  pos: verb
+  tier: 1
+  def: "Multiply by 2."
+  example: "The money doubles every day."
+  family: [doubles, doubled]
+  picture: pw-dbl
+  zh_hans: "加倍"
+  zh_hant: "加倍"
+  ko: "두 배로 하다"
+  ja: "2倍にする"
+  review: true
+
+- id: times-as-large
+  term: times as large
+  pos: phrase
+  tier: 2
+  def: "Shows how often the small number fits into the large one."
+  example: "The number 1,000 is 100 times as large as 10."
+  family: [times larger]
+  picture: pw-tal
+  zh_hans: "…倍大"
+  zh_hant: "…倍大"
+  ko: "~배 큰"
+  ja: "～倍大きい"
+  review: true
+
+- id: half-number
+  term: halve
+  pos: verb
+  tier: 1
+  def: "Divide by 2."
+  example: "Go down one step and halve the number."
+  family: [half, halves]
+  picture: pw-hlv
+  zh_hans: "减半"
+  zh_hant: "減半"
+  ko: "반으로 나누다"
+  ja: "半分にする"
+  review: true
+
+- id: pattern-powers
+  term: pattern
+  pos: noun
+  tier: 1
+  def: "Something that changes in the same way again and again."
+  example: "The pattern is: divide by 2 each time."
+  family: [patterns]
+  picture: pw-pat
+  zh_hans: "规律"
+  zh_hant: "規律"
+  ko: "규칙"
+  ja: "規則性"
+  review: true
+
+- id: between-numbers
+  term: between
+  pos: adverb
+  tier: 1
+  def: "Larger than the first number and smaller than the second."
+  example: "The root of 40 is between 6 and 7."
+  picture: pw-btw
+  zh_hans: "在…之间"
+  zh_hant: "在…之間"
+  ko: "~ 사이에"
+  ja: "～の間に"
+  review: true
+
+- id: whole-number
+  term: whole number
+  pos: phrase
+  tier: 1
+  def: "A number with no fraction or decimal part."
+  example: "The root of 50 is not a whole number."
+  family: [whole numbers]
+  picture: pw-who
+  zh_hans: "整数"
+  zh_hant: "整數"
+  ko: "자연수"
+  ja: "整数"
+  review: true
+
+- id: simplify-powers
+  term: simplify
+  pos: verb
+  tier: 2
+  def: "Write something in a shorter way with the same value."
+  example: "Simplify 5² × 5⁴."
+  family: [simplifies, simplified]
+  picture: pw-sim
+  zh_hans: "化简"
+  zh_hant: "化簡"
+  ko: "간단히 하다"
+  ja: "簡単にする"
+  review: true
+
+- id: estimate-number
+  term: estimate
+  pos: verb
+  tier: 2
+  def: "Find an answer that is about right."
+  example: "Estimate the root of 50."
+  family: [estimates, about]
+  picture: pw-est
+  zh_hans: "估算"
+  zh_hant: "估算"
+  ko: "어림하다"
+  ja: "見積もる"
+  review: true
+
+- id: significant-figures
+  term: significant figures
+  pos: phrase
+  tier: 3
+  def: "The digits that count, from the first digit that is not zero."
+  example: "Write your answer with 3 significant figures."
+  family: [s.f., significant]
+  picture: pw-sf
+  zh_hans: "有效数字"
+  zh_hant: "有效數字"
+  ko: "유효숫자"
+  ja: "有効数字"
+  review: true

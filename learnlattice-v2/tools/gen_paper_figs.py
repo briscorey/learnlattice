@@ -2460,7 +2460,67 @@ def en_jumper():
     return svg(600, 192, b)
 
 
+def pw_cube():
+    """A 4 x 4 x 4 cube of small cubes, seen from a corner."""
+    u, cx, cy, b = 27, 130, 118, ""
+    c, s = u * math.cos(math.radians(30)), u * 0.5
+    P = lambda x, y, z: (cx + (x - y) * c, cy + (x + y) * s - z * u)
+    for i in range(4):
+        for j in range(4):
+            for f, col in (((lambda p, q: P(p, q, 4)), "#FFE2A8"), ((lambda p, q: P(p, 4, q)), "#F7B7A3"), ((lambda p, q: P(4, p, q)), "#A9CDEB")):
+                v = (f(i, j), f(i + 1, j), f(i + 1, j + 1), f(i, j + 1))
+                b += '<path d="M%s z" fill="%s" stroke-width="2"/>' % (" L".join("%.1f %.1f" % k for k in v), col)
+    return svg(260, 236, b)
+
+
+def pw_square():
+    """A square with area 40 square centimetres and an unknown side."""
+    return svg(210, 196, rect(20, 14, 136, 136, "#DDF2EF") + text(88, 92, "40 cm\u00b2", 24, weight=700) + '<path d="M20 166H156M28 160l-8 6l8 6M148 160l8 6l-8 6" stroke-width="2"/>' + text(88, 190, "? cm", 20))
+
+
+def pw_objects():
+    """A virus, a bee, a tower, a mountain and the Moon (not to scale)."""
+    b = ""
+    for a in range(0, 360, 30):
+        x, y = polar(60, 62, 30, a)
+        X, Y = polar(60, 62, 42, a)
+        b += '<path d="M%.1f %.1fL%.1f %.1f"/><circle cx="%.1f" cy="%.1f" r="3.600" fill="#E5566B"/>' % (x, y, X, Y, X, Y)
+    b += '<circle cx="60" cy="62" r="30" fill="#F7B7A3"/><circle cx="52" cy="54" r="5" fill="#fff"/><circle cx="70" cy="68" r="6" fill="#fff"/>'
+    b += '<ellipse cx="176" cy="42" rx="13" ry="21" fill="#E3F4FD" transform="rotate(-24 176 42)"/><ellipse cx="200" cy="42" rx="13" ry="21" fill="#E3F4FD" transform="rotate(24 200 42)"/><ellipse cx="188" cy="72" rx="36" ry="21" fill="#FFD24D"/><path d="M176 53v38M190 51v42M204 54v36" stroke-width="7" stroke="#4A3B2A"/><circle cx="160" cy="66" r="3.400" fill="#1F2A2E"/><path d="M158 54l-9 -12M166 52l-4 -14M224 72h9"/>'
+    b += '<path d="M318 8L304 60L288 112M318 8L332 60L348 112M304 60H332M297 84H339M300 112q18 -24 36 0" stroke-width="4"/><path d="M304 60L339 84M332 60L297 84" stroke-width="2"/>'
+    b += '<path d="M396 112L446 20L470 62L482 46L518 112z" fill="#B9C6CE"/><path d="M430 50L446 20L461 47L452 42L445 52L438 43z" fill="#fff"/>'
+    b += '<circle cx="592" cy="62" r="46" fill="#F1EBD8"/><circle cx="576" cy="46" r="9" fill="#D9CFB3"/><circle cx="606" cy="72" r="12" fill="#D9CFB3"/><circle cx="580" cy="82" r="6" fill="#D9CFB3"/><circle cx="612" cy="40" r="5" fill="#D9CFB3"/>'
+    for x, n in ((60, "virus"), (188, "bee"), (318, "Eiffel Tower"), (456, "Mount Everest"), (592, "the Moon")):
+        b += text(x, 136, n, 18)
+    return svg(650, 146, b)
+
+
+def pw_line():
+    """The powers of ten from 10^-8 to 10^12 in metres, with equal steps; a label at every second mark."""
+    sup = str.maketrans("0123456789-", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207b")
+    b = '<path d="M14 74H786M780 66l8 8l-8 8" stroke-width="3"/>'
+    for i, k in enumerate(range(-8, 13)):
+        x = 30 + i * 36.5
+        b += '<path d="M%g %gV%g" stroke-width="%g"/>' % (x, 62 if k % 2 == 0 else 67, 86 if k % 2 == 0 else 81, 3 if k % 2 == 0 else 2)
+        if k % 2 == 0:
+            b += text(x, 110, "10" + str(k).translate(sup), 19)
+    # as wide as the page on the printed paper: students draw arrows on this line
+    return svg(800, 142, '<style>@media print{svg[viewBox="0 0 800 142"]{width:16.4cm!important}}</style>' + b + text(400, 136, "size in metres", 17))
+
+
+def pw_pin():
+    """Four places in a code, with 10 choices for each place."""
+    b = ""
+    for i in range(4):
+        x = 14 + i * 126
+        b += rect(x, 10, 92, 58, "#DDF2EF", 10) + text(x + 46, 50, "?", 30, weight=700) + text(x + 46, 92, "0 to 9", 16) + text(x + 46, 114, "10 choices", 16)
+        if i < 3:
+            b += text(x + 109, 48, "\u00d7", 28, weight=700)
+    return svg(500, 124, b)
+
+
 FIGS = {
+    "pw-cube": pw_cube, "pw-square": pw_square, "pw-objects": pw_objects, "pw-line": pw_line, "pw-pin": pw_pin,
     "en-stores": en_stores, "en-flow": en_flow, "en-cool": en_cool, "en-box": en_box, "en-jumper": en_jumper,
     "an-kinds": an_kinds, "an-protractor": an_protractor, "an-three": an_three, "an-two": an_two, "an-clock": an_clock, "rp-robot": rp_robot, "ld-wall": ld_wall, "ld-three": ld_three,
     "cl-bottles": cl_bottles, "cl-roof": cl_roof, "cl-ice": cl_ice, "cl-energy": cl_energy, "cl-record": cl_record, "cl-choices": cl_choices,

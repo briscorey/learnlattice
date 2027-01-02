@@ -201,7 +201,7 @@ Take a vote and write the numbers on the board. Most people choose A. The lesson
 
 ## Why This Task Works
 
-The choice takes ten seconds to understand, most students get it wrong, and the table overturns their vote in front of them. Two columns give two patterns, one easy (\\(2^{n-1}\\)) and one surprising (the total is always one cent less than the next payment), and the surprising one has a short, satisfying justification. That is the whole of Criterion B in one lesson: discover, describe, verify, justify.
+The choice takes ten seconds to understand, most students get it wrong, and the table overturns their vote in front of them. Two columns give two patterns, one easy (2ⁿ⁻¹) and one surprising (the total is always one cent less than the next payment), and the surprising one has a short, satisfying justification. That is the whole of Criterion B in one lesson: discover, describe, verify, justify.
 
 ## Student Task Sheet
 
@@ -213,7 +213,7 @@ The choice takes ten seconds to understand, most students get it wrong, and the 
 
 **Option B:** 1 cent today (day 1), 2 cents on day 2, 4 cents on day 3, and so on: the payment doubles every day for 30 days.
 
-**Key words:** double (multiply by 2), power (\\(2^5 = 2 \times 2 \times 2 \times 2 \times 2 = 32\\); the small 5 is the index), term (one number in a sequence), running total (everything paid so far).
+**Key words:** double (multiply by 2), power (2⁵ = 2 × 2 × 2 × 2 × 2 = 32; the small 5 is the index), term (one number in a sequence), running total (everything paid so far).
 
 ### Part A: Build the Table
 
@@ -235,8 +235,8 @@ The choice takes ten seconds to understand, most students get it wrong, and the 
 
 ### Part B: Describe the Patterns
 
-3. Write each payment in your table as a power of 2. Use this to write a rule for the payment on day \\(n\\).
-4. Compare each day's total with the next day's payment. Describe what you notice, then write a rule for the total after \\(n\\) days.
+3. Write each payment in your table as a power of 2. Use this to write a rule for the payment on day n.
+4. Compare each day's total with the next day's payment. Describe what you notice, then write a rule for the total after n days.
 5. Use your rules to find the payment on day 20 and on day 30, and the total after 20 days and after 30 days. Give your answers in dollars. Which option is better?
 
 ### Part C: Verify
@@ -248,7 +248,7 @@ The choice takes ten seconds to understand, most students get it wrong, and the 
 ### Part D: Justify
 
 9. Explain why the total so far is always one cent less than the next day's payment. Your explanation must work for every day, not only the days in your table.
-10. \\(2^{10} = 1024\\), which is close to 1000. Use this to estimate \\(2^{20}\\), \\(2^{30}\\) and \\(2^{40}\\) without a calculator. Explain why every 10 doublings multiply by about 1000.
+10. 2¹⁰ = 1024, which is close to 1000. Use this to estimate 2²⁰, 2³⁰ and 2⁴⁰ without a calculator. Explain why every 10 doublings multiply by about 1000.
 
 ### Part E: Extension
 
@@ -266,8 +266,8 @@ This task is assessed with MYP Criterion B, Investigating patterns, using our ow
 | 0 | does not reach level 1 yet. | No relevant work on the doubling. |
 | 1–2 | uses problem-solving methods, with help from the teacher, to find simple patterns; states predictions that fit the pattern. | Fills in some of the payments with help; predicts day 11 by doubling day 10. |
 | 3–4 | uses problem-solving methods to find simple patterns; suggests a general rule that fits the results. | Completes the table correctly; describes "it doubles every day" and suggests a rule for the payment, perhaps in words only; may confuse the payment and the total. |
-| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Writes the payment as \\(2^{n-1}\\) and the total as \\(2^n - 1\\); finds the day-20 and day-30 values and decides correctly; checks both rules on days 11 and 12. |
-| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a general argument for why the total is always one cent less than the next payment (for example: adding one cent makes 1 + 1 = 2, 2 + 2 = 4, and so on), and the "10 doublings ≈ × 1000" estimate explained with \\(2^{10} = 1024\\). |
+| 5–6 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the results; tests the rules on other cases. | Writes the payment as 2ⁿ⁻¹ and the total as 2ⁿ − 1; finds the day-20 and day-30 values and decides correctly; checks both rules on days 11 and 12. |
+| 7–8 | chooses and uses problem-solving methods to uncover complex patterns; writes the patterns as general rules that fit the correct results; tests the rules and justifies why they always work. | Everything at 5–6, correct throughout, plus a general argument for why the total is always one cent less than the next payment (for example: adding one cent makes 1 + 1 = 2, 2 + 2 = 4, and so on), and the "10 doublings ≈ × 1000" estimate explained with 2¹⁰ = 1024. |
 
 ## Marking Guide
 
@@ -293,31 +293,31 @@ Use the worked answers to check the mathematics, then decide the level by best f
 
 ### Part B (strand ii)
 
-3. 1 = \\(2^0\\), 2 = \\(2^1\\), 4 = \\(2^2\\), ..., 512 = \\(2^9\\). The power is always one less than the day, so the payment on day \\(n\\) is \\(2^{n-1}\\) cents. Students who number the days from 0 may write \\(2^n\\): accept it if their numbering is stated.
-4. Each total is one less than the next payment: 1 and 2, 3 and 4, 7 and 8, ..., 1023 and 1024. So the total after \\(n\\) days is \\(2^n - 1\\) cents.
-5. Day 20 payment: \\(2^{19}\\) = 524,288 cents = \$5,242.88. Day 30 payment: \\(2^{29}\\) = 536,870,912 cents = \$5,368,709.12. Total after 20 days: \\(2^{20} - 1\\) = 1,048,575 cents = \$10,485.75. Total after 30 days: \\(2^{30} - 1\\) = 1,073,741,823 cents = \$10,737,418.23. Option B is better: the total is more than ten times the million, and even the day-30 payment alone is more than five times it.
+3. 1 = 2⁰, 2 = 2¹, 4 = 2², ..., 512 = 2⁹. The power is always one less than the day, so the payment on day n is 2ⁿ⁻¹ cents. Students who number the days from 0 may write 2ⁿ: accept it if their numbering is stated.
+4. Each total is one less than the next payment: 1 and 2, 3 and 4, 7 and 8, ..., 1023 and 1024. So the total after n days is 2ⁿ − 1 cents.
+5. Day 20 payment: 2¹⁹ = 524,288 cents = \$5,242.88. Day 30 payment: 2²⁹ = 536,870,912 cents = \$5,368,709.12. Total after 20 days: 2²⁰ − 1 = 1,048,575 cents = \$10,485.75. Total after 30 days: 2³⁰ − 1 = 1,073,741,823 cents = \$10,737,418.23. Option B is better: the total is more than ten times the million, and even the day-30 payment alone is more than five times it.
 
 ### Part C (strand iii)
 
-6. Day 11: payment 1024 cents (\\(2^{10}\\)), total 2047 cents (\\(2^{11} - 1\\)). Day 12: payment 2048 cents (\\(2^{11}\\)), total 4095 cents (\\(2^{12} - 1\\)). Both rules agree with the doubled table.
-7. Day 28 is the first payment above \$1,000,000: \\(2^{27}\\) cents = \$1,342,177.28. The running total passes \$1,000,000 one day earlier, on day 27, at \$1,342,177.27.
-8. The last ten days pay \\((2^{30} - 1) - (2^{20} - 1) = 1,072,693,248\\) cents of the 1,073,741,823 cents: over 99.9% of the total.
+6. Day 11: payment 1024 cents (2¹⁰), total 2047 cents (2¹¹ − 1). Day 12: payment 2048 cents (2¹¹), total 4095 cents (2¹² − 1). Both rules agree with the doubled table.
+7. Day 28 is the first payment above \$1,000,000: 2²⁷ cents = \$1,342,177.28. The running total passes \$1,000,000 one day earlier, on day 27, at \$1,342,177.27.
+8. The last ten days pay (2³⁰ − 1) − (2²⁰ − 1) = 1,072,693,248 cents of the 1,073,741,823 cents: over 99.9% of the total.
 
 ### Part D (strand iii)
 
-9. A general argument, for example: the total after \\(n\\) days is \\(1 + 2 + 4 + ... + 2^{n-1}\\). Add one extra cent. Then 1 + 1 = 2, and 2 + 2 = 4, and 4 + 4 = 8: each time the sum so far equals the next term, so the two together make the term after that. At the end, \\(2^{n-1} + 2^{n-1} = 2^n\\). So the total plus one cent is \\(2^n\\), the next day's payment, for every \\(n\\). An algebraic version: if \\(S = 1 + 2 + ... + 2^{n-1}\\), then \\(2S = 2 + 4 + ... + 2^n\\), and \\(2S - S = 2^n - 1\\). Checking days 1 to 12 is verification, not justification: it cannot reach 7–8 on its own.
-10. \\(2^{20} = 2^{10} \times 2^{10} \approx 1000 \times 1000\\), about a million (exactly 1,048,576). Then \\(2^{30}\\) is about a billion (exactly 1,073,741,824) and \\(2^{40}\\) about a trillion (exactly 1,099,511,627,776). Every 10 doublings multiply by \\(2^{10} = 1024\\), which is about 1000.
+9. A general argument, for example: the total after n days is 1 + 2 + 4 + ... + 2ⁿ⁻¹. Add one extra cent. Then 1 + 1 = 2, and 2 + 2 = 4, and 4 + 4 = 8: each time the sum so far equals the next term, so the two together make the term after that. At the end, 2ⁿ⁻¹ + 2ⁿ⁻¹ = 2ⁿ. So the total plus one cent is 2ⁿ, the next day's payment, for every n. An algebraic version: if S = 1 + 2 + ... + 2ⁿ⁻¹, then 2S = 2 + 4 + ... + 2ⁿ, and 2S − S = 2ⁿ − 1. Checking days 1 to 12 is verification, not justification: it cannot reach 7–8 on its own.
+10. 2²⁰ = 2¹⁰ × 2¹⁰ ≈ 1000 × 1000, about a million (exactly 1,048,576). Then 2³⁰ is about a billion (exactly 1,073,741,824) and 2⁴⁰ about a trillion (exactly 1,099,511,627,776). Every 10 doublings multiply by 2¹⁰ = 1024, which is about 1000.
 
 ### Part E (extension)
 
-11. \\(3^{29}\\) cents = \$686,303,773,648.83, over 680 billion dollars. It is \\(1.5^{29}\\), about 127,834 times the doubling payment: changing the base from 2 to 3 does not make the answer 1.5 times bigger, it makes it more than 100,000 times bigger.
-12. 42 folds. After \\(n\\) folds the stack is \\(0.1 \times 2^n\\) mm. 41 folds give about 219,902 km, not enough; 42 folds give about 439,805 km, past the Moon. (In practice paper cannot be folded more than about 7 or 8 times: the model assumes the paper never runs out.)
-13. Square 64: \\(2^{63}\\) = 9,223,372,036,854,775,808 grains. Whole board: \\(2^{64} - 1\\) = 18,446,744,073,709,551,615 grains, by the same "one less than the next" rule. That is more rice than has been produced in all of human history.
-14. 24 hours = 72 periods of 20 minutes, so \\(2^{72}\\) ≈ \\(4.7 \times 10^{21}\\) bacteria. The model assumes unlimited food and space and that no bacteria die: real colonies stop growing exponentially long before this.
+11. 3²⁹ cents = \$686,303,773,648.83, over 680 billion dollars. It is 1.5²⁹, about 127,834 times the doubling payment: changing the base from 2 to 3 does not make the answer 1.5 times bigger, it makes it more than 100,000 times bigger.
+12. 42 folds. After n folds the stack is 0.1 × 2ⁿ mm. 41 folds give about 219,902 km, not enough; 42 folds give about 439,805 km, past the Moon. (In practice paper cannot be folded more than about 7 or 8 times: the model assumes the paper never runs out.)
+13. Square 64: 2⁶³ = 9,223,372,036,854,775,808 grains. Whole board: 2⁶⁴ − 1 = 18,446,744,073,709,551,615 grains, by the same "one less than the next" rule. That is more rice than has been produced in all of human history.
+14. 24 hours = 72 periods of 20 minutes, so 2⁷² ≈ 4.7 × 10²¹ bacteria. The model assumes unlimited food and space and that no bacteria die: real colonies stop growing exponentially long before this.
 
 ### Sample response at level 3–4
 
-> | Day | Paid | Total | (table to day 10, correct)
+> (The table to day 10 is correct.)
 >
 > It doubles every day. Day 11 is 1024 and day 12 is 2048. On day 30 you would get a lot, more than a million. I would choose Option B.
 
@@ -325,21 +325,21 @@ Use the worked answers to check the mathematics, then decide the level by best f
 
 ### Sample response at level 5–6
 
-> The payments are 1, 2, 4, 8... = \\(2^0, 2^1, 2^2, 2^3\\), so day n pays \\(2^{n-1}\\) cents. The totals are 1, 3, 7, 15, which are one less than 2, 4, 8, 16, so the total is \\(2^n - 1\\). Day 30 pays \\(2^{29}\\) = \$5,368,709.12 and the total is \$10,737,418.23, so B is much better. I checked day 11: \\(2^{10}\\) = 1024 and the table says 1024. Total \\(2^{11} - 1\\) = 2047, also right.
+> The payments are 1, 2, 4, 8... = 2⁰, 2¹, 2², 2³, so day n pays 2ⁿ⁻¹ cents. The totals are 1, 3, 7, 15, which are one less than 2, 4, 8, 16, so the total is 2ⁿ − 1. Day 30 pays 2²⁹ = \$5,368,709.12 and the total is \$10,737,418.23, so B is much better. I checked day 11: 2¹⁰ = 1024 and the table says 1024. Total 2¹¹ − 1 = 2047, also right.
 
 **Why this level:** both rules are correct and consistent with the findings, the decision is right, and the rules are verified on a new case. There is no explanation of why the total must always be one less than the next payment. Best fit: 6.
 
 ### Sample response at level 7–8
 
-> Payment on day n: \\(2^{n-1}\\) cents. Total after n days: \\(2^n - 1\\) cents. Checked on days 11 and 12 (1024 and 2047, then 2048 and 4095). Day 30: \$5,368,709.12 paid, \$10,737,418.23 in total, so B wins by over \$9.7 million, and almost all of it arrives in the last 10 days.
+> Payment on day n: 2ⁿ⁻¹ cents. Total after n days: 2ⁿ − 1 cents. Checked on days 11 and 12 (1024 and 2047, then 2048 and 4095). Day 30: \$5,368,709.12 paid, \$10,737,418.23 in total, so B wins by over \$9.7 million, and almost all of it arrives in the last 10 days.
 >
-> Why the total is always one cent less than the next payment: imagine adding 1 extra cent to the pile. 1 + 1 = 2, which matches day 2's payment, so together they make 4, which matches day 3's payment, so together they make 8, and so on. Every time, the pile equals the next payment, so it doubles again. After day n the pile with the extra cent is \\(2^n\\), so without it the total is \\(2^n - 1\\). This works for any day because each step is the same.
+> Why the total is always one cent less than the next payment: imagine adding 1 extra cent to the pile. 1 + 1 = 2, which matches day 2's payment, so together they make 4, which matches day 3's payment, so together they make 8, and so on. Every time, the pile equals the next payment, so it doubles again. After day n the pile with the extra cent is 2ⁿ, so without it the total is 2ⁿ − 1. This works for any day because each step is the same.
 
-**Why this level:** the patterns are discovered systematically, described with correct general rules, verified on new cases and justified with an argument that works for every \\(n\\). Best fit: 8.
+**Why this level:** the patterns are discovered systematically, described with correct general rules, verified on new cases and justified with an argument that works for every n. Best fit: 8.
 
 ## Core Concepts
 
-$$\text{value after } n \text{ doublings} = 2^n$$
+**The value after n doublings is 2ⁿ.**
 
 | Doublings | Value |
 |---|---|
@@ -348,22 +348,22 @@ $$\text{value after } n \text{ doublings} = 2^n$$
 | 30 | 1,073,741,824 (≈ billion) |
 | 40 | 1,099,511,627,776 (≈ trillion) |
 
-> **Every 10 doublings multiplies by roughly 1,000.** Because \\(2^{10} = 1024 \approx 1000\\), this is one of the most useful rules of thumb in mathematics.
+> **Every 10 doublings multiplies by roughly 1,000.** Because 2¹⁰ = 1024 ≈ 1000, this is one of the most useful rules of thumb in mathematics.
 
-**Two columns, two rules.** On day \\(n\\) the payment is \\(2^{n-1}\\) cents and the total so far is \\(2^n - 1\\) cents, always one cent less than the next day's payment.
+**Two columns, two rules.** On day n the payment is 2ⁿ⁻¹ cents and the total so far is 2ⁿ − 1 cents, always one cent less than the next day's payment.
 
-**The chessboard legend.** The inventor of chess asked for one grain of rice on the first square, two on the second, four on the third, doubling for all 64 squares. Square 64 alone holds \\(2^{63}\\) grains.
+**The chessboard legend.** The inventor of chess asked for one grain of rice on the first square, two on the second, four on the third, doubling for all 64 squares. Square 64 alone holds 2⁶³ grains.
 
-**Exponential growth elsewhere.** Money at 7% a year doubles in about 72 ÷ 7 ≈ 10 years (the Rule of 72); the exact answer is \\(\log 2 / \log 1.07\\) ≈ 10.2 years. If infections double every day from 1 person, \\(2^{20}\\) = 1,048,576, so about 20 days reach a million. That is why epidemiologists worry about exponential growth: the early numbers look harmless.
+**Exponential growth elsewhere.** Money at 7% a year doubles in about 72 ÷ 7 ≈ 10 years (the Rule of 72); the exact answer is log 2 ÷ log 1.07 ≈ 10.2 years. If infections double every day from 1 person, 2²⁰ = 1,048,576, so about 20 days reach a million. That is why epidemiologists worry about exponential growth: the early numbers look harmless.
 
 ## Common Misconceptions
 
 | Belief | What's accurate |
 |--------|----------------|
-| "30 doublings is about 60 times as much" | Doubling multiplies. 30 doublings multiply by \\(2^{30}\\), over a billion. |
-| "The day-30 payment is the total" | The total is \\(2^{30} - 1\\) cents, almost exactly double the day-30 payment of \\(2^{29}\\) cents. |
+| "30 doublings is about 60 times as much" | Doubling multiplies. 30 doublings multiply by 2³⁰, over a billion. |
+| "The day-30 payment is the total" | The total is 2³⁰ − 1 cents, almost exactly double the day-30 payment of 2²⁹ cents. |
 | "Small after 20 days means small after 30" | The last ten days produce over 99.9% of the money. Exponential growth looks flat, then explodes. |
-| "Tripling gives 1.5 times as much as doubling" | Over 29 steps it gives \\(1.5^{29}\\), about 127,834 times as much. |
+| "Tripling gives 1.5 times as much as doubling" | Over 29 steps it gives 1.5²⁹, about 127,834 times as much. |
 | "Checking 12 days proves the rule" | Checks verify a rule; a reason that works for every day justifies it. |
 
 ## Run It as a 3-Act Task
@@ -380,9 +380,9 @@ The same problem works as a 3-Act Task.
 
 **Key teaching moment:** the gap between day 20 (a total of about \$10,000) and day 30 (over \$10 million) is the most powerful illustration of exponential growth available. Plot the payments on a graph with a linear scale and the first twenty days lie on the axis.
 
-**On day numbering:** the rule depends on whether day 1 pays \\(2^0\\) or \\(2^1\\). Let groups who number differently compare: both are right for their own table, which is a good conversation about stating what a letter means.
+**On day numbering:** the rule depends on whether day 1 pays 2⁰ or 2¹. Let groups who number differently compare: both are right for their own table, which is a good conversation about stating what a letter means.
 
-**On Part D:** most students verify (they check more days). Ask "Will it still work on day 100? Day 1000? How do you know?" until someone finds the extra-cent argument. The algebraic version (\\(2S - S\\)) is a good stretch for Grade 9.
+**On Part D:** most students verify (they check more days). Ask "Will it still work on day 100? Day 1000? How do you know?" until someone finds the extra-cent argument. The algebraic version (2S − S) is a good stretch for Grade 9.
 
 **On Part E:** every model here assumes the growth never stops. Ask what stops it in real life: paper thickness and strength, food for bacteria, the people available to infect.
 
@@ -399,15 +399,15 @@ The same problem works as a 3-Act Task.
 | Task | MYP Criterion | Strand |
 |---|---|---|
 | Part A | Criterion B | i. Select and apply problem-solving techniques (a systematic table) to discover the patterns |
-| Part B | Criterion B | ii. Describe the payment and the total as general rules (\\(2^{n-1}\\) and \\(2^n - 1\\)) |
+| Part B | Criterion B | ii. Describe the payment and the total as general rules (2ⁿ⁻¹ and 2ⁿ − 1) |
 | Part C | Criterion B | iii. Verify the rules on new days and use them to decide |
 | Part D | Criterion B | iii. Justify why the total is always one less than the next payment |
 | Part E | Criterion B | All three strands, in new contexts |
 
 ## Practise and Go Further
 
-- [Index Laws Explained](/resources/understand-index-laws/): why \\(2^{10} \times 2^{10} = 2^{20}\\), with animated examples.
-- [Standard Form Explained](/resources/understand-standard-form/): writing numbers such as \\(4.7 \times 10^{21}\\) from Part E.
+- [Index Laws Explained](/resources/understand-index-laws/): why 2¹⁰ × 2¹⁰ = 2²⁰, with animated examples.
+- [Standard Form Explained](/resources/understand-standard-form/): writing numbers such as 4.7 × 10²¹ from Part E.
 - [Compound Interest Explained](/resources/understand-compound-interest/): growth by a percentage each year, and the Rule of 72.
 - [Percentages worksheet generator](/worksheets/number/percentages/): percentage increase practice before compound interest.
 - [How Many Times Can You Fold Paper?](/resources/three-act-the-folding-paper/): a 3-Act on powers of 2 and the limits of a model.
