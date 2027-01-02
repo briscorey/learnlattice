@@ -1,0 +1,28 @@
+{{- /* The lab alone, for a class page on another site: /labs/<lab>/embed (the code comes from /embed/ and from the button on the lab
+       page). No menu, footer, shelf or newsletter. Always light; the canonical is the full lab page, and it is not indexed.
+       static/_headers lets other sites show exactly these pages in a frame. Links open in a new tab. */ -}}
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="{{ .Permalink }}">
+<head>
+<meta charset="UTF-8"><script>document.documentElement.classList.remove('no-js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }}: Lab for a Class Page | LearnLattice</title>
+<meta name="description" content="{{ partial "desc-trim.html" (dict "text" .Description) }}">
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<base target="_blank">
+{{ partial "critical-css.html" . }}
+<style>html:not(.no-js) [data-lab]:empty{min-height:900px}body{background:transparent}.lab-em{max-width:1180px;margin:0 auto;padding:12px 16px 0;box-sizing:border-box}.lab-em h1{margin:0;font:700 clamp(1.35rem,2.6vw,1.8rem)/1.15 'Fraunces','Fraunces Fallback',serif}.lab-em p{margin:4px 0 0;font-size:1.05rem;line-height:1.4}.labs-main{padding:10px 16px 6px}.lab-em--f{margin:0;padding:0 16px 14px;text-align:center;border:0;background:none}.lab-em--f a{color:var(--ink-muted,#5C6366);font-size:15px;text-underline-offset:3px}</style>
+{{ partial "css.html" (dict "page" . "href" "/css/labs.css") }}
+{{- /* a class page is often about 750 px wide: zoom view and graph side by side there, so the lab is not two screens longer */}}
+<style>@media (min-width:600px) and (max-width:860px){[data-lab]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.lab-results{display:contents!important}[data-lab]>*,.lab-bench,.lab-table-wrap{grid-column:1/-1}.lab-particles,.lab-graph{grid-column:auto!important;min-width:0}.lab-graph{order:4;align-self:start}.lab-axis text{font-size:19px}.lab-axis .lab-axis-title,.lab-g-empty{font-size:20px}.lab-table-wrap{order:5}.lab-note{order:6}}</style>
+</head>
+<body>
+<header class="lab-em"><h1>{{ .Title }}</h1><p>{{ .Params.question }}</p></header>
+<main class="labs-main"><div data-lab="{{ .Params.lab }}" aria-label="{{ .Title }}"></div><noscript><p>This lab needs JavaScript. <a href="{{ .Permalink }}">Open it on LearnLattice</a></p></noscript></main>
+<footer class="lab-em--f"><a href="{{ .Permalink }}">Free from LearnLattice</a></footer>
+<script defer src="{{ partialCached "asset.html" "/js/labs/lab-engine.js" "/js/labs/lab-engine.js" }}"></script>
+<script defer src="{{ partialCached "asset.html" "/js/labs/lab-art.js" "/js/labs/lab-art.js" }}"></script>
+{{ $labJS := printf "/js/labs/%s.js" .Params.lab }}<script defer src="{{ partialCached "asset.html" $labJS $labJS }}"></script>
+</body>
+</html>

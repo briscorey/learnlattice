@@ -18,6 +18,7 @@
     <a class="lh-pill" href="#explore">{{ partial "icon.html" "pencil" }}Predict first</a>
     {{- if or .Params.eal_unit .Params.eal_units }}<a class="lh-pill" href="#eal-support">{{ partial "icon.html" "speech" }}Key words</a>{{ end }}
     {{ partial "keep-share.html" (dict "page" . "type" "Virtual lab" "class" true "bare" true) }}
+    {{ partial "embed-button.html" (dict "page" . "k" .File.ContentBaseName) }}
   </div>
 </section>
 <div class="labs-main">

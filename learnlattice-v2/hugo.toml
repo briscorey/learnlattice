@@ -205,6 +205,11 @@ summaryLength = 30
       url = "/class-results/"
       description = "Set a quiz, no logins"
     [[params.nav_dropdowns.items]]
+      title = "For your class page"
+      icon = "link"
+      url = "/embed/"
+      description = "Embed a lab, tool or timer"
+    [[params.nav_dropdowns.items]]
       title = "Find a resource"
       icon = "microscope"
       url = "/resources/"
@@ -389,6 +394,13 @@ summaryLength = 30
 [outputFormats.worksheet]
   mediaType = "text/html"
   baseName = "worksheet"
+  isHTML = true
+  permalinkable = false
+  notAlternative = true
+
+[outputFormats.embed]
+  mediaType = "text/html"
+  baseName = "embed"
   isHTML = true
   permalinkable = false
   notAlternative = true
