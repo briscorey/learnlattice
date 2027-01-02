@@ -4,7 +4,6 @@ seo_title: "Form: MYP Maths and Science Concept Lessons | LearnLattice"
 description: "Free MYP resources on the key concept of Form: shape, structure and properties. In mathematics, form includes shapes, expressions and data representations."
 ---
 
-## 🔷 Form
 
 Shape, structure, and properties. In mathematics, form includes geometric shapes, algebraic expressions, and data representations. In science, form connects to molecular structure, anatomical design, and crystallography.
 

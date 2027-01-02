@@ -4,7 +4,6 @@ description: "Free MYP resources in the Global Context of Identities and Relatio
 seo_title: "Identities and Relationships: MYP Global Context Lessons"
 ---
 
-## 🪞 Identities and Relationships
 
 Who we are, what we believe, and how we relate to others. Resources in this context use mathematics and science to explore identity, health, human development, and the relationships that shape communities.
 

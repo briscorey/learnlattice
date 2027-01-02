@@ -178,6 +178,10 @@
   /* ── 5. Example filters ─────────────────────────────────── */
   var state = { group: 'all', grade: 'all', kc: 'all', gc: 'all' };
   var search = $('#exSearch');
+  /* six examples first; the button, or a filter that finds fewer, shows the rest */
+  var FIRST = 6, allEx = location.hash.indexOf('#ex-') === 0, moreEx = $('#exMore');
+  if (moreEx) moreEx.addEventListener('click', function () { allEx = true; applyFilters(); });
+  /* the first paint too */
   function applyFilters() {
     var q = search ? search.value.trim().toLowerCase() : '', n = 0;
     $$('.excard').forEach(function (c) {
@@ -186,12 +190,15 @@
                (state.kc === 'all' || c.dataset.kc === state.kc) &&
                (state.gc === 'all' || c.dataset.gc === state.gc) &&
                (!q || c.dataset.text.indexOf(q) > -1);
-      c.hidden = !ok; if (ok) n++;
+      if (ok) n++;
+      c.hidden = !ok || (!allEx && n > FIRST);
     });
-    var cnt = $('#exCount'); if (cnt) cnt.textContent = 'Showing ' + n + ' of ' + $$('.excard').length + ' examples';
+    if (moreEx) { moreEx.hidden = allEx || n <= FIRST; moreEx.textContent = 'Show all ' + n + ' examples'; }
+    var cnt = $('#exCount'); if (cnt) cnt.textContent = 'Showing ' + (allEx ? n : Math.min(n, FIRST)) + ' of ' + $$('.excard').length + ' examples';
     var empty = $('#exEmpty'); if (empty) empty.hidden = n > 0;
   }
   function resetFilters() {
+    allEx = true; /* the link that calls this points at one example */
     Object.keys(state).forEach(function (k) { state[k] = 'all'; });
     $$('.exf-row').forEach(function (row) { $$('.exf-chip', row).forEach(function (b) { b.classList.toggle('on', b.dataset.v === 'all'); }); });
     if (search) search.value = '';

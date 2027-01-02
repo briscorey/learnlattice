@@ -47,6 +47,7 @@
 {{/* ── CARDS GRID ── */}}
 <section class="vocab-grid-section">
   <div class="vocab-grid" id="vocabGrid"></div>
+  <button type="button" class="vocab-more" id="vocabMore" onclick="vocabAll=true;filterVocab()" hidden>Show all 102 words</button>
   <div class="vocab-empty" id="vocabEmpty" style="display:none">No terms match your search.</div>
 </section>
 
@@ -121,7 +122,7 @@ var vocab = [
   {term:"Cell",def:"The basic unit of life. All living things are made of cells.",visual:"cell",subj:"science",topic:"biology",example:"Your body contains about 30 trillion cells. Each one is alive."},
   {term:"Nucleus",def:"The control centre of a cell. Contains DNA.",visual:"cell",subj:"science",topic:"biology",example:"The nucleus tells the cell what proteins to make.",link:"/resources/cell-explorer-game/"},
   {term:"Mitochondria",def:"The powerhouses of the cell. They release energy from glucose through respiration.",visual:"bolt",subj:"science",topic:"biology",example:"Muscle cells have lots of mitochondria because they need lots of energy."},
-  {term:"Chloroplast",def:"Found in plant cells only. Where photosynthesis happens.",visual:"plant-cell",subj:"science",topic:"biology",example:"Chloroplasts contain chlorophyll, which absorbs light and makes plants green."},
+  {term:"Chloroplast",def:"The part of a green plant cell where photosynthesis happens.",visual:"plant-cell",subj:"science",topic:"biology",example:"Chloroplasts contain chlorophyll, which absorbs light and makes plants green."},
   {term:"Diffusion",def:"The movement of particles from an area of high concentration to low concentration.",visual:"particles",subj:"science",topic:"biology",example:"Perfume spreading across a room is diffusion: particles move from the bottle to the air."},
   {term:"Osmosis",def:"The movement of water molecules through a partially permeable membrane from dilute to concentrated solution.",visual:"drop",subj:"science",topic:"biology",example:"Plant roots absorb water by osmosis: water moves from wet soil into the root cells."},
   {term:"Respiration",def:"The chemical process that releases energy from glucose in every living cell. Not the same as breathing.",visual:"lungs",subj:"science",topic:"biology",example:"Glucose + Oxygen → Carbon Dioxide + Water (energy released). In plant and animal cells, most of this happens in mitochondria."},
@@ -218,10 +219,13 @@ function buildAZBar(items) {
 }
 
 function jumpTo(letter) {
+  if (!vocabAll) { vocabAll = true; filterVocab(); }
   var el = document.getElementById('az-' + letter);
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* twelve words first, then all of them: the button, a letter, a topic or a search opens the rest */
+var FIRST = 12, vocabAll = false;
 function renderVocab(items) {
   var grid = document.getElementById('vocabGrid');
   var empty = document.getElementById('vocabEmpty');
@@ -242,25 +246,24 @@ function renderVocab(items) {
   // Build A-Z bar
   buildAZBar(items);
   
-  var lastLetter = '';
-  items.forEach(function(v) {
+  var lastLetter = '', whole = vocabAll || items.length < vocab.length, more = document.getElementById('vocabMore');
+  more.hidden = whole || items.length <= FIRST;
+  (whole ? items : items.slice(0, FIRST)).forEach(function(v) {
     var firstLetter = v.term[0].toUpperCase();
+    var isFirst = false;
     if (firstLetter !== lastLetter) {
-      var divider = document.createElement('div');
-      divider.className = 'vaz-divider';
-      divider.id = 'az-' + firstLetter;
-      divider.textContent = firstLetter;
-      grid.appendChild(divider);
+      isFirst = true;
       lastLetter = firstLetter;
     }
     
     var card = document.createElement('div');
     card.className = 'vocab-card';
+    if (isFirst) card.id = 'az-' + firstLetter; /* where the letter buttons jump to */
     card.dataset.subj = v.subj;
     card.dataset.topic = v.topic || '';
     var linkHtml = v.link ? '<a href="'+v.link+'" class="vocab-link">See it in action →</a>' : '';
     var topicHtml = v.topic ? '<span class="vocab-topic-tag">' + (topicLabels[v.topic] || v.topic) + '</span>' : '';
-    card.innerHTML = '<div class="vocab-card-top"><span class="vocab-visual">' + inkVis(v) + '</span>' + topicHtml + '</div><h3>' + v.term + '</h3><p class="vocab-def">' + v.def + '</p><p class="vocab-example">"' + v.example + '"</p>' + linkHtml;
+    card.innerHTML = '<span class="vocab-visual">' + inkVis(v) + '</span><div class="vocab-b">' + topicHtml + '<h2>' + v.term + '</h2><p class="vocab-def">' + v.def + '</p><p class="vocab-example">' + v.example + '</p>' + linkHtml + '</div>';
     grid.appendChild(card);
   });
   
@@ -295,7 +298,7 @@ function showRandom() {
   filterVocab();
   // Scroll to the card
   setTimeout(function() {
-    var cards = document.querySelectorAll('.vocab-card h3');
+    var cards = document.querySelectorAll('.vocab-card h2');
     cards.forEach(function(h) {
       if (h.textContent === v.term) h.closest('.vocab-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });

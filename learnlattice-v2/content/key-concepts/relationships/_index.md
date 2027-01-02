@@ -5,7 +5,6 @@ seo_description: "Free MYP resources on the key concept of relationships: functi
 seo_title: "Relationships: MYP Maths and Science Concept Lessons"
 ---
 
-## 🔗 Relationships
 
 How elements are connected. In mathematics, relationships appear as functions, equations, and proportions. In science, they surface as dependencies between variables, cause and effect, and interactions within systems.
 
