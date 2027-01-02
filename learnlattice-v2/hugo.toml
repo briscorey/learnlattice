@@ -200,6 +200,11 @@ summaryLength = 30
       url = "/assessment/"
       description = "Tests, criteria and reports"
     [[params.nav_dropdowns.items]]
+      title = "Class results"
+      icon = "histogram"
+      url = "/class-results/"
+      description = "Set a quiz, no logins"
+    [[params.nav_dropdowns.items]]
       title = "Find a resource"
       icon = "microscope"
       url = "/resources/"

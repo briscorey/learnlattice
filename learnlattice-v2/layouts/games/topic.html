@@ -22,6 +22,7 @@
 {{- end }}
 <section class="gp-sec" aria-labelledby="cls"><h2 id="cls">Review it as a class</h2><p class="gp-sub">Each game opens with {{ lower $t.name }} questions already loaded.</p>
   <ul class="gc-grid gc-grid--4">{{ range $class }}{{ partial "games/card.html" (dict "g" . "topic" $id) }}{{ end }}</ul>
+  <p class="gp-set"><a href="/class-results/?t={{ $id }}"><b>Set a {{ lower $t.name }} quiz</b><span>Students answer on their own, without logins. You see which questions to teach again.</span></a></p>
 </section>
 <section class="gp-sec gp-print" aria-labelledby="qs"><div class="gp-qh"><h2 id="qs">{{ len $t.qs }} {{ lower $t.name }} review questions</h2><button type="button" class="gp-btn" data-gp-print hidden>{{ partial "icon.html" "printer" }}Print with answers</button></div>
   <ol class="gp-q">{{ range $t.qs }}<li><p>{{ .q | safeHTML }}</p>{{ with .o }}<p class="gp-o">{{ range . }}<span>{{ . | safeHTML }}</span>{{ end }}</p>{{ end }}<details><summary>Answer</summary><p><b>{{ .a | safeHTML }}</b>{{ with .x }}<br>{{ . | safeHTML }}{{ end }}</p></details></li>{{ end }}</ol>

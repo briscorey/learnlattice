@@ -136,6 +136,10 @@ jobs:
         if: always()
         run: python3 tools/comics/pins.py --check
 
+      - name: Class results without logins (codes, names, every quiz)
+        if: always()
+        run: node tests/class_code.test.js
+
       - name: My shelf and Share with class (static/js/keep.js)
         if: always()
         run: node tests/keep.test.js

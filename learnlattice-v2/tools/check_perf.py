@@ -105,7 +105,8 @@ BUDGETS = {
     # blog html 136 -> 138 KB (Dec 2026): the maths Criterion A guide now shows a hand-picked task for each of five grades.
     "blog":      dict(html=138 * KB, css=380 * KB, js=60 * KB, critical=38 * KB),
     "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
-    "worksheet": dict(html=108 * KB, css=440 * KB, js=116 * KB, critical=0),
+    # worksheet js 116 -> 118 KB (Jan 2027): the end of a class quiz in the engine (1 KB); class-code.js itself loads only with ?class=1.
+    "worksheet": dict(html=108 * KB, css=440 * KB, js=118 * KB, critical=0),
     "eal":       dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=34 * KB),
     "games":     dict(html=300 * KB, css=450 * KB, js=160 * KB, critical=31 * KB),
     # Dec 2026, the games suite: a game is one app-like script (engine 43 KB + its own file, most 45-90 KB with all its drawings,

@@ -432,10 +432,15 @@ function mount(el) {
     paper: /^(a4|letter)$/.test(q.get('paper')) ? q.get('paper') : /^(en|es)-(US|CA|MX)|^fr-CA/.test(navigator.language) && /^America\//.test(zone()) ? 'letter' : 'a4'
   };
   let sets, marks, printRoot;
+  // ?class=1: a teacher set this sheet, so the level stays and the end shows a result code (js/class-code.js, /class-results/)
+  const klass = online && q.get('class') === '1' && new Promise(ok => {
+    el.classList.add('is-class');
+    const s = document.createElement('script'); s.src = el.dataset.code; s.onload = () => ok(root.LLClass); document.head.appendChild(s);
+  });
   const vi = () => VER.indexOf(st.ver), cur = () => sets[vi()] || sets[0], eqn = q => q.equation != null ? q.equation : skill.equation;
   if (vi() >= st.v) st.v = vi() + 1;
   function url(ver, base) {
-    return (base || location.pathname) + '?' + new URLSearchParams(Object.assign({ seed: st.seed, level: st.level, n: st.n, [ver ? 'ver' : 'v']: ver || st.v }, st.mix ? { mix: st.mix } : {}));
+    return (base || location.pathname) + '?' + new URLSearchParams(Object.assign({ seed: st.seed, level: st.level, n: st.n, [ver ? 'ver' : 'v']: ver || st.v }, st.mix ? { mix: st.mix } : {}, klass ? { class: 1 } : {}));
   }
   function set(sel, prop, val) { const x = $(sel); if (x) x[prop] = val; }
   function sync() {
@@ -452,6 +457,7 @@ function mount(el) {
     set('[name=paper]', 'value', st.paper); set('[name=code]', 'value', cur().code);
     $$('[name=mix]').forEach(b => { b.checked = !b.disabled && (!st.mix || st.mix.includes(b.value)); });
     const go = $('[data-online]'); if (go) go.href = url(st.ver, go.dataset.base);
+    const res = $('[data-results]'); if (res) res.href = url(st.ver, '/class-results/').replace('?', '?w=' + skill.id + '&');
     const tabs = $('[data-vtabs]');
     if (tabs) tabs.innerHTML = st.v > 1 ? sets.map(x => `<button type="button" data-ver="${x.ver}" aria-pressed="${x.ver === st.ver}">Version ${x.ver}</button>`).join('') : '';
     const s = cur();
@@ -524,6 +530,10 @@ function mount(el) {
     keepAnswers();
     if (progress() === marks.length) finish();
   }
+  function classCode(C) {
+    const s = cur(), key = C.keyOf({ k: 'w', id: skill.id, seed: s.seed, level: s.level, ver: s.ver, mix: s.mix || '' }, s.questions.map(x => x.text));
+    return C.panel(C.encode(key, 3, marks.map(m => !m.done ? 0 : m.tries === 1 ? 2 : 1)));
+  }
   function finish() {
     const n = marks.length, first = marks.filter(m => m.done && m.tries === 1).length, later = marks.filter(m => m.done && m.tries > 1).length;
     const box = preview.querySelector('[data-result]');
@@ -531,7 +541,8 @@ function mount(el) {
     box.innerHTML = `<p class="ws-big">${first} / ${n}</p><p>right first time${later ? ', plus ' + later + ' right after a hint' : ''}.</p><p>` +
       (first === n ? 'Perfect! Every answer right first time.' : first + later === n ? 'All done, and you fixed every mistake. That is how you learn.' : 'Good effort. Go back to the ones you left, or try new questions.') +
       `</p><p class="ws-code">${esc(name(cur()))} · ${skill.levels[st.level].label} · code ${cur().code} · ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>` +
-      '<button type="button" class="ws-btn ws-btn-go" data-act="new">New questions</button>';
+      (klass ? '' : '<button type="button" class="ws-btn ws-btn-go" data-act="new">New questions</button>');
+    if (klass) klass.then(C => { box.insertAdjacentHTML('beforeend', classCode(C)); box.scrollIntoView({ block: 'nearest' }); });
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   function preparePrint() {

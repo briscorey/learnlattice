@@ -1,0 +1,74 @@
+{{- /* /class-results/: class results without logins. The teacher picks a quiz and shows a link; students finish and get a short code;
+       the teacher pastes names and codes, and the page draws what to teach again. Everything runs in the browser: names and codes
+       stay in this tab (sessionStorage) and are never sent. Code: static/js/class-code.js. Page: static/js/class-results.js.
+       The questions are rebuilt from the seed, with scripts loaded on demand (partials/class/data.html). */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/class-results.css") }}{{ end }}
+{{ define "main" }}
+{{- $d := partial "class/data.html" (dict) }}
+<div class="sp cr-page">
+{{ partial "page-hero.html" (dict "page" . "tone" "green" "kicker" "Free · no accounts · names stay on your screen" "title" "Class results, no logins" "lead" "Students finish a quiz and get a short code. Put the codes here and see which questions to teach again." "pic" (dict "src" "/img/class-results.svg" "w" 560 "h" 326)) }}
+<div class="cr" data-cr hidden>
+  <section class="cr-step" style="--k:#FFC93C" aria-labelledby="cr-1">
+    <div class="cr-h"><i aria-hidden="true">1</i><h2 id="cr-1">Choose a quiz</h2></div>
+    <div class="cr-grid">
+      <div class="cr-form">
+        <div class="cr-seg" role="group" aria-label="How students answer">
+          <button type="button" data-kind="t" aria-pressed="true"><b>Tap an answer</b><small>{{ len $d.t }} review topics</small></button>
+          <button type="button" data-kind="w" aria-pressed="false"><b>Type an answer</b><small>{{ len $d.w }} worksheet skills</small></button>
+        </div>
+        <label class="cr-l" for="cr-id">Topic</label>
+        <select id="cr-id"></select>
+        <div class="cr-two">
+          <div><span class="cr-l" id="cr-lv">Level</span><div class="cr-lvs" role="group" aria-labelledby="cr-lv"><button type="button" class="b" data-level="bronze">Bronze</button><button type="button" class="s" data-level="silver">Silver</button><button type="button" class="g" data-level="gold">Gold</button></div></div>
+          <div><label class="cr-l" for="cr-n">Questions</label><select id="cr-n"><option>6</option><option>8</option><option selected>10</option><option>12</option><option>15</option></select></div>
+        </div>
+      </div>
+      <div class="cr-link">
+        <p class="cr-what" data-what></p>
+        <p class="cr-url" data-url></p>
+        <p class="cr-btns"><button type="button" class="cr-go" data-board>{{ partial "icon.html" "slides" }}Show it on the board</button><button type="button" data-copylink>Copy the link</button><a data-try target="_blank" rel="noopener">Try it as a student</a><button type="button" data-new>{{ partial "icon.html" "dice" }}New questions</button></p>
+        <p class="cr-small">Everybody gets the same questions. Save this page as a bookmark if you want the results another day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-step" style="--k:#FF8FB4" aria-labelledby="cr-2">
+    <div class="cr-h"><i aria-hidden="true">2</i><h2 id="cr-2">Collect the codes</h2></div>
+    <div class="cr-grid">
+      <div>
+        <label class="cr-l" for="cr-in">One student on each line: name and code</label>
+        <textarea id="cr-in" rows="9" spellcheck="false" autocomplete="off" aria-describedby="cr-msg"></textarea>
+        <p class="cr-msg" id="cr-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="cr-how">
+        <p><b>How do I get them?</b></p>
+        <ul><li>Students post name and code in your class chat or a shared document, and you paste the whole list.</li><li>Or they write the code on paper and you type it. Names are optional.</li></ul>
+        <p class="cr-btns"><button type="button" data-demo>See an example class</button><button type="button" data-clear hidden>Clear the list</button></p>
+        <p class="cr-small">The list stays in this browser tab until you close it. It is never sent to LearnLattice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-step cr-out" style="--k:#7CC98F" aria-labelledby="cr-3">
+    <div class="cr-h"><i aria-hidden="true">3</i><h2 id="cr-3">See what to teach again</h2><p class="cr-btns cr-tools" data-tools hidden><button type="button" data-names aria-pressed="false">Hide names</button><button type="button" data-table>Copy as a table</button><button type="button" data-print>{{ partial "icon.html" "printer" }}Print</button></p></div>
+    <p class="cr-empty" data-empty>Your chart appears here when the first code is in.</p>
+    <div data-out></div>
+  </section>
+</div>
+<noscript><p class="cr-empty">This page needs JavaScript. It runs in your browser and sends nothing anywhere.</p></noscript>
+
+<section class="cr-faq" aria-labelledby="cr-q">
+  <h2 id="cr-q">Questions teachers ask</h2>
+  <details><summary>What is in the code?</summary><p>Only what happened in each question: right first time, right later, or the first wrong answer. There is no name in it, and it works with this one quiz only.</p></details>
+  <details><summary>Can a student cheat?</summary><p>A student can copy a code from a friend, or do the quiz twice. So use it to plan your next lesson, and not for grades.</p></details>
+  <details><summary>A code does not work. Why?</summary><p>There may be a typing mistake, or the student opened another link. The page tells you which line to check. Codes have no O, I, L, U, 0 or 1, because they look alike.</p></details>
+  <details><summary>Do students need a device each?</summary><p>No. Two students can share one and send one code. A phone, tablet or laptop is fine.</p></details>
+  <details><summary>Where do the names go?</summary><p>Nowhere. They stay in your browser tab and are gone when you close it. You can also leave the names out.</p></details>
+</section>
+</div>
+{{- if not (.Store.Get "ks") }}{{ .Store.Set "ks" true }}<script src="{{ partialCached "asset.html" "/js/keep.js" "/js/keep.js" }}" data-qr="{{ partialCached "asset.html" "/js/vendor/qrcode.js" "/js/vendor/qrcode.js" }}" defer></script>{{ end }}
+<script type="application/json" id="cr-data">{{ $d | jsonify | safeJS }}</script>
+<script src="{{ partialCached "asset.html" "/js/class-code.js" "/js/class-code.js" }}" defer></script>
+<script src="{{ partialCached "asset.html" "/js/class-results.js" "/js/class-results.js" }}" defer></script>
+{{ partial "newsletter.html" . }}
+{{ end }}

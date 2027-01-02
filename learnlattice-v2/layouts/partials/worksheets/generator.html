@@ -57,6 +57,7 @@
     </div>
     <label class="ws-tick"><input type="checkbox" name="key" checked> Print the answer key on its own page at the end</label>
     <a class="ws-online-link" data-online data-base="{{ $p.Params.online_url }}" href="{{ $p.Params.online_url }}"><span aria-hidden="true">{{ partial "icon.html" "slides" }}</span> <b>Do it online</b><small>Students type answers and get instant marking. No login, nothing saved.</small></a>
+    <a class="ws-online-link" data-results href="/class-results/?w={{ $s.id }}"><span aria-hidden="true">{{ partial "icon.html" "histogram" }}</span> <b>Set it for a class</b><small>Collect short codes and see which questions to teach again.</small></a>
     <div class="ws-coderow">
       <label for="ws-code">Sheet code</label>
       <input id="ws-code" name="code" type="text" autocomplete="off" spellcheck="false" aria-describedby="ws-code-help">

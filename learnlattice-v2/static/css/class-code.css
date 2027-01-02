@@ -1,0 +1,9 @@
+/* The result code a student gets at the end of a class quiz (js/class-code.js): online worksheets and /students/quiz/ */
+.cc{--c:#1F7A3D;margin:18px 0 6px;padding:18px 20px 20px;border:2.5px solid #1F2A2E;border-radius:20px;background:#E4F6E8;color:#1F2A2E;text-align:center;box-shadow:7px 7px 0 #7CC98F}
+.cc p{margin:0;color:#1F2A2E;font-size:17px;line-height:1.45}.cc .cc-k{font-weight:700;font-size:18px}
+.cc-big{display:block;margin:10px 0 12px;font:700 clamp(38px,11vw,64px)/1.05 'Atkinson Hyperlegible',monospace;letter-spacing:.06em;color:#1F2A2E;user-select:all}
+.cc button{min-height:46px;margin:0 0 12px;padding:6px 22px;border:2px solid #1F2A2E;border-radius:999px;background:#1F2A2E;color:#fff;font:700 17px/1.1 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+.cc button:focus-visible{outline:3px solid #1F7A3D;outline-offset:3px}
+html.dark .cc{border-color:#EEF2EC;background:#17352A;color:#EAF6ED;box-shadow:7px 7px 0 #2E6B45}html.dark .cc p,html.dark .cc-big{color:#EAF6ED}html.dark .cc button{background:#EAF6ED;color:#17352A;border-color:#EAF6ED}
+/* an online worksheet that a teacher set: one level, one set of questions */
+.is-class .ws-on-tools{display:none}

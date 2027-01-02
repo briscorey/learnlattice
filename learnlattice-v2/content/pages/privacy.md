@@ -51,6 +51,8 @@ Two things are kept only while the tab is open, so a refresh by mistake loses no
 
 To delete all of it, clear the site data for learnlattice.org in your browser's settings. The tools still work if storage is switched off; they just will not remember anything.
 
+**Class results.** On [the class results page](/class-results/) a teacher can paste names and result codes. They stay in that browser tab, and they are gone when the tab is closed. A result code holds a student's answers to one quiz. It holds no name and nothing else about the student, and neither page sends it to me.
+
 ## Hosting and other services the pages use
 
 - **Cloudflare** hosts the site. When your browser asks for a page, Cloudflare sees your IP address, the page you asked for, the time and your browser type, as every web host does. It uses this to deliver the pages and protect the site from attacks. I do not use these logs to identify anyone.
