@@ -1,0 +1,55 @@
+# The tools a teacher can put on a class page (/embed/, layouts/pages/embed.html). The 48 labs come from content/labs on their own.
+#   k  the file in static/interactives/        t  name on the card        d  one short line
+# Pictures (static/img/explorers/<k>.webp) and heights (data/embed_heights.yaml): tools/gen_embed_tools.py. tests/embed.test.py
+# checks that every file in static/interactives/ is listed here or in `skip`.
+maths:
+  - {k: negative-numbers, t: "Negative Numbers Explorer", d: "Compare, add, subtract and multiply"}
+  - {k: factors, t: "Factor Explorer", d: "Rows, factor trees, HCF and LCM"}
+  - {k: powers, t: "Power Explorer", d: "Powers, index laws, roots and standard form"}
+  - {k: fractions, t: "Comparing Fractions", d: "See two fractions side by side"}
+  - {k: percentages, t: "Percentages", d: "See the change on a bar"}
+  - {k: ratio, t: "Ratio Explorer", d: "Mix it, share it and read a map"}
+  - {k: algebra, t: "Equations as a Balance", d: "Do the same to both sides"}
+  - {k: sequences, t: "Sequences", d: "Predict the next term"}
+  - {k: lines, t: "Line Explorer", d: "Patterns, gradient and y = mx + c"}
+  - {k: graph-reading, t: "Reading Graphs", d: "What each part of a graph tells you"}
+  - {k: parabolas, t: "Parabola Explorer", d: "Move the graph, read the equation"}
+  - {k: coordinates, t: "Coordinates", d: "Plot the point"}
+  - {k: angles, t: "Angle Explorer", d: "Turns, lines, triangles and polygons"}
+  - {k: area-perimeter, t: "Area Explorer", d: "Perimeter, triangles, circles and volume"}
+  - {k: transformations, t: "Transformations", d: "Translate, reflect and rotate"}
+  - {k: triangles, t: "Triangle Explorer", d: "Pythagoras, sin, cos and tan"}
+  - {k: mean-median-mode, t: "Mean, Median and Mode", d: "Add data and watch the averages"}
+  - {k: probability, t: "Does Probability Work?", d: "Flip a coin many times"}
+  - {k: chance, t: "Chance Explorer", d: "Tree diagrams and given that"}
+science:
+  - {k: particles, t: "Particle Explorer", d: "Solids, liquids, gases and dissolving"}
+  - {k: density, t: "Density", d: "Will it float?"}
+  - {k: atoms, t: "Atom Explorer", d: "Protons, shells and the periodic table"}
+  - {k: chemical-reactions, t: "Chemical Reactions", d: "Atoms change partners"}
+  - {k: ph-scale, t: "The pH Scale", d: "From acid to alkali"}
+  - {k: moles, t: "Mole Explorer", d: "Moles, mass and limiting reactants"}
+  - {k: cells, t: "Cells", d: "Parts of plant and animal cells"}
+  - {k: body, t: "Body Explorer", d: "Food, breathing, blood and exercise"}
+  - {k: body-control, t: "Body Control Explorer", d: "Reflexes and blood sugar"}
+  - {k: kidneys, t: "Kidney Explorer", d: "Water balance and the filter"}
+  - {k: genetics, t: "Genetics", d: "Alleles and Punnett squares"}
+  - {k: food-webs, t: "Food Web Explorer", d: "Remove a species, follow the energy"}
+  - {k: energy, t: "Energy Explorer", d: "Stores, heat, insulation and waste"}
+  - {k: forces, t: "Forces", d: "Balanced and unbalanced"}
+  - {k: circuits, t: "Circuits", d: "Current round a loop"}
+  - {k: waves, t: "Waves", d: "Amplitude and frequency"}
+  - {k: wave-explorer, t: "Wave Explorer", d: "Wave graphs, refraction and the spectrum"}
+  - {k: plate-tectonics, t: "Earth Explorer", d: "Plates, volcanoes and earthquakes"}
+  - {k: space, t: "Sky Explorer", d: "Day and night, seasons and the Moon"}
+  - {k: climate, t: "Climate Explorer", d: "Greenhouse effect, data and energy"}
+class:
+  - {k: timer, t: "Class Timer", d: "A big, calm timer with a soft bell"}
+  - {k: quick-check, t: "Quick Check", d: "Five questions on a topic"}
+  - {k: vocab-practice, t: "Word Flashcards", d: "Maths and science words"}
+  - {k: formula-sheets, t: "Formula Sheets", d: "Every formula in one place"}
+  - {k: command-terms, t: "Command Term Trainer", d: "What is the question asking?"}
+  - {k: investigation-checklist, t: "Investigation Checklist", d: "Am I finished?"}
+  - {k: study-planner, t: "Study Planner", d: "Add a test and get a plan"}
+# not offered: link to other pages, or not in use
+skip: [atl-reflection, concept-map-student, criterion-self-assessment, join-dots, myp-quest, simple-explainers]

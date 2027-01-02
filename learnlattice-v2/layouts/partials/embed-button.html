@@ -1,0 +1,6 @@
+{{- /* "Put it on my class page": opens the code for this tool (static/js/embed.js). Used on lab pages and on each card of /embed/.
+       Call: {{ partial "embed-button.html" (dict "page" . "k" "pendulum") }} on a lab page. Hidden without JavaScript. */ -}}
+{{- $p := .page -}}
+<button type="button" class="em-b" hidden data-em data-k="{{ .k }}" data-t="{{ $p.Title }}" data-s="/labs/{{ .k }}/embed" data-u="{{ $p.RelPermalink }}" data-h="{{ index site.Data.embed_heights (printf "lab-%s" .k) | default 1100 }}">{{ partial "icon.html" "link" }}<span>Put it on my class page</span></button>
+{{ partial "css.html" (dict "page" $p "href" "/css/embed.css") }}
+<script src="{{ partialCached "asset.html" "/js/embed.js" "/js/embed.js" }}" defer></script>

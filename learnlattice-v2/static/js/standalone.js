@@ -120,13 +120,35 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", help); else help();
 
+  /* On a class page on another site (?embed=1, the code from /embed/): light, because most class pages are; links open in a new tab,
+     so that the class page stays; one quiet line says where the tool comes from. On our own pages: a link to get that code. */
+  var EMBED = /[?&]embed=1\b/.test(location.search);
+  if (EMBED) cls.remove("dark");
+  function outside() {
+    var name = (/\/interactives\/([a-z-]+)/.exec(location.pathname) || [])[1], a = document.createElement("a");
+    if (EMBED) {
+      document.addEventListener("click", function (e) {
+        var l = e.target.closest && e.target.closest("a[href]");
+        if (l && l.pathname + l.search !== location.pathname + location.search) { l.target = "_blank"; l.rel = "noopener"; }
+      }, true);
+      a.href = location.pathname; a.textContent = "Free from LearnLattice";
+      a.style.cssText = "display:block;padding:6px 12px 12px;text-align:center;font-size:14px;color:var(--ink-muted)";
+      document.body.appendChild(document.createElement("footer")).appendChild(a);
+    } else if (name && window.self === window.top) {
+      var foot = document.querySelector(".lls-foot");
+      a.href = "/embed/#" + name; a.textContent = "Put this on your class page";
+      if (foot) foot.appendChild(a);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", outside); else outside();
+
   /* another tab, or the page that embeds this one, changed the choice */
   window.addEventListener("storage", function (e) {
     if (e.key === KEY) apply(e.newValue === "1" || (e.newValue === null && systemDark()));
   });
   try {
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-      if (saved() === null) apply(e.matches);
+      if (saved() === null && !EMBED) apply(e.matches);
     });
   } catch (e) {}
 

@@ -1,0 +1,41 @@
+{{- /* /embed/: every tool that a teacher can put on a class page on another site. Labs: content/labs (the page /labs/<lab>/embed);
+       explorers, timer and student tools: data/embed_tools.yaml (static/interactives/<k>.html?embed=1). Pictures and heights:
+       tools/gen_embed_tools.py. The code itself: static/js/embed.js. /embed/#<k> finds one tool. */ -}}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/embed.css") }}{{ end }}
+{{ define "main" }}
+{{- $e := site.Data.embed_tools }}{{ $h := site.Data.embed_heights }}
+{{- $labs := where (where site.RegularPages "Section" "labs") "Params.lab" "ne" nil }}
+{{- $cards := slice }}{{- $timer := slice }}{{ $tools := slice }}{{ $labCards := slice }}
+{{- range (slice (dict "g" "science" "c" "#A8DDB5") (dict "g" "maths" "c" "#A9D3F5") (dict "g" "class" "c" "#FFD86B")) }}{{ $o := . }}{{ range index $e .g }}
+  {{- $f := printf "/interactives/%s.html" .k }}{{ if not (fileExists (printf "static%s" $f)) }}{{ errorf "data/embed_tools.yaml: no file static%s" $f }}{{ end }}
+  {{- $card := (dict "k" .k "g" $o.g "c" $o.c "t" .t "d" .d "u" $f "s" (printf "/interactives/%s?embed=1" .k) "i" (printf "/img/explorers/%s.webp" .k)) }}{{ if eq .k "timer" }}{{ $timer = $timer | append $card }}{{ else }}{{ $tools = $tools | append $card }}{{ end }}{{ end }}{{ end }}
+{{- range $labs.ByTitle }}{{ $s := .File.ContentBaseName }}{{ $labCards = $labCards | append (dict "k" (printf "lab-%s" $s) "g" "labs" "c" "#F7B2CC" "t" .Title "d" (.Params.question | default "") "u" .RelPermalink "s" (printf "/labs/%s/embed" $s) "i" (printf "/img/labs/%s.webp" $s)) }}{{ end }}
+{{- /* the timer, then the labs, then the explorers and the other class tools */}}{{ range slice $timer $labCards $tools }}{{ range . }}{{ $cards = $cards | append . }}{{ end }}{{ end }}
+{{ partial "page-hero.html" (dict "page" . "tone" "blue" "kicker" "Free · no login · no adverts" "title" "Put a lab on your class page" "lead" "Students open it where they already work. Choose a tool, copy the link or the code, and paste it into your page." "pic" (dict "src" "/img/embed.svg" "w" 340 "h" 236)) }}
+<div class="eg">
+  <ol class="eg-how"><li style="--k:#FFD86B"><i>1</i><span><b>Choose</b> a lab, an explorer or the timer.</span></li><li style="--k:#A9D3F5"><i>2</i><span><b>Copy</b> the link or the code.</span></li><li style="--k:#A8DDB5"><i>3</i><span><b>Paste</b> it into your class page.</span></li></ol>
+  <div class="eg-f" data-eg hidden><div role="group" aria-label="Kind of tool" style="display:contents">{{ range slice (dict "k" "" "n" "All") (dict "k" "labs" "n" "Virtual labs") (dict "k" "science" "n" "Science explorers") (dict "k" "maths" "n" "Maths explorers") (dict "k" "class" "n" "Timer and class tools") }}<button type="button" data-g="{{ .k }}" aria-pressed="{{ if .k }}false{{ else }}true{{ end }}">{{ .n }}</button>{{ end }}</div><input type="search" id="eg-q" placeholder="Search, for example waves" aria-label="Search the tools"></div>
+  <p class="eg-n" aria-live="polite" id="eg-n">{{ len $cards }} free tools</p>
+  <ul class="eg-g">
+  {{- range $i, $c := $cards }}
+    <li data-g="{{ .g }}" data-w="{{ lower (printf "%s %s" .t .d) }}"><article class="eg-c" id="{{ .k }}" style="--k:{{ .c | safeCSS }}"><img src="{{ .i }}" alt="" width="480" height="300"{{ if gt $i 3 }} loading="lazy"{{ end }} decoding="async"><h2><a href="{{ .u }}">{{ .t }}</a></h2><p>{{ .d }}</p>
+      <button type="button" class="em-b" hidden data-em data-t="{{ .t }}" data-s="{{ .s }}" data-u="{{ strings.TrimSuffix ".html" .u }}" data-h="{{ index $h .k | default 1000 }}">{{ partial "icon.html" "link" }}<span>Get the code</span></button></article></li>
+  {{- end }}
+  </ul>
+  <p class="eg-more" hidden><button type="button">Show all {{ len $cards }} tools</button></p>
+  <section class="eg-q" aria-labelledby="eg-h"><h2 id="eg-h">Questions teachers ask</h2>
+    <details><summary>Where can I use it?</summary><p>On any page that lets you embed a web page: for example Google Sites, a Canvas page or a WordPress site. If you do not see an Embed or HTML option, ask the person who looks after your school's system.</p></details>
+    <details><summary>Does it collect anything about my students?</summary><p>No. There is no login, and the tools do not ask for names. What a student types stays in that browser. The <a href="/privacy/">privacy page</a> has the details.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No. Please keep the small line that says where it comes from, so that other teachers can find the tools too.</p></details>
+    <details><summary>The tool looks cut off. What can I do?</summary><p>Make the box taller. In Google Sites, pull its bottom edge down. In the code, change the number after <b>height</b>.</p></details>
+    <details><summary>Will my copy be out of date one day?</summary><p>No. Your page shows our page, so every improvement appears on your page too.</p></details>
+  </section>
+</div>
+{{ partial "newsletter.html" . }}
+<script>(function(){var D=document,li=[].slice.call(D.querySelectorAll('.eg-g>li')),bar=D.querySelector('[data-eg]'),q=D.getElementById('eg-q'),more=D.querySelector('.eg-more'),g='',all=false,CAP=12;
+function draw(){var w=q.value.trim().toLowerCase(),n=0,cap=!all&&!w;li.forEach(function(l){var ok=(!g||l.dataset.g===g)&&(!w||l.dataset.w.indexOf(w)>-1);if(ok)n++;l.hidden=!ok||(cap&&n>CAP)});D.getElementById('eg-n').textContent=n?n+(n===1?' free tool':' free tools'):'Nothing matches yet. Try one word, for example light.';more.hidden=!cap||n<=CAP;more.firstElementChild.textContent='Show all '+n+' tools';[].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.g===g))})}
+bar.hidden=false;bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b){g=b.dataset.g;all=false;draw()}});q.addEventListener('input',draw);more.firstElementChild.onclick=function(){all=true;draw()};
+function hash(){var c=location.hash.length>1&&D.getElementById(location.hash.slice(1));if(!c||!c.classList.contains('eg-c'))return;all=true;g='';q.value='';draw();c.classList.add('is-hit');c.scrollIntoView({block:'center'})}
+draw();addEventListener('hashchange',hash);hash()})()</script>
+<script src="{{ partialCached "asset.html" "/js/embed.js" "/js/embed.js" }}" defer></script>
+{{ end }}

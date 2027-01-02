@@ -532,7 +532,8 @@
       trialKey = null; keep(); drawGraph(); mission();
     });
     linkBtn.addEventListener('click', function () {
-      var u = new URL(location.href); u.searchParams.set('lab', JSON.stringify(params)); u.hash = '';
+      var u = new URL(document.documentElement.getAttribute('data-page') || location.href); u.searchParams.set('lab', JSON.stringify(params)); // data-page: the full page, from labs/single.embed.html
+      u.hash = '';
       copyText(u.toString(), linkBtn, 'Copy my setup', 'Link copied', 'Copy this link:');
     });
     fsBtn.addEventListener('click', function () {

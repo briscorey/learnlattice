@@ -111,9 +111,22 @@
   ! X-Robots-Tag
   X-Robots-Tag: noindex, indexifembedded
 
+# The explorers, the class timer and the clean lab pages may also be shown inside a class page on another site (/embed/ gives the
+# code), so they drop the default X-Frame-Options. Nothing else on the site may be framed from outside.
 /interactives/:name
   ! X-Robots-Tag
+  ! X-Frame-Options
   X-Robots-Tag: noindex, indexifembedded
+
+/labs/:lab/embed
+  ! X-Robots-Tag
+  ! X-Frame-Options
+  X-Robots-Tag: noindex
+
+/labs/:lab/embed.html
+  ! X-Robots-Tag
+  ! X-Frame-Options
+  X-Robots-Tag: noindex
 
 /understand/:name
   ! X-Robots-Tag

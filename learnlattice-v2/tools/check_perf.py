@@ -103,7 +103,8 @@ BUDGETS = {
     # hub's maths and science shelves into their branch pages rather than raising this again.
     "pack":      dict(html=224 * KB, css=400 * KB, js=105 * KB, critical=68 * KB),
     # blog html 136 -> 138 KB (Dec 2026): the maths Criterion A guide now shows a hand-picked task for each of five grades.
-    "blog":      dict(html=138 * KB, css=380 * KB, js=60 * KB, critical=38 * KB),
+    # 138 -> 139 KB (Jan 2027): one new line in the site menu and footer (/embed/); the longest post had 174 bytes left.
+    "blog":      dict(html=139 * KB, css=380 * KB, js=60 * KB, critical=38 * KB),
     "lab":       dict(html=94 * KB, css=400 * KB, js=200 * KB, critical=46 * KB),
     # worksheet js 116 -> 118 KB (Jan 2027): the end of a class quiz in the engine (1 KB); class-code.js itself loads only with ?class=1.
     "worksheet": dict(html=108 * KB, css=440 * KB, js=118 * KB, critical=0),
