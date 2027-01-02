@@ -16,8 +16,8 @@ sample:
     - "Your numbers will be different. Compare your results only with your own."
 differentiation:
   support:
-    - "Use two conditions only: no second job, and counting back in threes."
-    - "If the ruler often falls past your hand, choose the Moon. It falls more slowly there, so you have 1.1 s to catch it."
+    - "Use two conditions only: no second job, and counting back. Counting back in ones is fine too, if you do it in the same way every time."
+    - "If the ruler often falls past your hand, choose the Moon and do every job there. It falls more slowly, so you have 1.1 s to catch it."
     - "Sentence starter: With a second job, my mean reaction time was ... ms longer, because my brain ..."
   challenge:
     - "You missed two drops. They are not in your mean. Is your true mean longer or shorter than the one on the graph? Explain."

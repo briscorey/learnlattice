@@ -50,8 +50,10 @@ ok(M.plan('none', rng(5)).shapes.length === 0, 'no shapes without the circle job
 // Mean and range, path of the signal
 const st = M.stats([273, 280, 289]); ok(st.mean === 281 && st.low === 273 && st.high === 289, 'mean of 273, 280, 289 is 281');
 ok(Object.keys(M.stats([])).length === 0, 'no mean without a catch');
-for (const T of [100, 150, 213, 300, 452, 1111]) { const p = M.path(T); ok(near(p.reduce((a, b) => a + b), T, 1e-9) && p.every((v) => v > 0), 'the four parts add up to ' + T + ' ms'); }
-ok(M.path(300).join() === '70,160,20,50', '300 ms: 70 + 160 + 20 + 50');
+for (const T of [100, 150, 213, 300, 452, 1111]) { const p = M.path(T); ok(near(p.reduce((a, b) => a + b), T, 1e-9) && p.every((v) => v >= 0), 'the five parts add up to ' + T + ' ms'); }
+ok(M.path(300).join() === '70,70,20,50,90', '300 ms: eye 70, brain 70, nerve 20, muscle 50, screen and button 90');
+ok(M.path(400)[1] - M.path(300)[1] === 100, 'above 250 ms, all extra time goes to the brain');
+ok(M.path(250)[1] === 20 && M.path(200)[4] === 40 && [100, 160, 200, 249].every((v) => M.path(v)[1] >= 20 - 1e-9), 'the brain never has less than 20 ms');
 
 // The robot hand
 let rLo = 9, rHi = 0; for (let k = 1; k < 2000; k++) { const t = M.robotTime(rng(k * 104729)); rLo = Math.min(rLo, t); rHi = Math.max(rHi, t); }

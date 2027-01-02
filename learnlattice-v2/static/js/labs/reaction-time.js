@@ -3,10 +3,11 @@
  *   distance = 1/2 g t^2, so reaction time = square root of (2 x distance / g);  g = 9.8 N/kg on Earth, 1.62 N/kg on the Moon (NASA fact sheet)
  * The ruler is read to 0.5 cm and the time is worked out from that reading, to 1 ms. 1 m takes 0.452 s on Earth.
  * Less than 100 ms after the fall is a guess (the limit of the false start rule in sprint races).
- * Web pages add about 58 to 133 ms to a reaction time (Pronk et al. 2020, PMC7280355), so a time here is longer than with a real ruler.
- *   Mean simple visual reaction time, corrected for the device: about 213 ms (Woods et al. 2015, PMC4374455).
- * Zoom view, rounded typical times: eye to the back of the brain 70 ms (first wave there, N70/N75, Webvision), brain to arm muscle 20 ms
- *   (1 m at about 50 m/s), muscle closes the fingers 50 ms (assumed). The brain gets the rest (the device delay is in it too).
+ * Web pages add about 58 to 133 ms to a reaction time (Pronk et al. 2020, doi 10.3758/s13428-019-01321-2), so a time here is longer than with a real ruler.
+ *   Mean simple visual reaction time of 1469 adults: 231 ms, 213 ms after correction for the device (Woods et al. 2015, doi 10.3389/fnhum.2015.00131).
+ * Zoom view: only the total is measured. Rounded typical times: eye to the back of the brain 70 ms (first wave there, N70/N75, Webvision),
+ *   brain to arm muscle 20 ms (1 m at about 50 m/s), muscle closes the fingers 50 ms (assumed), screen and button 90 ms (near the middle of
+ *   the range above). The brain gets the rest, and never less than 20 ms: in a very fast catch the other parts are made smaller.
  * Timing: t = 0 is the first frame that shows the fall; the catch is the time stamp of the press. So late frames do not change a reading.
  */
 (function (root) {
@@ -37,8 +38,8 @@
     o.low = Math.max(1, o.n - Math.floor(r() * 3)); return o;
   }
   function stats(a) { var s = 0; a.forEach(function (v) { s += v; }); return a.length ? { mean: Math.round(s / a.length), low: Math.min.apply(0, a), high: Math.max.apply(0, a) } : {}; }
-  // the measured time shared out along the path of the signal (ms)
-  function path(T) { var f = T < 180 ? T / 180 : 1, e = 70 * f, c = 20 * f, m = 50 * f; return [e, T - e - c - m, c, m]; }
+  // the measured time shared out (ms): eye, brain, cord and nerve, muscle, screen and button
+  function path(T) { var f = Math.min(1, Math.max(0, T - 20) / 140), m = Math.max(0, Math.min(90, T - 160)); return [70 * f, T - 140 * f - m, 20 * f, 50 * f, m]; }
   function robotTime(r) { return Math.round(20 + r() * 24) / 100; }                   // 0.20 to 0.44 s
   function onMark(pred, t) { return Math.abs(pred - fallCm(t)) <= 1; }
   var MODEL = { G: G, LEN: LEN, GUESS: GUESS, WAIT: WAIT, fallCm: fallCm, timeMs: timeMs, readCm: readCm, limit: limit, judge: judge, plan: plan, stats: stats, path: path, robotTime: robotTime, onMark: onMark };
@@ -48,12 +49,13 @@
   var S = root.LLLab.svg, K = root.LLLab.scene('rea'), RX = 262, F = 258, CM = 2.2, PINK = '#C0186A';
   var STILL = !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);   // reduced motion: no frames, so the browser's own clock (SVG <set>) changes the picture
   K.css('.$-r1{stop-color:#fbe3b0}.$-r2{stop-color:#e8bd74}html.dark .$-r1{stop-color:#d9b679}html.dark .$-r2{stop-color:#b18443}.$-num{fill:#3b2408}' +
-    '.lab .lab-btn.$-go,.lab .lab-btn.$-ans{min-height:58px;min-width:58px;font-size:1.15rem;touch-action:manipulation;user-select:none;-webkit-user-select:none}.lab .lab-btn.$-go{min-width:236px}.lab .lab-bar .lab-rec-msg{display:block;min-height:1.5em}');
+    '.lab .lab-btn.$-go,.lab .lab-btn.$-ans{min-height:58px;min-width:58px;font-size:1.15rem;touch-action:manipulation;user-select:none;-webkit-user-select:none}.lab .lab-btn.$-go{min-width:236px}.lab .lab-bar .lab-rec-msg{display:block;min-height:1.5em}@media (max-width:600px){.lab .lab-say{min-height:69px}}');
   var JOB = { none: 'No second job', dots: 'Counting circles', back: 'Counting back' };
   var view = { wake: 0 };
   var ACT = [{ id: 'go', label: 'Drop the ruler', primary: true, record: true, press: true }, { id: 'a0', label: '1', record: true }, { id: 'a1', label: '2', record: true }, { id: 'a2', label: '3', record: true }];
   function now() { return root.performance.now(); }
   function stamp() { var e = root.event, n = now(); return e && e.timeStamp > 0 && e.timeStamp <= n && n - e.timeStamp < 5000 ? e.timeStamp : n; }
+  function isMiss(r) { return typeof r.vals.t === 'string'; }
   function rows() { var b = ACT[0]._btn, l = b && b.closest('.lab'); return l && l._lab ? l._lab.rows : []; }
   function label(p) { return JOB[p.job] + (p.place === 'moon' ? ', Moon' : ''); }
   function robot(p) { return p.who === 'robot'; }
@@ -75,7 +77,7 @@
   // the drop number, and the mean and range of this student's own catches in this condition (for the graph)
   function tally(s) {
     var key = JOB[s.job] + (s.g === G.moon ? ', Moon' : ''), mine = rows().filter(function (r) { return r.vals.key === key; });
-    s.drop = mine.length + 1; s.sum = {};
+    s.drop = mine.length + 1; s.sum = {}; s.miss = mine.filter(isMiss).length + (s.phase === 'missed' ? 1 : 0);
     if (s.t) s.sum = stats(mine.map(function (r) { return r.vals.t; }).filter(function (v) { return typeof v === 'number'; }).concat(s.t));
   }
   // called at every frame: lets the ruler go, closes the robot hand, and sees when the ruler is gone
@@ -105,16 +107,21 @@
     if (!b.classList.contains('rea-go')) b.classList.add('rea-go');
     var t = s.phase === 'wait' || s.phase === 'fall' ? (bot ? 'Robot is catching' : 'Catch') : ask ? 'How many circles?' : s.phase === 'caught' ? (bot ? 'New robot time' : 'Drop it again') : s.phase === 'early' ? 'Try again' : s.phase === 'missed' ? (s.ack ? 'Drop it again' : 'Record the miss') : 'Drop the ruler';
     if (b.textContent !== t) b.textContent = t;
+    var m = b.parentNode.querySelector('.lab-rec-msg'), w0 = words(s);   // the message beside the button follows the state
+    if (m && m.textContent && m.getAttribute('data-kind') === 'block' && m.textContent !== w0) m.textContent = s.phase === 'ready' ? '' : w0;
     for (i = 0; i < 3; i++) {
       var a = ACT[i + 1]._btn, w = ask ? '' : 'none';
       if (a.style.display !== w) { a.style.display = w; a.classList.add('rea-ans'); }
       if (ask && a.textContent !== String(s.plan.low + i)) { a.textContent = s.plan.low + i; a.setAttribute('aria-label', 'I saw ' + (s.plan.low + i) + ' circles'); }
     }
   }
-  function hint(s) {
-    if (!s) return '';
-    if (s.who === 'robot') return s.phase === 'caught' ? 'Robot catches stay out of your table.' : 'Set the clip, then drop the ruler.';
-    return { ready: 'Drop the ruler first.', wait: 'Wait for it to fall, then catch.', fall: 'Catch it now.', ask: 'Choose a number to record it.', early: 'Too early. No problem, try again.' }[s.phase] || '';
+  // what to do next: the same words on the bench, under the picture on a phone and beside the button
+  function words(s) {
+    if (!s) return 'Press Drop the ruler first.';
+    if (s.who === 'robot') return s.phase === 'caught' ? 'The robot caught it. This stays out of your table. Press New robot time.' : s.phase === 'fall' ? 'The robot hand is catching.' : 'Work out where the robot will catch, set the pink clip there, then drop the ruler.';
+    if (s.phase === 'missed') return s.miss > 1 && s.g !== G.moon ? (s.miss === 2 ? 'Two' : s.miss) + ' misses. Do every job on the Moon, so that the test stays fair.'
+      : s.ack ? 'The miss is in your table. Press Drop it again for the next try.' : 'The ruler fell past your hand. Press the button to write it down.';
+    return { ready: 'Pull the pink clip to the distance you predict, then press Drop the ruler.', ask: 'How many circles did you see? Choose a number.', caught: 'Caught. Press Drop it again for the next try.', early: 'Too early. No problem, press Try again.' }[s.phase] || 'Watch the ruler. Press Catch when it falls.';
   }
   var cur = null;   // the running state, for the live hint and the graph scale
 
@@ -155,7 +162,7 @@
         if (STILL) { e.setAttribute('display', 'none'); S('set', { attributeName: 'display', to: 'inline', begin: (s.doc - s.plan.wait + o.at).toFixed(3) + 's', dur: o.off > 90 ? 'indefinite' : (o.off - o.at).toFixed(3) + 's' }, e); }
       });
     } else if (live && p.job === 'back') {
-      K.txt(g, cx, y + 34, 'Say it aloud, from', null, Q + '15px'); K.txt(g, cx, y + 94, String(s.plan.from), null, W + '46px'); K.txt(g, cx, y + 130, (s.plan.from - 3) + ', ' + (s.plan.from - 6) + ', ...', null, Q + '18px');
+      K.txt(g, cx, y + 34, 'Count back from', null, Q + '15px'); K.txt(g, cx, y + 94, String(s.plan.from), null, W + '46px'); K.txt(g, cx, y + 130, (s.plan.from - 3) + ', ' + (s.plan.from - 6) + ', ...', null, Q + '18px');
     } else if (ph === 'ask') { lines(g, cx, y + 56, ['How many circles', 'did you see?'], null, W + '18px', 24); disc(g, cx, y + 118, 17, 'none', '#fbbf24', 3, { 'stroke-dasharray': '6 5' }); } else if (ph === 'caught') {
       // a close-up of the ruler where the fingers stopped it: 1 cm = 17 units
       var cp = S('clipPath', { id: 'rea-cu' }, d), mid = y + 88, U = 17; box(cp, x + 12, y + 30, 92, h - 42, null, 5);
@@ -170,11 +177,11 @@
       K.txt(g, x + 155, mid + 2, s.d.toFixed(1), null, W + '23px'); K.txt(g, x + 155, mid + 22, 'cm', null, Q + '15px');
       if (robot(p)) { lines(g, x + 150, y + 30, ['after', s.robo.toFixed(2) + ' s'], null, W + '14px', 18); K.txt(g, x + 150, y + 142, 'clip ' + s.pred.toFixed(1), null, Q + '13px'); } else if (s.said != null) lines(g, x + 150, y + 134, ['circles: ' + s.plan.n, 'you said ' + s.said], null, Q + '13px', 16);
     } else if (ph === 'early') lines(g, cx, y + 44, s.why === 'guess' ? ['That was a guess', 'A signal needs more', 'than 0.10 s to get from', 'your eye to your hand.'] : ['Too early', 'The ruler had not', 'fallen yet. No problem,', 'try again.'], null, W + '15px', 23);
-    else if (ph === 'missed') lines(g, cx, y + 40, ['Past your hand', 'The whole ruler fell in', (limit(s.g)).toFixed(2) + ' s. Your time was', 'longer. That is a result,', 'so it goes in the table.'], null, W + '15px', 22);
+    else if (ph === 'missed') lines(g, cx, y + 40, s.miss > 1 && s.g !== G.moon ? [(s.miss === 2 ? 'Two' : s.miss) + ' misses', 'Choose the Moon and do', 'every job there, so that', 'the test stays fair.'] : ['Past your hand', 'The whole ruler fell in', (limit(s.g)).toFixed(2) + ' s. Your time was', 'longer. That is a result,', 'so it goes in the table.'], null, W + '15px', 22);
     else if (live) { eye(g, cx, y + 72, clock); K.txt(g, cx, y + 124, 'Watch the ruler', null, Q + '15px'); } else {
       if (p.job === 'none') { eye(g, cx, y + 58, clock); lines(g, cx, y + 108, ['Only watch the ruler.', 'Catch it when it falls.'], null, W + '15px', 21); }
       if (p.job === 'dots') { disc(g, cx - 26, y + 46, 19, '#fbbf24', '#fff', 2); line(g, tri(cx + 28, y + 48, 19), '#7dd3fc', '#fff', 2); lines(g, cx, y + 94, ['Shapes flash here.', 'Count the circles and', 'catch the ruler.'], null, W + '15px', 21); }
-      if (p.job === 'back') { K.txt(g, cx, y + 50, '90, 87, 84', null, W + '26px'); lines(g, cx, y + 86, ['Count back in threes', 'from the number here,', 'aloud, and catch.'], null, W + '15px', 21); }
+      if (p.job === 'back') { K.txt(g, cx, y + 46, '90, 87, 84', null, W + '26px'); lines(g, cx, y + 80, ['Count back in threes in', 'a whisper, in sign or in', 'your head. Use any', 'language.'], null, W + '15px', 20); }
     }
   }
   function eye(g, x, y) { line(g, 'M' + (x - 34) + ' ' + y + 'q34 -34 68 0q-34 34 -68 0z', '#e2e8f0', '#7dd3fc', 3); disc(g, x, y, 12, '#1F6FB2'); disc(g, x, y, 5.5, '#0b1830'); disc(g, x + 4, y - 4, 2.4, '#fff'); }
@@ -224,6 +231,7 @@
       if (n < s.lock) return s;
       return robot(p) && s.phase === 'caught' ? fresh(s, p) : begin(s, p);
     },
+    big: false,   // the screen beside the hand must stay in view
     drag: function (s, p) {
       var y = F - (s.pred - (s.d || 0)) * CM;
       return [{ id: 'pred', x: RX + 62, y: y, label: 'Clip on the ruler: where you predict the catch', value: s.pred, min: 0, max: 100, step: 0.5, text: s.pred.toFixed(1) + ' cm', size: 46,
@@ -235,24 +243,29 @@
       if (s.phase === 'missed') return { job: label(p), key: label(p), drop: s.drop, d: 'over ' + LEN, t: 'over ' + Math.round(limit(s.g) * 1000), count: '-' };
       if (s.phase !== 'caught') return { job: null, drop: null, d: null, t: null, count: null };
       var m = s.sum || {};
-      return { job: label(p), key: label(p), drop: s.drop, d: s.d, t: s.t, count: p.job === 'dots' ? (s.said === s.plan.n ? 'right' : 'wrong') : p.job === 'back' ? 'aloud' : '-', mean: m.mean, low: m.low, high: m.high };
+      return { job: label(p), key: label(p), drop: s.drop, d: s.d, t: s.t, count: p.job === 'dots' ? (s.said === s.plan.n ? 'right' : 'wrong') : p.job === 'back' ? 'done' : '-', mean: m.mean, low: m.low, high: m.high };
     },
-    get recordHint() { return hint(cur) || 'Drop the ruler first.'; },
-    readoutText: function (r) { return typeof r.t === 'number' ? 'Caught at ' + r.d.toFixed(1) + ' cm. That is ' + r.t + ' ms.' : r.t ? 'The ruler fell past the hand.' : hint(cur); },
+    get recordHint() { return words(cur); },
+    say: words, share: ['pred'], emptyText: 'Press Drop the ruler. Each catch is written here for you.',
+    readoutText: function (r) { return typeof r.t === 'number' ? 'Caught at ' + r.d.toFixed(1) + ' cm. That is ' + r.t + ' ms.' : r.t ? 'The ruler fell past the hand.' : words(cur); },
     columns: [{ key: 'job', label: 'Second job' }, { key: 'drop', label: 'Drop', dp: 0 }, { key: 'd', label: 'Distance fallen (cm)', dp: 1 }, { key: 't', label: 'Reaction time (ms)', dp: 0 }, { key: 'count', label: 'Count' }],
     tiles: ['drop', 'd', 't'],
     graph: { type: 'bars', groupBySeries: true, bars: [{ key: 'low', label: 'Shortest' }, { key: 'mean', label: 'Mean' }, { key: 'high', label: 'Longest' }], xLabel: 'Your own catches', yLabel: 'Reaction time (ms)',
-      get yMax() { return rows().some(function (r) { return r.vals.high > 500; }) ? 1200 : 500; }, series: function (p) { return label(p); } },
+      get yMax() { return rows().some(function (r) { return r.vals.high > 500; }) ? 1200 : 500; }, 
+      series: function (p, r) {   // the key of the graph says how many misses are not in the mean (the older rows get the same name)
+        var mine = rows().filter(function (q) { return q.vals.key === r.key; }), n = mine.filter(isMiss).length + (typeof r.t === 'string' ? 1 : 0), name = label(p) + (n ? ' (' + n + (n > 1 ? ' misses' : ' miss') + ' not in the mean)' : '');
+        mine.forEach(function (q) { q.series = name; }); return name;
+      } },
     challenges: [
       { text: 'Catch the ruler five times with the same second job (or none). How far apart are your shortest and longest times?', hint: 'Keep your eyes on the ruler and your finger on the button. Wait for the fall: a guess does not count.', done: 'Nobody gets the same time every drop. That is why scientists repeat a test and use the mean.',
         test: function (rs) { var c = count(rs); return Object.keys(c).some(function (k) { return c[k] >= 5; }); } },
-      { text: 'Plan a fair comparison: two different second jobs, at least three catches in each, and the same number of catches in both.', hint: 'Count the rows for each second job in your table. Keep the place the same, Earth or Moon.', done: 'Now compare the gap between the two means with the spread in each set. Is the gap larger than the spread?',
+      { text: 'Plan a fair comparison: two different second jobs, at least three catches in each, and the same number of catches in both.', hint: 'Keep the place the same, Earth or Moon. Look at the Count column: is a catch with a wrong count a fair test?', done: 'Now compare the gap between the two means with the spread in each set. Is the gap larger than the spread?',
         test: function (rs) { var c = count(rs), k = Object.keys(c); return k.some(function (a, i) { return k.some(function (b, j) { return j > i && /Moon/.test(a) === /Moon/.test(b) && c[a] >= 3 && c[a] === c[b]; }); }); } },
       { text: 'The robot hand closes after a time that you can read. On Earth, work out how far the ruler falls in that time. Set the clip there before the drop, within 1 cm.', hint: 'Distance in metres = ½ × 9.8 × time × time. Multiply by 100 for centimetres. Each new robot time needs a new calculation.', done: 'Distance = ½ × g × time². If the time doubles, the ruler falls four times as far.',
         test: function (rs, s, p) { return robot(p) && s.hit === true; } }
     ],
     notes: 'Model: the ruler falls from rest with no air resistance, distance = ½ g t², with g = 9.8 N/kg on Earth and 1.62 N/kg on the Moon. Your time is real. The screen and the button add a small delay, often 60 to 130 ms, so your times are longer than with a real ruler. Use one device for the whole test, and compare only your own results. ' +
-      'This 1 m ruler gives you 0.45 s. A 30 cm ruler gives only 0.25 s. If it often falls past your hand, choose the Moon: there you have 1.1 s. Misses are in the table but not in the mean. What does that do to the mean? Your readings stay in this browser tab. In the zoom view, the times for eye, nerve and muscle are typical values. The brain gets the rest.',
+      'This 1 m ruler gives you 0.45 s. A 30 cm ruler gives only 0.25 s. If it often falls past your hand, choose the Moon: there you have 1.1 s. Misses are in the table but not in the mean. What does that do to the mean? Your readings stay in this browser tab. Do not compare Moon times with Earth times: on the Moon the start of the fall is harder to see. The lab measures only the total time. The times in the zoom view are typical values, and the brain gets the rest.',
 
     ambient: true,
     bench: function (g, s, p, ctx) {
@@ -300,14 +313,16 @@
         S('animateTransform', { attributeName: 'transform', type: 'translate', from: '0 40', to: '0 40', begin: at, dur: '0.01s', fill: 'freeze' }, view.ruler);
         var sign = S('g', { display: 'none' }, g); box(sign, 168, 316, 190, 34, '#15803D', 17, '#fff', 2); K.txt(sign, 263, 339, 'Falling: catch it', null, 'fill:#fff;font-size:17px;font-weight:800'); set(sign, 'display', 'inline');
       }
-      if (!(s.d > 0 && F - (s.pred - s.d) * CM > 338)) K.txt(g, 306, 386, s.phase === 'wait' || s.phase === 'fall' ? (bot ? 'The robot hand is catching' : 'Press Catch or the space bar when it falls') : s.phase === 'missed' ? 'Press the button to write it down' : 'Pull the pink clip to the distance you predict', null, 'font-size:14px;font-weight:700;fill:#fff', 'start');
+      var W = '', L = [], low2 = s.phase !== 'missed' && s.d > 0 && F - (s.pred - s.d) * CM > 338;   // two lines at most, clear of the clip
+      words(s).split(' ').forEach(function (w) { if ((W + w).length > (low2 ? 38 : 47)) { L.push(W); W = ''; } W += w + ' '; }); L.push(W);
+      L.forEach(function (t, k) { K.txt(g, low2 ? 364 : 300, (L.length > 1 ? 376 : 385) + k * 16, t.trim(), null, 'font-size:14px;font-weight:700;fill:#fff', 'start'); });
     },
 
     particles: {
       focus: null,
       title: 'the path of your signal',
-      aria: 'A person from the side. A signal goes from the eye to the brain, down the spinal cord and along a nerve to the muscle in the arm. A bar shows how long each part takes',
-      legend: [{ color: '#1F6FB2', label: 'Eye' }, { color: '#7E22CE', label: 'Brain' }, { color: '#C2410C', label: 'Spinal cord and nerve' }, { color: '#15803D', label: 'Arm muscle' }],
+      aria: 'A person from the side. A signal goes from the eye to the brain, down the spinal cord and along a nerve to the muscle in the arm. A bar shows about how long each part takes, and the delay of the screen and the button',
+      legend: [{ color: '#1F6FB2', label: 'Eye' }, { color: '#7E22CE', label: 'Brain' }, { color: '#C2410C', label: 'Spinal cord and nerve' }, { color: '#15803D', label: 'Arm muscle' }, { color: '#64748b', label: 'Screen and button' }],
       init: function () { return { t: 0, key: '' }; },
       frame: function (P, s, p, dt, w, h, c, cs) {
         tick(s, null); paint(s);
@@ -319,7 +334,7 @@
   function count(rs) { var c = {}; rs.forEach(function (r) { if (typeof r.vals.t === 'number') c[r.vals.key] = (c[r.vals.key] || 0) + 1; }); return c; }
 
   /* ---- the zoom view: where the signal is ---- */
-  var COL = ['#1F6FB2', '#7E22CE', '#C2410C', '#15803D'], LIT = ['#60a5fa', '#c084fc', '#fb923c', '#4ade80'], NAME = ['Eye to brain', 'Brain decides', 'Cord and nerve', 'Muscle pulls'];
+  var COL = ['#1F6FB2', '#7E22CE', '#C2410C', '#15803D', '#64748b'], LIT = ['#60a5fa', '#c084fc', '#fb923c', '#4ade80', '#94a3b8'], NAME = ['Eye to brain', 'Brain decides', 'Cord and nerve', 'Muscle pulls', 'Screen, button'];
   var WAY = [[[112, 74], [96, 76], [72, 78], [46, 70]], [[46, 70], [52, 52], [68, 60], [84, 50], [70, 40]], [[70, 40], [64, 72], [60, 104], [58, 160], [74, 176], [98, 198], [122, 220], [150, 214]], [[150, 214], [196, 204], [238, 190]]];
   WAY = WAY.map(function (w) {   // smooth curves through the points
     var o = [w[0]], i, k; for (i = 0; i < w.length - 1; i++) { var a = w[i - 1] || w[i], b = w[i], e = w[i + 1], z = w[i + 2] || e; for (k = 1; k < 7; k++) { var t = k / 6; o.push([0, 1].map(function (n) { return b[n] + t * 0.5 * (e[n] - a[n] + t * (2 * a[n] - 5 * b[n] + 4 * e[n] - z[n] + t * (3 * b[n] - a[n] - 3 * e[n] + z[n]))); })); } } return o;
@@ -337,8 +352,8 @@
       if (STILL) { e = P.t > 0 ? (P.t / 0.6 * 0.25 % 1.25) * T : T; if (e > T) e = T; slow = true; }
       else { var q = P.t * 1000; if (q < T + 900) e = Math.min(T, q); else { slow = true; q = (q - T - 900) % (T * 10 + 2600); e = Math.min(T, q / 10); } }
     } else if (ph === 'fall' && !bot && s.t0) e = Math.min(now() - s.t0, 70);
-    var st = -1, fr = [0, 0, 0, 0], acc = 0, pt = parts || [70, 1, 1, 1];
-    if (e >= 0) for (i = 0; i < 4; i++) { fr[i] = Math.max(0, Math.min(1, (e - acc) / pt[i])); if (e > acc) st = i; acc += pt[i]; }
+    var st = -1, fr = [0, 0, 0, 0, 0], acc = 0, pt = parts || [70, 1, 1, 1, 1];
+    if (e >= 0) for (i = 0; i < 5; i++) { fr[i] = Math.max(0, Math.min(1, (e - acc) / (pt[i] || 1))); if (e > acc && pt[i]) st = i; acc += pt[i]; }
     function pen(f, st, lw) { if (f) c.fillStyle = f; if (st) c.strokeStyle = st; if (lw) c.lineWidth = lw; }
     function shape(d, f, st, lw) { var q = new Path2D(d); pen(f, st, lw); if (f) c.fill(q); if (st) c.stroke(q); }
     function spot(x, y, r, f, st, lw) { pen(f, st, lw); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); if (st) c.stroke(); }
@@ -348,7 +363,7 @@
     shape('M8 240V176Q10 152 38 146L40 122C8 104 14 22 72 20C108 20 122 44 120 66L129 84L119 88Q121 112 104 116L82 118L83 146Q106 152 110 176L112 240z', sk, ed, 2);
     var go = function (list) { [[4, ed], [0, sk]].forEach(function (q) { list.forEach(function (l) { shape(l[1], null, q[1], l[0] + q[0]); }); }); };
     go([[33, 'M72 178L122 222L196 202'], [26, 'M196 202L232 192'], [11, 'M236 186Q264 178 ' + (shut ? '284 184' : '292 176')], [11, 'M236 195Q264 192 ' + (shut ? 285 : 293) + ' 194'], [10, 'M234 203Q260 206 ' + (shut ? 280 : 286) + ' 204']]);
-    if (ph !== 'missed') shape('M262 ' + (124 + (s.d || 0) * 0.45) + 'h11v62h-11z', dark ? '#b18443' : '#e8bd74', '#7a5523', 1);
+    if (ph !== 'missed') shape('M262 ' + (138 + (s.d || 0) * 0.45) + 'h11v50h-11z', dark ? '#b18443' : '#e8bd74', '#7a5523', 1);
     go([[11, shut ? 'M232 186Q250 170 272 180' : 'M232 184Q240 168 254 166']]);
     // the muscle that closes the fingers, the brain and the eye
     var sq = 1 + fr[3] * 0.35; pen(fr[3] > 0 ? LIT[3] : dark ? '#3c5748' : '#b9d8c3', COL[3], 1.5); c.beginPath(); c.ellipse(178, 207, 34 / Math.sqrt(sq), 8 * sq, -0.27, 0, 7); c.fill(); c.stroke();
@@ -358,17 +373,17 @@
     var dot = null;
     if (!bot) {
       pen(null, dark ? 'rgba(200,215,235,.35)' : 'rgba(70,90,115,.35)', 3); WAY.forEach(function (v) { along(c, v, 1); });
-      WAY.forEach(function (v, k) { if (fr[k] > 0) { pen(null, dark ? LIT[k] : COL[k], 4.5); var q = along(c, v, fr[k]); if (k === st && e < (T || 1e9)) dot = q; } });
+      WAY.forEach(function (v, k) { if (fr[k] > 0) { pen(null, dark ? LIT[k] : COL[k], 4.5); var q = along(c, v, fr[k]); if (k === st && fr[3] < 1) dot = q; } });
       if (dot) { spot(dot[0], dot[1], 12, 'rgba(253,224,71,.35)'); spot(dot[0], dot[1], 6, '#facc15', '#7c5a00', 1.5); }
       if (p.job !== 'none' && ph !== 'ready') { var an = STILL ? 0.6 : P.t * 2.2, yy = 58 + Math.sin(an) * 12; x = 64 + Math.cos(an) * 17; spot(x, yy, 8.5, '#fbbf24', '#7c4a00', 1.5); word(p.job === 'dots' ? '○' : '−3', x, yy + 4, 'center', '#3b2408', 12, 1); }
     }
-    // the four stages with their times, and the whole reaction time as a bar, to scale
+    // the parts with their times, and the whole reaction time as a bar, to scale
     var X0 = 14, W = w - 28, Y = 254, full = s.g === G.moon ? 1111 : 452; x = X0;
     pen(dark ? '#1b2a44' : '#e2e8f0'); K.rr(c, X0, Y, W, 18, 6); c.fill();
-    for (i = 0; i < 4; i++) {
-      var ly = 32 + i * 27, on = i === st && ph !== 'ready'; if (on) { pen(dark ? 'rgba(250,204,21,.18)' : 'rgba(250,204,21,.35)'); K.rr(c, 142, ly - 17, 212, 25, 8); c.fill(); }
-      spot(157, ly - 4.5, 10, COL[i]); word(String(i + 1), 157, ly, 'center', '#fff', 13, 1); word(NAME[i], 174, ly, 'left', ink, 14, on);
-      if (parts && !bot) { word(Math.round(parts[i]) + ' ms', 346, ly, 'right', ink, 14, 1); var bw = parts[i] / full * W; pen(COL[i]); c.globalAlpha = 0.3; c.fillRect(x, Y, bw, 18); c.globalAlpha = 1; c.fillRect(x, Y, bw * fr[i], 18); x += bw; }
+    for (i = 0; i < 5; i++) {
+      var ly = 28 + i * 24, on = i === st && ph !== 'ready'; if (on) { pen(dark ? 'rgba(250,204,21,.18)' : 'rgba(250,204,21,.35)'); K.rr(c, 136, ly - 16, 220, 23, 8); c.fill(); }
+      spot(148, ly - 4.5, 9.5, COL[i]); word(i < 4 ? String(i + 1) : '+', 148, ly, 'center', '#fff', 13, 1); word(NAME[i], 162, ly, 'left', ink, 14, on);
+      if (parts && !bot) { word('about ' + Math.round(parts[i]) + ' ms', 352, ly, 'right', ink, 13, 1); var bw = parts[i] / full * W; pen(COL[i]); c.globalAlpha = 0.3; c.fillRect(x, Y, bw, 18); c.globalAlpha = 1; c.fillRect(x, Y, bw * fr[i], 18); x += bw; }
     }
     if (parts && !bot) { pen(ink); c.fillRect(X0 + Math.min(1, e / full) * W - 1, Y - 4, 3, 26); }
     word('0 ms', X0, 289, 'left', mut, 12); word(full + ' ms', w - X0, 289, 'right', mut, 12);
@@ -380,6 +395,6 @@
     if (ph === 'early') return s.why === 'guess' ? 'The signal from your eye had no time to reach your arm. Your hand moved because your brain guessed.' : 'The ruler had not moved, so there was no signal from your eye to follow.';
     if (ph === 'missed') return 'Your signal was still on its way when the end of the ruler passed your fingers.';
     if (!slow) return 'This is your signal in real time: ' + T + ' ms from the fall to the catch.';
-    return ['Light from the ruler enters your eye. A signal goes to the back of your brain.', 'Your brain notices the fall and decides to act. Most of any extra time is spent here.', 'The order goes down the spinal cord and along a nerve to your arm, at about 50 metres each second.', e >= T ? 'The muscle in your arm pulls your fingers closed. A catch is not a reflex: your brain decided.' : 'The muscle in your arm pulls on your fingers and closes them.'][Math.max(0, st)];
+    return ['Light from the ruler enters your eye. A signal goes to the back of your brain.', 'Your brain notices the fall and decides to act. Scientists think that most of the extra time is spent here.', 'The order goes down the spinal cord and along a nerve to your arm, at about 50 metres each second.', 'The muscle in your arm pulls your fingers closed. A catch is not a reflex: your brain decided.', 'The screen and the button also need time, about ' + Math.round(parts[4]) + ' ms. This time belongs to the machine, not to you.'][Math.max(0, st)];
   }
 })(typeof window !== 'undefined' ? window : this);

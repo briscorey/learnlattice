@@ -65,7 +65,7 @@
     },
     recordHint: 'The beam is not level yet. Pull a weight along the beam until it is, then record.',
     readoutText: function (r) { return 'Left: ' + r.Fl + ' N at ' + r.dl + ' cm. Right: ' + r.Fr + ' N at ' + r.dr + ' cm. ' + (r.beam ? 'The beam is level.' : 'The beam is not level.'); },
-    columns: [{ key: 'Fl', label: 'Left weight (N)', dp: 0 }, { key: 'dl', label: 'Left distance (cm)', dp: 1 }, { key: 'Fr', label: 'Right weight (N)', dp: 0 }, { key: 'dr', label: 'Right distance (cm)', dp: 1 }, { key: 'beam', label: 'Beam' }],
+    columns: [{ key: 'Fl', label: 'Left weight (N)', dp: 0 }, { key: 'dl', label: 'Left distance (cm)', dp: 1, color: '#C2410C' }, { key: 'Fr', label: 'Right weight (N)', dp: 0 }, { key: 'dr', label: 'Right distance (cm)', dp: 1, color: '#1F6FB2' }, { key: 'beam', label: 'Beam' }],
     tiles: ['dl', 'dr', 'beam'],
     say: function (s, p) { var n = net(load(p.load), s.dl, +p.w, s.dr); return level(load(p.load), s.dl, +p.w, s.dr) ? 'The beam is level. Record the reading.' : (n > 0 ? 'Right' : 'Left') + ' side down. Pull a hook along the beam.'; },
     graph: { x: 'Fr', y: 'dr', xLabel: 'Weight on the right (N)', yLabel: 'Distance from the pivot (cm)', groupBySeries: true, xMax: function () { return 6; }, yMax: function () { return 50; },

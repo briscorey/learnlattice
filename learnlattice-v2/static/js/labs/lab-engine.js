@@ -27,6 +27,7 @@
  *     share: ['dl', 'dr'],     // handles whose place goes into the link of "Copy my setup"
  *     timeUnit: 'Day',         // the clock shows "Day 12" and not "12 s"
  *     graph: {..., live: false},   // no moving line during a run (when x does not change in a run)
+ *     big: false,              // no "Bigger picture" button on a phone (when the whole bench must stay in view)
  *     emptyText: 'Pull the tap handle to begin. Readings appear here.',   // for the empty table, when Start is not the first step
  *     vary: true,              // labs about chance: a different run of luck each time the page opens (left out: always the same runs)
  *     say: (state, params, {running, rows}) -> text,   // the words on the bench again as page text, shown under the picture on a phone
@@ -138,6 +139,7 @@
       bigBtn.textContent = on ? 'Whole picture' : 'Bigger picture'; bigBtn.setAttribute('aria-pressed', String(on));
       if (on) wide.scrollLeft = (b ? parseFloat(b.style.left) / 100 : 0.5) * wide.scrollWidth - wide.clientWidth / 2;
     });
+    if (spec.big === false) bigBtn.remove();
     var tilesBox = el('div', { class: 'lab-tiles', 'aria-hidden': 'true' }, benchWrap), tileEls = {};
     tileCols.forEach(function (c, i) {
       var u = splitUnit(c.label), t = el('div', { class: 'lab-tile', style: '--tile:' + (c.color || PALETTE[(i + 1) % PALETTE.length]) }, tilesBox);
