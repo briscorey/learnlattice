@@ -1,3 +1,4 @@
+{{ define "head" }}{{ if .Params.myp_switch }}{{ partial "myp/head.html" . }}{{ end }}{{ end }}
 {{ define "main" }}
 <article class="ll-hub" data-pagefind-body>
   {{ partial "visual/hub-hero.html" . }}

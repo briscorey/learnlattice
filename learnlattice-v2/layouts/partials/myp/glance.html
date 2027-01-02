@@ -1,0 +1,6 @@
+{{- /* "At a Glance" on a resource page: concepts, context and big idea, in today's words (.my-n) and the reported Enhanced MYP
+       words (.my-e). The theme beside a global context is LearnLattice's suggestion (`from` in data/enhanced_myp.yaml).
+       Call: {{ partial "myp/glance.html" (dict "page" . "kcs" $kcs "gcs" $gcs) }} inside dl.rs-glance. */ -}}
+{{- range .kcs }}<div class="rs-glance-row"><dt><span class="my-n">Key Concept</span><span class="my-e">Specified concept</span></dt><dd><a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal);font-weight:600;text-decoration:none">{{ . }}</a></dd></div>{{ end -}}
+{{- range .gcs }}{{ $gc := . }}<div class="rs-glance-row my-n"><dt>Global Context</dt><dd><a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal);text-decoration:none">{{ . }}</a></dd></div>
+{{- range site.Data.enhanced_myp.themes }}{{ if eq (lower .from) (lower $gc) }}<div class="rs-glance-row my-e"><dt>MYP Theme</dt><dd>{{ .name }}</dd></div>{{ end }}{{ end }}{{ end -}}

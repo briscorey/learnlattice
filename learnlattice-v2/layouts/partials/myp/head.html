@@ -1,0 +1,6 @@
+{{- /* In the head of every page that has the "MYP now / Enhanced MYP" switch (partials/myp/switch.html). The choice is set before
+       the first paint, from this browser (localStorage "ll-myp") or from ?myp=enhanced in a shared link (not saved).
+       .my-n is today's wording, .my-e the reported wording. Without a script the page shows today's. Call: (partial "myp/head.html" .) */ -}}
+<style>html:not([data-myp=e]) .my-e,html[data-myp=e] .my-n{display:none!important}</style>
+<script>(function(d){var q=(location.search.match(/[?&]myp=(enhanced|now)/)||[])[1],v;try{v=localStorage.getItem('ll-myp')}catch(e){}if(q?q==='enhanced':v==='e')d.setAttribute('data-myp','e')})(document.documentElement)</script>
+{{ partial "css.html" (dict "page" . "href" "/css/myp-switch.css") -}}

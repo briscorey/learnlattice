@@ -1,0 +1,10 @@
+{{- /* The "MYP now / Enhanced MYP" switch: one choice for every planning page, kept in this browser. Needs partials/myp/head.html in
+       the head. Call: {{ partial "myp/switch.html" (dict "small" true "note" "…") }}; `note` is what stays the same on this page. */ -}}
+{{- $d := site.Data.enhanced_myp -}}
+<div class="myp-sw{{ if .small }} myp-sw--s{{ end }}" data-myp-switch hidden>
+  <div class="myp-sw-r" role="group" aria-label="Show planning words for"><button type="button" data-v="n" aria-pressed="true">MYP now</button><button type="button" data-v="e" aria-pressed="false">Enhanced MYP</button></div>
+  <p class="myp-sw-t my-n">Is your school getting ready for 2028? Switch to see the new words.</p>
+  <p class="myp-sw-t my-e"><b>Reported, not final.</b> The new IB guides are not out yet. First teaching is reported for {{ (index $d.dates 1).label }}. {{ with .note }}{{ . }} {{ end }}<a href="/enhanced-myp/">Dates and sources</a></p>
+</div>
+<script>(function(s){s.hidden=false})(document.currentScript.previousElementSibling)</script>
+<script src="{{ partialCached "asset.html" "/js/myp-switch.js" "/js/myp-switch.js" }}" defer></script>
