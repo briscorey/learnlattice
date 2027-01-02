@@ -11,7 +11,7 @@
  *     init(params) -> state,
  *     step(state, dt, params) -> state,        // timed labs: advance by dt seconds
  *     act(state, actionId, params) -> state,   // steps labs
- *     readings(state, params) -> {key: value}, // what the instruments show now
+ *     readings(state, params) -> {key: value}, // what the instruments show now (tile_KEY: what the tile shows when it must differ from the table)
  *     columns: [{key, label}],                 // results table, in order
  *     graph: {x: 'key', y: 'key', xLabel, yLabel, series: params => label},
  *     bench(svg, state, params, ctx),          // draw/update the bench
@@ -461,7 +461,7 @@
       var rt = spec.readoutText ? spec.readoutText(r, params) : '';
       if (readout.textContent !== rt) readout.textContent = rt;
       tileCols.forEach(function (c) {
-        var v = r[c.key], txt = v == null || v === '' ? '–' : typeof v === 'number' ? fmt(v, c.dp) : String(v), te = tileEls[c.key];
+        var v = r['tile_' + c.key] != null ? r['tile_' + c.key] : r[c.key], txt = v == null || v === '' ? '–' : typeof v === 'number' ? fmt(v, c.dp) : String(v), te = tileEls[c.key];
         if (te.num.textContent !== txt) te.num.textContent = txt; te.num.parentNode.parentNode.classList.toggle('is-text', txt.length > 9);
       });
       var F = spec.particles && spec.particles.focus;
@@ -771,7 +771,7 @@
       wake();
     });
     if (REDUCED) pBtn.textContent = 'Step';
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) wake(); }).observe(root);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; if (visible) wake(); }).observe(root);
     document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { visible = true; wake(); } });
     // any use of the page counts as activity: the lab animates again for a while
     ['pointerdown', 'keydown', 'input', 'change', 'wheel', 'focusin'].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); });
