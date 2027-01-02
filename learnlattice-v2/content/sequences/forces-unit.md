@@ -89,6 +89,7 @@ weeks:
       - focus: "Practise weight"
         steps:
           - { kind: generator, page: "/worksheets/science/physics/forces/", level: bronze, mix: "2", title: "Weight on Earth and other worlds", meta: "Bronze suits Grades 7–9", why: "W = m × g. A few masses are in grams, so ask everyone to check the unit first." }
+          - { kind: lab, page: "/labs/upthrust/", stretch: true, meta: "For Grades 7–9", why: "A block hangs from a newton meter and goes under water. Why does the reading fall, and where did that force come from?" }
       - focus: "The feather and the hammer"
         span: 2
         steps:
@@ -130,6 +131,7 @@ weeks:
       - focus: "What a resultant force does"
         steps:
           - { kind: game, page: "/games/force-lander/", title: "Force Lander", meta: "10 minutes, on the board or in pairs", why: "Set the arrows, predict, let go. The lander speeds up, slows down or stays steady, and the graph shows which." }
+          - { kind: lab, page: "/labs/moments/", stretch: true, title: "Balancing a beam", meta: "For a class that also meets moments", why: "A force can also turn things. Students pull two weights along a beam, find the rule for balance and weigh a mystery parcel." }
       - focus: "Criterion B task"
         span: 2
         steps:

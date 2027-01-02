@@ -90,6 +90,7 @@ weeks:
         steps:
           - { kind: comic, page: "/comics/are-rabbits-better-off-without-foxes/", title: "Are rabbits better off without foxes?", why: "Stop after panel 3 and let everybody draw a graph of the next five years." }
           - { kind: interactive, page: "/interactives/food-webs.html#foxes", title: "Food Web Explorer: rabbits and foxes", why: "Now test the graphs. Take the foxes away, wait, then bring four of them back." }
+          - { kind: lab, page: "/labs/predator-prey/", title: "Predators and prey on an island", why: "The long version: thirty years on one island. Students choose the numbers and look for the pattern in two lines on one graph." }
       - focus: "Otters, urchins and kelp"
         span: 2
         steps:

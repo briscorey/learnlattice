@@ -11,7 +11,7 @@
 (function (root) {
   'use strict';
   var G = 9.8, FR = { none: 0, little: 0.06, lot: 0.18 }, MASS = { empty: 300, full: 600 }, SD = 0.05;
-  var X0 = 4, XG = 15, X2 = 25.5, XS = 42.2, SLOPE = -0.35, H1 = [4, 20], H2 = [5, 16];   // metres: start, gate, top of hill 2, station
+  var X0 = 4, XG = 15, X2 = 25.5, XS = 42.2, SLOPE = -0.35, H1 = [4, 20], H2 = [3, 16];   // metres: start, gate, top of hill 2, station
   // the track: smooth cubic curves between fixed points [x, height, slope]
   function track(h1, h2) { return [[-9, 0, 0], [2.4, h1 + 0.36, 0], [X0, h1, SLOPE], [XG, 0, 0], [X2, h2, 0], [35.5, 0.7, 0], [39.5, 1.4, 0], [60, 1.4, 0]]; }
   function at(K, x) {          // -> [height, slope]
@@ -35,7 +35,7 @@
     var nx = x + dt * (b1 + 2 * b2 + 2 * b3 + b4) / 6, v1 = v + dt * (a1 + 2 * a2 + 2 * a3 + a4) / 6;
     s.q += f * G * Math.abs(v * dt + (a1 + a2 + a3) * dt * dt / 6);   // friction force x distance along the track, for each kilogram
     if (v1 * dir <= 0) {       // the cart stops and turns
-      v1 = 0; s.turns++; if (s.turn == null && x > XG) s.turn = nx;
+      v1 = 0; s.turns++; if (s.turn == null && s.top == null && x > XG) s.turn = nx;
       if (!f && dir < 0) s.end = 'back';
     } else if (!f && dir > 0 && v1 < 0.03 && nx < X2 && nx > XG) { v1 = -v1; if (s.turn == null) s.turn = nx; }   // it cannot balance on the very top
     if (s.vg == null && nx >= XG) s.vg = v + (v1 - v) * (XG - x) / (nx - x);
@@ -58,7 +58,7 @@
     '.$-post{stroke:#f4f7fb}html.dark .$-post{stroke:#7f8fb5}.$-brace{stroke:#dfe7f0}html.dark .$-brace{stroke:#566489}.$-spine{stroke:#0b5f78}html.dark .$-spine{stroke:#1593b3}.$-rail{stroke:#0d8aa8}html.dark .$-rail{stroke:#7fe0f5}' +
     '.$-bulb{stroke:#fff3c4;opacity:.75}html.dark .$-bulb{stroke:#ffd76a;opacity:1}.$-halo{opacity:0}html.dark .$-halo{opacity:.22}html.dark .$-stn{opacity:.55}.$-tent{opacity:.95}html.dark .$-tent{opacity:.7}.$-pic{stroke:#f6efe2}html.dark .$-pic{stroke:#6f7ea6}');
 
-  function X(m) { return m * U; }
+  function X(m) { return 22 + m * U; }   // the height board stands in the first 34 units
   function Y(h) { return GY - h * U; }
   function shared() { try { return JSON.parse(new URLSearchParams(root.location.search).get('lab')) || {}; } catch (e) { return {}; } }
   function height(v, lim, other) { v = Math.round(v * 2) / 2; return isFinite(v) ? Math.max(lim[0], Math.min(lim[1], v)) : other; }
@@ -121,7 +121,7 @@
   }
   function coaster(g, s) {
     var i, x, p, pts = [], low = [], ties = '', posts = '', brace = '', last = null;
-    for (x = -0.5; x <= 46; x += 0.25) {
+    for (x = -1.5; x <= 43; x += 0.25) {
       p = at(s.K, x); var n = Math.sqrt(1 + p[1] * p[1]), nx = p[1] / n, ny = 1 / n;   // the normal points away from the rails
       pts.push(X(x).toFixed(1) + ' ' + Y(p[0]).toFixed(1)); low.push((X(x) + nx * 7).toFixed(1) + ' ' + (Y(p[0]) + ny * 7).toFixed(1));
       if (pts.length % 3 === 1) ties += 'M' + pts[pts.length - 1] + 'L' + low[low.length - 1];
@@ -162,6 +162,15 @@
     S('path', { d: d + 'M0 351H640M0 358H640', class: 'rco-pic', fill: 'none', 'stroke-width': 2.4, 'stroke-opacity': 0.8 }, g);
     for (i = 0; i < 9; i++) { var x = i * 78 + r() * 30 - 10, c = ['#ffd23f', '#ff8fb8', '#fff'][i % 3]; S('ellipse', { cx: x, cy: 368, rx: 17, ry: 7, fill: '#2f5a2c' }, g); S('path', { d: 'M' + (x - 9) + ' 365h0M' + x + ' 363h0M' + (x + 9) + ' 366h0', stroke: c, 'stroke-width': 4, 'stroke-linecap': 'round' }, g); }
   }
+  function board(g) {        // a height board at the left edge, 0 m is the height of the light gate
+    var i, d = '', far = '', c;
+    for (i = 0; i <= 20; i++) { d += 'M34 ' + Y(i) + 'h-' + (i % 5 ? 5 : 9); if (i && i % 5 === 0) far += 'M36 ' + Y(i) + 'H556'; }
+    S('path', { d: far, class: 'rco-str', 'stroke-width': 1, 'stroke-dasharray': '2 7', 'stroke-opacity': 0.45 }, g.back);
+    S('rect', { x: -6, y: 30, width: 41, height: 318, rx: 5, class: 'rco-card', 'stroke-width': 1.5 }, g.front);
+    S('path', { d: d, class: 'rco-str', 'stroke-width': 1.6 }, g.front);
+    for (i = 0; i <= 20; i += 5) K.txt(g.front, 22, Y(i) + 5, String(i), 'rco-ink', 'font-size:14px;font-weight:800', 'end');
+    K.txt(g.front, 27, 46, 'm', 'rco-ink', 'font-size:14px;font-weight:800', 'end');
+  }
   function gate(g) {
     var x = X(XG);
     S('path', { d: 'M' + (x - 30) + ' 348V294q0 -8 8 -8h44q8 0 8 8V348', fill: 'none', stroke: '#334155', 'stroke-width': 7, 'stroke-linejoin': 'round' }, g);
@@ -194,16 +203,16 @@
   function handle(g, x, h, off) {
     var y = Y(h) + GRAB;
     S('path', { d: 'M' + x + ' ' + y + 'V' + GY, stroke: PINK, 'stroke-width': 2.4, 'stroke-dasharray': '4 4' }, g);
-    label(g, x, GY + 3, h.toFixed(1) + ' m', PINK, 15);
+    label(g, x, Math.max(GY + 3, y + 28), h.toFixed(1) + ' m', PINK, 15);
     S('circle', { cx: x, cy: y, r: 13, fill: off ? '#e2e8f0' : '#fff', stroke: off ? '#94a3b8' : PINK, 'stroke-width': 3, filter: off ? null : 'url(#ll-shadow)' }, g);
     S('path', { d: 'M' + x + ' ' + (y - 8) + 'l5 6h-10zM' + x + ' ' + (y + 8) + 'l5 -6h-10z', fill: off ? '#94a3b8' : PINK }, g);
   }
   function outcome(s, p) {
     if (!s.t) return 'Pull a round handle to move a hill. Then press the green button.';
     if (s.end === 'station' || s.end === 'brake') return 'The cart passed the second hill. The brakes stopped it in the station.';
-    if (s.end === 'back') return 'The cart rolled back, all the way up to its start height.';
-    if (s.end === 'rest') return Math.abs(s.x - X2) < 1.5 ? 'The cart stopped on top of the second hill.' : 'The cart rolled back and came to rest in the valley.';
-    return fastForward(s, p) ? 'The cart rolls to and fro. Time runs 4 times faster here.' : '';
+    if (s.end === 'back') return 'The cart turned back, then rolled up to its start height. The gate speed still counts.';
+    if (s.end === 'rest') return Math.abs(s.x - X2) < 1.5 ? 'The cart stopped on top of the second hill.' : s.top != null ? 'The cart passed the second hill, but it stopped before the station.' : 'The cart turned back and came to rest in the valley. The gate speed still counts.';
+    return fastForward(s, p) ? 'The cart rolls to and fro. Time runs 4 times faster here.' : s.turn != null ? 'The cart turned back at the flag.' : 'The cart is on its way. Watch the energy tank.';
   }
   function fastForward(s, p) { return p.f !== 'none' && s.turns >= 3 && !s.end; }
   var last = null, zoom = null;
@@ -218,9 +227,10 @@
     init: function (p, r) { var q = p.h1 == null ? shared() : p; return fresh(height(q.h1, H1, 10), height(q.h2, H2, 6), r); },
     step: function (s, dt, p) { return step(s, dt * (fastForward(s, p) ? 4 : 1), FR[p.f]); },
     done: over,
+    say: outcome,
     drag: function (s) {
       var off = s.t > 0 && !over(s);
-      function h(id, x, v, lim, name) { return { id: id, x: X(x), y: Y(v) + GRAB, label: 'Height of the ' + name + ' hill', value: v, min: lim[0], max: lim[1], step: 0.5, text: v + ' m', off: off, toValue: function (a, y) { return (GY + GRAB - y) / U; } }; }
+      function h(id, x, v, lim, name) { return { id: id, x: X(x), y: Y(v) + GRAB, label: 'Height of the ' + name + ' hill', value: v, min: lim[0], max: lim[1], step: 0.5, text: v + ' m', off: off, rearm: true, toValue: function (a, y) { return (GY + GRAB - y) / U; } }; }
       return [h('h1', X0, s.h1, H1, 'first'), h('h2', X2, s.h2, H2, 'second')];
     },
     // the heights also go into p, so that Reset keeps them and "Copy my setup" shares them
@@ -228,7 +238,7 @@
     readings: function (s, p) { return { h1: s.h1, load: p.load, f: FNAME[p.f], v: s.vg == null ? null : read(s.vg, s.e1), h2: s.h2, top: result(s) }; },
     recordHint: 'Press the green button and let the cart run first.',
     readoutText: function (r) { return 'First hill ' + r.h1 + ' m, second hill ' + r.h2 + ' m.' + (r.v != null ? ' Speed at the light gate: ' + r.v.toFixed(1) + ' m/s.' : '') + (r.top != null ? ' Second hill: ' + (r.top.charAt(0) < 'a' ? 'passed at ' : '') + r.top + '.' : ''); },
-    columns: [{ key: 'h1', label: 'First hill (m)', dp: 1 }, { key: 'load', label: 'Cart' }, { key: 'f', label: 'Friction' }, { key: 'v', label: 'Gate speed (m/s)', dp: 1 }, { key: 'h2', label: 'Second hill (m)', dp: 1 }, { key: 'top', label: 'On the second hill' }],
+    columns: [{ key: 'h1', label: 'First hill (m)', dp: 1, color: PINK }, { key: 'load', label: 'Cart' }, { key: 'f', label: 'Friction' }, { key: 'v', label: 'Gate speed (m/s)', dp: 1, color: BLUE }, { key: 'h2', label: 'Second hill (m)', dp: 1, color: PINK }, { key: 'top', label: 'On the second hill', color: GREEN }],
     tiles: ['h1', 'v', 'h2', 'top'],
     graph: { x: 'h1', y: 'v', xLabel: 'Height of the first hill (m)', yLabel: 'Speed at the light gate (m/s)', groupBySeries: true, xMax: function () { return 20; }, yMax: function () { return 20; },
       series: function (p) { return (p.load === 'full' ? 'Full' : 'Empty') + ' cart, friction: ' + FNAME[p.f]; } },
@@ -243,11 +253,11 @@
           rows.forEach(function (r) { var v = r.vals, k = v.h1 + '|' + v.f; seen[k] = seen[k] || {}; seen[k][v.load] = 1; if (seen[k].empty && seen[k].full) { good[v.f] = good[v.f] || {}; good[v.f][v.h1] = 1; } });
           return Object.keys(good).some(function (f) { return Object.keys(good[f]).length > 1; });
         } },
-      { text: 'Set the friction to a lot. In one run, reach 14.0 m/s at the gate (13.8 to 14.2) and pass the second hill at 4.0 m/s or less.', hint: 'With no friction, 10 m gives 14.0 m/s. Run it once to see what friction takes, then predict both heights. Friction acts all along the track, so the second hill needs a bigger drop than before.',
+      { text: 'Set the friction to a lot. In one run, reach 14.0 m/s at the gate (13.7 to 14.3) and pass the second hill at 4.0 m/s or less.', hint: 'With no friction, 10 m gives 14.0 m/s. Run it once to see what friction takes, then predict both heights. Friction acts all along the track, so the second hill needs a bigger drop than before.',
         done: 'By the gate, friction had moved the energy of about 3 m of height to the thermal store. By the second hill it was more than 5 m.',
-        test: function (rows) { return rows.some(function (r) { var v = r.vals; return v.f === 'a lot' && v.v >= 13.8 && v.v <= 14.2 && parseFloat(v.top) <= 4; }); } }
+        test: function (rows) { return rows.some(function (r) { var v = r.vals; return v.f === 'a lot' && v.v >= 13.7 && v.v <= 14.3 && parseFloat(v.top) <= 4; }); } }
     ],
-    notes: 'Model: a cart is released from rest and rolls on a smooth track, with g = 9.8 N/kg. Heights are measured from the light gate. Friction is one steady force: 0, 6% or 18% of the weight. On a real ride, air resistance grows with speed and friction changes along the track. Extra wheels under the rails keep the cart on the track. Each light gate has a small random error of about ±0.1 m/s.',
+    notes: 'Model: a cart is released from rest and rolls on a smooth track, with g = 9.8 N/kg. Heights are measured from the light gate. Friction is one steady force: 0, 6% or 18% of the weight. On a real ride, air resistance grows with speed and friction changes along the track. Extra wheels under the rails keep the cart on the track. Each light gate has a small random error of about ±0.1 m/s. With no friction, a cart that turns back would roll to and fro for ever, so the run ends when it is back at its start.',
 
     bench: function (g, s, p, ctx) {
       ctx = ctx || {};
@@ -258,32 +268,30 @@
         L = g._rco = { key: key }; L.back = S('g', null, g); scenery(L.back, s);
         L.far = S('g', null, g);
         var m = S('g', null, g), tt = S('g', { class: 'rco-tent' }, m); tent(tt, 292, 74, 62, '#d8264e'); tent(tt, 532, 60, 50, '#0e8fa8'); tent(tt, 118, 64, 54, '#7a5bd0');
-        ground(m); gate(m); coaster(m, s); L.run = S('g', null, g);
+        var bk = S('g', null, m); ground(m); gate(m); coaster(m, s); board({ back: bk, front: m }); L.run = S('g', null, g);
       }
       [L.far, L.run].forEach(function (q) { while (q.firstChild) q.removeChild(q.firstChild); });
       wheel(L.far, t); balloon(L.far, t);
       var q = L.run, xg = X(XG), moving = s.t > 0 && !over(s), hit = !s.end && Math.abs(s.x - XG) < 1.6, top = result(s);
+      // where the cart turned back, and the line of its start height
+      if (s.turn != null) {
+        var fx = X(s.turn), fy = Y(at(s.K, s.turn)[0]);
+        S('path', { d: 'M' + X(X0) + ' ' + Y(s.h1) + 'H' + (X(X2) + 40), stroke: '#7E22CE', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, q);
+        S('path', { d: 'M' + fx + ' ' + fy + 'v-30l16 6l-16 7', fill: '#ffd23f', stroke: '#7E22CE', 'stroke-width': 2, 'stroke-linejoin': 'round' }, q);
+      }
       // light gate: the beam is broken while the cart passes
       S('path', { d: 'M' + (xg - 22) + ' 321H' + (xg + 22), stroke: hit ? '#ffd23f' : '#ff2d2d', 'stroke-width': hit ? 4 : 2.4, 'stroke-dasharray': hit ? '3 6' : null }, q);
       S('path', { d: 'M' + (xg - 22) + ' 321H' + (xg + 22), stroke: hit ? '#ffd23f' : '#ff2d2d', 'stroke-width': 9, 'stroke-opacity': 0.25 }, q);
       S('rect', { x: xg - 45, y: 232, width: 90, height: 54, rx: 9, fill: '#1d2735', stroke: '#64748b', 'stroke-width': 1.5 }, q);
       S('rect', { x: xg - 39, y: 238, width: 78, height: 26, rx: 5, fill: '#06140c' }, q);
       K.txt(q, xg, 258, s.vg == null ? '- -' : read(s.vg, s.e1).toFixed(1) + ' m/s', 'lcd-text', 'font-size:15.5px');
-      K.txt(q, xg, 279, 'light gate', null, 'fill:#dbe4ee;font-size:13px;font-weight:700');
+      K.txt(q, xg, 279, 'light gate', null, 'fill:#dbe4ee;font-size:14px;font-weight:700');
       handle(q, X(X0), s.h1, moving); handle(q, X(X2), s.h2, moving);
-      // where the cart turned back, and the line of its start height
-      if (s.turn != null) {
-        var fx = X(s.turn), fy = Y(at(s.K, s.turn)[0]);
-        S('path', { d: 'M' + X(X0) + ' ' + Y(s.h1) + 'H' + (X(X2) + 40), stroke: '#7E22CE', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, q);
-        S('path', { d: 'M' + fx + ' ' + fy + 'v-30l16 6l-16 7', fill: '#ffd23f', stroke: '#7E22CE', 'stroke-width': 2, 'stroke-linejoin': 'round' }, q);
-        label(q, 232, Math.max(24, Math.min(fy, Y(s.h1)) - 46), 'The cart turned back at the flag', '#7E22CE', 14);
-      }
       if (s.top != null) label(q, X(X2), Math.max(26, Y(s.h2) - 62), /m/.test(top) ? top + ' at the top' : top, GREEN, 14);
       wagon(q, s, p.load === 'full', t);
       station(q, s.end === 'brake' || s.end === 'station');
-      // a string of flags and lamps in front of everything
       var msg = outcome(s, p);
-      if (msg) { S('rect', { x: 8, y: 374, width: msg.length * 7 + 22, height: 23, rx: 11.5, fill: '#1d2735', 'fill-opacity': 0.86 }, q); K.txt(q, 19, 390.5, msg, null, 'fill:#fff;font-size:14.5px;font-weight:700', 'start'); }
+      S('rect', { x: 8, y: 374, width: msg.length * 7 + 22, height: 23, rx: 11.5, fill: '#1d2735', 'fill-opacity': 0.86 }, q); K.txt(q, 19, 390.5, msg, null, 'fill:#fff;font-size:14.5px;font-weight:700', 'start');
       // reduced motion: the zoom view does not play by itself, so draw its still picture again when the cart has moved
       if (ctx.reduced && zoom && s.t) {
         var z = zoom, c = z.g; c.fillStyle = z.cs.getPropertyValue('--lab-well').trim() || '#f4f7fb'; c.fillRect(0, 0, z.w, z.h); c.save();
@@ -305,7 +313,7 @@
         P.t += dt; zoom = { P: P, w: w, h: h, g: g, cs: cs };
         var ink = (cs && cs.getPropertyValue('--lab-ink').trim()) || '#223', mut = (cs && cs.getPropertyValue('--lab-muted').trim()) || '#667', m = MASS[p.load] / 1000, i, j;
         var tot = total(s) * m, k = s.v * s.v / 2 * m, q = s.q * m, e = tot - k - q, R = function (v) { return Math.round(v * 10) / 10; }, show = [0, R(k), R(q)]; show[0] = Math.max(0, R(R(tot) - show[1] - show[2]));
-        var x0 = 20, W = 118, base = h - 24, top = 30, kx = (base - top) / 120, y = base, parts = [[q, '194,65,12', 'T'], [k, '21,128,61', 'K'], [e, '31,111,178', 'G']];
+        var x0 = 16, W = 106, base = h - 24, top = 30, kx = (base - top) / 120, y = base, parts = [[q, '194,65,12', 'T'], [k, '21,128,61', 'K'], [e, '31,111,178', 'G']];
         g.fillStyle = 'rgba(120,140,160,.14)'; K.rr(g, x0, top, W, base - top, 12); g.fill();
         g.save(); K.rr(g, x0, top, W, base - top, 12); g.clip();
         parts.forEach(function (o, n) {
@@ -316,9 +324,10 @@
           if (H > 20) { g.fillStyle = '#fff'; g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.fillText({ T: 'thermal', K: 'kinetic', G: 'gravitational' }[o[2]], x0 + W / 2, y + H / 2 + 5); }
         });
         g.restore(); g.strokeStyle = mut; g.lineWidth = 2; K.rr(g, x0, top, W, base - top, 12); g.stroke();
-        for (i = 0; i <= 120; i += 20) { g.beginPath(); g.moveTo(x0 + W, base - i * kx); g.lineTo(x0 + W - 7, base - i * kx); g.stroke(); }
+        for (i = 0; i <= 120; i += 20) { g.beginPath(); g.moveTo(x0 + W, base - i * kx); g.lineTo(x0 + W - 7, base - i * kx); g.stroke(); if (i % 40 === 0) { g.fillStyle = ink; g.font = 'bold 12px sans-serif'; g.textAlign = 'left'; g.fillText(String(i), x0 + W + 5, base - i * kx + 4); } }
+        g.fillText('kJ', x0 + W + 5, top - 12);
         // the level of the tank: the total never changes
-        var ty = base - tot * kx; g.strokeStyle = ink; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(x0 - 8, ty); g.lineTo(x0 + W + 14, ty); g.stroke(); g.setLineDash([]);
+        var ty = base - tot * kx; g.strokeStyle = ink; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(x0 - 9, ty); g.lineTo(x0 + W, ty); g.stroke(); g.setLineDash([]);
         g.textAlign = 'left';
         [['Gravitational', show[0], BLUE], ['Kinetic', show[1], GREEN], ['Thermal', show[2], HOT]].forEach(function (o, n) {
           var yy = 44 + n * 30; g.fillStyle = o[2]; K.rr(g, 164, yy - 11, 14, 14, 4); g.fill(); g.fillStyle = ink; g.font = '14px sans-serif'; g.fillText(o[0], 185, yy + 1);

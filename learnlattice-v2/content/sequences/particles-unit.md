@@ -92,6 +92,7 @@ weeks:
       - focus: "How fast does it dissolve?"
         steps:
           - { kind: lab, page: "/labs/dissolving/", why: "Change one thing at a time: temperature, stirring or the size of the pieces." }
+          - { kind: lab, page: "/labs/solubility/", stretch: true, title: "How much dissolves?", meta: "For Grades 7–8 that want more", why: "The last lab asked how fast. This one asks how much. When does the water say no?" }
           - { kind: worked, page: "/worked-examples/mixture-numbers.html", title: "Mixture numbers, step by step", meta: "Problems 1 and 4", why: "The mass of a solution, and what to do with a strange result. Useful before the task." }
       - focus: "Criterion C task"
         span: 2

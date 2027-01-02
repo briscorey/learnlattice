@@ -81,6 +81,7 @@ weeks:
         span: 2
         steps:
           - { kind: investigation, page: "/resources/why-does-earth-have-seasons/", title: "Why Does Earth Have Seasons?", why: "Shine a torch straight down and then at an angle, and count the squares. Part C is good practice for Criterion B." }
+          - { kind: lab, page: "/labs/seasons/", title: "Seasons and the tilted Earth", why: "After the torch: pull Earth round its orbit, measure the hours of daylight in any town and find out what the tilt does." }
   - title: "The Moon"
     question: "Who is eating the Moon?"
     icon: "moon"

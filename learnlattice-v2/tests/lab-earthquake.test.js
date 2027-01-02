@@ -8,8 +8,8 @@ const IDS = ['a', 'b', 'c'], KNOWN = ['1', '2', '3'];
 const row = (ev, st, v) => ({ vals: Object.assign({ ev, st: M.ST[st].name }, v) });
 const read = (ev, st) => { const b = M.best(ev, st); return { p: b.p, s: b.s, gap: b.gap, d: b.d }; };
 
-// Speeds: British Geological Survey, typical crust: P 5 to 7 km/s, S 3 to 4 km/s
-ok(M.VP >= 5 && M.VP <= 7 && M.VS >= 3 && M.VS <= 4, 'speeds inside the ranges of the British Geological Survey');
+// Typical crust: P 5 to 7 km/s, S 3 to 4 km/s
+ok(M.VP >= 5 && M.VP <= 7 && M.VS >= 3 && M.VS <= 4, 'speeds are typical for the crust');
 ok(near(M.VP / M.VS, 1.71, 0.01), 'P is about 1.7 times as fast as S (crust average 1.73)');
 // 1/3.5 - 1/6.0 = 0.285714 - 0.166667 = 0.119048 s/km; 1/0.119048 = 8.40 km/s
 ok(near(M.KM_PER_S, 8.4, 1e-9), '8.4 km for each second of gap');
@@ -62,6 +62,9 @@ ok(!M.test2(IDS.map(i => row('X', i, Object.assign(read('X', i), { d: read('X', 
 const yr = ['a', 'c'].map(i => row('Y', i, rule('Y', i)));
 ok(M.test3(yr, { ev: 'Y', r: { b: 272 } }), 'challenge 3: the point on the plate boundary');
 ok(!M.test3(yr, { ev: 'Y', r: { b: 108 } }) && !M.test3([], { ev: 'Y', r: { b: 277 } }) && !M.test3(yr, { ev: 'Y', r: {} }), 'challenge 3: not the inland point, and not without readings');
+const two = M.cross({ x: 0, y: 0, r: 5 }, { x: 8, y: 0, r: 5 });   // 3-4-5 triangles: (4, 3) and (4, -3)
+ok(near(two[0].x, 4, 1e-9) && near(Math.abs(two[0].y), 3, 1e-9) && near(two[0].y, -two[1].y, 1e-9) && M.cross({ x: 0, y: 0, r: 1 }, { x: 8, y: 0, r: 1 }) === null, 'two circles cross at two points or not at all');
+ok(!M.test3(yr, { ev: 'Y', r: { b: 262 } }) && !M.test3(yr, { ev: 'Y', r: { b: 284 } }), 'challenge 3: within 6 km of the crossing');
 // The sample table is what the lab gives
 const y = fs.readFileSync(path.join(__dirname, '../data/lab_extras/earthquake.yaml'), 'utf8');
 const rows = y.split('rows:')[1].split('plot:')[0].split('\n').filter(l => /- \[/.test(l)).map(l => l.match(/"([^"]*)"/g).map(s => s.slice(1, -1)));

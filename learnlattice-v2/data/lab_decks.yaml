@@ -578,3 +578,149 @@ infrared:
   truth: "Our eyes detect only a small part of the electromagnetic spectrum. A thermometer can find some of the rest."
   expect: "After 8 minutes with black bulbs: shade 0.0, violet 1.2, green 2.6, red 4.1 and just past the red 5.3 °C. Clear bulbs warm about a third as much."
   world: "TV remotes, heat cameras and automatic doors all use infrared."
+
+# ---- the twelve labs of January 2027 ----
+
+moments:
+  hook: "A small child can lift an adult on a seesaw. How?"
+  big_idea: "A force can turn things. Its turning effect, the moment, is force × distance from the pivot. A beam is level when the moments on both sides are equal."
+  words:
+    - {term: "Pivot", def: "The point that something turns around."}
+    - {term: "Moment", def: "The turning effect of a force: force × distance from the pivot."}
+    - {term: "Balanced", def: "The turning effects on both sides are equal, so nothing turns."}
+  myth: "The heavier side always goes down."
+  truth: "Distance matters too. A light weight far from the pivot can balance a heavy weight close to it."
+  expect: "With 4 N at 20 cm on the left: 2 N balances at 40 cm, 3 N at about 26.5 cm, 4 N at 20 cm, 5 N at 16 cm and 6 N at about 13.5 cm."
+  world: "Spanners, door handles and cranes all use a long distance to make a large turning effect with a small force."
+
+roller-coaster:
+  hook: "A roller coaster cart has no engine. After the first hill nothing pulls it, so where does its speed come from?"
+  big_idea: "A high cart has energy in its gravitational store. On the way down this energy moves to the kinetic store, and friction moves some to the thermal store, but the total stays the same."
+  words:
+    - {term: "Gravitational store", def: "The energy that an object has because it is high up. Mass × g × height."}
+    - {term: "Kinetic store", def: "The energy that an object has because it moves. ½ × mass × speed²."}
+    - {term: "Thermal store", def: "The energy that an object has because its particles move. Friction warms the wheels and the rails."}
+  myth: "A full cart goes faster down the hill because it is heavier."
+  truth: "Without friction or air resistance, a full cart and an empty cart reach the same speed. The full cart has more energy, but also more mass to speed up."
+  expect: "No friction: about 9.9 m/s from 5 m, 14.0 m/s from 10 m and 19.8 m/s from 20 m. Four times the height gives twice the speed. Empty and full carts match within about 0.2 m/s. With a lot of friction, 10 m gives about 11.9 m/s."
+  world: "Engineers make each hill of a real coaster lower than the energy of the cart allows, because friction and air resistance take a share all the way round."
+
+upthrust:
+  hook: "In a swimming pool you can lift a friend with one arm. On land you cannot. Has your friend become lighter?"
+  big_idea: "A liquid pushes up on anything in it. This push is called upthrust, and it is equal to the weight of the liquid that the object pushes out of the way."
+  words:
+    - {term: "Upthrust", def: "The upward push of a liquid on an object, measured in newtons (N)."}
+    - {term: "Displace", def: "To push liquid out of the way and take its place."}
+    - {term: "Weight", def: "The pull of gravity on an object, measured in newtons (N)."}
+  myth: "The deeper an object goes, the more the water pushes it up."
+  truth: "Once the whole object is under, the upthrust stays the same. The push on the top and the push on the base both grow by the same amount."
+  expect: "The aluminium block reads 5.30 N in air and 3.35 N fully under fresh water, so the upthrust is 1.95 N and about 200 g of water runs out. Upthrust against volume is a straight line through the origin. The oak block floats in every liquid with an upthrust of 1.45 N, equal to its weight. The crown is brass, not gold."
+  world: "A submarine takes in sea water to dive and pushes it out again to rise, so its weight can match the upthrust."
+
+ripple-tank:
+  hook: "Tap the water faster and the waves get closer together. Do they also travel faster?"
+  big_idea: "Frequency × wavelength = wave speed. In the deep water of this tank the speed hardly changes, so a higher frequency means a shorter wavelength."
+  words:
+    - {term: "Frequency", def: "The number of waves each second, measured in hertz (Hz)."}
+    - {term: "Wavelength", def: "The distance from one wave to the next, for example from crest to crest."}
+    - {term: "Diffraction", def: "The way waves spread out after they pass through a gap."}
+  myth: "Waves with a higher frequency travel faster."
+  truth: "In the deep water of this tank they travel at almost the same speed. The waves are closer together, so more of them pass each second."
+  expect: "Deep water (5 mm): 5.5 cm at 4 Hz, 4.4 cm at 5 Hz, 2.8 cm at 8 Hz, 2.2 cm at 10 Hz and 1.4 cm at 16 Hz, so the speed is 22 to 23 cm/s. Shallow water (2 mm) at 8 Hz: 2.1 cm, so the speed is only 17 cm/s. In such shallow water the speed also rises with frequency (15 to about 20 cm/s): keep that for Grade 10."
+  world: "Engineers study how sea waves slow down, bend and spread out near a harbour, so that boats inside stay safe."
+
+half-life:
+  hook: "Nobody can say when one radioactive nucleus will decay. So how can a scientist say exactly when half of them will be gone?"
+  big_idea: "Each nucleus decays at a random moment, but every nucleus of one isotope has the same chance. With billions of nuclei the pattern is clear: the count rate falls by half in each half-life."
+  words:
+    - {term: "Half-life", def: "The time for half of the radioactive nuclei in a sample to decay."}
+    - {term: "Count rate", def: "The number of counts that a detector records in a set time, such as 10 s."}
+    - {term: "Background radiation", def: "Radiation that is always around us, from rocks, the air, buildings and space."}
+  myth: "After two half-lives, all of the sample has decayed."
+  truth: "After one half-life, half is left. After two, half of that half is left, which is one quarter."
+  expect: "Background: about 4 counts in 10 s. Protactinium-234m with the large amount at 5 cm starts near 590 corrected counts in 10 s and halves about every 70 s. Barium-137m halves about every 153 s. Most careful readings are within 15% of these values, because decay is random. The mystery sample halves about every 225 s (3.7 minutes), so it is vanadium-52. Amount and distance change the counts, not the half-life."
+  world: "Doctors choose isotopes with short half-lives for body scans, so that little radiation stays in the patient after the test."
+
+titration:
+  hook: "The label on a bottle of vinegar says 6% acidity. How could you check it with a flask, a tap and one drop of pink?"
+  big_idea: "In a titration you add alkali to an acid until the moles match. If you know the concentration of one solution and measure both volumes, you can calculate the concentration of the other."
+  words:
+    - {term: "Titre", def: "The volume added from the burette to reach the end point: end reading minus start reading."}
+    - {term: "Concordant", def: "Titres that agree closely, here within 0.10 cm³."}
+    - {term: "Concentration", def: "How many moles are dissolved in each dm³ of solution, in mol/dm³."}
+  myth: "A weak acid needs less alkali than a strong acid."
+  truth: "Strong and weak tell you how much of the acid splits into ions. The same volume and concentration of each needs the same amount of alkali."
+  expect: "25.0 cm³ of acid needs about 10.0 cm³ of alkali at 0.040 mol/dm³, 25.0 cm³ at 0.100 and 30.0 cm³ at 0.120, for both acids. The diluted vinegars need about 21.5 cm³ (cider, 0.86 mol/dm³ in the bottle) and 23.5 cm³ (white wine, 0.94 mol/dm³). Careful titres differ by 0.05 to 0.10 cm³."
+  world: "Food scientists use titration to check the acid in vinegar, fruit juice and milk."
+
+solubility:
+  hook: "You stir salt into a glass of water. At some point the last grains stay at the bottom. Would hot water save them?"
+  big_idea: "Water can hold only a certain mass of each salt at each temperature. When it holds the most it can, the solution is saturated: ions leave the crystal and join it at the same rate."
+  words:
+    - {term: "Solubility", def: "The greatest mass of a substance that dissolves in 100 g of water at one temperature."}
+    - {term: "Saturated solution", def: "A solution that cannot dissolve any more at that temperature."}
+    - {term: "Crystallisation", def: "Solid crystals form, for example when a hot saturated solution cools."}
+  myth: "Hot water always dissolves much more of any salt."
+  truth: "It depends on the salt. From 20 to 80 °C, potassium nitrate goes from 32 to 170 g, but sodium chloride goes only from 36 to 38 g."
+  expect: "Potassium nitrate in 100 g of water: about 32 g at 20 °C, 63 g at 40 °C, 109 g at 60 °C and 170 g at 80 °C. Sodium chloride: 36 to 38 g. Blue copper sulfate crystals: 35 g at 20 °C and 131 g at 80 °C. Readings can be up to 1 g higher. Cooling saturated potassium nitrate from 60 to 20 °C gives about 78 g of crystals."
+  world: "Factories dissolve a salt in hot water and cool it to get pure crystals. Sea salt needs the sun instead, because sodium chloride hardly changes with temperature."
+
+reaction-time:
+  hook: "A ruler falls between your fingers. You see it at once, but you cannot catch it at once. Where does the time go?"
+  big_idea: "When you react, a signal goes from your eye to your brain, down the spinal cord and along a nerve to a muscle. The signal is fast, but the brain needs time to notice and decide, and a second job can make that time longer."
+  words:
+    - {term: "Reaction time", def: "The time between something that happens and your body's answer to it."}
+    - {term: "Nerve", def: "A bundle of long cells that carries signals through the body."}
+    - {term: "Spinal cord", def: "The thick bundle of nerves inside your backbone. It links the brain to the body."}
+  myth: "Catching a falling ruler is a reflex."
+  truth: "You see the ruler, your brain decides, and then your hand moves. A reflex, such as pulling your hand from a hot pan, does not wait for the brain."
+  expect: "Every student has different numbers, so compare each student only with their own results. Times of 270 to 350 ms give catches at about 36 to 60 cm. The screen and button add a small delay, often 60 to 130 ms. Many students have a longer mean with a second job, but not all, and both are results. A miss means more than 452 ms on Earth."
+  world: "A driver who reads a message needs longer to notice danger. At 50 km/h, a car travels about 14 m in every extra second."
+
+predator-prey:
+  hook: "We take every fox off an island. Do the rabbits have a better life for ever?"
+  big_idea: "Predators and prey control each other. More rabbits feed more foxes, more foxes eat more rabbits, and then the foxes go hungry. The changes come with a delay, so both numbers move in waves."
+  words:
+    - {term: "Predator", def: "An animal that hunts and eats other animals."}
+    - {term: "Prey", def: "An animal that is hunted and eaten."}
+    - {term: "Population", def: "All the animals of one kind in one place."}
+  myth: "Without foxes, the number of rabbits goes up for ever."
+  truth: "The rabbits stop when they have eaten almost all the grass. Food is a limit too."
+  expect: "300 rabbits and 4 foxes: the rabbits peak near 900 in about year 3, the foxes near 20 in about year 6. With no foxes, the rabbits rise to about 1200 and stay there."
+  world: "In the forests of Canada, the number of lynx follows the number of snowshoe hares, one or two years later."
+
+outbreak:
+  hook: "One visitor with a mild, invented hiccup bug walks into a town of 200 people. Will it reach everybody, or nobody?"
+  big_idea: "An illness spreads when each ill person passes it to more than one other person. When enough people are protected, most chains stop, so people without the vaccine are safer too."
+  words:
+    - {term: "Outbreak", def: "Many people in one place fall ill with the same illness in a short time."}
+    - {term: "Vaccine", def: "It trains the body to fight an illness before the person meets it."}
+    - {term: "Herd protection", def: "When most people are protected, the illness cannot find a way to the others."}
+  myth: "A vaccine only helps the person who gets it."
+  truth: "It also breaks chains. In this town, about 84% of people without the vaccine fall ill when nobody is vaccinated, and few of them do when 60% or more are."
+  expect: "Medium bug, usual meetings, means of three runs: about 167 of 200 people ill at 0% vaccinated, 83 at 20%, 46 at 40%, 15 at 50% and 0 to 10 from 60% upwards. Single runs differ a lot, and some outbreaks end at once by chance, so students need repeats."
+  world: "Health teams use models like this one to plan for an outbreak: they ask how fast an illness spreads and how many people are protected."
+
+seasons:
+  hook: "In January the Earth is nearly as close to the Sun as it ever gets. So why are people in London wearing coats, while people in Sydney are at the beach?"
+  big_idea: "The Earth is tilted, and its axis points the same way all year. So in June the north leans towards the Sun, with long days and a high Sun, and in December it is the turn of the south."
+  words:
+    - {term: "Axis", def: "The line from pole to pole that the Earth spins around."}
+    - {term: "Latitude", def: "How far north or south of the equator a place is, in degrees."}
+    - {term: "Daylight", def: "The time from sunrise to sunset."}
+  myth: "It is summer when the Earth is closer to the Sun."
+  truth: "The Earth is nearest to the Sun in early January, when it is winter in the north. The tilt makes the seasons: it changes the length of the day and the height of the Sun."
+  expect: "London goes from 7.9 hours in December to 16.6 hours in June. Sydney is the opposite: 14.4 hours in December and 9.9 in June. At the equator it is 12.1 hours in every month. With no tilt, both towns have about 12 hours all year."
+  world: "People who fit solar panels use the height of the Sun in each season to choose the best angle for the panels."
+
+earthquake:
+  hook: "The ground shakes in three towns. Nobody saw where it began. How can three wiggly lines on paper show the place?"
+  big_idea: "An earthquake sends out P waves and S waves at the same moment. P waves are faster, so the gap between them grows with distance, and three distances give one place."
+  words:
+    - {term: "P wave", def: "The fast wave that arrives first. It pushes and pulls the rock along the way it travels."}
+    - {term: "S wave", def: "The slower wave that arrives second. It shakes the rock across the way it travels."}
+    - {term: "Epicentre", def: "The place on the surface right above the start of an earthquake."}
+  myth: "One station is enough to find where an earthquake began."
+  truth: "One station gives the distance but not the direction, so the place could be anywhere on a circle. Three circles meet at one point."
+  expect: "The gap is about 0.12 s for every kilometre: 6.5 s at 54 km, 15.5 s at 136 km and 35.5 s at 296 km. Distance ÷ gap is between about 8 and 9, with a mean of about 8.5. The wave speeds give 8.4 km for each second. Mystery X is on the plate boundary in the north: about 92 km from Alder, 256 km from Brook and 152 km from Cove."
+  world: "Earthquake warning systems notice the P wave and send a message before the larger S wave arrives. Even a few seconds help people to drop, cover and hold on."

@@ -1,0 +1,50 @@
+{
+ "moments": {
+  "do": "L.set(\"dr\",40)",
+  "wait": 1500
+ },
+ "roller-coaster": {
+  "do": "pick('load','full');L.set('h1',15);L.set('h2',9);start();while(L.state.x<8.2)await wait(16);start();",
+  "wait": 300
+ },
+ "upthrust": {
+  "do": "document.querySelector('.lab-stage').classList.add('is-used');L.set('clamp',-3)",
+  "wait": 2500
+ },
+ "ripple-tank": {
+  "do": "pick('tank','gap');pick('f',8);pick('n',4);L.set('gap',2.8);L.act('freeze');const c=((L.state.ph/6.283185)%1+4)*2.755;L.set('b',27);L.set('a',+c.toFixed(1));L.set('b',+(L.state.a+11).toFixed(1));document.querySelector('.lab-stage').classList.add('is-used');",
+  "wait": 900
+ },
+ "half-life": {
+  "do": "const fin=async()=>{for(let i=0;i<3000;i++){if(document.querySelector('.lab-btn-go').textContent==='Finished')return;await wait(100)}};start();await fin();L.set('bg',4);pick('src','pa');start();await fin();L.set('a',20);L.set('b',90);L.act('save');document.querySelector('.lab-stage').classList.add('is-used');",
+  "wait": 600
+ },
+ "titration": {
+  "do": "pick('acid','cider');Object.assign(L.state,{start:0.7,va:25,vb:21.52,tap:0,flash:0});document.querySelector('.lab-stage').classList.add('is-used');",
+  "wait": 1200
+ },
+ "solubility": {
+  "do": "const nap=setInterval(()=>document.dispatchEvent(new Event('pointerdown')),800);pick('salt','cuso4');L.set('set',80);await wait(4000);for(let i=0;i<13;i++)L.act('add');await wait(4000);L.set('pred',95);L.set('set',20);await wait(7000);document.querySelector('.lab-stage').classList.add('is-used');clearInterval(nap);",
+  "wait": 900
+ },
+ "reaction-time": {
+  "do": "L.act('go');const s=L.state;s.phase='fall';s.t0=performance.now()-300;L.act('go');L.record();document.querySelector('.lab-stage').classList.add('is-used')",
+  "wait": 2500
+ },
+ "predator-prey": {
+  "do": "document.querySelector('.lab-stage').classList.add('is-used');start();while(L.state.n<405)await wait(20);start();",
+  "wait": 700
+ },
+ "outbreak": {
+  "do": "L.set('van',40); pick('spread','high'); start(); while(L.state.k<250 && L.state.active) await wait(20); start(); return [L.state.ill,L.state.total,L.state.k/20]",
+  "wait": 400
+ },
+ "seasons": {
+  "do": "L.act('lon');L.set('m',6);document.querySelector('.lab-stage').classList.add('is-used');for(let i=0;i<700;i++){await wait(40);const c=[...document.querySelectorAll('.lab-bench svg circle')].find(e=>e.getAttribute('r')==='8.5'),x=c?+c.getAttribute('cx'):0;if(i>30&&x>375&&x<440)break}",
+  "wait": 40
+ },
+ "earthquake": {
+  "do": "const run=async()=>{speed();start();for(let i=0;i<400&&!L.state.done;i++)await wait(100)};await run();for(const [k,p,s,r] of [['b',47.5,79,267],['c',26,41.5,136],['a',21,34.5,108]]){pick('st',k);L.set('p',p);L.set('s',s);L.set('r',r);await wait(80)}document.querySelector('.lab-stage').classList.add('is-used')",
+  "wait": 400
+ }
+}

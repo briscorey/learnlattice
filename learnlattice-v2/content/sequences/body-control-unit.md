@@ -90,6 +90,7 @@ weeks:
       - focus: "Try the plan"
         steps:
           - { kind: investigation, page: "/resources/the-reaction-time-experiment/", title: "The Reaction Time Experiment", meta: "One lesson", why: "The ruler method in short steps, with box plots. Let students change it to fit their own plan: quiet and distracted." }
+          - { kind: lab, page: "/labs/reaction-time/", title: "Catch the ruler", why: "The same test on a screen, for a class with no rulers or a student who was away. Catch, read the scale and change the distance into a time." }
   - title: "Crossing the gap"
     question: "How can a drink change a signal?"
     icon: "cup"

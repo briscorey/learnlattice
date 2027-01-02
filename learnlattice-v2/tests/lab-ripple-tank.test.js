@@ -44,7 +44,7 @@ for (const [f, L, n, lam] of rows) {
 ok(near(M.speed(8, D), 22.0, 0.1) && near(M.speed(8, H), 17.0, 0.1), 'step 4: 22 and 17 cm/s at 8 Hz');
 // The ruler must touch bright bands: distance from the nearest one, in wavelengths
 ok(M.off(3) === 0 && near(M.off(2.9), 0.1, 1e-9) && near(M.off(-1.2), 0.2, 1e-9) && near(M.off(4.5), 0.5, 1e-9), 'distance from a bright band');
-ok(M.off(6 / M.wavelength(8, D)) > M.TOL, 'the ruler as it opens (6.0 cm at 8 Hz) cannot touch two bands exactly');
+ok(M.off(6.9 / M.wavelength(8, D)) > 2 * M.TOL, 'the ruler as it opens (6.9 cm at 8 Hz) can never have both ends on bright bands');
 // Challenges
 const row = (mode, f, n, o) => { const h = mode === 'shallow' ? H : D, L = Math.round(M.wavelength(f, h) * n * 10) / 10; return { vals: Object.assign({ mode, f, n, L, lam: M.result(L, n), water: mode === 'shallow' ? 'shallow' : 'deep', gap: null, pred: false }, o) }; };
 const T = M.TESTS;

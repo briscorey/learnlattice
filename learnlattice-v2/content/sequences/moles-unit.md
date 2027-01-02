@@ -142,6 +142,7 @@ weeks:
       - focus: "In water and in air"
         steps:
           - { kind: generator, page: "/worksheets/science/chemistry/moles/", level: silver, mix: "46", title: "Concentration and gas volumes", meta: "Silver suits Grade 10", why: "Change cm³ to dm³ on its own line, every time. This is not on the test, so leave it out if you are short of time." }
+          - { kind: lab, page: "/labs/titration/", stretch: true, title: "Titration: how much acid is in vinegar?", meta: "For Grade 10, one extra lesson", why: "Concentration becomes a tool: stop on the right drop, take three readings that agree and work out the acid in two vinegars." }
           - { kind: game, page: "/games/topics/moles/", title: "Moles review games", meta: "Teams on the board, no calculator", why: "The last twenty minutes. The questions go from formula mass to reacting masses, with a few on concentration." }
       - focus: "Criterion D task"
         span: 2

@@ -88,6 +88,7 @@ weeks:
       - focus: "Three numbers, one equation"
         steps:
           - { kind: worked, page: "/worked-examples/wave-equation.html", title: "The Wave Equation, step by step", why: "Problems 1 and 2 today. Problem 3 belongs to week 4 and problem 4 to week 5." }
+          - { kind: lab, page: "/labs/ripple-tank/", title: "Waves in a ripple tank", why: "Freeze the water and measure the waves with a ruler. Students change the frequency and find out what stays the same." }
           - { kind: generator, page: "/worksheets/science/physics/waves/", level: bronze, mix: "3", title: "The wave equation", meta: "Bronze suits Grade 9", why: "Speed from frequency and wavelength. Start with six questions, not twelve." }
       - focus: "Criterion C task"
         span: 2

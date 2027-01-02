@@ -100,7 +100,7 @@ groups:
       - {code: "MS-PS2-3", say: "Find what makes an electric or magnetic force stronger", also: "magnets electromagnets", labs: [electromagnet]}
       - {code: "MS-PS2-4", say: "Show that gravity depends on mass", also: "gravitational mass weight", labs: [planet-weight]}
       - {code: "MS-PS3-3", say: "Design something that slows down or speeds up heat transfer", also: "thermal energy insulators conductors", labs: [insulation], comics: [why-does-metal-feel-colder, will-a-coat-melt-the-snowman]}
-      - {code: "MS-PS3-5", say: "Explain where the energy goes when something slows down or stops", also: "kinetic energy transfer", labs: [bouncing-ball], games: [energy-relay]}
+      - {code: "MS-PS3-5", say: "Explain where the energy goes when something slows down or stops", also: "kinetic energy transfer", labs: [bouncing-ball, roller-coaster], games: [energy-relay]}
       - {code: "MS-PS4-1", say: "Describe waves, amplitude and energy", also: "sound", labs: [sound-waves], games: [wave-match]}
       - {code: "MS-PS4-2", say: "Model how light is reflected, absorbed or let through", also: "refraction transmitted lens color", sheets: [light], labs: [reflection, refraction, colour, lenses], games: [mirror-maze]}
       - {code: "MS-LS1-1", say: "Find evidence that living things are made of cells", sheets: [magnification], labs: [microscope]}
@@ -110,11 +110,11 @@ groups:
       - {code: "MS-LS1-6", say: "Explain how plants make food with light", also: "photosynthesis", labs: [photosynthesis], comics: [what-do-plants-eat]}
       - {code: "MS-LS1-7", say: "Model how food releases energy in cells", also: "cellular respiration", labs: [yeast]}
       - {code: "MS-LS2-3", say: "Model how energy and matter move through an ecosystem", also: "food webs energy", games: [web-keeper]}
-      - {code: "MS-LS2-4", say: "Explain how one change affects other populations", also: "food webs", games: [web-keeper], comics: [are-rabbits-better-off-without-foxes]}
+      - {code: "MS-LS2-4", say: "Explain how one change affects other populations", also: "food webs", labs: [predator-prey], games: [web-keeper], comics: [are-rabbits-better-off-without-foxes]}
       - {code: "MS-LS3-2", say: "Model why children differ from their parents", also: "genetics heredity punnett", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes], comics: [is-the-dominant-gene-the-most-common]}
       - {code: "MS-LS4-4", say: "Explain why some traits help survival", also: "natural selection evolution", labs: [natural-selection]}
       - {code: "MS-LS4-6", say: "Use numbers to show natural selection over time", also: "evolution", labs: [natural-selection]}
-      - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases], games: [moon-post], comics: [why-is-summer-hot, is-it-earths-shadow-on-the-moon]}
+      - {code: "MS-ESS1-1", say: "Model Moon phases, eclipses and seasons", labs: [moon-phases, seasons], games: [moon-post], comics: [why-is-summer-hot, is-it-earths-shadow-on-the-moon]}
       - {code: "MS-ESS1-2", say: "Explain what gravity does in the solar system", also: "orbits weight mass", labs: [planet-weight]}
       - {code: "MS-ESS1-3", say: "Compare sizes and distances in the solar system", sheets: [space-scale]}
       - {code: "MS-ESS2-1", say: "Model how rocks change", also: "rock cycle", labs: [crystals], games: [rock-road], comics: [is-there-a-sea-of-lava-under-your-feet]}
@@ -126,20 +126,21 @@ groups:
     rows:
       - {code: "HS-PS1-1", say: "Use the periodic table to predict properties", also: "atoms electrons", sheets: [atomic-structure], games: [atom-builder], comics: [why-dont-we-fall-through-the-floor]}
       - {code: "HS-PS1-5", say: "Explain how temperature and concentration change reaction rate", also: "rates collision", labs: [reaction-rates]}
-      - {code: "HS-PS1-7", say: "Use math to show that mass is conserved in a reaction", also: "balancing equations stoichiometry moles", sheets: [balancing-equations, moles], games: [reaction-bench], comics: [does-a-mole-of-everything-weigh-the-same]}
+      - {code: "HS-PS1-7", say: "Use math to show that mass is conserved in a reaction", also: "balancing equations stoichiometry moles", sheets: [balancing-equations, moles], labs: [titration], games: [reaction-bench], comics: [does-a-mole-of-everything-weigh-the-same]}
+      - {code: "HS-PS1-8", say: "Model how the nucleus changes in radioactive decay", also: "nuclear half-life alpha beta gamma", labs: [half-life]}
       - {code: "HS-PS2-1", say: "Use data to link force, mass and acceleration", also: "newton second law", sheets: [forces], labs: [newtons-second-law]}
-      - {code: "HS-PS3-1", say: "Calculate how energy changes in a system", sheets: [energy]}
-      - {code: "HS-PS4-1", say: "Use wave speed, frequency and wavelength", sheets: [waves], labs: [refraction], games: [wave-match], comics: [does-a-louder-shout-travel-faster]}
+      - {code: "HS-PS3-1", say: "Calculate how energy changes in a system", sheets: [energy], labs: [roller-coaster]}
+      - {code: "HS-PS4-1", say: "Use wave speed, frequency and wavelength", sheets: [waves], labs: [refraction, ripple-tank, earthquake], games: [wave-match], comics: [does-a-louder-shout-travel-faster]}
       - {code: "HS-ESS3-5", say: "Use climate data to see how fast the Earth is warming", also: "climate change greenhouse", comics: [does-one-cold-day-end-global-warming]}
       - {code: "HS-LS1-3", say: "Investigate how the body keeps itself in balance", also: "homeostasis feedback insulin nervous system", labs: [heart-rate], comics: [does-your-brain-pull-your-hand-away]}
       - {code: "HS-LS3-3", say: "Use probability to explain how traits are shared out", also: "genetics heredity", sheets: [punnett-squares], labs: [inheritance], games: [monster-genes], comics: [is-the-dominant-gene-the-most-common]}
       - {code: "HS-LS4-3", say: "Use statistics to show a helpful trait spreading", also: "evolution natural selection", labs: [natural-selection]}
 no_code:
-  - {t: "Mixtures and density", sheets: [separating-mixtures, density], labs: [separating-mixtures, chromatography, density, dissolving], games: [separation-station, float-fleet], comics: [where-did-the-sugar-go, why-does-a-huge-ship-float]}
+  - {t: "Mixtures and density", sheets: [separating-mixtures, density], labs: [separating-mixtures, chromatography, density, dissolving, upthrust, solubility], games: [separation-station, float-fleet], comics: [where-did-the-sugar-go, why-does-a-huge-ship-float]}
   - {t: "Acids and testing", sheets: [acids-and-alkalis], labs: [neutralisation, antacid, flame-tests, food-tests], games: [lake-rescue]}
   - {t: "Electricity", sheets: [electricity], labs: [circuits, resistance, electrolysis], games: [circuit-rescue]}
-  - {t: "More physics", labs: [pendulum, spring, gas-pressure, infrared, fuels]}
-  - {t: "Biology and data skills", sheets: [processing-data], labs: [enzymes, quadrats]}
+  - {t: "More physics", labs: [pendulum, spring, gas-pressure, infrared, fuels, moments]}
+  - {t: "Biology and data skills", sheets: [processing-data], labs: [enzymes, quadrats, reaction-time, outbreak]}
   - {t: "Fractions and mixed algebra", sheets: [mixed], games: [potion-pour]}
 grades:   # US grade, usual age, England, Australia, MYP
   - ["Grade 6", "11 to 12", "Year 7", "Year 6", "Year 1"]

@@ -25,11 +25,12 @@ ok(near(M.run(10, 6, NO).top, Math.sqrt(2 * 9.8 * 4), 0.003), 'speed on a 6 m se
 
 // the total energy stays the same: within 0.5% is asked, and the model is much better
 let worst0 = 0, worst = 0, ended = true, wrong = 0;
-for (let h1 = 4; h1 <= 20; h1 += 0.5) for (let h2 = 5; h2 <= 16; h2 += 0.5) for (const f of [NO, LITTLE, LOT]) {
+for (let h1 = M.H1[0]; h1 <= M.H1[1]; h1 += 0.5) for (let h2 = M.H2[0]; h2 <= M.H2[1]; h2 += 0.5) for (const f of [NO, LITTLE, LOT]) {
   const s = M.run(h1, h2, f); if (f) worst = Math.max(worst, s.worst); else worst0 = Math.max(worst0, s.worst);
   if (!/rest|back|station/.test(s.end)) ended = false;
   if (!f && (s.top != null) !== (h1 > h2)) wrong++;
   if (f && s.top != null && h1 <= h2) wrong++;
+  if ((s.top != null && s.turn != null) || (s.end === 'station' && s.top == null)) wrong++;
 }
 ok(worst0 < 0.005, 'energy stays within 0.5% with no friction, every pair of hills: ' + worst0);
 ok(worst < 0.005, 'kinetic + gravitational + friction work stays within 0.5%: ' + worst);
@@ -48,6 +49,8 @@ const c = M.cart(10, 6); ok(near(M.total(c) * M.MASS.full / 1000, 58.8, 0.001), 
 const fine = M.cart(10, 6); while (fine.vg == null) M.step(fine, 0.001, LOT); ok(near(fine.vg, M.run(10, 6, LOT).vg, 0.001), 'a smaller time step gives the same speed');
 // light gate reads to 0.1 m/s
 ok(M.read(14.03, 0) === 14 && M.read(14, 1) === 14.1 && M.read(14, -3) === 13.9, 'light gate rounding and random error');
+// challenge 3 accepts both pairs of hills that are right, with a gate error of up to 2 standard deviations
+for (const [a, b] of [[13, 7], [13.5, 7.5]]) { const s = M.run(a, b, LOT); ok([-2, 0, 2].every(e => M.read(s.vg, e) >= 13.7 && M.read(s.vg, e) <= 14.3 && M.read(s.top, e) <= 4), `challenge 3: ${a} m and ${b} m always count`); }
 // challenge 3 has an answer at the heights that students can set
 const s3 = M.run(13, 7, LOT); ok(s3.vg > 13.85 && s3.vg < 14.15 && s3.top < 3.8 && M.run(13, 6.5, LOT).top > 4.2 && M.run(13, 7.5, LOT).top == null, 'challenge 3: 13 m and 7 m work, 6.5 m and 7.5 m do not');
 ok(M.run(12, 11.5, NO).top < 3.8 && M.run(12, 11, NO).top > 4.2, 'challenge 1: only half a metre lower works');

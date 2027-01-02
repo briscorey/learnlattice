@@ -129,6 +129,7 @@ weeks:
       - focus: "Four parts of the blood"
         steps:
           - { kind: game, page: "/games/topics/body/", title: "Body systems review games", meta: "Choose Inside the blood", why: "Red cells, white cells, platelets and plasma in one team game. Students need them for the task." }
+          - { kind: lab, page: "/labs/outbreak/", stretch: true, title: "Stopping an outbreak", meta: "For Grade 8", why: "What do white cells and a vaccine change for a whole town? An invented, mild bug, 200 people and one visitor." }
       - focus: "Criterion D task"
         span: 2
         steps:

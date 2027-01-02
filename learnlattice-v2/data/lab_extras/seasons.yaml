@@ -18,7 +18,7 @@ sample:
 differentiation:
   support:
     - "Use London only, and record January, March, June, September and December."
-    - "Look at the circle on the globe. Gold is day and blue is night. Which part is longer?"
+    - "Look at the town's circle on the globe. Gold is day and blue is night. Which part is longer?"
     - "Sentence starter: In June, London has ... hours of daylight because the north of the Earth leans ... the Sun."
   challenge:
     - "On 15 June the Sun is straight overhead at about 23° N. Use this to predict its height at noon in a town at 40° N, then check. (It is 73°.)"

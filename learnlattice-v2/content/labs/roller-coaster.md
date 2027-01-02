@@ -17,13 +17,13 @@ variables:
   controlled: "Load of the cart, friction, release from rest, position of the light gate"
 steps:
   - "Predict: if the first hill is twice as high, will the cart be twice as fast at the bottom?"
-  - "Keep the cart empty with no friction. Pull the first hill to 5 m, press Start and wait for the reading. Repeat for 8, 10, 15 and 20 m."
+  - "Keep the cart empty with no friction. Start with a first hill of 10 m, then try 15, 20, 8 and 5 m. If the cart rolls back, the gate speed still counts."
   - "Describe the shape of your graph. How much higher must the hill be to double the speed from 5 m?"
   - "Run the same heights with a lot of friction. Use the energy tank to explain why the speed changes."
   - "Extension: with no friction, find which second hills the cart can pass from a 10 m start. Write a rule, then test it from another height."
 grade10: "Calculate speed² for each no-friction reading and plot it against height. Explain why the line is straight and passes through the origin, and use its gradient to find g (gradient = 2g)."
 safety: "If you build a marble track in class, wear eye protection, clear the floor around it and pick up marbles at once so that nobody slips."
-lessons: ["/resources/energy-transfer-investigation", "/resources/speed-distance-time-investigation"]
+lessons: ["/resources/energy-transfer-investigation"]
 assessments: ["/resources/the-energy-and-heat-test-criterion-a", "/resources/energy-and-waves-test-criterion-a"]
 worksheet:
   table: ["First hill (m)", "Cart", "Friction", "Gate speed (m/s)"]

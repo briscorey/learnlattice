@@ -1,0 +1,29 @@
+sample:
+  caption: "Example numbers for one person, worked out with the falling ruler formula (not a target)"
+  columns: ["Second job", "Drop", "Distance fallen (cm)", "Reaction time (ms)", "Count"]
+  rows:
+    - ["No second job", "1", "36.5", "273", "-"]
+    - ["No second job", "2", "38.5", "280", "-"]
+    - ["No second job", "3", "41.0", "289", "-"]
+    - ["Counting circles", "1", "54.5", "334", "right"]
+    - ["Counting circles", "2", "60.5", "351", "right"]
+    - ["Counting circles", "3", "66.0", "367", "right"]
+  plot: {xcol: 2, ycol: 3}
+  look_for:
+    - "The means are 281 ms with no second job and 351 ms while counting circles."
+    - "The gap of 70 ms is larger than the range in each set (16 ms and 33 ms), so this person was slower with a second job."
+    - "Distance and time do not grow in equal steps, because the ruler speeds up as it falls."
+    - "Your numbers will be different. Compare your results only with your own."
+differentiation:
+  support:
+    - "Use two conditions only: no second job, and counting back in threes."
+    - "If the ruler often falls past your hand, choose the Moon. It falls more slowly there, so you have 1.1 s to catch it."
+    - "Sentence starter: With a second job, my mean reaction time was ... ms longer, because my brain ..."
+  challenge:
+    - "You missed two drops. They are not in your mean. Is your true mean longer or shorter than the one on the graph? Explain."
+    - "Plan a test to find out if practice changes your mean. How will you make it fair?"
+  eal:
+    - {word: "reaction time", simple: "the time between something that happens and your answer to it", icon: "⏱️"}
+    - {word: "signal", simple: "a message that travels along a nerve", icon: "⚡"}
+    - {word: "distraction", simple: "something that takes your attention away", icon: "🔔"}
+    - {word: "predict", simple: "say what you think will happen before you test it", icon: "🔮"}

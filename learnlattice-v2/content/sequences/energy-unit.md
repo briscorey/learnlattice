@@ -62,6 +62,7 @@ weeks:
       - focus: "Up and down"
         steps:
           - { kind: interactive, page: "/interactives/energy.html", title: "Energy Explorer: Roller coaster", why: "Move the cart by hand and watch two bars. When one gets shorter, the other gets longer." }
+          - { kind: lab, page: "/labs/roller-coaster/", title: "Energy on a roller coaster", meta: "Grades 9–10 can calculate the speed", why: "Now with numbers. Build two hills, let the cart run and read four energy stores at the lowest point. Does a heavier cart go faster?" }
           - { kind: words, page: "/eal/energy-and-heat/", title: "Energy and heat: picture word bank and word mat", why: "Print the word mat now and keep it on the tables for the whole unit." }
       - focus: "Build a chain"
         steps:

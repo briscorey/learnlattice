@@ -54,6 +54,15 @@
   var view = { key: '', n: 0, v: 0, m: 0, t: 0 };   // needle and beaker follow the model with a little delay, as real ones do
   function now(s, p) { return read(p.obj, p.liq, s.d, s.vmax, s.err[Math.round((Math.min(s.d, H) - DMIN) * 4)], s.drip); }
   function dialY(d) { return YS + d * CM - 50 - TH - 12 - R; }
+  /* what to do next: the words on the bench top, and the same words under the picture on a phone */
+  function say(s, p) {
+    var r = now(s, p), marks = p.obj === 'metal' || p.obj === 'wood';
+    return r.notFull ? 'The level is low. Lift out and refill the can first.'
+      : r.floats ? 'The thread is loose: it floats. How much is under?'
+        : r.full ? (s.d < DMAX ? 'All of it is under. Go deeper: what changes?' : 'This is as deep as it goes. Did the upthrust change?')
+          : r.V > 0 ? (marks ? 'Read the mark at the liquid line. Record, then go deeper.' : 'Record, then go deeper.') : 'Pull the red knob or the object down.';
+  }
+  function pill(g, t, col) { S('rect', { x: 281, y: 138, width: 190, height: 25, rx: 12.5, fill: col }, g); K.txt(g, 376, 155, t, null, 'fill:#fff;font-size:14px;font-weight:700'); }
   function P(g, d, a) { return S('path', Object.assign({ d: d, fill: 'none' }, a || {}), g); }
 
   /* ---------- the newton meter: a brass dial, 0 to 6 N, one small mark for each 0.1 N ---------- */
@@ -121,6 +130,7 @@
     canAct: function (s) { return s.vmax > 0 || s.d > DMIN; },
     init: function (p, r) { var e = []; for (var i = 0; i < 37; i++) e.push((r() * 2 - 1) * 0.006); return { d: DMIN, vmax: 0, err: e, drip: r() * 0.8 }; },
     act: function (s) { return Object.assign({}, s, { d: DMIN, vmax: 0 }); },
+    say: say,
     drag: function (s, p) {
       // both handles move the same clamp; the value is the height of the base of the object above the spout, so "down" is down
       var q = solve(p.obj, p.liq, s.d, s.vmax), oy = YS + (q.drop + q.i) * CM - 25;
@@ -133,7 +143,7 @@
       return { obj: p.obj, liq: p.liq, what: both(p.obj, p.liq), depth: r.depth, V: p.obj === 'crown' && r.V ? '?' : r.V, F: r.F, U: r.U, m: r.notFull ? '–' : r.m, full: r.full, floats: r.floats };
     },
     readoutText: function (r) { return r.what + '. Volume under the liquid: ' + r.V + ' cm³. Newton meter: ' + r.F.toFixed(2) + ' N. Upthrust: ' + r.U.toFixed(2) + ' N. Liquid pushed out: ' + (r.m === '–' ? 'refill the can first' : r.m + ' g') + '.' + (r.floats ? ' The object floats and the thread is loose.' : ''); },
-    columns: [{ key: 'V', label: 'Volume under (cm³)', dp: 0 }, { key: 'F', label: 'Newton meter (N)', dp: 2 }, { key: 'U', label: 'Upthrust (N)', dp: 2 }, { key: 'm', label: 'Pushed out (g)', dp: 0 }, { key: 'depth', label: 'Depth (cm)', dp: 1 }, { key: 'what', label: 'Object and liquid' }],
+    columns: [{ key: 'V', label: 'Volume under (cm³)', dp: 0, color: '#1F6FB2' }, { key: 'F', label: 'Newton meter (N)', dp: 2, color: '#7E22CE' }, { key: 'U', label: 'Upthrust (N)', dp: 2, color: '#15803D' }, { key: 'm', label: 'Pushed out (g)', dp: 0, color: '#0E7490' }, { key: 'depth', label: 'Depth (cm)', dp: 1 }, { key: 'what', label: 'Object and liquid' }],
     tiles: ['V', 'F', 'U', 'm'],
     graph: { x: 'V', y: 'U', xLabel: 'Volume under the liquid (cm³)', yLabel: 'Upthrust (N)', groupBySeries: true, join: false, fit: 'origin', xMax: function () { return 200; }, yMax: function () { return 2.5; },
       series: function (p) { return both(p.obj, p.liq); } },
@@ -229,9 +239,9 @@
       S('line', { x1: 312, x2: 440, y1: 86, y2: 86, class: 'upt-str', 'stroke-width': 1.5 }, g);
       dial(g, CX, dy, view.n);
 
-      if (r.floats && s.d * CM > q.i * CM + q.drop * CM + 1) A.pill(g, 376, 150, 'loose thread: it floats', '#15803D');
-      else if (r.notFull) A.pill(g, 376, 150, 'low level: refill the can', '#B91C1C');
-      K.txt(g, 20, 386, 'Pull the red knob or the object down', null, 'font-size:14px;font-weight:700;fill:#fff', 'start');
+      if (r.floats && s.d * CM > q.i * CM + q.drop * CM + 1) pill(g, 'loose thread: it floats', '#15803D');
+      else if (r.notFull) pill(g, 'low level: refill the can', '#B91C1C');
+      K.txt(g, 20, 386, say(s, p), null, 'font-size:14px;font-weight:700;fill:#fff', 'start');
     },
 
     particles: {

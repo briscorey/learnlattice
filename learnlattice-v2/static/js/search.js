@@ -122,9 +122,11 @@
     var a = Array.isArray(g) ? g.map(String) : String(g || '').split('|');
     return a.filter(Boolean).sort(function (x, y) { return x - y; });
   }
+  /* Words that every page of a type has: kept here and not in every row of the index. */
+  var TYPE_WORDS = { 'Virtual lab': 'experiment practical simulation lesson slides', Comic: 'comic cartoon story printable', Game: 'game games play review no prep' };
   /* One index row -> a search item with its word lists. */
   function prep(r) {
-    var it = { title: r[0], url: r[1], type: r[2] || '', subjects: r[3] ? r[3].split('|') : [], grades: grades(r[4]), desc: r[5] || '', kw: r[6] || '' };
+    var it = { title: r[0], url: r[1], type: r[2] || '', subjects: r[3] ? r[3].split('|') : [], grades: grades(r[4]), desc: r[5] || '', kw: ((r[6] || '') + ' ' + (TYPE_WORDS[r[2]] || '')).trim() };
     it.also = (r[7] || '').split('|').filter(Boolean);
     it.tw = words(it.title);
     it.yw = words(it.type + ' ' + it.subjects.join(' '));

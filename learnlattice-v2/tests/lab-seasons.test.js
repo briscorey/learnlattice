@@ -43,12 +43,29 @@ ok(M.read(6, 51.5, 45).hours === 24, '45 degree tilt: London has no night in Jun
 
 // The globe: the drawn part of the town circle in the light is the true share of the day (without refraction)
 for (const [m, lat] of [[1, 51.5], [4, -34], [6, 20], [9, 60], [12, -46]]) {
-  const F = M.frame(M.dayN(m), M.REAL); let lit = 0; for (let H = 0; H < 3600; H++) if (M.spot(F, lat, H / 10)[0] < 0) lit++;
+  const F = M.frame(M.dayN(m), M.REAL); let lit = 0; for (let H = 0; H < 3600; H++) if (M.spot(F, lat, H / 10)[0] * F.f < 0) lit++;
   const H0 = Math.acos(-Math.tan(lat * R) * Math.tan(F.dec * R)) / R;
   ok(near(lit / 3600 * 24, 2 * H0 / 15, 0.02), 'lit part of the circle, month ' + m);
   ok(near(Math.hypot(...F.A), 1, 1e-9) && near(Math.hypot(...F.m), 1, 1e-9) && near(Math.acos(F.A[1]) / R, M.REAL, 1e-9), 'the axis keeps its tilt, month ' + m);
-  ok(near(-F.A[0], Math.sin(F.dec * R), 1e-9), 'the axis leans to the Sun by the declination, month ' + m);
+  ok(near(-F.A[0] * F.f, Math.sin(F.dec * R), 1e-9), 'the axis leans to the Sun by the declination, month ' + m);
 }
+
+// The window agrees with the orbit picture: N leans right in every month, and the Sun is on the same side as in the orbit picture
+for (let m = 1; m <= 12; m++) {
+  const F = M.frame(M.dayN(m), M.REAL);
+  ok(F.A[0] > 0 && F.f === (m >= 4 && m <= 9 ? -1 : 1), 'N leans right, Sun on the correct side, month ' + m);
+  ok(near(F.m[0] * M.spot(F, 0, 90)[1] - F.m[1] * M.spot(F, 0, 90)[0], F.A[2], 1e-9), 'the globe is not a mirror image, month ' + m);
+}
+
+// The words of every panel come from one function and agree with the table, also near the polar circles
+for (let m = 1; m <= 12; m++) for (let l = -80; l <= 80; l++) for (const tilt of [0, 23.4, 45]) {
+  const w = M.words(l, M.decl(M.dayN(m), M.tiltOf(tilt))), r = M.read(m, l, tilt), s = M.say({ m, lat: l, name: '' }, { tilt });
+  if ((w.L === 0) !== (w.all === 'The Sun does not rise') || (w.L === 24) !== (w.all === 'The Sun does not set') || s.length > 90) ok(false, 'words ' + [m, l, tilt, s]);
+  if (w.L > 0 && !w.edge && w.noon !== r.noon + '° high at noon') ok(false, 'noon words ' + [m, l, tilt]);
+}
+ok(M.say({ m: 6, lat: 51.5, name: 'London' }, { tilt: '23.4' }) === 'London, June: sunrise 3:42, sunset 20:18. The Sun is 62° high at noon.', 'London in June in words');
+ok(M.say({ m: 12, lat: 66.5, name: 'Rovaniemi' }, { tilt: '23.4' }).endsWith('The Sun is at the horizon at noon.') && M.say({ m: 12, lat: 67, name: '' }, { tilt: '23.4' }).endsWith('at the horizon at noon.'), 'polar circle in December');
+ok(M.say({ m: 12, lat: 70, name: '' }, { tilt: '23.4' }) === '70° N, December: The Sun does not rise.', 'polar night in words');
 
 // Challenges: right answers pass, near misses do not
 const row = (m, l, t) => ({ trial: 1, vals: M.read(m, l, t == null ? 23.4 : t) }), set = (l, ms, t) => ms.map(m => row(m, l, t)), Q = M.QUEST;

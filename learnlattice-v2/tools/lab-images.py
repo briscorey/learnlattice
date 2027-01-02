@@ -37,6 +37,14 @@ ACT = {"sound-waves": ["Strike the fork"], "electromagnet": ["Switch on and dip 
 # Settings for labs whose first screen is not the best photo (the same ?lab= link as the Copy my setup button)
 SETUP = {"reflection": {"i": 40}, "lenses": {"u": 25, "s": 16.5}, "colour": {"filt": "green", "obj": "tomato"}, "infrared": {"place": "past"}}
 
+# Labs with things to pull: the steps before the photo, as a script (tools/lab_shot_steps.json; the same helpers as a student's hand)
+with open(os.path.join(ROOT, "tools/lab_shot_steps.json"), encoding="utf-8") as f:
+    STEPS = json.load(f)
+HELP = """window.L=document.querySelector('[data-lab]')._lab;window.wait=ms=>new Promise(r=>setTimeout(r,ms));
+window.pick=(id,v)=>{const i=L.inputs[id];i.value=v;i.dispatchEvent(new Event('input'));i.dispatchEvent(new Event('change'))};
+window.start=()=>document.querySelector('.lab-btn-go').click();
+window.speed=()=>[...document.querySelectorAll('.lab-btn')].find(b=>/Speed/.test(b.textContent)).click();0"""
+
 COLOURS = {"chemistry": ("#C0186A", "#FCE4F0"), "biology": ("#2E7A4C", "#DFF3E6"),
            "physics": ("#1F6FB2", "#E3EEF8"), "earth": ("#A0550C", "#F7EADB")}
 
@@ -115,14 +123,17 @@ def main():
         card = b.new_page(viewport={"width": 1200, "height": 630})
         for s in slugs:
             pg.goto(f"{BASE}/labs/{s}/" + ("?lab=" + urllib.parse.quote(json.dumps(SETUP[s])) if s in SETUP else "")); pg.wait_for_timeout(900)
+            if s in STEPS:
+                pg.locator("figure.lab-bench").first.scroll_into_view_if_needed()
+                pg.evaluate(HELP); pg.evaluate("async()=>{" + STEPS[s]["do"] + "}"); pg.wait_for_timeout(STEPS[s]["wait"])
             for label in ACT.get(s, []):
                 try: pg.get_by_role("button", name=label, exact=True).click(timeout=1500); pg.wait_for_timeout(150)
                 except Exception: pass
-            go = pg.locator("button.lab-btn-go") if s not in ACT else pg.locator("button.no-such-button")
+            go = pg.locator("button.lab-btn-go") if s not in ACT and s not in STEPS else pg.locator("button.no-such-button")
             if go.count():
                 try: go.first.click(timeout=1500)
                 except Exception: pass
-            pg.wait_for_timeout(2600 + 1000 * WAIT.get(s, 0))
+            if s not in STEPS: pg.wait_for_timeout(2600 + 1000 * WAIT.get(s, 0))
             im = Image.open(io.BytesIO(pg.locator("figure.lab-bench").first.screenshot())).convert("RGB")
             im.thumbnail((720, 720))
             im = im.crop((0, 0, im.width, min(im.height, int(im.width * 0.625))))

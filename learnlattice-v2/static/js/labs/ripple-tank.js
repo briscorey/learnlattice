@@ -87,6 +87,12 @@
     if (!s.frozen) return 'Freeze the waves first.';
     return bandsAt(p, px(s.a)) > TOL || bandsAt(p, px(s.b)) > TOL ? 'Pull each end of the ruler onto the middle of a bright band first.' : '';
   }
+  function tell(p, s) {   // two lines on the bench; the same words are page text on a phone
+    if (!s.lamp) return ['Lamp off: make a prediction', 'Set the ruler, then record'];
+    if (!s.frozen) return ['Slow motion: 10 times slower', 'Freeze the waves to measure them'];
+    if (!water(p, s)) return ['Strobe on: the picture stops', 'Keep both ends in the same depth'];
+    return why(p, s) ? ['Strobe on: the picture stops', 'Pull both ends onto bright bands'] : ['Both ends are on bright bands', 'Count the spaces between them'];
+  }
   function ruler(g, p, s) {
     var y = ry(p), top = line(p), a = px(s.a), b = px(s.b), L = s.b - s.a, i, small = '', big = '';
     [[a, 1], [b, 1]].forEach(function (q) {
@@ -99,7 +105,7 @@
     S('rect', { x: a, y: y, width: b - a, height: 27, fill: '#FFF7DC', 'fill-opacity': 0.93, stroke: '#3b2f10', 'stroke-width': 1 }, g);
     for (i = 0; i <= L * 2 + 0.01; i++) { var x = (a + i * CM / 2).toFixed(1); if (i % 2) small += 'M' + x + ' ' + y + 'v5'; else big += 'M' + x + ' ' + y + 'v9'; }
     S('path', { d: small, stroke: '#4a3b14', 'stroke-width': 1 }, g); S('path', { d: big, stroke: '#2b220b', 'stroke-width': 1.6 }, g);
-    for (i = 2; i < L - 0.8; i += 2) K.txt(g, a + i * CM, y + 22, String(i), null, 'font-size:12px;font-weight:800;fill:#2b220b');
+    for (i = 2; i < L - 0.8; i += 2) K.txt(g, a + i * CM, y + 22, String(i), null, 'font-size:13px;font-weight:800;fill:#2b220b');
     [[a - OUT, 1], [b + OUT, -1]].forEach(function (q) {
       S('circle', { cx: q[0], cy: y + 13, r: 12, fill: PINK, stroke: '#fff', 'stroke-width': 2.5 }, g);
       S('path', { d: 'M' + (q[0] - 2) + ' ' + (y + 8) + 'l-5 5l5 5M' + (q[0] + 2) + ' ' + (y + 8) + 'l5 5l-5 5', fill: 'none', stroke: '#500724', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
@@ -120,7 +126,7 @@
       { id: 'tank', label: 'In the tank', type: 'select', value: 'deep', live: true, options: [{ v: 'deep', label: 'Deep water (5 mm)' }, { v: 'shallow', label: 'Shallow water (2 mm)' }, { v: 'plate', label: 'Glass plate at an angle' }, { v: 'gap', label: 'Wall with a gap' }] }
     ],
     actions: [{ id: 'freeze', label: 'Freeze the waves', primary: true }, { id: 'lamp', label: 'Lamp off: predict' }],
-    init: function () { return { a: 6, b: 12, gap: 5, lamp: true, frozen: !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches) }; },
+    init: function () { return { a: 6, b: 12.9, gap: 5, lamp: true, frozen: !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches) }; },
     act: function (s, id) { var n = Object.assign({}, s); if (id === 'freeze') { n.frozen = !s.frozen; n.ph = view.ph; } else n.lamp = !s.lamp; return n; },
     canAct: function (s, id) { return id === 'lamp' || s.lamp; },
     drag: function (s, p) {
@@ -141,8 +147,9 @@
         mode: p.tank, gap: p.tank === 'gap' ? s.gap : null, pred: !s.lamp };
     },
     get recordHint() { return view.why; },
+    say: function (s, p) { return tell(p, s).join('. ') + '.'; },
     readoutText: function (r) { return r.f + ' Hz. Ruler length ' + r.L.toFixed(1) + ' cm, ' + r.n + (r.n === 1 ? ' wave' : ' waves') + ' counted.'; },
-    columns: [{ key: 'f', label: 'Frequency (Hz)', dp: 0 }, { key: 'water', label: 'Water' }, { key: 'L', label: 'Ruler (cm)', dp: 1 }, { key: 'n', label: 'Waves', dp: 0 }, { key: 'lam', label: 'Wavelength (cm)', dp: 2 }, { key: 'note', label: 'Note' }],
+    columns: [{ key: 'f', label: 'Frequency (Hz)', dp: 0, color: '#15803D' }, { key: 'water', label: 'Water' }, { key: 'L', label: 'Ruler (cm)', dp: 1, color: '#BE185D' }, { key: 'n', label: 'Waves', dp: 0, color: '#A16207' }, { key: 'lam', label: 'Wavelength (cm)', dp: 2 }, { key: 'note', label: 'Note' }],
     tiles: ['f', 'L', 'n'],
     graph: { x: 'f', y: 'lam', xLabel: 'Frequency (Hz)', yLabel: 'Wavelength (cm)', join: false, groupBySeries: true, xMax: function () { return 16; }, yMax: function () { return 6; },
       series: function (p, r) { return r.water + ' water' + (r.pred ? ', predicted' : ''); } },
@@ -265,7 +272,7 @@
       var ka = (-225 + (f - 4) / 12 * 270) * Math.PI / 180;
       S('circle', { cx: 134, cy: 361, r: 15, fill: 'url(#ll-metal)', stroke: '#0b1220', 'stroke-width': 1.5 }, g);
       S('path', { d: 'M134 361L' + (134 + 12 * Math.cos(ka)) + ' ' + (361 + 12 * Math.sin(ka)), stroke: '#1e293b', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
-      var say = !on ? ['Lamp off', 'Set the ruler, then record'] : s.frozen ? ['Strobe on: the picture stops', 'Count the spaces between bands'] : ['Slow motion', '10 times slower than real water'];
+      var say = tell(p, s);
       if (on) S('circle', { cx: 192, cy: 361, r: 17, fill: s.frozen ? '#F0F9FF' : GOLD, 'fill-opacity': 0.25 }, g);
       S('circle', { cx: 192, cy: 361, r: 11, fill: !on ? '#1e293b' : s.frozen ? '#F0F9FF' : GOLD, stroke: '#0b1220', 'stroke-width': 2 }, g);
       K.txt(g, 214, 356, say[0], null, 'font-size:15px;font-weight:800;fill:#F8FAFC', 'start');

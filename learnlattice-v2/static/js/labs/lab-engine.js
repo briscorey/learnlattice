@@ -24,6 +24,7 @@
  *     controls: [{..., live: true}],            // this control changes the running experiment; it does not reset it
  *     onLive(state, id, params) -> state,       // called after a live control changes
  *     // a handle may also have size (bench units across) and rearm: true (moving it after a finished run sets up the next run)
+ *     emptyText: 'Pull the tap handle to begin. Readings appear here.',   // for the empty table, when Start is not the first step
  *     vary: true,              // labs about chance: a different run of luck each time the page opens (left out: always the same runs)
  *     say: (state, params, {running, rows}) -> text,   // the words on the bench again as page text, shown under the picture on a phone
  *     columns: [{..., color: '#1F6FB2'}],       // the colour of this tile, to match the bench
@@ -318,7 +319,7 @@
     el('th', { scope: 'col' }, tr, 'Trial');
     spec.columns.forEach(function (c) { el('th', { scope: 'col' }, tr, c.label); });
     var tbody = el('tbody', null, table);
-    var empty = el('p', { class: 'lab-empty' }, tWrap, timed ? 'Press Start. Readings appear here as you record them.' : 'Make a change, then press Record reading.');
+    var empty = el('p', { class: 'lab-empty' }, tWrap, spec.emptyText ? spec.emptyText : timed ? 'Press Start. Readings appear here as you record them.' : 'Make a change, then press Record reading.');
     var gWrap = el('figure', { class: 'lab-graph' }, results);
     var graph = svg('svg', { viewBox: '0 0 520 340', role: 'img', 'aria-label': 'Graph of ' + spec.graph.yLabel + ' against ' + spec.graph.xLabel }, gWrap);
     var gKey = el('figcaption', { class: 'lab-g-key' }, gWrap), fitOn = false;
@@ -406,7 +407,7 @@
       var row = { trial: n, series: spec.graph.series(params, r), vals: r };
       rows.push(row); addRow(row); keep(); cleared = null; clearBtn.textContent = 'Clear';
       if (!auto) { readout.setAttribute('data-flash', String(Date.now())); tilesBox.classList.remove('lab-flash'); void tilesBox.offsetWidth; tilesBox.classList.add('lab-flash'); }
-      drawGraph(true); mission(); quest();
+      drawGraph(true); mission(); quest(); if (!running && spec.say) draw();   // the words on the bench can say what comes next
     }
     function addRow(row) {
       empty.hidden = true;
@@ -588,7 +589,7 @@
         });
         fitOut.textContent = !fitOn ? '' : said.length ? said.join(' · ') : 'Record at least two different readings first.';
       }
-      if (!pts.length && live.length < 2) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = timed ? 'Press Start: the graph draws itself as the experiment runs' : 'Your recorded readings will be plotted here';
+      if (!pts.length && live.length < 2) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = timed && !spec.emptyText ? 'Press Start: the graph draws itself as the experiment runs' : 'Your recorded readings will be plotted here';
     }
 
 
