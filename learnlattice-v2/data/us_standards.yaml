@@ -22,7 +22,7 @@ groups:
       - {code: "6.NS.C.5", say: "Use negative numbers in real life", also: "integers", sheets: [negative-numbers], games: [deep-dive]}
       - {code: "6.NS.C.7", say: "Put numbers in order on a number line, negatives too", also: "integers comparing decimals ordering absolute value", sheets: [negative-numbers], comics: [below-zero, longer-is-not-bigger]}
       - {code: "6.NS.C.8", say: "Plot points in all four quadrants", also: "coordinate plane", games: [treasure-dig]}
-      - {code: "6.EE.A.1", say: "Work with whole-number exponents", also: "order of operations pemdas powers", sheets: [order-of-operations], games: [number-forge]}
+      - {code: "6.EE.A.1", say: "Work with whole-number exponents", also: "order of operations pemdas powers", sheets: [order-of-operations], games: [number-forge], comics: [is-two-cubed-the-same-as-two-times-three]}
       - {code: "6.EE.A.2c", say: "Put numbers into an expression and evaluate it", also: "substitution evaluating expressions", sheets: [substitution]}
       - {code: "6.EE.A.3", say: "Write equal expressions", also: "combining like terms distributive property factoring", sheets: [simplifying-expressions, factorising], games: [tile-garden]}
       - {code: "6.EE.B.7", say: "Solve one-step equations", sheets: [solving-equations], games: [tip-the-scale]}

@@ -1,0 +1,164 @@
+# Powers, roots and standard form unit (January 2027): the answers of the three new papers.
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "3 to the power of 4"
+  compute: "3**4"
+  fmt: "d"
+  expect: "81"
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Cube of cubes"
+  compute: "4**3"
+  fmt: "d"
+  expect: "64"
+  contains: ["4³ (1 mark) = 64 (1 mark)"]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Index laws"
+  compute: "int((3+4, 9-4, 3*2)==(7, 5, 6))"
+  fmt: "d"
+  expect: "1"
+  contains: ["5⁷, (b) 7⁵, (c) 2⁶"]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Squares round 40"
+  compute: "int((6**2, 7**2)==(36, 49))"
+  fmt: "d"
+  expect: "1"
+  contains: ["6² = 36 and 7² = 49"]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Product in standard form"
+  compute: "(3e4*5e3)/1e8"
+  fmt: ".1f"
+  expect: "1.5"
+  contains: ["1.5 × 10⁸"]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Order"
+  compute: "int(sorted([3.1e4,9e3,4.2e-2,8e-3])==[0.008, 0.042, 9000.0, 31000.0])"
+  fmt: "d"
+  expect: "1"
+  contains: ["8 × 10⁻³, 4.2 × 10⁻², 9 × 10³, 3.1 × 10⁴."]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Root of a sum"
+  compute: "math.sqrt(36+64)"
+  fmt: ".0f"
+  expect: "10"
+  contains: ["√100 = 10"]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "2^30 and 3^20"
+  compute: "int((2**30==8**10, 3**20==9**10, 3**20>2**30)==(True, True, True))"
+  fmt: "d"
+  expect: "1"
+  contains: ["2³⁰ = (2³)¹⁰ = 8¹⁰", "3²⁰ = (3²)¹⁰ = 9¹⁰"]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Square and cube"
+  compute: "int((8**2==4**3==2**6, 27**2==9**3==3**6, 4**6, 10**6)==(True, True, 4096, 1000000))"
+  fmt: "d"
+  expect: "1"
+  contains: ["64 = 8² = 4³", "729 = 27² = 9³"]
+- page: resources/the-powers-and-roots-test-criterion-a
+  what: "Quick check: 2^40 and 10^12"
+  compute: "int(2**40>10**12)"
+  fmt: "d"
+  expect: "1"
+  contains: ["2¹⁰ = 1,024 is larger than 10³"]
+- page: resources/the-museum-wall-criterion-c
+  what: "Sand and the Moon"
+  compute: "3.5e6/5e-4/1e9"
+  fmt: ".0f"
+  expect: "7"
+  contains: ["7 × 10⁹"]
+- page: resources/the-museum-wall-criterion-c
+  what: "Row of bees"
+  compute: "0.015*2000"
+  fmt: ".0f"
+  expect: "30"
+  contains: ["0.015 × 2,000 = 30"]
+- page: resources/the-museum-wall-criterion-c
+  what: "The Moon on the wall, in mm"
+  compute: "3.5e6/1.5e11*12*1000"
+  fmt: ".1f"
+  expect: "0.3"
+  contains: ["0.3 mm from the left end"]
+- page: resources/the-museum-wall-criterion-c
+  what: "Quick check: 10^5 and 10^2"
+  compute: "10**5//10**2"
+  fmt: ","
+  expect: "1,000"
+- page: resources/the-museum-wall-criterion-c
+  what: "Halfway between 1,000 and 10,000"
+  compute: "round(math.sqrt(1e3*1e4),-1)"
+  fmt: ",.0f"
+  expect: "3,160"
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 1"
+  compute: "26**8/1e11"
+  fmt: ".2f"
+  expect: "2.09"
+  contains: ["26⁸ = 2.09 × 10¹¹"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 1, minutes"
+  compute: "26**8/1e9/60"
+  fmt: ".1f"
+  expect: "3.5"
+  contains: ["209 seconds, about 3.5 minutes"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 2"
+  compute: "62**8/1e14"
+  fmt: ".2f"
+  expect: "2.18"
+  contains: ["62⁸ = 2.18 × 10¹⁴"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 2, days"
+  compute: "62**8/1e9/86400"
+  fmt: ".1f"
+  expect: "2.5"
+  contains: ["about 2.5 days"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 3"
+  compute: "26**12/1e16"
+  fmt: ".2f"
+  expect: "9.54"
+  contains: ["26¹² = 9.54 × 10¹⁶"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 3, years"
+  compute: "26**12/1e9/86400/365"
+  fmt: ".0f"
+  expect: "3"
+  contains: ["about 3 years"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 4"
+  compute: "5000**4/1e14"
+  fmt: ".2f"
+  expect: "6.25"
+  contains: ["5,000⁴ = 6.25 × 10¹⁴"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 4, days"
+  compute: "5000**4/1e9/86400"
+  fmt: ".0f"
+  expect: "7"
+  contains: ["about 7 days"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 4 with five words, years"
+  compute: "5000**5/1e9/86400/365"
+  fmt: ".0f"
+  expect: "99"
+  contains: ["about 99 years"]
+- page: resources/the-strong-password-criterion-d
+  what: "Rule 3 with a program 1,000 times as fast, days"
+  compute: "26**12/1e12/86400"
+  fmt: ".0f"
+  expect: "1"
+  contains: ["needs only about 1 day"]
+- page: resources/the-strong-password-criterion-d
+  what: "Quick check: three letters"
+  compute: "26**3"
+  fmt: ","
+  expect: "17,576"
+- page: resources/the-strong-password-criterion-d
+  what: "Quick check: two more letters"
+  compute: "26**2"
+  fmt: "d"
+  expect: "676"
+- page: resources/the-strong-password-criterion-d
+  what: "Quick check: minutes"
+  compute: "1e6/1000/60"
+  fmt: ".0f"
+  expect: "17"
+  contains: ["about 17 minutes"]

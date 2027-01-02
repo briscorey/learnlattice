@@ -14,7 +14,7 @@ seo_title: "Number Sense: MYP Maths Lessons and Investigations"
 
 Number sense is the foundation of mathematical thinking. Our resources build deep understanding of how numbers work, not just fluency with procedures.
 
-Want the lessons in order? [Numbers below zero and factors](/sequences/numbers-unit/) is a free seven-week unit for Grades 6–7, with comics, games, worksheets and printable assessments for Criteria A to D.
+Want the lessons in order? [Numbers below zero and factors](/sequences/numbers-unit/) is a free seven-week unit for Grades 6–7, with comics, games, worksheets and printable assessments for Criteria A to D. [Powers, roots and standard form](/sequences/powers-unit/) is a free seven-week unit for Grades 7–9.
 
 ### Topics Covered
 

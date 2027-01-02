@@ -9,7 +9,7 @@
       return (!pick.g || li.dataset.g.split(' ').indexOf(pick.g) > -1) && (!pick.s || li.dataset.s === pick.s) && (!pick.c || li.className === 'ppk-' + pick.c);
     }
     function fill(li) {                  // picture and PDF links; the first six papers have them in the HTML
-      var b = li.querySelector('b'), slug = li.querySelector('.ppk-t').getAttribute('href').split('/')[2], span = li.querySelector('span');
+      var b = li.querySelector('b'), slug = li.querySelector('.ppk-l div>a').getAttribute('href').split('/')[2], span = li.querySelector('span');
       if (!b.firstElementChild) { var i = new Image(74, 105); i.alt = ''; i.src = '/img/papers/pages/' + slug + '-1.webp'; b.appendChild(i); }
       if (!span) {
         span = document.createElement('span');
@@ -30,7 +30,7 @@
     box.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.k) { pick[b.dataset.k] = pick[b.dataset.k] === b.dataset.v ? '' : b.dataset.v; open = STEP; }
-      else if (b === more) { var first = items.filter(fits)[open]; open = Infinity; draw(); if (first) first.querySelector('.ppk-t').focus({ preventScroll: true }); return; }
+      else if (b === more) { var first = items.filter(fits)[open]; open = Infinity; draw(); if (first) first.querySelector('.ppk-l div>a').focus({ preventScroll: true }); return; }
       else if (b === clear) { pick = { g: '', s: '', c: '' }; open = STEP; keys[0].focus({ preventScroll: true }); }
       draw();
     });

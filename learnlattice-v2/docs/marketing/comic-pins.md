@@ -372,3 +372,13 @@ One or two a day is plenty. Start with the pin that shows them all.
 - **Link:** https://learnlattice.org/comics/will-a-coat-melt-the-snowman/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=will-a-coat-melt-the-snowman
 - **Alt text:** Three panels of a science comic with two characters, Zib and Moss. The wrong idea is: Coats make things warm.
 - **Boards:** Free science and maths comics for middle school; Middle school science
+
+## Is 2³ the Same as 2 × 3? A Comic About Powers (Free Printable)
+
+![Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: 2³ means 2 × 3.](../../static/img/pins/comics/is-two-cubed-the-same-as-two-times-three.jpg)
+
+- **Title** (62/100): Is 2³ the Same as 2 × 3? A Comic About Powers (Free Printable)
+- **Description** (280/500): A box of cookies says 2³, and Zib expects six. Then a box comes that says 10³. A short maths comic about powers and the small number for Grades 7 to 9. Free to print, with empty speech bubbles for students to fill and three quick questions. Fixes the wrong idea: “2³ means 2 × 3.”
+- **Link:** https://learnlattice.org/comics/is-two-cubed-the-same-as-two-times-three/?utm_source=pinterest&utm_medium=social&utm_campaign=comics&utm_content=is-two-cubed-the-same-as-two-times-three
+- **Alt text:** Three panels of a maths comic with two characters, Zib and Moss. The wrong idea is: 2³ means 2 × 3.
+- **Boards:** Free science and maths comics for middle school; Middle school math

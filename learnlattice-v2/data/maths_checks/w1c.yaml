@@ -126,8 +126,8 @@
 - page: resources/the-power-of-doubling
   what: Day 11 and 12 checks
   compute: "(2**10, 2**11 - 1, 2**11, 2**12 - 1)"
-  fmt: "Day 11: payment {0[0]} cents (\\\\(2^{{10}}\\\\)), total {0[1]} cents (\\\\(2^{{11}} - 1\\\\)). Day 12: payment {0[2]} cents (\\\\(2^{{11}}\\\\)), total {0[3]} cents"
-  expect: "Day 11: payment 1024 cents (\\\\(2^{10}\\\\)), total 2047 cents (\\\\(2^{11} - 1\\\\)). Day 12: payment 2048 cents (\\\\(2^{11}\\\\)), total 4095 cents"
+  fmt: "Day 11: payment {0[0]} cents (2¹⁰), total {0[1]} cents (2¹¹ − 1). Day 12: payment {0[2]} cents (2¹¹), total {0[3]} cents"
+  expect: "Day 11: payment 1024 cents (2¹⁰), total 2047 cents (2¹¹ − 1). Day 12: payment 2048 cents (2¹¹), total 4095 cents"
 - page: resources/the-power-of-doubling
   what: Paid in the last ten days
   compute: "(2**30 - 1) - (2**20 - 1)"
@@ -136,8 +136,8 @@
 - page: resources/the-power-of-doubling
   what: Folds of 0.1 mm paper to pass the Moon (384,400 km); 1 km = 10^7 tenths of a mm
   compute: "(min(n for n in range(60) if 2**n / 10**7 > 384400), 2**41 / 10**7, 2**42 / 10**7)"
-  fmt: "{0[0]} folds. After \\\\(n\\\\) folds the stack is \\\\(0.1 \\times 2^n\\\\) mm. 41 folds give about {0[1]:,.0f} km, not enough; 42 folds give about {0[2]:,.0f} km"
-  expect: "42 folds. After \\\\(n\\\\) folds the stack is \\\\(0.1 \\times 2^n\\\\) mm. 41 folds give about 219,902 km, not enough; 42 folds give about 439,805 km"
+  fmt: "41 folds give about {0[1]:,.0f} km, not enough; {0[0]} folds give about {0[2]:,.0f} km"
+  expect: "41 folds give about 219,902 km, not enough; 42 folds give about 439,805 km"
 - page: resources/the-power-of-doubling
   what: Grains on the whole chessboard
   compute: "2**64 - 1"

@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Explorer: Powers, Index Laws, Roots and Standard Form | LearnLattice</title><meta name="description" content="Free powers interactive for Grades 7 to 9. Grow a power, see where the index laws come from, go below zero, find square roots and write giants in standard form."><!--lls-head--><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/standalone.css?v=cfb738c27b"><script>(function(){var c=document.documentElement.classList;try{var d=localStorage.getItem('ll-dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark')}catch(e){}try{if(self!==top||/[?&]embed=1/.test(location.search))c.add('lls-embed')}catch(e){c.add('lls-embed')}})()</script><script src="/js/standalone.js?v=9878373326" defer></script><!--/lls-head--><style>
+:where(.lls-main) *{margin:0;padding:0}.lls-main{background:var(--paper);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;align-items:center;padding:20px}h1{font-size:1.5rem;margin-bottom:4px}.sub{font-size:.95rem;color:var(--ink-muted);margin-bottom:20px;text-align:center;max-width:540px}
+.app{width:100%;max-width:980px}
+.pbx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pb-g{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:10px}
+.pb-g svg{display:block;width:100%;height:auto;touch-action:none}
+.pb-g text{font-family:var(--font);font-weight:700}
+.pb-v{cursor:grab}.pb-v:active{cursor:grabbing}
+.pb-side{display:grid;gap:12px}
+.pb-f{border-radius:14px;padding:10px 14px 12px;border:1.5px solid var(--b);background:var(--w)}
+.pb-f small{display:block;font-size:.86rem;font-weight:700;color:var(--c)}
+.pb-f b{display:block;font-family:var(--serif,Fraunces,Georgia,serif);font-size:1.35rem;line-height:1.3;color:var(--ink)}
+.pb-f span{display:block;font-size:.92rem;color:var(--ink)}
+.f1{--c:#8A1550;--b:#E99CC0;--w:#FDEAF3}.f2{--c:#174F80;--b:#9CC4EA;--w:#E6F1FC}.f3{--c:#8A4300;--b:#F0C084;--w:#FFF1DC}
+html.dark .f1{--c:#F8B7D5;--b:#8C3F66;--w:#3A1F2D}html.dark .f2{--c:#A9D2F7;--b:#37648C;--w:#1B2E40}html.dark .f3{--c:#F7CF98;--b:#86602C;--w:#382A17}
+.pb-s{background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
+.pb-s label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:700;font-size:.95rem}
+.pb-s output{font-weight:700;color:var(--accent)}
+.pb-s input{grid-column:1/-1;width:100%;height:26px;accent-color:#1C7A85}
+.pb-t{margin-top:16px;padding:14px 18px;border-radius:16px;border:2px dashed #C2185B;background:var(--card);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pb-t p{flex:1 1 260px;font-size:1rem;line-height:1.5}
+.pb-t button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 1rem var(--font);cursor:pointer}
+.pb-t button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.pb-n{font-weight:700}
+.info{margin-top:16px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;font-size:.98rem;color:var(--ink);line-height:1.6}
+@media (max-width:760px){.pbx{grid-template-columns:minmax(0,1fr)}}
+.tx-m{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 16px}.tx-m button{min-height:46px;padding:8px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.02rem var(--font);cursor:pointer}.tx-m button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.tx-m button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.tx-say{border-radius:14px;padding:12px 16px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:1.05rem;line-height:1.45}.tx-say.ok{border-color:#1F7A3D;background:#E1F4E6;color:#0F3D1E}html.dark .tx-say.ok{background:#17352A;color:#C9F0D4}
+[hidden]{display:none!important}
+.mx-w{font-weight:700;font-size:.95rem;display:block;margin-bottom:6px}.mx-c{display:flex;flex-wrap:wrap;gap:8px}.mx-c button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.mx-c button[aria-pressed=true]{background:#0F5C63;border-color:#0F5C63;color:#fff}.mx-c button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}
+.cl-b{display:flex;gap:8px;flex-wrap:wrap}.cl-b button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.cl-b button:focus-visible{outline:3px solid #1C7A85;outline-offset:3px}.wx-t{display:flex;gap:10px;align-items:center}.wx-t label{flex:1}.wx-t button,.bc-go{min-height:44px;min-width:92px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 .98rem var(--font);cursor:pointer}.bc-r{display:flex;gap:10px}.bc-go{flex:1;min-height:64px;background:#A9E2CB;color:#1F2A2E;font-size:1.15rem;touch-action:manipulation}.bc-r .bc-c{flex:none;min-height:64px;background:var(--card);color:var(--ink);font-size:.98rem}.wx-t button:focus-visible,.bc-go:focus-visible{outline:3px solid #2E7A4C;outline-offset:3px}
+</style></head><body class="lls"><!--lls-bar hub="/students/help/" label="Student help"--><a class="lls-skip" href="#main">Skip to content</a><header class="lls-bar"><a class="lls-brand" href="/" title="Back to LearnLattice"><svg class="lls-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M35 30 60 15 85 30V62L60 78 35 62ZM60 78v27" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="lls-logo-faint" d="M35 30 15 19M85 30l20-11M35 62 15 73M85 62l20 11" fill="none" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="15" r="11"/><circle cx="35" cy="30" r="10"/><circle cx="85" cy="30" r="10"/><circle cx="35" cy="62" r="10"/><circle cx="85" cy="62" r="10"/><circle cx="60" cy="78" r="11"/><circle class="lls-logo-dot" cx="60" cy="105" r="9"/></svg><span>LearnLattice</span></a><nav class="lls-crumbs" aria-label="Breadcrumb"><a href="/students/help/">Student help</a></nav><div class="lls-bar-end"><button type="button" class="lls-dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="lls-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lls-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header><!--/lls-bar--><main id="main" class="lls-main"><header class="lls-head lls-head--center"><svg class="ink-icon lls-head-icon lls-tone-purple" aria-hidden="true" focusable="false"><use href="/icons/v/number-line.svg?v=15dd8b8fbb#number-line"></use></svg><div><p class="lls-kicker">Number explainer</p><h1 class="lls-title">Power Explorer</h1><p class="lls-lead sub">Grow a power, join two powers, go below zero, find a root and write very large numbers in a short way.</p></div></header>
+<div class="app" id="laws" style="scroll-margin-top:84px"><span id="zero" style="position:absolute"></span><span id="roots" style="position:absolute"></span><span id="standard" style="position:absolute"></span><div class="tx-m" role="group" aria-label="Choose a view"><button type="button" id="m0" aria-pressed="true">Powers</button><button type="button" id="m1" aria-pressed="false">Index laws</button><button type="button" id="m2" aria-pressed="false">Below zero</button><button type="button" id="m3" aria-pressed="false">Roots</button><button type="button" id="m4" aria-pressed="false">Standard form</button></div>
+<div class="pbx"><div class="pb-g"><svg id="tx" viewBox="0 0 460 460" role="img" aria-labelledby="tx-alt"><title id="tx-alt">Power Explorer</title><g id="txD"></g></svg></div>
+<div class="pb-side"><div class="pb-s" id="s0"><label for="b">Base (the large number)<output id="ob" for="b"></output><input id="b" type="range" min="2" max="10" step="1" value="2"></label><label for="n">Index (the small number)<output id="on" for="n"></output><input id="n" type="range" min="0" max="10" step="1" value="3"></label></div>
+<div class="pb-s" id="s1" hidden><div role="group" aria-labelledby="aw1"><span class="mx-w" id="aw1">What do you do?</span><div class="mx-c"><button type="button" data-o="0" aria-pressed="false">Multiply</button><button type="button" data-o="1" aria-pressed="false">Divide</button><button type="button" data-o="2" aria-pressed="false">Power of a power</button></div></div><label for="m">Pink index<output id="om" for="m"></output><input id="m" type="range" min="1" max="6" step="1" value="4"></label><label for="k">Blue index<output id="ok" for="k"></output><input id="k" type="range" min="1" max="6" step="1" value="3"></label></div>
+<div class="pb-s" id="s2" hidden><div role="group" aria-labelledby="aw2"><span class="mx-w" id="aw2">Base</span><div class="mx-c"><button type="button" data-g="2" aria-pressed="false">2</button><button type="button" data-g="3" aria-pressed="false">3</button><button type="button" data-g="10" aria-pressed="false">10</button></div></div><label for="e">Index<output id="oe" for="e"></output><input id="e" type="range" min="-4" max="4" step="1" value="0"></label></div>
+<div class="pb-s" id="s3" hidden><div role="group" aria-labelledby="aw3"><span class="mx-w" id="aw3">Look at</span><div class="mx-c"><button type="button" data-c="0" aria-pressed="false">Square</button><button type="button" data-c="1" aria-pressed="false">Cube</button></div></div><label for="a">Area or volume<output id="oa" for="a"></output><input id="a" type="range" min="1" max="150" step="1" value="40"></label></div>
+<div class="pb-s" id="s4" hidden><label for="d">First number<output id="od" for="d"></output><input id="d" type="range" min="10" max="99" step="1" value="35"></label><label for="x">Power of 10<output id="ox" for="x"></output><input id="x" type="range" min="-7" max="11" step="1" value="3"></label></div>
+<div class="pb-side" id="live"><div class="pb-f f1"><small id="k1"></small><b id="e1"></b><span id="t1"></span></div><div class="pb-f f2"><small id="k2"></small><b id="e2"></b><span id="t2"></span></div><div class="pb-f f3"><small id="k3"></small><b id="e3"></b><span id="t3"></span></div><div class="tx-say" id="say" aria-live="polite"></div></div></div></div>
+<div class="pb-t"><p id="msg" aria-live="polite"></p><span class="pb-n" id="cnt"></span><button type="button" id="go">New mission</button></div></div>
+<div class="ll-tabs"><button class="ll-tab on" data-t="explore" onclick='llTab("explore")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/magnifier.svg?v=f69b0f24f2#magnifier"></use></svg>Explore</button> <button class="ll-tab" data-t="practice" onclick='llTab("practice")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/pencil.svg?v=011a434594#pencil"></use></svg>Practice</button> <button class="ll-tab" data-t="extend" onclick='llTab("extend")'><svg class="ink-icon" aria-hidden="true" focusable="false"><use href="/icons/v/rocket.svg?v=cd3d3887ee#rocket"></use></svg>Extend</button></div>
+<div class="ll-panel show" id="ll-explore"><div class="ll-extend"><div class="ll-ext-label">Try these with the pictures</div><div class="ll-ext-q">Powers: put the base on 2 and move the index up by one again and again. What happens to the number of boxes?</div><div class="ll-ext-q">Index laws: choose Divide and make the blue index larger than the pink one. What is left?</div><div class="ll-ext-q">Below zero: start at the top and go down one step at a time. What happens to the value?</div><div class="ll-ext-q">Roots: which areas give a side that is a whole number?</div></div></div>
+<div class="ll-panel" id="ll-practice"><div class="ll-quiz"><div class="ll-q"><p>1. What does 2³ mean?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">2 × 3</button><button class="ll-opt" onclick="llCheck(this,1)">2 × 2 × 2</button><button class="ll-opt" onclick="llCheck(this,0)">3 × 3</button><button class="ll-opt" onclick="llCheck(this,0)">2 + 2 + 2</button></div></div><div class="ll-q"><p>2. What is 5² × 5⁴ as a single power?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">5⁸</button><button class="ll-opt" onclick="llCheck(this,0)">25⁶</button><button class="ll-opt" onclick="llCheck(this,1)">5⁶</button><button class="ll-opt" onclick="llCheck(this,0)">10⁶</button></div></div><div class="ll-q"><p>3. What is the value of 7⁰?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">0</button><button class="ll-opt" onclick="llCheck(this,0)">7</button><button class="ll-opt" onclick="llCheck(this,1)">1</button><button class="ll-opt" onclick="llCheck(this,0)">It has no value</button></div></div><div class="ll-q"><p>4. What is the value of 2⁻²?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">−4</button><button class="ll-opt" onclick="llCheck(this,0)">−2</button><button class="ll-opt" onclick="llCheck(this,0)">4</button><button class="ll-opt" onclick="llCheck(this,1)">1/4</button></div></div><div class="ll-q"><p>5. Which number is in standard form?</p><div class="ll-opts"><button class="ll-opt" onclick="llCheck(this,0)">32 × 10⁴</button><button class="ll-opt" onclick="llCheck(this,0)">0.32 × 10⁶</button><button class="ll-opt" onclick="llCheck(this,0)">320,000</button><button class="ll-opt" onclick="llCheck(this,1)">3.2 × 10⁵</button></div></div><div class="ll-score" id="llScore" role="status"></div></div></div>
+<div class="ll-panel" id="ll-extend"><div class="ll-extend"><div class="ll-ext-label">Extension challenges</div><div class="ll-ext-q">Powers: 4³ and 2⁶ have the same number of boxes. Find two more pairs of powers with the same value. Why does this happen?</div><div class="ll-ext-q">Standard form: the number of hops is the index. How many hops does 1 googol (1 with 100 zeros) need?</div></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D=document.documentElement,mode=0,mis=null,won=0,sd='',S={b:2,n:3,o:0,m:4,k:3,g:2,e:0,c:0,a:40,d:35,x:3};
+var INK='#1F2A2E',RE='#F26B6B',AM='#FFC857',BL='#1F6FB2',PK='#C2185B',GR='#2E9E5B';
+function X_(x,y,s,z,a,c,q){return '<text x="'+f1(+x)+'" y="'+f1(+y)+'" font-size="'+z+'" text-anchor="'+(a||'middle')+'" fill="'+(c||'currentColor')+'"'+(q||'')+'>'+s+'</text>'}
+function B_(x,y,s,z,a,c){return X_(x,y,s,z,a,c,' font-weight="700"')}
+function ln(d,c,w,x){return '<path d="'+d+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="'+(w||2.4)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function ci(x,y,r,f,z){return '<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'" fill="'+f+'"'+(z||'')+'/>'}
+function re(x,y,w,h,f,z){return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(w)+'" height="'+f1(h)+'" fill="'+f+'"'+(z||'')+'/>'}
+function dk(){return D.classList.contains('dark')}
+function put(k,a,b,c){$('k'+k).textContent=a;$('e'+k).textContent=b;$('t'+k).textContent=c||''}
+function say(s){if(s!==sd){sd=s;$('say').textContent=s}}
+function alt(s){$('tx-alt').textContent=s}
+function f1(v){return v.toFixed(1)}
+function nm(v){return String(v).replace('-','−')}
+function br(v){return v<0?'('+nm(v)+')':nm(v)}
+function blu(){return dk()?'#8FCBEE':BL}
+function pin(){return dk()?'#FF9CC4':PK}
+function grn(){return dk()?'#8BE0A8':'#1D7A43'}
+function pl(k,w){return k+' '+w+(k===1?'':'s')}
+var ST=' stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"';
+
+var P1='#F48FB1',Y1='#FFD24D',B1='#8CCBEA',G1='#A5D6A7',V1='#C9B1F0',O1='#F6B26B',CL=[P1,Y1,B1,G1,V1,O1,'#F2A3A3','#9ADBD2','#D9CFB3','#B9C6CE'];
+function sp(n){return '<sup>'+nm(n)+'</sup>'}
+function pq(n){return '<tspan dy="-.5em" font-size="70%">'+nm(n)+'</tspan><tspan dy=".35em">&#8203;</tspan>'}
+function put(k,a,b,c){$('k'+k).textContent=a;$('e'+k).innerHTML=b;$('t'+k).innerHTML=c||''}
+function say(s){if(s!==sd){sd=s;$('say').innerHTML=s}}
+function km(v){return v.toLocaleString('en-US')}
+/* 1. blocks inside blocks: b to the power of n small squares */
+function W_(){
+ var b_=S.b,n=S.n,v=Math.pow(b_,n),m=n,h='';while(Math.pow(b_,m)>1024)m--;
+ function cell(x,y,w,t,l,c){if(l===0){h+=re(x,y,w,t,CL[c%10],w*t>500?ST:' stroke="'+INK+'" stroke-width="'+(w<9||t<9?.5:1.1)+'"');return}
+  var wide=w>=t,g=Math.min(l===m?10:12,(wide?w:t)*(.03+.035*l)/ (b_>5?2:1)),s=((wide?w:t)-g*(b_-1))/b_,i;for(i=0;i<b_;i++)cell(wide?x+i*(s+g):x,wide?y:y+i*(s+g),wide?s:w,wide?t:s,l-1,l===m?i:c)}
+ if(m===0)h+=re(190,120,80,80,Y1,ST);else cell(30,24,400,300,m,0);
+ h+=B_(230,366,b_+pq(n)+' = '+km(v),30)+X_(230,398,n===0?'no '+b_+' at all: only the 1 is left':Array(n).fill(b_).join(' × '),n>7?15:18);
+ h+=X_(230,430,m<n?'Each small box stands for '+km(Math.pow(b_,n-m))+'.':n>1&&b_*n!==v?'Not '+b_+' × '+n+' = '+b_*n+'.':'',16);
+ $('ob').textContent=b_;$('on').textContent=n;
+ put(1,'Base',b_,'the number that you multiply');put(2,'Index',n,n===1?'use it once':n===0?'use it zero times':'use it '+n+' times');put(3,'Value',km(v),v===1?'':n>1?'the next power is '+b_+' times as large':'');
+ say(n===0?'Any base with the index 0 gives 1.':n===1?'A number to the power of 1 is the number itself.':n===2?b_+' squared: a square with sides of '+b_+' has '+v+' small squares.':n===3?b_+' cubed: a cube with edges of '+b_+' has '+km(v)+' small cubes.':'Each step of the index multiplies everything by '+b_+'.');
+ alt(km(Math.pow(b_,m))+' small boxes in groups of '+b_+'. '+b_+' to the power of '+n+' is '+km(v)+'.');return h}
+/* 2. the three laws, with a chip for every 2 */
+function chip(x,y,f,z,o){return '<g'+(o?' opacity="'+o+'"':'')+'>'+re(x,y,z,z,f,' rx="8"'+ST)+X_(x+z/2,y+z*.7,'2',z*.6,0,INK,' font-weight="700"')+'</g>'}
+function I_(){
+ var m=S.m,k=S.k,o=S.o,h='',i,j,Z=34,g=4,r,rw=function(n,y,f){var x=230-(n*(Z+g)-g)/2,s='';for(var q=0;q<n;q++)s+=chip(x+q*(Z+g),y,f(q),Z);return s};
+ if(o===0){r=m+k;h+=B_(230,52,'2'+pq(m)+' × 2'+pq(k),30)+rw(m,84,function(){return P1})+X_(230,146,'×',26)+rw(k,160,function(){return B1})+ln('M230 212V246M222 238l8 10l8 -10',pin(),3.6)+'<g transform="translate(230 264) scale('+(r>10?.94:1)+') translate(-230 -264)">'+rw(r,264,function(q){return q<m?P1:B1})+'</g>'+B_(230,352,'2'+pq(r),34)+X_(230,388,m+' + '+k+' = '+r,20)+X_(230,424,km(Math.pow(2,m))+' × '+km(Math.pow(2,k))+' = '+km(Math.pow(2,r)),17);
+  say('Count the 2s: '+m+' pink and '+k+' blue. All of them are multiplied, so add the indices.');put(3,'Rule','add','same base, multiply');alt('2 to the power of '+m+' times 2 to the power of '+k+' is 2 to the power of '+r+'.')}
+ else if(o===1){r=m-k;var c=Math.min(m,k),X0=230-(Math.max(m,k)*(Z+g)-g)/2;h+=B_(230,52,'2'+pq(m)+' ÷ 2'+pq(k),30);
+  for(i=0;i<m;i++)h+=chip(X0+i*(Z+g),96,P1,Z,i<c?.5:1);h+=ln('M'+(X0-10)+' 144H'+(X0+Math.max(m,k)*(Z+g)+6),0,4);for(i=0;i<k;i++)h+=chip(X0+i*(Z+g),158,B1,Z,i<c?.5:1);for(i=0;i<c;i++)h+=ln('M'+(X0+i*(Z+g)+3)+' 127L'+(X0+i*(Z+g)+Z-3)+' 99M'+(X0+i*(Z+g)+3)+' 189L'+(X0+i*(Z+g)+Z-3)+' 161',pin(),3.6);
+  h+=X_(230,236,pl(c,'pair')+' of 2s make'+(c===1?'s':'')+' 1 each',17)+ln('M230 250V276M222 268l8 10l8 -10',pin(),3.6)+B_(230,326,'2'+pq(r),34)+X_(230,362,m+' − '+k+' = '+nm(r),20)+X_(230,398,r>0?'= '+km(Math.pow(2,r)):r===0?'= 1':'= 1 over 2'+(r<-1?pq(-r):'')+' = 1/'+Math.pow(2,-r),19);
+  say(r<0?'There are more 2s below the line. The index is negative, and the value is a fraction.':r===0?'All the 2s are gone. What is left is 1, not 0.':'Every 2 below the line takes one 2 away from the top, so subtract the indices.');put(3,'Rule','subtract','same base, divide');alt('2 to the power of '+m+' divided by 2 to the power of '+k+' is 2 to the power of '+nm(r)+'.')}
+ else{r=m*k;h+=B_(230,52,'(2'+pq(m)+')'+pq(k),30);var z=k>5?30:Z;for(j=0;j<k;j++)for(i=0;i<m;i++)h+=chip(230-(m*(z+g)-g)/2+i*(z+g),76+j*(z+9),j%2?B1:P1,z);var y=76+k*(z+9);h+=B_(230,y+44,'2'+pq(r),34)+X_(230,y+76,m+' × '+k+' = '+r,20)+(y<330?X_(230,y+108,'= '+km(Math.pow(2,r)),17):'');
+  say(pl(k,'row')+' with '+pl(m,'chip')+' in each row. Count them: multiply the indices.');put(3,'Rule','multiply','a power of a power');alt('2 to the power of '+m+', and all of that to the power of '+k+', is 2 to the power of '+r+'.')}
+ $('om').textContent=m;$('ok').textContent=k;put(1,'Pink index',m,km(Math.pow(2,m)));put(2,'Blue index',k,o===2?'the number of rows':km(Math.pow(2,k)));return h}
+/* 3. a ladder from 4 down to -4 */
+function Z_(){
+ var g=S.g,h='',i,y,v,t;for(i=4;i>=-4;i--){y=24+(4-i)*46;v=Math.pow(g,Math.abs(i));t=i>=0?km(v):'1/'+km(v);
+  h+=re(112,y,236,38,i===S.e?Y1:i>0?(dk()?'#2F4A57':'#DDF0FA'):i===0?(dk()?'#3B4A3B':'#E3F4E5'):(dk()?'#4A3340':'#FBE3EC'),' rx="10" stroke="currentColor" stroke-width="'+(i===S.e?4:1.6)+'"');var c=i===S.e?INK:0;h+=B_(168,y+27,g+pq(i),22,0,c)+X_(200,y+26,'=',18,0,c)+B_(276,y+27,t,20,0,c)}
+ h+=ln('M88 410V40M78 52l10 -14l10 14',blu(),4)+ln('M372 32V402M362 390l10 14l10 -14',pin(),4)+B_(50,226,'× '+g,22,0,blu())+B_(412,226,'÷ '+g,22,0,pin());
+ var e=S.e,w=Math.pow(g,e);$('oe').textContent=nm(e);
+ put(1,'Value',e>=0?km(w):'1/'+km(Math.pow(g,-e)),e<0?'as a decimal: '+(+w.toPrecision(3)).toString().replace(/e-(\d+)/,' × 10⁻$1'):'');put(2,'One step up','× '+g,'the index goes up by 1');put(3,'One step down','÷ '+g,'the index goes down by 1');
+ say(e===0?'From '+g+'¹ to '+g+'⁰ you divide '+g+' by '+g+'. That is 1.':e<0?'A negative index means "one over". The value is small, but it is never negative.':'Go down one step and divide by '+g+'. Do not stop at 1.');
+ alt('A ladder of powers of '+g+' from index 4 down to index −4. The marked step is '+g+' to the power of '+nm(e)+'.');return h}
+/* 4. from the area to the side, from the volume to the edge */
+function R_(){
+ var a=S.a,cu=S.c===1,s=cu?Math.cbrt(a):Math.sqrt(a),f=Math.floor(s+1e-9),ex=Math.abs(s-Math.round(s))<1e-9,h='',i,u,r=Math.round(s);
+ if(!cu){u=25;var x=60,y=356,L=s*u;h+=re(x,y-L,L,L,B1);for(i=1;i<s;i++)h+=ln('M'+f1(x+i*u)+' '+y+'V'+f1(y-L)+'M'+x+' '+f1(y-i*u)+'H'+f1(x+L),INK,1);if(!ex){h+=re(x,y-f*u,f*u,f*u,'none',' stroke="'+PK+'" stroke-width="4"')+re(x,y-(f+1)*u,(f+1)*u,(f+1)*u,'none',' stroke="currentColor" stroke-width="2.4" stroke-dasharray="6 6"')}h+=re(x,y-L,L,L,'none',' stroke="'+(dk()?'#fff':INK)+'" stroke-width="4"');
+  h+=B_(x+Math.max(L/2,40),y+30,'side '+(ex?r:'about '+s.toFixed(2)),20)}
+ else{u=44;var C=s*u,q=C*.5*.866,w=C*.5*.5,X=250-C/2-q/2,Y=356;h+='<path d="M'+f1(X)+' '+f1(Y-C)+'l'+f1(q)+' '+f1(-w)+'h'+f1(C)+'l'+f1(-q)+' '+f1(w)+'z" fill="'+Y1+'"'+ST+'/><path d="M'+f1(X+C)+' '+f1(Y-C)+'l'+f1(q)+' '+f1(-w)+'v'+f1(C)+'l'+f1(-q)+' '+f1(w)+'z" fill="'+P1+'"'+ST+'/>'+re(X,Y-C,C,C,B1,ST);
+  for(i=1;i<s;i++){var k=i/s;h+=ln('M'+f1(X+i*u)+' '+Y+'v'+f1(-C)+'l'+f1(q)+' '+f1(-w)+'M'+f1(X)+' '+f1(Y-i*u)+'h'+f1(C)+'l'+f1(q)+' '+f1(-w)+'M'+f1(X+q*k)+' '+f1(Y-C-w*k)+'h'+f1(C)+'v'+f1(C),INK,1.1)}h+=B_(X+C/2,Y+30,'edge '+(ex?r:'about '+s.toFixed(2)),20)}
+ var sy=cu?'∛':'√',P=function(z){return cu?z+'³ = '+z*z*z:z+'² = '+z*z};
+ h+=B_(230,428,ex?sy+a+' = '+r:sy+a+' is between '+f+' and '+(f+1),22);
+ $('oa').textContent=a;put(1,cu?'Volume':'Area',a+(cu?' cubes':' squares'),'');put(2,cu?'Cube root':'Square root',ex?r:s.toFixed(2),ex?P(r):'about');put(3,'Whole numbers',ex?'exactly '+r:f+' and '+(f+1),ex?'':P(f)+', '+P(f+1));
+ say(ex?(cu?a+' is a cube number.':a+' is a square number.')+' The root is a whole number.':cu?'The edge is not a whole number. Look for the cube numbers below and above '+a+'.':'The pink square is too small and the dashed square is too large. The root is between them.');
+ alt((cu?'A cube with a volume of ':'A square with an area of ')+a+'. Its '+(cu?'edge':'side')+' is '+(ex?r:'about '+s.toFixed(2))+'.');return h}
+/* 5. hops of the decimal point, and a line of powers of ten */
+var TH=[[1e-7,'a virus'],[8e-6,'a red blood cell'],[7e-5,'the width of a hair'],[5e-4,'a grain of sand'],[1.5e-2,'a bee'],[.3,'a ruler'],[1.7,'an adult'],[5,'a giraffe'],[25,'a blue whale'],[330,'the Eiffel Tower'],[8800,'Mount Everest'],[1e5,'the way up to space'],[3.5e6,'the width of the Moon'],[1.27e7,'the width of the Earth'],[3.84e8,'the way to the Moon'],[1.4e9,'the width of the Sun'],[1.5e11,'the way to the Sun']];
+function ord(d,x){var s=String(d),k;if(x>=0){k=x<1?s[0]+'.'+s[1]:s+'0'.repeat(x-1);return x<1?k:k.replace(/\B(?=(\d{3})+$)/g,',')}return '0.'+'0'.repeat(-x-1)+(s[1]==='0'?s[0]:s)}
+function F_(){
+ var d=S.d,x=S.x,s=String(d),D=x>=1?s+'0'.repeat(x-1):x===0?s:'0'+'0'.repeat(-x-1)+s,n=D.length,z=Math.min(40,408/n),X=230-n*z/2,h='',i,pt=x>=1?n:1,to=x>=0?1:-x+1,a=s[1]==='0'?s[0]:s[0]+'.'+s[1],v=d/10*Math.pow(10,x);
+ h+=B_(230,46,a+' × 10'+pq(x),32);
+ for(i=0;i<n;i++)h+=re(X+i*z,104,z,46,D[i]==='0'&&!(i===(x>=0?1:-x+1))?(dk()?'#33454D':'#EEF1F3'):Y1,' stroke="currentColor" stroke-width="2"')+X_(X+i*z+z/2,136,D[i],Math.min(26,z*.72),0,D[i]==='0'&&!(i===(x>=0?1:-x+1))?0:INK,' font-weight="700"');
+ var A=Math.min(pt,to),E=Math.max(pt,to);for(i=A;i<E;i++)h+='<path d="M'+f1(X+i*z)+' 156q'+f1(z/2)+' 22 '+f1(z)+' 0" fill="none" stroke="'+pin()+'" stroke-width="3"/>';
+ h+=ci(X+pt*z,154,6,dk()?'#fff':INK)+(pt===to?'':ci(X+to*z,154,6,PK,' stroke="#fff" stroke-width="2"'));
+ h+=X_(230,206,x===0?'The point does not move.':pl(Math.abs(x),'hop')+': the point goes from the '+(dk()?'white':'black')+' dot to the pink dot.',16,0,0);
+ h+=B_(230,244,ord(d,x),Math.min(30,420/ord(d,x).length*1.7));
+ var u=function(l){return 34+(l+8)*19.6},L=Math.log(v)/Math.LN10;h+=ln('M28 356H438M430 349l9 7l-9 7',0,3);for(i=-8;i<=12;i++){h+=ln('M'+f1(u(i))+' '+(i%4?351:347)+'V'+(i%4?361:365),0,i%4?1.6:2.6);if(i%4===0)h+=X_(u(i),386,'10'+pq(i),16)}
+ TH.forEach(function(t){h+=ci(u(Math.log(t[0])/Math.LN10),356,3.6,B1,' stroke="'+INK+'" stroke-width="1.4"')});
+ h+='<path d="M'+f1(u(L))+' 348l-11 -22h22z" fill="'+PK+'" stroke="#fff" stroke-width="2"/>';
+ var q=TH.reduce(function(p,t){return Math.abs(Math.log(t[0]/v))<Math.abs(Math.log(p[0]/v))?t:p});h+=X_(230,310,'In metres, the closest thing is '+q[1]+'.',16)+X_(230,420,'Each step on this line is 10 times as large.',16);
+ $('od').textContent=a;$('ox').textContent=nm(x);
+ put(1,'Ordinary number',ord(d,x),'');put(2,'Standard form',a+' × 10'+sp(x),'first number: 1 to less than 10');put(3,'Hops of the point',Math.abs(x),x>0?'to the left: a large number':x<0?'to the right: a small number':'');
+ say(x>0?'A positive index: the number is large. Count the hops, not the zeros.':x<0?'A negative index: the number is between 0 and 1. It is small, but not negative.':'10⁰ is 1, so the number does not change.');
+ alt(a+' times 10 to the power of '+nm(x)+' is '+ord(d,x)+'. In metres, the closest thing is '+q[1]+'.');return h}
+var V=[W_,I_,Z_,R_,F_],M=[[{t:'Find a power with the value 64.',f:function(){return Math.pow(S.b,S.n)===64}},{t:'Find the first power of 2 that is larger than 1,000.',f:function(){return S.b===2&&S.n===10}},{t:'Make a power with the value 1 and the base 7.',f:function(){return S.b===7&&S.n===0}}],
+[{t:'Multiply two powers and get 2⁹.',f:function(){return S.o===0&&S.m+S.k===9}},{t:'Make a division with the answer 1.',f:function(){return S.o===1&&S.m===S.k}},{t:'Make 2¹² with a power of a power.',f:function(){return S.o===2&&S.m*S.k===12}}],
+[{t:'Find the power with the value 1/8.',f:function(){return S.g===2&&S.e===-3}},{t:'Find the power that is the same as 0.01.',f:function(){return S.g===10&&S.e===-2}},{t:'Use the base 3 and find the value 1.',f:function(){return S.g===3&&S.e===0}}],
+[{t:'Make a square with a side of exactly 9.',f:function(){return S.c===0&&S.a===81}},{t:'Make a square with a side between 11 and 12.',f:function(){return S.c===0&&S.a>121&&S.a<144}},{t:'Make a cube with an edge of exactly 5.',f:function(){return S.c===1&&S.a===125}}],
+[{t:'Make the number 4,500.',f:function(){return S.d===45&&S.x===3}},{t:'Make the number 0.00032.',f:function(){return S.d===32&&S.x===-4}},{t:'Land on the Eiffel Tower.',f:function(){return S.x===2&&S.d>=30&&S.d<=36}}]];
+var KS=["b", "n", "m", "k", "e", "a", "d", "x"],GS=["o", "g", "c"],N=V.length;
+function draw(){for(var k=0;k<N;k++){$('m'+k).setAttribute('aria-pressed',mode===k);$('s'+k).hidden=mode!==k}GS.forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.setAttribute('aria-pressed',+e.dataset[a]===S[a])})});
+ KS.forEach(function(k){$(k).value=S[k]});
+ if(mis&&!mis.d&&mis.f()){mis.d=1;won++;$('msg').textContent='Yes! '+mis.t;$('cnt').textContent=won+(won===1?' mission done':' missions done')}
+ $('txD').innerHTML=V[mode]()}
+function next(){var L_=M[mode],i=mis?L_.indexOf(mis):-1,k;for(k=1;k<=L_.length;k++){mis=L_[(i+k+L_.length)%L_.length];if(!mis.f())break}mis.d=0;$('msg').textContent='Mission: '+mis.t}
+function view(m){mode=m;mis=null;next();draw()}
+V.forEach(function(v,k){$('m'+k).onclick=function(){view(k)}});
+GS.forEach(function(a){document.querySelectorAll('[data-'+a+']').forEach(function(e){e.onclick=function(){S[a]=+e.dataset[a];draw()}})});
+KS.forEach(function(k){$(k).oninput=function(){S[k]=+this.value;draw()}});$('go').onclick=function(){next();draw()};
+var HH=["", "laws", "zero", "roots", "standard"],h0=HH.indexOf(location.hash.slice(1));view(h0>0?h0:0);new MutationObserver(draw).observe(D,{attributes:true,attributeFilter:['class']});
+})();
+var llAnswered=0,llCorrect=0;function llCheck(e,n){e.classList.contains("correct")||e.classList.contains("wrong")||(e.parentElement.querySelectorAll(".ll-opt").forEach(function(e){e.style.pointerEvents="none",e.onclick.toString().includes(",1)")&&e.classList.add("correct")}),n||e.classList.add("wrong"),llAnswered++,n&&llCorrect++,document.getElementById("llScore").innerHTML="Score: <strong>"+llCorrect+"/"+llAnswered+"</strong>")}function llTab(e){document.querySelectorAll(".ll-tab").forEach(function(n){n.classList.toggle("on",n.dataset.t===e)}),document.querySelectorAll(".ll-panel").forEach(function(n){n.classList.toggle("show",n.id==="ll-"+e)})}
+</script></main><!--lls-foot hub="/students/help/" label="Student help"--><footer class="lls-foot"><span>LearnLattice: free MYP Maths and Science resources</span><a href="/">LearnLattice home</a><a href="/students/help/">Student help</a><a href="/about/">About</a></footer><!--/lls-foot-->
+</body></html>

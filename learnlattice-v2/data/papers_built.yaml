@@ -563,6 +563,12 @@ the-moles-test-criterion-a:
   student_pages: 6
   teacher_kb: 158
   teacher_pages: 3
+the-museum-wall-criterion-c:
+  source: 4413eee9e9c38670
+  student_kb: 222
+  student_pages: 5
+  teacher_kb: 172
+  teacher_pages: 4
 the-numbers-test-criterion-a:
   source: c8f7f180d42a618b
   student_kb: 178
@@ -598,6 +604,18 @@ the-planet-that-breaks-the-pattern-criterion-c:
   student_kb: 203
   student_pages: 7
   teacher_kb: 153
+  teacher_pages: 3
+the-power-of-doubling:
+  source: 10a55d58c140c4f3
+  student_kb: 165
+  student_pages: 6
+  teacher_kb: 182
+  teacher_pages: 4
+the-powers-and-roots-test-criterion-a:
+  source: 7f70b421c09f10dc
+  student_kb: 198
+  student_pages: 5
+  teacher_kb: 175
   teacher_pages: 3
 the-robot-pen-criterion-c:
   source: c7980d7f8e35da21
@@ -658,6 +676,12 @@ the-star-maker-criterion-b:
   student_kb: 237
   student_pages: 5
   teacher_kb: 151
+  teacher_pages: 3
+the-strong-password-criterion-d:
+  source: 44d8cfb464ddf9be
+  student_kb: 187
+  student_pages: 5
+  teacher_kb: 149
   teacher_pages: 3
 the-sugar-curve-criterion-c:
   source: 7b44fc685d3c5f59

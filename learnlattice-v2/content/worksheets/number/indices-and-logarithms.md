@@ -26,6 +26,12 @@ curriculum:
   - label: "Levels"
     value: "Bronze (usually MYP Standard) a single power from × ÷ and power of a power, evaluating zero and negative powers, simplifying terms like (3x²)³ and 12x⁵y³ ÷ 4x²y; silver (usually MYP Extended) fractional indices with numbers and letters, roots as powers, 9^x = 27 by matching bases; gold (usually MYP Extended) index and log form, evaluating logs, the three laws of logs, solving aˣ = b to 3 significant figures, growth and decay in context"
 related:
+  - title: "Powers, roots and standard form unit"
+    url: "/sequences/powers-unit/"
+    note: "A free seven-week Grades 7–9 unit, lesson by lesson"
+  - title: "Power Explorer"
+    url: "/interactives/powers.html"
+    note: "Interactive: powers, laws, roots and standard form"
   - title: "Index laws explained"
     url: "/resources/understand-index-laws/"
     note: "Why 2³ × 2⁴ is 2⁷: animated blocks"

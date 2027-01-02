@@ -33,6 +33,7 @@ science:
 maths:
   - {id: negatives, t: "Negative numbers", icon: number-line, colour: num, see: {help: negative-numbers}, words: negative-numbers-and-factors, example: numbers, practise: negative-numbers, check: {url: /games/deep-dive/, t: "Deep Dive game"}}
   - {id: factors, t: "Factors and primes", icon: dots, colour: alg, see: {help: factors}, words: negative-numbers-and-factors, example: numbers, practise: factors-and-multiples, check: {url: /games/prime-reactor/, t: "Prime Reactor game"}}
+  - {id: indices, t: "Powers and standard form", icon: square-root, colour: geo, see: {help: powers}, words: powers-and-roots, example: powers, practise: standard-form, check: {url: /games/topics/indices/, t: "Powers review games"}}
   - {id: fractions, t: "Fractions", icon: fraction, colour: frac, see: {help: fractions}, words: fractions-decimals-percentages, practise: fractions, check: {quick: fractions}}
   - {id: percentages, t: "Percentages", icon: percent, colour: stat, see: {help: percentages}, words: fractions-decimals-percentages, example: percentage-change, practise: percentages, check: {quick: percentages}}
   - {id: ratio, t: "Ratio", icon: ratio, colour: frac, see: {help: ratio}, words: ratio, example: ratio, practise: ratio, check: {url: /games/colour-lab/, t: "Colour Lab game"}}
