@@ -1,22 +1,24 @@
 sample:
   caption: "One group's results for the aluminium block in fresh water"
-  columns: ["Object", "Liquid", "Volume under (cm³)", "Newton meter (N)", "Upthrust (N)", "Liquid pushed out (g)"]
+  columns: ["Volume under (cm³)", "Newton meter (N)", "Upthrust (N)", "Pushed out (g)", "Depth (cm)", "Object and liquid"]
   rows:
-    - ["Aluminium block", "Fresh water", "0", "5.30", "0.00", "0"]
-    - ["Aluminium block", "Fresh water", "40", "4.90", "0.40", "39"]
-    - ["Aluminium block", "Fresh water", "80", "4.50", "0.80", "79"]
-    - ["Aluminium block", "Fresh water", "120", "4.10", "1.20", "119"]
-    - ["Aluminium block", "Fresh water", "160", "3.70", "1.60", "159"]
-    - ["Aluminium block", "Fresh water", "200", "3.35", "1.95", "199"]
-  plot: {xcol: 2, ycol: 4}
+    - ["0", "5.30", "0.00", "0", "0.0", "Aluminium, water"]
+    - ["40", "4.90", "0.40", "39", "1.0", "Aluminium, water"]
+    - ["80", "4.50", "0.80", "79", "2.0", "Aluminium, water"]
+    - ["120", "4.10", "1.20", "119", "3.0", "Aluminium, water"]
+    - ["160", "3.70", "1.60", "159", "4.0", "Aluminium, water"]
+    - ["200", "3.35", "1.95", "199", "5.0", "Aluminium, water"]
+  plot: {xcol: 0, ycol: 2}
   look_for:
     - "The points lie on a straight line through the origin: double the volume under the water, double the upthrust."
-    - "The upthrust matches the weight of the water pushed out. For example, 120 g of water weighs 0.120 × 9.8 = 1.18 N, and the upthrust is 1.20 N."
+    - "The upthrust matches the weight of the water pushed out. For example, 119 g of water weighs 0.119 × 9.8 = 1.17 N, and the upthrust is 1.20 N."
     - "Once the whole block is under, going deeper does not change the newton meter."
     - "The balance can show about 1 g less than expected, because a drop stays on the spout."
+    - "Challenge 3: the crown weighs 5.00 N, so its mass is about 510 g. Its volume is 60 cm³, so its density is 8.5 g/cm³. It is brass, not gold."
 differentiation:
   support:
     - "Upthrust = reading in air − reading in the liquid. Try the first one together: 5.30 − 4.90 = 0.40 N."
+    - "100 g of water weighs about 1 N. Use this to check your answers in step 4."
     - "Use the marks on the block to read the volume. Stop at 40, 80, 120, 160 and 200 cm³."
     - "Sentence starter: When more of the block is under the water, the upthrust ..."
   challenge:

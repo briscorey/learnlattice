@@ -66,6 +66,7 @@
     readoutText: function (r) { return 'Left: ' + r.Fl + ' N at ' + r.dl + ' cm. Right: ' + r.Fr + ' N at ' + r.dr + ' cm. ' + (r.beam ? 'The beam is level.' : 'The beam is not level.'); },
     columns: [{ key: 'Fl', label: 'Left weight (N)', dp: 0 }, { key: 'dl', label: 'Left distance (cm)', dp: 1 }, { key: 'Fr', label: 'Right weight (N)', dp: 0 }, { key: 'dr', label: 'Right distance (cm)', dp: 1 }, { key: 'beam', label: 'Beam' }],
     tiles: ['dl', 'dr', 'beam'],
+    say: function (s, p) { var n = net(load(p.load), s.dl, +p.w, s.dr); return level(load(p.load), s.dl, +p.w, s.dr) ? 'The beam is level. Record the reading.' : (n > 0 ? 'Right' : 'Left') + ' side down. Pull a hook along the beam.'; },
     graph: { x: 'Fr', y: 'dr', xLabel: 'Weight on the right (N)', yLabel: 'Distance from the pivot (cm)', groupBySeries: true, xMax: function () { return 6; }, yMax: function () { return 50; },
       series: function (p, r) { return (p.load === 'm' ? 'Mystery parcel' : p.load + ' N') + ' at ' + r.dl + ' cm'; } },
     challenges: [
@@ -141,7 +142,7 @@
           g.strokeStyle = 'rgba(' + o[3] + ',.45)'; g.lineWidth = 1;
           if (!o[4]) for (var i = 0; i < o[2]; i++) for (var j = 0; j < o[1]; j += 5) { g.strokeRect(o[0] < 0 ? cx - Math.min(W, (j + 5) * ux) : cx + j * ux, base - (i + 1) * uy, Math.min(5, o[1] - j) * ux, uy); }
           g.strokeStyle = 'rgb(' + o[3] + ')'; g.lineWidth = 3; if (hide) g.setLineDash([7, 6]); g.strokeRect(x0, base - H, W, H); g.setLineDash([]);
-          g.fillStyle = ink; g.font = 'bold 14px sans-serif'; var thin = W < 46; g.textAlign = thin ? (o[0] < 0 ? 'right' : 'left') : 'center';
+          g.fillStyle = ink; g.font = 'bold 14px sans-serif'; var thin = W < 74; g.textAlign = thin ? (o[0] < 0 ? 'right' : 'left') : 'center';
           var tx = thin ? cx + o[0] * 6 : x0 + W / 2;
           g.fillText(o[1] + ' cm wide', tx, base + 20);
           g.fillText((o[4] ? '?' : o[2]) + ' N tall', tx, base - H - 8);

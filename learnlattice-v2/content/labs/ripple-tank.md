@@ -16,12 +16,12 @@ variables:
   dependent: "Wavelength (cm): the ruler length divided by the number of waves"
   controlled: "Depth of the water, the liquid, its temperature, the bar that makes the waves"
 steps:
-  - "Keep the deep water. Freeze the waves and pull the ends of the ruler onto the middle of two bright bands. Count the waves between them, not the bands."
-  - "Set the number of waves and record. Repeat for at least five frequencies from 4 to 16 Hz."
+  - "Keep the deep water. Freeze the waves. Pull the left end of the ruler onto the middle of a bright band and call it 0. Count the next bands, 1, 2, 3, and pull the right end onto the last one."
+  - "Set the number that you counted and record. Repeat for at least five frequencies from 4 to 16 Hz."
   - "Measure one wave, then measure five or more waves together. Which way gives a better wavelength, and why?"
-  - "Multiply frequency by wavelength for every row. What do you notice? Now do the same in shallow water."
+  - "Multiply frequency by wavelength for every row in deep water. What do you notice? Then measure shallow water at 8 Hz only. Is the wave faster or slower than in deep water at 8 Hz?"
   - "Extension: put in the glass plate, then the wall with a gap. What happens to the wavelength, the direction and the shape of the waves?"
-grade10: "Plot wavelength against 1 ÷ frequency for deep water and for shallow water. The gradient is the wave speed. One set of points fits a straight line through the origin better than the other. Use your numbers to say which one, and suggest why."
+grade10: "Measure at least five frequencies in shallow water too. Plot wavelength against 1 ÷ frequency for deep water and for shallow water. The gradient is the wave speed. One set of points fits a straight line through the origin better than the other. Use your numbers to say which one, and suggest why."
 safety: "Keep the lamp and its power supply dry, and dry your hands before you touch them. Wipe up spilled water. Flashing lights can cause a seizure in people with photosensitive epilepsy, so ask before you use a real strobe."
 lessons: ["/resources/waves-and-sound-investigation"]
 assessments: ["/resources/ripples-in-a-tank-criterion-c", "/resources/the-tray-tsunami-criterion-b"]

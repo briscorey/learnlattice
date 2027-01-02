@@ -10,13 +10,13 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
 ok(near(U.LIQ.water.rho, 0.998, 0.005), 'fresh water 0.998');
 ok(near(U.LIQ.salt.rho, 1.1478, 0.005), 'salt water, 20% by mass, 1.1478');
 ok(near(U.LIQ.oil.rho, 0.919, 0.005), 'sunflower oil 0.919');
-ok(near(U.OBJ.metal.rho, 2.70, 0.01) && near(U.OBJ.crown.rho, 8.5, 0.2) && near(U.OBJ.stone.rho, 2.65, 0.1) && near(U.OBJ.wood.rho, 0.75, 0.1), 'aluminium, brass, granite, oak');
+ok(near(U.OBJ.metal.rho, 2.70, 0.01) && near(U.OBJ.crown.rho, 8.5, 0.2) && near(U.OBJ.stone.rho, 2.70, 0.01) && near(U.OBJ.wood.rho, 0.75, 0.1), 'aluminium, brass, granite, oak');
 
 // Weights by hand: mass (kg) x 9.8
 ok(near(U.weight('metal'), 0.540 * 9.8, 1e-9), 'aluminium block 540 g weighs 5.292 N');
 ok(near(U.weight('wood'), 1.47, 1e-9), 'oak block 150 g weighs 1.47 N');
 ok(near(U.weight('crown'), 4.998, 1e-9), 'crown 510 g weighs 4.998 N');
-ok(near(U.weight('stone'), 0.318 * 9.8, 1e-9), 'stone 318 g weighs 3.116 N');
+ok(near(U.weight('stone'), 0.324 * 9.8, 1e-9) && U.read('stone', 'water', 0, 0).F === 3.2, 'stone 324 g weighs 3.175 N, the meter reads 3.20');
 
 // Archimedes by hand
 ok(near(U.upthrust(200, 'water'), 1.96, 1e-9), '200 cm3 of water weighs 1.96 N');
@@ -49,6 +49,9 @@ ok(U.read('wood', 'oil', 8, 0).V - U.read('wood', 'salt', 8, 0).V >= 30 && U.rea
 for (const o of ['metal', 'stone', 'crown']) for (const l of Object.keys(U.LIQ)) for (const e of [-0.006, 0, 0.006])
   ok(near(U.read(o, l, 5, 0, e).U, U.read(o, l, 8, 0, -e).U, 0.051), o + ' in ' + l + ': same upthrust at 5 and 8 cm');
 
+const D = require(path.join(__dirname, '../static/js/labs/density.js'));
+ok(D.OBJ.rock.rho === U.OBJ.stone.rho && D.OBJ.al.rho === U.OBJ.metal.rho, 'granite and aluminium agree with the density lab');
+
 // Lifting: the level drops and no liquid is lost
 const q = U.solve('metal', 'water', 2, 200);
 ok(near(q.drop, (200 - q.V) / 130, 1e-9) && near(q.i + q.drop, 2, 1e-6), 'lifted block: level and depth agree');
@@ -69,8 +72,10 @@ const text = fs.readFileSync(path.join(__dirname, '../data/lab_extras/upthrust.y
 const rows = text.split('\n').filter(l => /^\s+- \["/.test(l)).map(l => JSON.parse(l.trim().slice(2)));
 ok(rows.length >= 5, 'five or more sample rows');
 for (const r of rows) {
-  const l = Object.keys(U.LIQ).find(k => U.LIQ[k].label === r[1]), o = Object.keys(U.OBJ).find(k => U.OBJ[k].label === r[0]), m = U.read(o, l, +r[2] / 40, 0, 0, 0.5);
-  ok(m.V === +r[2] && m.F === +r[3] && m.U === +r[4] && Math.abs(m.m - +r[5]) <= 1, 'sample row ' + r.join(', ') + ' / ' + JSON.stringify(m));
+  const keys = []; for (const o of Object.keys(U.OBJ)) for (const l of Object.keys(U.LIQ)) if (U.both(o, l) === r[5]) keys.push([o, l]);
+  ok(keys.length === 1, 'sample row names one object and one liquid: ' + r[5]);
+  const m = U.read(keys[0][0], keys[0][1], +r[4], 0, 0, 0.5);
+  ok(m.V === +r[0] && m.F === +r[1] && m.U === +r[2] && Math.abs(m.m - +r[3]) <= 1 && m.depth === +r[4], 'sample row ' + r.join(', ') + ' / ' + JSON.stringify(m));
 }
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

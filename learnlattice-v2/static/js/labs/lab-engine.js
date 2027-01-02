@@ -24,6 +24,9 @@
  *     controls: [{..., live: true}],            // this control changes the running experiment; it does not reset it
  *     onLive(state, id, params) -> state,       // called after a live control changes
  *     // a handle may also have size (bench units across) and rearm: true (moving it after a finished run sets up the next run)
+ *     vary: true,              // labs about chance: a different run of luck each time the page opens (left out: always the same runs)
+ *     say: (state, params, {running, rows}) -> text,   // the words on the bench again as page text, shown under the picture on a phone
+ *     columns: [{..., color: '#1F6FB2'}],       // the colour of this tile, to match the bench
  *     graph: {..., yStep: 4},                   // distance between the lines of the y-axis
  *     challenges: [{text, hint, test(rows, state, params) -> bool, done}],  // rows: [{trial, series, vals}], checked after every
  *                              // reading, action and drag; done: one sentence shown when it is solved
@@ -117,15 +120,23 @@
     var bar = el('div', { class: 'lab-bar' }, root);
     var top = el('div', { class: 'lab-top' }, root);
     var benchWrap = el('figure', { class: 'lab-bench' }, top);
-    var benchBox = spec.drag ? el('div', { class: 'lab-stage' }, benchWrap) : benchWrap;
+    var wide = el('div', { class: 'lab-wide' }, benchWrap);   // on a phone the picture can be made twice as large and moved with a finger
+    var benchBox = spec.drag ? el('div', { class: 'lab-stage' }, wide) : wide;
     var bench = svg('svg', { viewBox: '0 0 640 400', role: 'img', 'aria-label': spec.title + ': lab bench' }, benchBox);
     var grabs = spec.drag ? el('div', { class: 'lab-grabs' }, benchBox) : null, grabEls = {}, holding = null;
     var ctlIds = (spec.controls || []).map(function (c) { return c.id; });
     var tileCols = spec.tiles ? spec.tiles.map(function (k) { return spec.columns.filter(function (c) { return c.key === k; })[0]; }).filter(Boolean)
       : spec.columns.filter(function (c) { return ctlIds.indexOf(c.key) < 0; }).slice(0, 4);
+    var under = el('div', { class: 'lab-under' }, benchWrap), sayBox = spec.say ? el('p', { class: 'lab-say' }, under) : null;
+    var bigBtn = el('button', { type: 'button', class: 'lab-btn lab-big', 'aria-pressed': 'false' }, under, 'Bigger picture');
+    bigBtn.addEventListener('click', function () {
+      var on = wide.classList.toggle('is-big'), b = grabs && grabs.querySelector('.lab-grab:not([hidden]):not(:disabled)');
+      bigBtn.textContent = on ? 'Whole picture' : 'Bigger picture'; bigBtn.setAttribute('aria-pressed', String(on));
+      if (on) wide.scrollLeft = (b ? parseFloat(b.style.left) / 100 : 0.5) * wide.scrollWidth - wide.clientWidth / 2;
+    });
     var tilesBox = el('div', { class: 'lab-tiles', 'aria-hidden': 'true' }, benchWrap), tileEls = {};
     tileCols.forEach(function (c, i) {
-      var u = splitUnit(c.label), t = el('div', { class: 'lab-tile', style: '--tile:' + PALETTE[(i + 1) % PALETTE.length] }, tilesBox);
+      var u = splitUnit(c.label), t = el('div', { class: 'lab-tile', style: '--tile:' + (c.color || PALETTE[(i + 1) % PALETTE.length]) }, tilesBox);
       var v = el('span', { class: 'lab-tile-v' }, t); var num = el('b', null, v, '–'); if (u.unit) el('small', null, v, u.unit);
       el('span', { class: 'lab-tile-l' }, t, u.name);
       tileEls[c.key] = { num: num, dp: c.dp };
@@ -321,7 +332,8 @@
 
     /* ---------- state ---------- */
     var state, t = 0, running = false, finished = false, speed = !timed || spec.maxTime < 100 ? 1 : spec.maxTime < 240 ? 5 : 20, lastRec = -1, trial = 0, rows = [], trialKey = null, lastFrame = 0, visible = true, born = performance.now(), lastAmb = 0;
-    var pState = null, pRunning = !REDUCED, seed = 1, live = [], lastGraph = 0;
+    var pState = null, pRunning = !REDUCED, seed = spec.vary ? 1 + Math.floor(Math.random() * 2147480000) : 1,   // vary: every group gets its own luck
+        live = [], lastGraph = 0;
     var showSpeed = function () { if (speedBtn) speedBtn.textContent = 'Speed ×' + speed; };
     showSpeed();   // a long experiment opens fast: at real time a class would think that nothing happens
     // Idle policy: animate at full rate while the experiment runs or someone is using the lab,
@@ -457,6 +469,7 @@
     function draw() {
       spec.bench(bench, state, params, { t: t, svg: svg, running: running, reduced: REDUCED, clock: REDUCED ? 0 : (performance.now() - born) / 1000, timed: timed, blip: blip });
       syncGrabs();
+      if (sayBox) { var sy = spec.say(state, params, { running: running, rows: rows }) || ''; if (sayBox.textContent !== sy) sayBox.textContent = sy; }
       var r = spec.readings(state, params);
       var rt = spec.readoutText ? spec.readoutText(r, params) : '';
       if (readout.textContent !== rt) readout.textContent = rt;

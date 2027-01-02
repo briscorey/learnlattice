@@ -1,0 +1,30 @@
+sample:
+  caption: "One group's results with the medium bug and usual meetings (200 townspeople, three runs at each share)"
+  columns: ["Vaccinated (%)", "Fell ill, run 1", "Fell ill, run 2", "Fell ill, run 3", "Mean", "No vaccine: ill, mean (%)"]
+  rows:
+    - ["0", "172", "173", "155", "167", "84"]
+    - ["20", "124", "117", "8", "83", "51"]
+    - ["40", "0", "41", "98", "46", "37"]
+    - ["50", "0", "3", "41", "15", "14"]
+    - ["60", "4", "3", "0", "2", "3"]
+    - ["70", "0", "1", "1", "1", "1"]
+    - ["80", "0", "0", "0", "0", "0"]
+  plot: {xcol: 0, ycol: 4}
+  look_for:
+    - "The mean falls steeply at first. From about 60% it stays low."
+    - "People without the vaccine are safer too: 84% of them fell ill at 0%, and about 3% at 60%."
+    - "Runs with the same settings can be very different. At 40% one outbreak ended at once and another reached 98 people."
+    - "A few vaccinated people fall ill, because this vaccine protects 9 in 10. Their sign keeps its white tick."
+differentiation:
+  support:
+    - "Use only 0%, 40% and 80% at first. Write down what you think will happen before each run."
+    - "Follow one chain in the zoom view. Point to each person and say who passed the bug to whom."
+    - "Sentence starter: When more people are vaccinated, the number of people who fall ill ... because the bug ..."
+  challenge:
+    - "Halve the number of meetings in place of using more vaccine. Which vaccinated share gives about the same mean?"
+    - "Join your results with another group. Does the mean of more runs give a smoother graph?"
+  eal:
+    - {word: "outbreak", simple: "many people in one place fall ill in a short time", icon: "📈"}
+    - {word: "contagious", simple: "passes from one person to another", icon: "🤝"}
+    - {word: "vaccinated", simple: "given a vaccine, which trains the body to fight one illness", icon: "🛡️"}
+    - {word: "herd protection", simple: "when most people are protected, the illness cannot reach the others", icon: "👥"}

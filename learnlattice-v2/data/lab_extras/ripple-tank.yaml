@@ -14,14 +14,16 @@ sample:
     - "A higher frequency gives a shorter wavelength. The graph is a curve that is steep at first and then flatter."
     - "When the frequency doubles, the wavelength is about half as long."
     - "In deep water, frequency × wavelength is 22 to 23 cm/s every time. This is the wave speed."
-    - "In shallow water (2 mm) the waves are slower and shorter: about 16 cm/s at 5 Hz and 18 cm/s at 10 Hz."
+    - "In shallow water (2 mm) the waves are slower and shorter. At 8 Hz: 2.1 cm and 17 cm/s, but 2.8 cm and 22 cm/s in deep water."
+    - "In very shallow water the speed also rises with frequency, because surface tension helps short waves. Keep this for Grade 10."
+    - "For the teacher: both linked marked tasks are for Grades 9 and 10. Ripples in a Tank uses made-up data with a speed of 30 cm/s, so its numbers do not match the 22 cm/s here."
 differentiation:
   support:
-    - "Start with deep water at 5 Hz. Put the left end of the ruler on one bright band, call it zero, and count the next bands: 1, 2, 3."
+    - "Start with deep water at 5 Hz. Measure three or more waves together, above all on a phone, where one wave is too small to measure well."
     - "Use only 4, 5, 8, 10 and 16 Hz. Look for pairs where one frequency is double the other."
     - "Sentence starter: When the frequency increases, the wavelength ..., because the speed of the waves ..."
   challenge:
-    - "Use your speed in deep water to predict the wavelength at 7 Hz. Switch the lamp off, set the ruler, then check."
+    - "Use your speed in deep water to predict the wavelength at 7 Hz. Switch the lamp off, set the ruler and record, then check."
     - "Compare a gap of 1 cm with a gap of 8 cm at 10 Hz. Which one lets the waves reach the sides, and why?"
   eal:
     - {word: "frequency", simple: "how many waves are made each second, in hertz (Hz)", icon: "⏱️"}

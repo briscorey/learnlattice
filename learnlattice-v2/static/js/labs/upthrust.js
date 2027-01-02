@@ -1,9 +1,9 @@
-/* Lab: Float or sink: upthrust (Archimedes' principle).
+/* Lab: Upthrust (Archimedes' principle).
  * An object hangs from a newton meter and goes down into a can that is full to its spout. What runs out falls into a beaker on a balance.
  *   upthrust (N) = density of the liquid (g/cm3) x volume under the liquid (cm3) x g / 1000        g = 9.8 N/kg
  *   newton meter = weight - upthrust, and never less than 0: an object that is less dense than the liquid floats and its thread goes loose
  * Liquids at about 20 degC (g/cm3): fresh water 1.00 (0.998), salt water 1.15 (20% salt by mass: 1.1478, CRC table), cooking oil 0.92 (sunflower 0.919).
- * Objects, typical densities (g/cm3): aluminium 2.70, air-dried oak 0.75, granite 2.65, brass 8.5 (the mystery crown).
+ * Objects, typical densities (g/cm3): aluminium 2.70, air-dried oak 0.75, granite 2.70, brass 8.5 (the mystery crown).
  * Volume under the liquid at immersion i (cm), every object is 5 cm tall, u = i / 5:
  *   blocks 200 u · stone (an ellipsoid of 120 cm3) 120 (3u^2 - 2u^3) · crown (most of the metal is in the band) 60 (1 - (1 - u)^1.8)
  * The can is 130 cm2 across. If the object is lifted again, the level drops by (largest volume so far - volume now) / 130.
@@ -13,10 +13,10 @@
   'use strict';
   var GF = 9.8, H = 5, AREA = 130, DMIN = -1, DMAX = 8;
   var OBJ = {
-    metal: { label: 'Aluminium block', name: 'the block', V: 200, rho: 2.70 }, wood: { label: 'Oak block', name: 'the oak block', V: 200, rho: 0.75 },
-    stone: { label: 'Granite stone', name: 'the stone', V: 120, rho: 2.65 }, crown: { label: 'Mystery crown', name: 'the crown', V: 60, rho: 8.5 }
+    metal: { label: 'Aluminium block', short: 'Aluminium', name: 'the block', V: 200, rho: 2.70 }, wood: { label: 'Oak block', short: 'Oak', name: 'the oak block', V: 200, rho: 0.75 },
+    stone: { label: 'Granite stone', short: 'Granite', name: 'the stone', V: 120, rho: 2.70 }, crown: { label: 'Mystery crown', short: 'Crown', name: 'the crown', V: 60, rho: 8.5 }
   };
-  var LIQ = { water: { label: 'Fresh water', rho: 1.00 }, salt: { label: 'Salt water', rho: 1.15 }, oil: { label: 'Cooking oil', rho: 0.92 } };
+  var LIQ = { water: { label: 'Fresh water', short: 'Fresh water', table: 'water', rho: 1.00 }, salt: { label: 'Salt water (20%)', short: 'Salt water', table: 'salt water', rho: 1.15 }, oil: { label: 'Cooking oil', short: 'Cooking oil', table: 'oil', rho: 0.92 } };
   function weight(o) { return OBJ[o].rho * OBJ[o].V * GF / 1000; }
   function under(o, i) {
     var u = Math.max(0, Math.min(1, i / H));
@@ -36,6 +36,7 @@
     }
     return { i: i, V: under(o, i), vmax: vmax, drop: (vmax - under(o, i)) / AREA, floats: fd != null && i > fd - 1e-6 };
   }
+  function both(o, l) { return OBJ[o].short + ', ' + LIQ[l].table; }   // the last column of the table, and the key of the graph
   function r05(v) { return +(Math.round(v * 20) / 20).toFixed(2); }
   /* what the instruments show; err: friction in the newton meter (N), drip: liquid that stays on the spout (g) */
   function read(o, l, d, vmax, err, drip) {
@@ -43,15 +44,15 @@
     var F = q.floats ? 0 : r05(Math.max(0, weight(o) - upthrust(q.V, l) + (q.V > 0 ? err || 0 : 0)));
     return { depth: Math.round(Math.max(0, q.i) * 10) / 10, V: Math.round(q.V / 5) * 5, W: W, F: F, U: +(W - F).toFixed(2), m: Math.max(0, Math.round(q.vmax * LIQ[l].rho - (drip || 0))), full: q.i >= H, floats: q.floats, notFull: q.vmax - q.V > 2.5 };
   }
-  var MODEL = { GF: GF, H: H, AREA: AREA, OBJ: OBJ, LIQ: LIQ, weight: weight, under: under, upthrust: upthrust, floatDepth: floatDepth, solve: solve, read: read };
+  var MODEL = { GF: GF, H: H, AREA: AREA, OBJ: OBJ, LIQ: LIQ, weight: weight, under: under, upthrust: upthrust, floatDepth: floatDepth, solve: solve, read: read, both: both };
   if (typeof module !== 'undefined' && module.exports) { module.exports = MODEL; return; }
   if (!root.LLLab) return;
 
   var S = root.LLLab.svg, K = root.LLLab.scene('upt'), A = root.LLLab.art, CX = 214, YS = 256, CM = 10, TH = 52, KX = 62, R = 60;
   var LC = { water: ['#c9e6fa', '#5ea7e0', '#2f7fc0'], salt: ['#cdf0ea', '#4fb0a6', '#1f8378'], oil: ['#ffeeb0', '#e2ab35', '#b27a10'] };
-  K.css('.$-sea1{stop-color:#7cc3e8}.$-sea2{stop-color:#2f7fb0}html.dark .$-sea1{stop-color:#23406e}html.dark .$-sea2{stop-color:#0d1d3c}.$-hull{fill:#b5432a}.$-sail{fill:#fffaf0}html.dark .$-hull{fill:#6d2b20}html.dark .$-sail{fill:#9fb0cc}.$-face1{stop-color:#fffdf4}.$-face2{stop-color:#efe3c4}html.dark .$-face1{stop-color:#f4ead0}html.dark .$-face2{stop-color:#d6c69c}');
+  K.css('[data-lab=upthrust] .lab-table td{white-space:nowrap}[data-lab=upthrust] .lab-table :is(td,th){padding-left:3px;padding-right:5px}.$-sea1{stop-color:#7cc3e8}.$-sea2{stop-color:#2f7fb0}html.dark .$-sea1{stop-color:#23406e}html.dark .$-sea2{stop-color:#0d1d3c}.$-hull{fill:#b5432a}.$-sail{fill:#fffaf0}@media(max-width:600px){[data-lab=upthrust] .lab-tile{flex-basis:40%}}html.dark .$-hull{fill:#6d2b20}html.dark .$-sail{fill:#9fb0cc}.$-face1{stop-color:#fffdf4}.$-face2{stop-color:#efe3c4}html.dark .$-face1{stop-color:#f4ead0}html.dark .$-face2{stop-color:#d6c69c}');
   var view = { key: '', n: 0, v: 0, m: 0, t: 0 };   // needle and beaker follow the model with a little delay, as real ones do
-  function now(s, p) { return read(p.obj, p.liq, s.d, s.vmax, s.err[Math.round((s.d - DMIN) * 4)], s.drip); }
+  function now(s, p) { return read(p.obj, p.liq, s.d, s.vmax, s.err[Math.round((Math.min(s.d, H) - DMIN) * 4)], s.drip); }
   function dialY(d) { return YS + d * CM - 50 - TH - 12 - R; }
   function P(g, d, a) { return S('path', Object.assign({ d: d, fill: 'none' }, a || {}), g); }
 
@@ -110,7 +111,7 @@
   }
 
   root.LLLab.register('upthrust', {
-    title: 'Float or sink: upthrust',
+    title: 'Upthrust: why things feel lighter in water',
     mode: 'steps',
     controls: [
       { id: 'obj', label: 'Object on the thread', type: 'select', value: 'metal', options: Object.keys(OBJ).map(function (k) { return { v: k, label: OBJ[k].label }; }) },
@@ -124,18 +125,18 @@
       // both handles move the same clamp; the value is the height of the base of the object above the spout, so "down" is down
       var q = solve(p.obj, p.liq, s.d, s.vmax), oy = YS + (q.drop + q.i) * CM - 25;
       function h(id, x, y, label, y0) { return { id: id, x: x, y: y, label: label, value: -s.d, min: -DMAX, max: -DMIN, step: 0.25, text: q.i > 0 ? 'base ' + q.i.toFixed(1) + ' cm under the surface' : 'above the liquid', toValue: function (px, py) { return (y0 - py) / CM; } }; }
-      return [h('clamp', KX, dialY(s.d), 'Clamp: move the newton meter and the object up or down', dialY(0)), h('object', CX + 20, oy, 'Object: pull it down into the liquid', YS - 25)];
+      return [h('clamp', KX, dialY(s.d), 'Clamp: move the newton meter and the object up or down', dialY(0)), h('object', CX + 30, oy, 'Object: pull it down into the liquid', YS - 25)];
     },
     set: function (s, id, v, p) { return Object.assign({}, s, { d: -v, vmax: solve(p.obj, p.liq, -v, s.vmax).vmax }); },
     readings: function (s, p) {
       var r = now(s, p);
-      return { obj: OBJ[p.obj].label, liq: LIQ[p.liq].label, depth: r.depth, V: p.obj === 'crown' && r.V ? '?' : r.V, F: r.F, U: r.U, m: r.notFull ? '–' : r.m, full: r.full, floats: r.floats };
+      return { obj: p.obj, liq: p.liq, what: both(p.obj, p.liq), depth: r.depth, V: p.obj === 'crown' && r.V ? '?' : r.V, F: r.F, U: r.U, m: r.notFull ? '–' : r.m, full: r.full, floats: r.floats };
     },
-    readoutText: function (r) { return r.obj + ', ' + r.liq.toLowerCase() + '. Volume under the liquid: ' + r.V + ' cm³. Newton meter: ' + r.F.toFixed(2) + ' N. Upthrust: ' + r.U.toFixed(2) + ' N. Liquid pushed out: ' + (r.m === '–' ? 'refill the can first' : r.m + ' g') + '.' + (r.floats ? ' The object floats and the thread is loose.' : ''); },
-    columns: [{ key: 'obj', label: 'Object' }, { key: 'liq', label: 'Liquid' }, { key: 'depth', label: 'Depth (cm)', dp: 1 }, { key: 'V', label: 'Volume under (cm³)', dp: 0 }, { key: 'F', label: 'Newton meter (N)', dp: 2 }, { key: 'U', label: 'Upthrust (N)', dp: 2 }, { key: 'm', label: 'Pushed out (g)', dp: 0 }],
+    readoutText: function (r) { return r.what + '. Volume under the liquid: ' + r.V + ' cm³. Newton meter: ' + r.F.toFixed(2) + ' N. Upthrust: ' + r.U.toFixed(2) + ' N. Liquid pushed out: ' + (r.m === '–' ? 'refill the can first' : r.m + ' g') + '.' + (r.floats ? ' The object floats and the thread is loose.' : ''); },
+    columns: [{ key: 'V', label: 'Volume under (cm³)', dp: 0 }, { key: 'F', label: 'Newton meter (N)', dp: 2 }, { key: 'U', label: 'Upthrust (N)', dp: 2 }, { key: 'm', label: 'Pushed out (g)', dp: 0 }, { key: 'depth', label: 'Depth (cm)', dp: 1 }, { key: 'what', label: 'Object and liquid' }],
     tiles: ['V', 'F', 'U', 'm'],
     graph: { x: 'V', y: 'U', xLabel: 'Volume under the liquid (cm³)', yLabel: 'Upthrust (N)', groupBySeries: true, join: false, fit: 'origin', xMax: function () { return 200; }, yMax: function () { return 2.5; },
-      series: function (p) { return OBJ[p.obj].label + ', ' + LIQ[p.liq].label.toLowerCase(); } },
+      series: function (p) { return both(p.obj, p.liq); } },
     challenges: [
       { text: 'Does going deeper make more upthrust? Use an object that sinks. Record it at two depths that prove your answer.', hint: 'The whole object must be under the liquid both times, so that only the depth changes. Keep the depths at least 2 cm apart.',
         done: 'Once all of it is under, the volume stays the same, so the upthrust stays the same at every depth.',
@@ -143,10 +144,10 @@
       { text: 'Record the oak block when it floats with a loose thread. Then make it float higher, with at least 30 cm³ less wood under the liquid.', hint: 'Each cm³ of a dense liquid pushes harder than each cm³ of a light one. The label on the bottle shows the density.',
         done: 'In cooking oil about 165 cm³ is under, in salt water only 130 cm³. The upthrust is the same both times: it equals the weight of the block.',
         test: function (rows) { var v = rows.filter(function (r) { return r.vals.floats; }).map(function (r) { return r.vals.V; }); return v.length > 1 && Math.max.apply(0, v) - Math.min.apply(0, v) >= 30; } },
-      { text: 'A trader says that the crown is solid gold. Find its volume: make part of the aluminium block feel the same upthrust. Then work out the density and name the metal.',
-        hint: 'Record the crown fully under, then the block in the same liquid. Mass in g = weight in N ÷ 9.8 × 1000. Density = mass ÷ volume. In g/cm³: aluminium 2.7, brass 8.5, silver 10.5, lead 11.3, gold 19.3.',
-        done: 'Same liquid, same upthrust, so the same volume: 60 cm³. The mass is about 510 g, and 510 ÷ 60 = 8.5 g/cm³. The crown is brass.',
-        test: function (rows) { return rows.some(function (c) { return c.vals.obj === OBJ.crown.label && c.vals.full && rows.some(function (b) { return b.vals.obj === OBJ.metal.label && b.vals.liq === c.vals.liq && b.vals.V === 60 && Math.abs(b.vals.U - c.vals.U) < 0.051; }); }); } }
+      { text: 'A trader says that the crown is solid gold. Find its volume: make part of the aluminium block feel the same upthrust. Then work out the density and name the metal. Densities in g/cm³: aluminium 2.7, brass 8.5, silver 10.5, lead 11.3, gold 19.3.',
+        hint: 'Record the crown fully under, then the block in the same liquid. Mass in g = weight in N ÷ 9.8 × 1000. Density = mass ÷ volume.',
+        done: 'Same liquid, same upthrust, so the same volume: 60 cm³. Now finish the job. Mass in g = weight in air ÷ 9.8 × 1000. Density = mass ÷ 60. Which metal in the list fits? Was the trader right?',
+        test: function (rows) { return rows.some(function (c) { return c.vals.obj === 'crown' && c.vals.full && rows.some(function (b) { return b.vals.obj === 'metal' && b.vals.liq === c.vals.liq && b.vals.V === 60 && Math.abs(b.vals.U - c.vals.U) < 0.051; }); }); } }
     ],
     notes: 'Model: upthrust = weight of the liquid pushed out, with g = 9.8 N/kg and typical densities at 20 °C. The newton meter reads to 0.05 N and has a little friction. A drop of liquid can stay on the spout. The volume of the thread and the upthrust of the air are left out, because both are very small. Volumes are read from the marks on the blocks; the volume of the stone under the liquid is worked out from its shape.',
 
@@ -247,7 +248,7 @@
         var ink = (cs && cs.getPropertyValue('--lab-ink').trim()) || '#223', i, j, cx = X0 + W / 2, cy = (T + B) / 2, pr = p.liq === 'oil' ? 6 : 4.6;
         function oval(x, y, e) { var a = (x - cx) / (W / 2 + e), b = (y - cy) / (B - cy + e); return a * a + b * b; }
         g.save(); g.beginPath(); g.rect(0, 0, WL, h); g.clip();
-        var lg = g.createLinearGradient(0, sy, 0, h); lg.addColorStop(0, C[0]); lg.addColorStop(1, C[1]); g.globalAlpha = 0.45; g.fillStyle = lg; g.fillRect(0, sy, WL, h); g.globalAlpha = 1;
+        var lg = g.createLinearGradient(0, sy, 0, h); lg.addColorStop(0, C[0]); lg.addColorStop(1, C[1]); g.globalAlpha = document.documentElement.classList.contains('dark') ? 0.68 : 0.45; g.fillStyle = lg; g.fillRect(0, sy, WL, h); g.globalAlpha = 1;
         Z.a.forEach(function (m) {
           var sp = 46 * dt; m.a += (Z.r() - 0.5) * 3 * dt; m.x += Math.cos(m.a) * sp; m.y += Math.sin(m.a) * sp;
           if (m.x < 6 || m.x > WL - 6) { m.a = Math.PI - m.a; m.x = Math.max(6, Math.min(WL - 6, m.x)); }
@@ -337,6 +338,6 @@
     S('rect', { x: x - 20, y: 206, width: 40, height: 18, rx: 3, fill: 'url(#ll-cork)' }, g);
     P(g, 'M' + (x - 38) + ' 274V346', { stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-opacity': 0.55 });
     S('rect', { x: x - 46, y: 284, width: 92, height: 50, class: 'upt-card', 'stroke-width': 1 }, g);
-    K.txt(g, x, 305, LIQ[l].label, 'upt-ink', 'font-size:14px;font-weight:800'); K.txt(g, x, 324, LIQ[l].rho.toFixed(2) + ' g/cm³', 'upt-ink', 'font-size:14px;font-weight:600');
+    K.txt(g, x, 305, LIQ[l].short, 'upt-ink', 'font-size:14px;font-weight:800'); K.txt(g, x, 324, LIQ[l].rho.toFixed(2) + ' g/cm³', 'upt-ink', 'font-size:14px;font-weight:600');
   }
 })(typeof window !== 'undefined' ? window : this);

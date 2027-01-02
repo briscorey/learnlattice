@@ -211,6 +211,11 @@ html.dark .lab-btn-rec{background:transparent;border-color:#F5A36B}html.dark .la
 .lab-grab:disabled{display:none}.lab-grab.is-held{cursor:grabbing}.lab-grab:hover,.lab-grab.is-held{border-color:#C0186A;background:rgba(192,24,106,.1)}.lab-grab:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px;border-color:#fff}
 .lab-stage:not(.is-used) .lab-grab{border-color:#C0186A;box-shadow:0 0 0 3px rgba(255,255,255,.75)}
 @media (prefers-reduced-motion:no-preference){.lab-stage:not(.is-used) .lab-grab{animation:grabHint 1.6s ease-in-out infinite}}@keyframes grabHint{50%{transform:translate(-50%,-50%) scale(1.14)}}
+/* phones: the bench words as page text, and a picture twice as large that moves with a finger */
+.lab-under{display:none}
+@media (max-width:600px){.lab-under{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.lab-say{flex:1 1 180px;margin:0;font-size:1rem;line-height:1.4;font-weight:700;color:var(--lab-ink)}.lab-under .lab-big{min-height:44px;margin-left:auto}
+ .lab-wide.is-big{overflow-x:auto;overscroll-behavior-x:contain;border-radius:12px}.lab-wide.is-big svg{width:200%;max-width:none!important}.lab-wide.is-big .lab-stage{width:200%;max-width:none!important}.lab-wide.is-big .lab-stage svg{width:100%}}
+@media print{.lab-under{display:none}}
 /* lab challenges (spec.challenges) */
 .lab-quest{padding:14px 18px 18px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:12px;background:var(--lab-card)}
 .lab-q-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px}.lab-q-head h2{margin:0;font:700 1.25rem/1.2 'Fraunces','Fraunces Fallback',serif;color:var(--lab-ink)}.lab-q-n{font-weight:700;color:var(--lab-muted)}

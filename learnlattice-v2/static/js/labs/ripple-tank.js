@@ -5,15 +5,16 @@
  * Check: in very deep water the slowest wave is 23 cm/s at a wavelength of 1.7 cm, the published value (Wikipedia, "Capillary wave").
  * Deep water here is 5 mm, a usual depth for a ripple tank. Near h = sqrt(3 sigma / (rho g)) = 4.7 mm gravity and surface tension balance,
  * so the speed hardly depends on the frequency: 22.0 cm/s at 4 Hz, 22.9 cm/s at 16 Hz. That is why v = f x wavelength is so clear in a tank.
- * Shallow water is 2 mm (the layer over a glass plate): 15 cm/s at 4 Hz, rising to 20 cm/s at 16 Hz, because surface tension helps short waves.
+ * Shallow water is 2 mm (the layer over a glass plate): 15.1 cm/s at 4 Hz, rising to 20.5 cm/s at 16 Hz, because surface tension helps short waves.
  * Fading: friction at the bottom and in the water, rate = sqrt(nu w / 2) k / sinh(2 k h) + 2 nu k^2 (w = 2 pi f), nu = 1.0e-6 m2/s; the drawing shows part of it.
  * Glass plate: Snell's rule, sin(angle 2) / sin(angle 1) = speed 2 / speed 1, 35 degrees between the waves and the edge of the plate.
  * Gap: straight fronts as wide as the gap, with round ends about its edges; strength to the side = single-slit rule sin(x) / x, x = pi a sin(angle) / wavelength.
  * The picture moves 10 times slower than real water. The strobe stops it. The ruler reads to 0.1 cm.
+ * A measured reading needs each end of the ruler within 0.15 of a wavelength of the middle of a bright band. The count is not checked.
  */
 (function (root) {
   'use strict';
-  var G = 9.81, RHO = 998, SIG = 0.0728, NU = 1.0e-6, DEEP = 0.005, SHALLOW = 0.002, TILT = 35, SLOW = 10;
+  var G = 9.81, RHO = 998, SIG = 0.0728, NU = 1.0e-6, DEEP = 0.005, SHALLOW = 0.002, TILT = 35, SLOW = 10, TOL = 0.15;
   function w2(k, h) { return (G * k + SIG / RHO * k * k * k) * Math.tanh(k * h); }
   function waveK(f, h) {   // k in 1/m
     var w = 2 * Math.PI * f, lo = 0.01, hi = 1e5;
@@ -26,6 +27,7 @@
   function spread(a, lam, deg) { var x = a * Math.sin(deg * Math.PI / 180) / lam; return x < 1e-6 ? 1 : x >= 1 ? 0 : Math.sin(Math.PI * x) / (Math.PI * x); }   // strength at an angle behind the gap
   function fade(f, h) { var k = waveK(f, h), w = 2 * Math.PI * f; return 100 * w / k / (Math.sqrt(NU * w / 2) * k / Math.sinh(2 * k * h) + 2 * NU * k * k); }   // cm until the height is 37%
   function result(len, n) { return Math.round(len / n * 100) / 100; }
+  function off(waves) { return Math.abs(waves - Math.round(waves)); }   // distance from the nearest bright band, in wavelengths (0 to 0.5)
   function good(v) { var t = wavelength(v.f, v.water === 'deep' ? DEEP : SHALLOW); return v.n >= 3 && Math.abs(v.lam - t) <= 0.04 * t; }   // three waves or more, within 4%
   function taken(rows, mode) { return rows.map(function (r) { return r.vals; }).filter(function (v) { return v.mode === mode && !v.pred && good(v); }); }
   var TESTS = [
@@ -38,13 +40,13 @@
       var all = rows.map(function (r) { return r.vals; });
       return all.some(function (v, i) {
         if (v.mode !== 'shallow' || !v.pred || !good(v)) return false;
-        var before = {}, near = false;
-        all.slice(0, i).forEach(function (u) { if (u.water === 'shallow' && !u.pred) { if (Math.abs(u.f - v.f) < 2) near = true; if (u.mode === 'shallow' && good(u)) before[u.f] = 1; } });
-        return !near && Object.keys(before).length >= 2 && all.slice(i + 1).some(function (u) { return u.mode === 'shallow' && !u.pred && u.f === v.f && good(u); });
+        var below = false, above = false, seen = false;   // one good reading on each side, and no look at this frequency first
+        all.slice(0, i).forEach(function (u) { if (u.water !== 'shallow' || u.pred) return; if (u.f === v.f) seen = true; if (u.mode === 'shallow' && good(u)) { if (u.f < v.f) below = true; if (u.f > v.f) above = true; } });
+        return !seen && below && above && all.slice(i + 1).some(function (u) { return u.mode === 'shallow' && !u.pred && u.f === v.f && good(u); });
       });
     }
   ];
-  var MODEL = { DEEP: DEEP, SHALLOW: SHALLOW, TILT: TILT, SLOW: SLOW, wavelength: wavelength, speed: speed, bend: bend, spread: spread, fade: fade, result: result, good: good, TESTS: TESTS };
+  var MODEL = { DEEP: DEEP, SHALLOW: SHALLOW, TILT: TILT, SLOW: SLOW, wavelength: wavelength, speed: speed, bend: bend, spread: spread, fade: fade, result: result, off: off, TOL: TOL, good: good, TESTS: TESTS };
   if (typeof module !== 'undefined' && module.exports) { module.exports = MODEL; return; }
   if (!root.LLLab) return;
 
@@ -54,6 +56,7 @@
   var view = { ph: 2.2, c: 0, live: [] };   // live: what moves in each frame; the rest of the drawing stays until a setting changes
   function edge(y) { return PX - (y - Y0 + 10) * PSLOPE; }   // left edge of the glass plate at height y
   function ry(p) { return p.tank === 'gap' ? 262 : 236; }
+  function line(p) { return p.tank === 'gap' ? CY : p.tank === 'plate' ? 200 : 144; }   // top of the two ruler lines; over a plate or behind a gap: measure at this height
   function px(cm) { return X0 + cm * CM; }
   function depth(p) { return p.tank === 'shallow' ? SHALLOW : DEEP; }
   function rgb(c) { return 'rgb(' + c.map(Math.round).join(',') + ')'; }
@@ -70,16 +73,29 @@
   function move(fn) { view.live.push(fn); fn(view.ph / (2 * Math.PI)); }
   function water(p, s) {   // which water both ends of the ruler are in
     if (p.tank !== 'plate') return p.tank === 'shallow' ? 'shallow' : 'deep';
-    var e = edge(ry(p)), a = px(s.a), b = px(s.b);
+    var e = edge(line(p)), a = px(s.a), b = px(s.b);
     return b <= e + 2 ? 'deep' : a >= e - 2 ? 'shallow' : '';
   }
+  function bandsAt(p, x) {   // how many wavelengths from a bright band the point x is, at the height of the measuring line
+    var f = +p.f, lam = wavelength(f, depth(p)) * CM, n = (x - X0) / lam, y = line(p), del, bx;
+    if (p.tank === 'plate' && x > edge(y)) { del = (TILT - bend(f)) * Math.PI / 180; bx = edge(CY); n = (bx - X0) / lam + ((x - bx) * Math.cos(del) + (y - CY) * Math.sin(del)) / (wavelength(f, SHALLOW) * CM); }
+    return off(n - view.ph / (2 * Math.PI));
+  }
+  function why(p, s) {   // what stops a reading; empty when it can be recorded
+    if (!water(p, s)) return 'Keep both ends of the ruler in the same depth of water.';
+    if (!s.lamp) return '';
+    if (!s.frozen) return 'Freeze the waves first.';
+    return bandsAt(p, px(s.a)) > TOL || bandsAt(p, px(s.b)) > TOL ? 'Pull each end of the ruler onto the middle of a bright band first.' : '';
+  }
   function ruler(g, p, s) {
-    var y = ry(p), a = px(s.a), b = px(s.b), L = s.b - s.a, i, small = '', big = '';
+    var y = ry(p), top = line(p), a = px(s.a), b = px(s.b), L = s.b - s.a, i, small = '', big = '';
     [[a, 1], [b, 1]].forEach(function (q) {
-      S('path', { d: 'M' + q[0] + ' ' + (y + 26) + 'V' + (y - 92), stroke: '#04121d', 'stroke-width': 5, 'stroke-opacity': 0.55, 'stroke-linecap': 'round' }, g);
-      S('path', { d: 'M' + q[0] + ' ' + (y + 26) + 'V' + (y - 92), stroke: GOLD, 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
+      S('path', { d: 'M' + q[0] + ' ' + (y + 26) + 'V' + top, stroke: '#04121d', 'stroke-width': 5, 'stroke-opacity': 0.55, 'stroke-linecap': 'round' }, g);
+      S('path', { d: 'M' + q[0] + ' ' + (y + 26) + 'V' + top, stroke: GOLD, 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
     });
-    if (p.tank === 'gap') [a, b].forEach(function (q) { S('circle', { cx: q, cy: CY, r: 5, fill: 'none', stroke: GOLD, 'stroke-width': 2 }, g); });
+    if (p.tank === 'gap' || p.tank === 'plate') [a, b].forEach(function (q) { S('circle', { cx: q, cy: top, r: 5, fill: 'none', stroke: GOLD, 'stroke-width': 2 }, g); });
+    S('circle', { cx: a, cy: top - 16, r: 11, fill: GOLD, stroke: '#04121d', 'stroke-width': 1.5 }, g);   // start counting here
+    K.txt(g, a, top - 11, '0', null, 'font-size:15px;font-weight:800;fill:#2b220b');
     S('rect', { x: a, y: y, width: b - a, height: 27, fill: '#FFF7DC', 'fill-opacity': 0.93, stroke: '#3b2f10', 'stroke-width': 1 }, g);
     for (i = 0; i <= L * 2 + 0.01; i++) { var x = (a + i * CM / 2).toFixed(1); if (i % 2) small += 'M' + x + ' ' + y + 'v5'; else big += 'M' + x + ' ' + y + 'v9'; }
     S('path', { d: small, stroke: '#4a3b14', 'stroke-width': 1 }, g); S('path', { d: big, stroke: '#2b220b', 'stroke-width': 1.6 }, g);
@@ -99,9 +115,9 @@
     title: 'Waves in a ripple tank',
     mode: 'steps',
     controls: [
+      { id: 'n', label: 'Waves you counted (start at 0)', type: 'range', min: 1, max: 10, step: 1, unit: '', value: 1, live: true },
       { id: 'f', label: 'Frequency of the bar', type: 'range', min: 4, max: 16, step: 1, unit: 'Hz', value: 8, live: true },
-      { id: 'tank', label: 'In the tank', type: 'select', value: 'deep', live: true, options: [{ v: 'deep', label: 'Deep water (5 mm)' }, { v: 'shallow', label: 'Shallow water (2 mm)' }, { v: 'plate', label: 'Glass plate at an angle' }, { v: 'gap', label: 'Wall with a gap' }] },
-      { id: 'n', label: 'Waves between the ends of your ruler', type: 'range', min: 1, max: 10, step: 1, unit: '', value: 1, live: true }
+      { id: 'tank', label: 'In the tank', type: 'select', value: 'deep', live: true, options: [{ v: 'deep', label: 'Deep water (5 mm)' }, { v: 'shallow', label: 'Shallow water (2 mm)' }, { v: 'plate', label: 'Glass plate at an angle' }, { v: 'gap', label: 'Wall with a gap' }] }
     ],
     actions: [{ id: 'freeze', label: 'Freeze the waves', primary: true }, { id: 'lamp', label: 'Lamp off: predict' }],
     init: function () { return { a: 6, b: 12, gap: 5, lamp: true, frozen: !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches) }; },
@@ -120,11 +136,11 @@
       return n;
     },
     readings: function (s, p) {
-      var L = Math.round((s.b - s.a) * 10) / 10, w = water(p, s), n = +p.n, can = w && (s.frozen || !s.lamp);
-      return { f: +p.f, water: w, n: n, L: L, lam: can ? result(L, n) : '', note: !s.lamp ? 'predicted' : p.tank === 'gap' ? 'gap ' + s.gap.toFixed(1) + ' cm' : p.tank === 'plate' ? 'glass plate' : 'measured',
+      var L = Math.round((s.b - s.a) * 10) / 10, w = water(p, s), n = +p.n; view.why = why(p, s);
+      return { f: +p.f, water: w, n: n, L: L, lam: view.why ? '' : result(L, n), note: !s.lamp ? 'predicted' : p.tank === 'gap' ? 'gap ' + s.gap.toFixed(1) + ' cm' : p.tank === 'plate' ? 'glass plate' : 'measured',
         mode: p.tank, gap: p.tank === 'gap' ? s.gap : null, pred: !s.lamp };
     },
-    recordHint: 'Freeze the waves first. Over a glass plate, keep both ends of the ruler in the same depth of water.',
+    get recordHint() { return view.why; },
     readoutText: function (r) { return r.f + ' Hz. Ruler length ' + r.L.toFixed(1) + ' cm, ' + r.n + (r.n === 1 ? ' wave' : ' waves') + ' counted.'; },
     columns: [{ key: 'f', label: 'Frequency (Hz)', dp: 0 }, { key: 'water', label: 'Water' }, { key: 'L', label: 'Ruler (cm)', dp: 1 }, { key: 'n', label: 'Waves', dp: 0 }, { key: 'lam', label: 'Wavelength (cm)', dp: 2 }, { key: 'note', label: 'Note' }],
     tiles: ['f', 'L', 'n'],
@@ -133,12 +149,12 @@
     challenges: [
       { text: 'Deep water: measure the wavelength at 5 Hz. Then find the frequency that makes the waves half as long, and record that too.', hint: 'Fit three or more waves between the ends of the ruler. Set the number of waves that you counted. Then try other frequencies.', test: TESTS[0],
         done: 'Twice the frequency gives half the wavelength. 5 × 4.4 and 10 × 2.2 both give 22, so the wave speed is about 22 cm/s each time.' },
-      { text: 'Make the waves fan out. Put in the wall, measure the wavelength, then pull the gap to the same size as one wavelength and record. Do this for two frequencies at least 4 Hz apart.', hint: 'Measure along the dashed line. Pull the pink handle on the wall to change the gap. A lower frequency has longer waves, so it needs a wider gap.', test: TESTS[1],
+      { text: 'Make the waves fan out. Put in the wall, measure the wavelength, then pull the gap to the same size as one wavelength and record. Do this for two frequencies at least 4 Hz apart.', hint: 'Measure on the dashed line. Pull the pink handle on the wall to change the gap. A lower frequency has longer waves, so it needs a wider gap.', test: TESTS[1],
         done: 'Waves spread out most when the gap is about one wavelength wide or less. This is called diffraction.' },
-      { text: 'Shallow water: measure two frequencies. Switch the lamp off. Choose a new frequency, at least 2 Hz away from both. Set the ruler for three or more waves and record your prediction. Then switch the lamp on, measure and record.', hint: 'For your two readings, multiply frequency by wavelength. Use a speed between the two answers, then divide it by the new frequency.', test: TESTS[2],
+      { text: 'Shallow water: measure 5 Hz and 12 Hz. Switch the lamp off and predict the wavelength at a new frequency near the middle, such as 9 Hz. Set the ruler for three or more waves and record. Then switch the lamp on, measure and record.', hint: 'For your two readings, multiply frequency by wavelength to get two speeds. Take a speed in the middle, then divide it by the new frequency.', test: TESTS[2],
         done: 'You used wavelength = wave speed ÷ frequency. Waves are slower in shallow water, so they are shorter there at the same frequency.' }
     ],
-    notes: 'The moving picture is 10 times slower than real water. The wavelengths come from the full rule for water waves at 20 °C, with gravity and surface tension. In deep water the speed changes by about 4% from 4 to 16 Hz; in 2 mm of water it rises more, from 15 to 20 cm/s. Left out: waves that bounce back from the plate, the wall and the sides, and weak extra beams behind a wide gap. Real waves in 2 mm of water fade faster than they do here. Over the plate the waves are turned, so a level ruler reads about 1 to 2% too long.',
+    notes: 'The moving picture is 10 times slower than real water. The wavelengths come from the full rule for water waves at 20 °C, with gravity and surface tension. In deep water the speed changes by about 4% from 4 to 16 Hz; in 2 mm of water it rises more, from 15 to about 20 cm/s, because surface tension helps short waves. Left out: waves that bounce back from the plate, the wall and the sides, and weak extra beams behind a wide gap. The curved waves behind the gap are drawn with a simple shape. Real waves in 2 mm of water fade faster than they do here. Over the plate the waves are turned, so a level ruler reads up to about 2% too long.',
 
     ambient: true,
     bench: function (g, s, p, ctx) {
@@ -186,10 +202,10 @@
           [[yt, -1], [yb, 1]].forEach(function (e, j) {
             S('rect', { x: WR, y: j ? e[0] : 34, width: 616 - WR, height: j ? 306 - e[0] : e[0] - 34, fill: bands(d, 'rip-r' + j, t3, { cx: WR, cy: e[0], r: lam }) }, w);
             // still water grows with the angle: thin sheets on top of each other, so there are no seams
-            var left = 1;
-            for (i = 0; i < 30; i++) {
-              var a0 = i * 3, want = Math.max(0.02, spread(s.gap, lam / CM, a0 + 1.5)), op = 1 - want / left; left = Math.min(left, want);
-              if (op <= 0.004) continue;
+            var left = 1, most = Math.asin(Math.min(1, lam / CM / s.gap)) * 180 / Math.PI;   // where the strength falls to nothing
+            for (i = 0; i < 32; i++) {
+              var a0 = i * most / 31, want = Math.max(0.02, spread(s.gap, lam / CM, a0 + most / 62)), op = 1 - want / left; left = Math.min(left, want);
+              if (op <= 0.002) continue;
               var q = a0 * Math.PI / 180, R = 620;
               S('path', { d: 'M' + WR + ' ' + e[0] + 'L' + (WR + R * Math.cos(q)).toFixed(1) + ' ' + (e[0] + e[1] * R * Math.sin(q)).toFixed(1) + 'L' + (WR + R) + ' ' + (e[0] + e[1] * R) + 'L' + WR + ' ' + (e[0] + e[1] * R) + 'z', fill: rgb(STILL), 'fill-opacity': op.toFixed(3) }, w);
             }
@@ -209,8 +225,8 @@
         [[34, CY - gh - 34], [CY + gh, 306 - CY - gh]].forEach(function (b) {
           S('rect', { x: WALL, y: b[0], width: WR - WALL, height: b[1], rx: 2, fill: K.grad(d, 'rip-wall', [[0, '#F1F5F9'], [0.5, '#94A3B8'], [1, '#475569']]) }, w);
         });
-        if (on) S('path', { d: 'M' + (WR + 4) + ' ' + CY + 'H600', stroke: '#fff', 'stroke-opacity': 0.5, 'stroke-width': 1.2, 'stroke-dasharray': '3 6' }, w);
       }
+      if (on && (tank === 'gap' || tank === 'plate')) S('path', { d: 'M' + (tank === 'gap' ? WR + 4 : 98) + ' ' + line(p) + 'H600', stroke: '#fff', 'stroke-opacity': 0.5, 'stroke-width': 1.2, 'stroke-dasharray': '3 6' }, w);
       // sponge along three sides soaks the waves up
       S('path', { d: 'M80 34H616V306H80V296H598Q604 296 604 290V50Q604 44 598 44H80z', fill: '#C9A94F', opacity: on ? 0.95 : 0.3 }, w);
       var r = root.LLLab.rng(9), holes = '';
@@ -249,7 +265,7 @@
       var ka = (-225 + (f - 4) / 12 * 270) * Math.PI / 180;
       S('circle', { cx: 134, cy: 361, r: 15, fill: 'url(#ll-metal)', stroke: '#0b1220', 'stroke-width': 1.5 }, g);
       S('path', { d: 'M134 361L' + (134 + 12 * Math.cos(ka)) + ' ' + (361 + 12 * Math.sin(ka)), stroke: '#1e293b', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
-      var say = !on ? ['Lamp off', 'Set the ruler, then record'] : s.frozen ? ['Strobe on: the picture stops', 'One flash for each wave'] : ['Slow motion', '10 times slower than real water'];
+      var say = !on ? ['Lamp off', 'Set the ruler, then record'] : s.frozen ? ['Strobe on: the picture stops', 'Count the spaces between bands'] : ['Slow motion', '10 times slower than real water'];
       if (on) S('circle', { cx: 192, cy: 361, r: 17, fill: s.frozen ? '#F0F9FF' : GOLD, 'fill-opacity': 0.25 }, g);
       S('circle', { cx: 192, cy: 361, r: 11, fill: !on ? '#1e293b' : s.frozen ? '#F0F9FF' : GOLD, stroke: '#0b1220', 'stroke-width': 2 }, g);
       K.txt(g, 214, 356, say[0], null, 'font-size:15px;font-weight:800;fill:#F8FAFC', 'start');

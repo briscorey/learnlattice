@@ -29,7 +29,7 @@ ok(near(M.speed(4, H), 15.1, 0.1) && near(M.speed(16, H), 20.5, 0.1), 'shallow: 
 // Refraction and diffraction
 ok(F.every(f => near(Math.sin(M.bend(f) * Math.PI / 180) * M.wavelength(f, D), Math.sin(35 * Math.PI / 180) * M.wavelength(f, H), 1e-9)), 'Snell: the waves match along the edge of the plate');
 ok(M.bend(4) < M.bend(16) && M.bend(16) < 35, 'slow waves bend most; all turn towards the normal');
-ok(F.every(f => near(1 / Math.cos((35 - M.bend(f)) * Math.PI / 180), 1.015, 0.013)), 'a level ruler over the plate reads 1 to 2% long');
+ok(F.every(f => near(1 / Math.cos((35 - M.bend(f)) * Math.PI / 180), 1.0125, 0.01)), 'a level ruler over the plate reads 0.3 to 2.2% long');
 ok(M.spread(2, 2, 0) === 1 && near(M.spread(2, 2, 30), 2 / Math.PI, 1e-9), 'slit rule: 0.64 at 30 degrees when gap = wavelength');
 ok(M.spread(8, 2, 30) === 0 && M.spread(1, 2, 80) > 0.6, 'a wide gap does not fan out, a narrow gap does');
 ok(F.every(f => M.fade(f, H) < M.fade(f, D)), 'waves fade faster in shallow water');
@@ -41,6 +41,10 @@ for (const [f, L, n, lam] of rows) {
   ok(near(L, M.wavelength(f, D) * n, 0.0501), 'sample length at ' + f + ' Hz');
   ok(M.result(L, n) === lam, 'sample wavelength at ' + f + ' Hz');
 }
+ok(near(M.speed(8, D), 22.0, 0.1) && near(M.speed(8, H), 17.0, 0.1), 'step 4: 22 and 17 cm/s at 8 Hz');
+// The ruler must touch bright bands: distance from the nearest one, in wavelengths
+ok(M.off(3) === 0 && near(M.off(2.9), 0.1, 1e-9) && near(M.off(-1.2), 0.2, 1e-9) && near(M.off(4.5), 0.5, 1e-9), 'distance from a bright band');
+ok(M.off(6 / M.wavelength(8, D)) > M.TOL, 'the ruler as it opens (6.0 cm at 8 Hz) cannot touch two bands exactly');
 // Challenges
 const row = (mode, f, n, o) => { const h = mode === 'shallow' ? H : D, L = Math.round(M.wavelength(f, h) * n * 10) / 10; return { vals: Object.assign({ mode, f, n, L, lam: M.result(L, n), water: mode === 'shallow' ? 'shallow' : 'deep', gap: null, pred: false }, o) }; };
 const T = M.TESTS;
@@ -51,9 +55,13 @@ const g = (f, a) => row('gap', f, 4, { gap: a });
 ok(T[1]([g(6, 3.7), g(10, 2.2)]), '2 solved');
 ok(!T[1]([g(6, 3.7), g(8, 2.8)]) && !T[1]([g(6, 5), g(10, 5)]), '2 needs 4 Hz apart and the right gap');
 const two = [row('shallow', 5, 4), row('shallow', 12, 5)], pr = (f, v, n) => row('shallow', f, n, { pred: true, lam: M.result(Math.round(v / f * n * 10) / 10, n) });
-ok(T[2]([...two, pr(8, 17.2, 5), row('shallow', 8, 5)]), '3 solved with a speed between the two');
-ok(!T[2]([...two, pr(8, 22, 5), row('shallow', 8, 5)]), '3 not with the deep-water speed');
-ok(!T[2]([...two, row('shallow', 8, 5), pr(8, 17.2, 5), row('shallow', 8, 5)]), '3 not if it was measured first');
-ok(!T[2]([...two, pr(8, 17.2, 5)]), '3 needs the check');
+const mid = (M.speed(5, H) + M.speed(12, H)) / 2;
+ok(near(mid, 17.2, 0.1), 'middle speed 17.2 cm/s');
+for (const f of [8, 9]) ok(T[2]([...two, pr(f, mid, 5), row('shallow', f, 5)]), '3 solved with the middle speed at ' + f + ' Hz');
+ok(!T[2]([...two, pr(9, 22, 5), row('shallow', 9, 5)]), '3 not with the deep-water speed');
+ok(!T[2]([...two, row('shallow', 9, 5), pr(9, mid, 5), row('shallow', 9, 5)]), '3 not if it was measured first');
+ok(!T[2]([...two, pr(14, M.speed(14, H), 5), row('shallow', 14, 5)]), '3 needs a measured frequency above');
+ok(!T[2]([...two, pr(4, M.speed(4, H), 5), row('shallow', 4, 5)]), '3 needs a measured frequency below');
+ok(!T[2]([...two, pr(9, mid, 5)]), '3 needs the check');
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
