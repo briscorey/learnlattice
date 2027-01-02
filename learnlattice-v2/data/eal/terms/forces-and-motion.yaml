@@ -275,6 +275,37 @@
   note: "Older Korean books say 위치 에너지; Japanese textbooks say 位置エネルギー (重力による位置エネルギー in full)."
   review: true
 
+- id: moment-force
+  term: moment of a force
+  pos: noun
+  tier: 3
+  def: "The turning effect of a force. It equals force × distance from the pivot."
+  example: "The moment of a force of 4 N at 20 cm is 80 N cm."
+  family: [moments, turning effect]
+  confusion: "In everyday English, a moment is a very short time."
+  picture: fm-moment
+  zh_hans: "力矩"
+  zh_hant: "力矩"
+  ko: "돌림힘"
+  ja: "力のモーメント"
+  note: "The full name keeps everyday uses of 'moment' on other pages from being marked. ko: 모멘트 and 토크 are also used."
+  review: true
+
+- id: upthrust
+  term: upthrust
+  pos: noun
+  tier: 3
+  def: "The upward push of a liquid or gas on an object."
+  example: "The upthrust is about 2 N when 200 cm³ of the block is under water."
+  family: [buoyancy]
+  confusion: "An object feels lighter in water, but its weight stays the same."
+  picture: fm-upthrust
+  zh_hans: "浮力"
+  zh_hant: "浮力"
+  ko: "부력"
+  ja: "浮力"
+  review: true
+
 # ---------- Tier 2: everyday words with a special science meaning ----------
 - id: force
   term: force

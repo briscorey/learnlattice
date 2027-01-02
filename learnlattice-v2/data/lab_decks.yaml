@@ -638,7 +638,7 @@ half-life:
     - {term: "Background radiation", def: "Radiation that is always around us, from rocks, the air, buildings and space."}
   myth: "After two half-lives, all of the sample has decayed."
   truth: "After one half-life, half is left. After two, half of that half is left, which is one quarter."
-  expect: "Background: about 4 counts in 10 s. Protactinium-234m with the large amount at 5 cm starts near 590 corrected counts in 10 s and halves about every 70 s. Barium-137m halves about every 153 s. Most careful readings are within 15% of these values, because decay is random. The mystery sample halves about every 225 s (3.7 minutes), so it is vanadium-52. Amount and distance change the counts, not the half-life."
+  expect: "Background: about 4 counts in 10 s. Protactinium-234m with the large amount at 5 cm starts near 590 corrected counts in 10 s and halves about every 70 s. Barium-137m halves about every 153 s. Every group gets different counts, because decay is random. Most careful readings at 5 cm with the large amount are within 15% of these values, and a closer tube helps. The mystery sample halves about every 225 s (3.7 minutes), so it is vanadium-52. Amount and distance change the counts, not the half-life."
   world: "Doctors choose isotopes with short half-lives for body scans, so that little radiation stays in the patient after the test."
 
 titration:
@@ -650,19 +650,19 @@ titration:
     - {term: "Concentration", def: "How many moles are dissolved in each dm³ of solution, in mol/dm³."}
   myth: "A weak acid needs less alkali than a strong acid."
   truth: "Strong and weak tell you how much of the acid splits into ions. The same volume and concentration of each needs the same amount of alkali."
-  expect: "25.0 cm³ of acid needs about 10.0 cm³ of alkali at 0.040 mol/dm³, 25.0 cm³ at 0.100 and 30.0 cm³ at 0.120, for both acids. The diluted vinegars need about 21.5 cm³ (cider, 0.86 mol/dm³ in the bottle) and 23.5 cm³ (white wine, 0.94 mol/dm³). Careful titres differ by 0.05 to 0.10 cm³."
+  expect: "25.0 cm³ of acid needs about 10.0 cm³ of alkali at 0.040 mol/dm³, 25.0 cm³ at 0.100 and 30.0 cm³ at 0.120, for both acids. The diluted vinegars need about 21.5 cm³ (cider, 0.86 mol/dm³ in the bottle) and 25.5 cm³ (white wine, 1.02 mol/dm³). Careful titres differ by 0.05 to 0.10 cm³."
   world: "Food scientists use titration to check the acid in vinegar, fruit juice and milk."
 
 solubility:
   hook: "You stir salt into a glass of water. At some point the last grains stay at the bottom. Would hot water save them?"
-  big_idea: "Water can hold only a certain mass of each salt at each temperature. When it holds the most it can, the solution is saturated: ions leave the crystal and join it at the same rate."
+  big_idea: "Water can hold only a certain mass of each salt at each temperature. When it holds the most it can, the solution is saturated: ions, the charged particles in a salt, leave the crystal and join it at the same rate."
   words:
     - {term: "Solubility", def: "The greatest mass of a substance that dissolves in 100 g of water at one temperature."}
     - {term: "Saturated solution", def: "A solution that cannot dissolve any more at that temperature."}
     - {term: "Crystallisation", def: "Solid crystals form, for example when a hot saturated solution cools."}
   myth: "Hot water always dissolves much more of any salt."
   truth: "It depends on the salt. From 20 to 80 °C, potassium nitrate goes from 32 to 170 g, but sodium chloride goes only from 36 to 38 g."
-  expect: "Potassium nitrate in 100 g of water: about 32 g at 20 °C, 63 g at 40 °C, 109 g at 60 °C and 170 g at 80 °C. Sodium chloride: 36 to 38 g. Blue copper sulfate crystals: 35 g at 20 °C and 131 g at 80 °C. Readings can be up to 1 g higher. Cooling saturated potassium nitrate from 60 to 20 °C gives about 78 g of crystals."
+  expect: "Potassium nitrate in 100 g of water: about 32 g at 20 °C, 63 g at 40 °C, 109 g at 60 °C and 170 g at 80 °C. Sodium chloride: 36 to 38 g. Copper sulfate, as blue crystals added: 35 g at 20 °C and 131 g at 80 °C (some tables leave out the water in the crystals and give 32 and 84 g). Readings can be up to 1 g higher. Cooling saturated potassium nitrate from 60 to 20 °C gives about 78 g of crystals."
   world: "Factories dissolve a salt in hot water and cool it to get pure crystals. Sea salt needs the sun instead, because sodium chloride hardly changes with temperature."
 
 reaction-time:
@@ -674,7 +674,7 @@ reaction-time:
     - {term: "Spinal cord", def: "The thick bundle of nerves inside your backbone. It links the brain to the body."}
   myth: "Catching a falling ruler is a reflex."
   truth: "You see the ruler, your brain decides, and then your hand moves. A reflex, such as pulling your hand from a hot pan, does not wait for the brain."
-  expect: "Every student has different numbers, so compare each student only with their own results. Times of 270 to 350 ms give catches at about 36 to 60 cm. The screen and button add a small delay, often 60 to 130 ms. Many students have a longer mean with a second job, but not all, and both are results. A miss means more than 452 ms on Earth."
+  expect: "Every student has different numbers, so compare each student only with their own results. Expect about 270 to 350 ms, which is a catch at 36 to 60 cm. This range is an estimate: 213 ms, measured with adults, plus 60 to 130 ms for the screen and button. Many students have a longer mean with a second job, but not all, and both are results. A miss means more than 452 ms on Earth. Do not use these screen times in The Distracted Goalkeeper: its limit of 0.20 s is for a real ruler."
   world: "A driver who reads a message needs longer to notice danger. At 50 km/h, a car travels about 14 m in every extra second."
 
 predator-prey:
@@ -685,20 +685,20 @@ predator-prey:
     - {term: "Prey", def: "An animal that is hunted and eaten."}
     - {term: "Population", def: "All the animals of one kind in one place."}
   myth: "Without foxes, the number of rabbits goes up for ever."
-  truth: "The rabbits stop when they have eaten almost all the grass. Food is a limit too."
-  expect: "300 rabbits and 4 foxes: the rabbits peak near 900 in about year 3, the foxes near 20 in about year 6. With no foxes, the rabbits rise to about 1200 and stay there."
+  truth: "The rabbits stop when the grass grows only as fast as they eat it. Food is a limit too."
+  expect: "300 rabbits and 4 foxes: the rabbits peak near 890 in about year 3, the foxes near 20 in about year 6. Every run is a little different. With no foxes, the rabbits rise to about 1200 and stay there."
   world: "In the forests of Canada, the number of lynx follows the number of snowshoe hares, one or two years later."
 
 outbreak:
-  hook: "One visitor with a mild, invented hiccup bug walks into a town of 200 people. Will it reach everybody, or nobody?"
-  big_idea: "An illness spreads when each ill person passes it to more than one other person. When enough people are protected, most chains stop, so people without the vaccine are safer too."
+  hook: "One person in town has a mild, invented hiccup bug. Will it reach all the 200 others, or nobody?"
+  big_idea: "An illness spreads when each ill person passes it to more than one other person on average. When enough people are protected, most chains stop, so people without the vaccine are safer too."
   words:
     - {term: "Outbreak", def: "Many people in one place fall ill with the same illness in a short time."}
     - {term: "Vaccine", def: "It trains the body to fight an illness before the person meets it."}
-    - {term: "Herd protection", def: "When most people are protected, the illness cannot find a way to the others."}
+    - {term: "Herd protection", def: "When most people are protected, the illness seldom finds a way to the others. It is also called herd immunity."}
   myth: "A vaccine only helps the person who gets it."
-  truth: "It also breaks chains. In this town, about 84% of people without the vaccine fall ill when nobody is vaccinated, and few of them do when 60% or more are."
-  expect: "Medium bug, usual meetings, means of three runs: about 167 of 200 people ill at 0% vaccinated, 83 at 20%, 46 at 40%, 15 at 50% and 0 to 10 from 60% upwards. Single runs differ a lot, and some outbreaks end at once by chance, so students need repeats."
+  truth: "Many vaccines also break chains. In this town, about 80% of people without the vaccine fall ill when nobody is vaccinated, and about 6% when 70% are. Some real vaccines stop illness better than they stop passing it on, and then the others are less protected."
+  expect: "Medium bug, usual meetings. Most means of three runs fall in these ranges: 115 to 180 of 200 people ill at 0% vaccinated, 75 to 135 at 20%, 20 to 80 at 40%, 1 to 25 at 60% and 0 to 5 at 80%. Single runs differ a lot, and some end at once by chance, so put the class results together. Challenge 2: most groups find 60 to 80%."
   world: "Health teams use models like this one to plan for an outbreak: they ask how fast an illness spreads and how many people are protected."
 
 seasons:

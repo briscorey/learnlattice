@@ -56,7 +56,6 @@
   tier: 3
   def: "Able to dissolve in a liquid, such as salt in water."
   example: "Salt is soluble, so it passes through the filter paper."
-  family: [solubility]
   confusion: "Soluble does not mean it disappears. The salt is still there."
   picture: soluble
   zh_hans: "可溶的"
@@ -248,6 +247,36 @@
   zh_hant: "質量"
   ko: "질량"
   ja: "質量"
+  review: true
+
+- id: solubility
+  term: solubility
+  pos: noun
+  tier: 3
+  def: "The greatest mass of a solid that dissolves in 100 g of water."
+  example: "The solubility of potassium nitrate is higher in hot water."
+  confusion: "Solubility is how much dissolves, not how fast it dissolves."
+  picture: solubility
+  zh_hans: "溶解度"
+  zh_hant: "溶解度"
+  ko: "용해도"
+  ja: "溶解度"
+  review: true
+
+- id: saturated-solution
+  term: saturated solution
+  pos: noun
+  tier: 3
+  def: "A solution that holds all the solute it can at that temperature."
+  example: "A few grains stay at the bottom, so this is a saturated solution."
+  family: [saturated, saturate]
+  confusion: "Saturated does not mean strong. Some saturated solutions hold very little solute."
+  picture: saturated-solution
+  zh_hans: "饱和溶液"
+  zh_hant: "飽和溶液"
+  ko: "포화 용액"
+  ja: "飽和水溶液"
+  note: "ja: 飽和水溶液 is for water (junior high); 飽和溶液 is the general term."
   review: true
 
 # ---------- Tier 2: everyday words with a special science meaning ----------

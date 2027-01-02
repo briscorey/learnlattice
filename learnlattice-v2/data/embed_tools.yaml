@@ -1,4 +1,4 @@
-# The tools a teacher can put on a class page (/embed/, layouts/pages/embed.html). The 48 labs come from content/labs on their own.
+# The tools a teacher can put on a class page (/embed/, layouts/pages/embed.html). The labs come from content/labs on their own.
 #   k  the file in static/interactives/        t  name on the card        d  one short line
 # Pictures (static/img/explorers/<k>.webp) and heights (data/embed_heights.yaml): tools/gen_embed_tools.py. tests/embed.test.py
 # checks that every file in static/interactives/ is listed here or in `skip`.

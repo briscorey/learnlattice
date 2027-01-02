@@ -2,7 +2,7 @@
 title: "Waves in a Ripple Tank"
 seo_title: "Ripple Tank Virtual Lab: Frequency, Wavelength and Wave Speed"
 seo_description: "Free ripple tank virtual lab: freeze water waves, measure the wavelength with a ruler, find the wave speed, and test shallow water and a gap."
-description: "Freeze the waves in a ripple tank and measure them with a ruler. Find out how frequency changes the wavelength, then see how shallow water bends waves and how a gap spreads them out."
+description: "Freeze the waves in a ripple tank and measure them with a ruler. Find out how frequency changes the wavelength, then see how shallow water bends waves and how a gap spreads them out (diffraction)."
 date: 2027-01-02
 lab: "ripple-tank"
 weight: 52

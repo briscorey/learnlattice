@@ -426,3 +426,50 @@
   ko: "대피하다"
   ja: "避難する"
   review: true
+
+- id: seismogram
+  term: seismogram
+  pos: noun
+  tier: 3
+  def: "A graph that shows how the ground shakes during an earthquake."
+  example: "The seismogram shows a small wave, then a big one."
+  family: [seismograms]
+  picture: rk-seis
+  zh_hans: "地震图"
+  zh_hant: "震波圖"
+  ko: "지진 기록"
+  ja: "地震計の記録"
+  note: "zh_hant: 地震波形圖 is also used. ja and ko give the usual classroom wording, the record of a seismometer."
+  review: true
+
+- id: p-wave
+  term: P wave
+  pos: noun
+  tier: 3
+  def: "The first and fastest earthquake wave. It pushes and pulls the rock."
+  example: "The P wave reaches the station first."
+  family: [P-wave]
+  confusion: "P stands for primary, which means first."
+  picture: rk-pwave
+  zh_hans: "地震纵波"
+  zh_hant: "地震縱波"
+  ko: "지진파의 종파"
+  ja: "地震の縦波"
+  note: "Textbooks write P波 (ko: P파). The checker allows no Latin letters, so this says what type of wave it is: longitudinal."
+  review: true
+
+- id: s-wave
+  term: S wave
+  pos: noun
+  tier: 3
+  def: "The second earthquake wave. It moves the rock up and down or sideways."
+  example: "The S wave shakes the pen more than the P wave."
+  family: [S-wave]
+  confusion: "S stands for secondary, which means second. It is slower, but not weaker."
+  picture: rk-swave
+  zh_hans: "地震横波"
+  zh_hant: "地震橫波"
+  ko: "지진파의 횡파"
+  ja: "地震の横波"
+  note: "Textbooks write S波 (ko: S파). The checker allows no Latin letters, so this says what type of wave it is: transverse."
+  review: true

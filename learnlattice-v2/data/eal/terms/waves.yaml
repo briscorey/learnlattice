@@ -425,3 +425,18 @@
   ko: "예측하다"
   ja: "予想する"
   review: true
+
+- id: diffraction
+  term: diffraction
+  pos: noun
+  tier: 3
+  def: "When waves spread out after a gap or round an edge."
+  example: "The diffraction is clear when the gap is about one wavelength wide."
+  family: [diffract, diffracts]
+  confusion: "Refraction is a change of direction when the speed changes. It is not the same."
+  picture: wv-diff
+  zh_hans: "衍射"
+  zh_hant: "繞射"
+  ko: "회절"
+  ja: "回折"
+  review: true

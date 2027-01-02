@@ -426,3 +426,79 @@
   ko: "빈 공간"
   ja: "何もない空間"
   review: true
+
+- id: radioactive
+  term: radioactive
+  pos: adjective
+  tier: 3
+  def: "With a nucleus that can break down and give out radiation."
+  example: "The sample is radioactive, so the teacher holds it with tongs."
+  family: [radioactivity]
+  confusion: "Most radioactive things do not glow. You need a detector to find them."
+  picture: at-radioactive
+  zh_hans: "放射性的"
+  zh_hant: "放射性的"
+  ko: "방사성의"
+  ja: "放射性の"
+  review: true
+
+- id: radiation-nuclear
+  term: radiation
+  pos: noun
+  tier: 3
+  def: "Tiny particles or waves that a radioactive nucleus gives out."
+  example: "The tube counts the radiation from the source."
+  confusion: "Light is radiation too, but it does not come from the nucleus."
+  picture: at-radiation
+  zh_hans: "辐射"
+  zh_hant: "輻射"
+  ko: "방사선"
+  ja: "放射線"
+  note: "zh: 射线 / 射線 is also used for the rays. ko and ja use a different word for heat radiation (복사, 放射)."
+  review: true
+
+- id: background-radiation
+  term: background radiation
+  pos: noun
+  tier: 3
+  def: "The low level of radiation that is around us all the time."
+  example: "We take the background radiation away from every count."
+  family: [background]
+  picture: at-background
+  zh_hans: "本底辐射"
+  zh_hant: "背景輻射"
+  ko: "자연 방사선"
+  ja: "自然放射線"
+  note: "ko: 배경 방사선 is also used. ja: バックグラウンド放射線 is used for the count with no source."
+  review: true
+
+- id: radioactive-decay
+  term: radioactive decay
+  pos: noun
+  tier: 3
+  def: "When a nucleus changes by itself and gives out radiation."
+  example: "Nobody can say when radioactive decay will happen in one nucleus."
+  family: [decay, decays, decayed]
+  confusion: "Food and teeth decay too. That is a different thing."
+  picture: at-decay
+  zh_hans: "放射性衰变"
+  zh_hant: "放射性衰變"
+  ko: "방사성 붕괴"
+  ja: "放射性崩壊"
+  note: "ja: also written 放射性壊変."
+  review: true
+
+- id: half-life
+  term: half-life
+  pos: noun
+  tier: 3
+  def: "The time for half of the radioactive nuclei to decay."
+  example: "The half-life of this source is 70 seconds."
+  family: [half-lives]
+  confusion: "After two half-lives, a quarter is left, not zero."
+  picture: at-half-life
+  zh_hans: "半衰期"
+  zh_hant: "半衰期"
+  ko: "반감기"
+  ja: "半減期"
+  review: true

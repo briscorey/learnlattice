@@ -419,3 +419,76 @@
   ko: "세다"
   ja: "数える"
   review: true
+
+- id: titration-moles
+  term: titration
+  pos: noun
+  tier: 3
+  def: "Adding one solution to another, drop by drop, to find exactly how much reacts."
+  example: "We repeat the titration until two results agree within 0.10 cm³."
+  family: [titrate]
+  picture: titration
+  zh_hans: "滴定"
+  zh_hant: "滴定"
+  ko: "적정"
+  ja: "滴定"
+  note: "Same wording as in the acids and alkalis bank. ja: a high-school word (中和滴定). ko: also 중화 적정."
+  review: true
+
+- id: burette-moles
+  term: burette
+  pos: noun
+  tier: 3
+  def: "A long glass tube with a tap and a scale, for adding exact volumes."
+  example: "Read the burette at eye level, at the bottom of the curved surface."
+  picture: burette
+  zh_hans: "滴定管"
+  zh_hant: "滴定管"
+  ko: "뷰렛"
+  ja: "ビュレット"
+  review: true
+
+- id: indicator-moles
+  term: indicator
+  pos: noun
+  tier: 3
+  def: "A substance that changes colour to show if something is acidic or alkaline."
+  example: "The indicator in the flask turns pink in an alkali."
+  family: [indicators]
+  picture: indicator
+  zh_hans: "指示剂"
+  zh_hant: "指示劑"
+  ko: "지시약"
+  ja: "指示薬"
+  review: true
+
+- id: end-point-moles
+  term: end point
+  pos: noun
+  tier: 3
+  def: "The moment in a titration when the indicator changes colour."
+  example: "Near the end point, add the alkali one drop at a time."
+  family: [end-point]
+  picture: end-point
+  zh_hans: "滴定终点"
+  zh_hant: "滴定終點"
+  ko: "종말점"
+  ja: "終点"
+  note: "ko: 중화점 (neutralisation point) is also used in class. ja: junior high says 中和点."
+  review: true
+
+- id: titre
+  term: titre
+  pos: noun
+  tier: 3
+  def: "The volume that the burette adds to reach the end point."
+  example: "The titre is the end reading minus the start reading."
+  family: [titres]
+  confusion: "The titre is not the last reading. Take away the start reading."
+  picture: ml-titre
+  zh_hans: "滴定体积"
+  zh_hant: "滴定體積"
+  ko: "적정 부피"
+  ja: "滴下量"
+  note: "No single school word in the four languages: each means the volume added from the burette."
+  review: true
