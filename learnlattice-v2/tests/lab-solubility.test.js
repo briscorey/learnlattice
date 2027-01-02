@@ -66,6 +66,25 @@ ok(!c2([], run(48, 60, 80, 20)) && !c2([], run(139, 80, 171, 20)), 'challenge 2:
 ok(c3([row(Q, 20), row(Q, 50), row(Q, 80), row(Q, 70, 3)]), 'challenge 3 solved');
 ok(!c3([row(Q, 20, 3), row(Q, 50, 3), row(Q, 80, 3)]) && !c3([row(Q, 20), row(Q, 50), row(Q, 80), row(Q, 80, 3)]) && !c3([row(Q, 20), row(Q, 50), row(Q, 80), row(Q, 70, 2)]), 'challenge 3 needs a check at a new temperature and the right name');
 
+// a small move of the dial must not spoil the experiment
+const go = (q, list) => list.reduce((a, T) => M.relax(M.turn(a, 'kno3', T), 'kno3', Infinity), q), begin = (T, m) => { const q = at('kno3', T, m); q.pred = 78; return q; };
+ok(c2([], M.filter(go(begin(60, 109.7), [65, 60, 20]), 'kno3')), 'challenge 2 survives 60, 65, 60, 20');
+ok(c2([], M.filter(go(begin(60, 109.7), [55, 40, 20, 25, 20]), 'kno3')), 'challenge 2 survives a move back to 25 on the way');
+ok(c2([], M.filter(go(begin(60, 109.7), [55, 60, 20]), 'kno3')), 'challenge 2 survives starting to cool, back to 60, then 20');
+ok(!c2([], M.filter(go(begin(60, 90), [65, 60, 20]), 'kno3')) && !c2([], M.filter(go(begin(80, 171), [60, 20]), 'kno3')), 'not saturated at 60 still fails');
+let w = go(begin(60, 109.7), [65, 60]); ok(!M.locked(w, 'kno3'), 'prediction is open at a steady 60 degC');
+w = go(w, [55]); ok(M.locked(w, 'kno3'), 'prediction is locked once crystals are due'); ok(!M.locked(M.filter(w, 'kno3'), 'kno3'), 'filtering opens it again');
+// names cannot be tried one after the other, and an honest wrong name is not a dead end
+const ev = [row(Q, 20), row(Q, 50), row(Q, 80)];
+ok(!c3([...ev, row(Q, 70, 1), row(Q, 60, 2), row(Q, 40, 3)]), 'challenge 3: trying 1, 2, 3 fails');
+ok(c3([...ev, row(Q, 70, 1), row(Q, 20), row(Q, 50), row(Q, 80), row(Q, 60, 3)]), 'challenge 3: new evidence after a wrong name works');
+ok(c3([...ev, row(Q, 70, 1), row(Q, 20, 1), row(Q, 40, 1), row(Q, 60, 1), row(Q, 80, 3)]), 'challenge 3: leaving the old name on the card does no harm');
+// what the challenge sentences say about the data card
+const gap = T => { const v = ['nacl', 'kcl', 'nh4cl'].map(k => M.sat(k, T)).sort((a, b) => a - b); return [v[1] - v[0], v[2] - v[1]]; };
+ok(gap(20).every(g => g > 1.5 && g < 2.1) && gap(80).every(g => g > 13), 'salts 2 to 4 g apart at 20, 13 g or more at 80 degC');
+// too much solid: filter and one small spoon give a fair reading
+ok(M.ready(M.relax(M.addSalt(M.filter(at('kno3', 20, 41), 'kno3'), 1), 'kno3', Infinity), 'kno3'), 'filter, one small spoon, reading');
+
 // 7. The sample results are readings that the lab can really give
 const y = fs.readFileSync(path.join(__dirname, '../data/lab_extras/solubility.yaml'), 'utf8'), KEY = { [K]: 'kno3', [Na]: 'nacl' };
 const rows = [...y.matchAll(/- \["([A-Z][a-z ]+)", "(\d+)", "([\d.]+)"\]/g)];

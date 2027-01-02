@@ -24,6 +24,9 @@
  *     controls: [{..., live: true}],            // this control changes the running experiment; it does not reset it
  *     onLive(state, id, params) -> state,       // called after a live control changes
  *     // a handle may also have size (bench units across) and rearm: true (moving it after a finished run sets up the next run)
+ *     share: ['dl', 'dr'],     // handles whose place goes into the link of "Copy my setup"
+ *     timeUnit: 'Day',         // the clock shows "Day 12" and not "12 s"
+ *     graph: {..., live: false},   // no moving line during a run (when x does not change in a run)
  *     emptyText: 'Pull the tap handle to begin. Readings appear here.',   // for the empty table, when Start is not the first step
  *     vary: true,              // labs about chance: a different run of luck each time the page opens (left out: always the same runs)
  *     say: (state, params, {running, rows}) -> text,   // the words on the bench again as page text, shown under the picture on a phone
@@ -228,7 +231,7 @@
     if (timed) {
       startBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-go', 'data-icon': '▶' }, bar, 'Start');
       speedBtn = el('button', { type: 'button', class: 'lab-btn', 'data-icon': '⏩', title: 'Time in the lab runs faster than real time. Press to change the speed.' }, bar, 'Speed ×1');
-      clock = el('span', { class: 'lab-clock', 'aria-live': 'off' }, bar, '0 s');
+      clock = el('span', { class: 'lab-clock', 'aria-live': 'off' }, bar, spec.timeUnit ? spec.timeUnit + ' 0' : '0 s');
     }
     (spec.actions || []).forEach(function (a) {
       var b = el('button', { type: 'button', class: 'lab-btn' + (a.primary ? ' lab-btn-go' : '') }, bar, a.label);
@@ -496,11 +499,11 @@
         var gx = r[spec.graph.x], gy = r[spec.graph.y];
         if (typeof gx === 'number' && typeof gy === 'number') {
           var lp = live[live.length - 1];
-          if (!lp || lp[0] !== gx || lp[1] !== gy) live.push([gx, gy]);
+          if (spec.graph.live !== false && (!lp || lp[0] !== gx || lp[1] !== gy)) live.push([gx, gy]);
           var now = performance.now(); if (now - lastGraph > 120) { lastGraph = now; drawGraph(); }
         }
       }
-      if (clock) clock.textContent = Math.floor(t) + ' s';
+      if (clock) clock.textContent = spec.timeUnit ? spec.timeUnit + ' ' + Math.floor(t) : Math.floor(t) + ' s';
       syncRec();
     }
     function drawParticles(dt) {
@@ -728,7 +731,7 @@
       trialKey = null; keep(); drawGraph(); mission();
     });
     linkBtn.addEventListener('click', function () {
-      var u = new URL(document.documentElement.getAttribute('data-page') || location.href); u.searchParams.set('lab', JSON.stringify(params)); // data-page: the full page, from labs/single.embed.html
+      var u = new URL(document.documentElement.getAttribute('data-page') || location.href); var d = {}; (spec.share || []).forEach(function (id) { var h = grabbed(id); if (h && !h.off) d[id] = h.value; }); u.searchParams.set('lab', JSON.stringify(spec.share ? Object.assign({}, params, { drag: d }) : params)); // data-page: the full page, from labs/single.embed.html
       u.hash = '';
       copyText(u.toString(), linkBtn, 'Copy my setup', 'Link copied', 'Copy this link:');
     });
@@ -795,6 +798,7 @@
 
     if (spec.onParams) spec.onParams(params, inputs);
     restore(); syncChips(); reset(); drawGraph(); mission();
+    if (shared.drag && spec.share) spec.share.forEach(function (id) { var h = shared.drag[id] != null && grabbed(id); if (h && !h.off && isFinite(+shared.drag[id])) setGrab(h, +shared.drag[id]); });
     wake();
     quest();
     root._lab = { record: record, act: doAction, set: function (id, v) { var h = grabbed(id); if (h && !h.off) { setGrab(h, v); quest(); } }, get solved() { return Object.keys(solved).length; }, get state() { return state; }, get rows() { return rows; }, reset: reset, params: params, inputs: inputs };

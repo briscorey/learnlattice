@@ -49,6 +49,7 @@
       { id: 'w', label: 'On the right', type: 'select', value: '2', live: true, options: [1, 2, 3, 4, 5, 6].map(function (n) { return { v: String(n), label: n + ' N' }; }) }
     ],
     init: function () { view.a = 0; return { dl: 20, dr: 20 }; },
+    share: ['dl', 'dr'],
     drag: function (s, p) {
       function h(id, side, d, name) {
         var q = at(d, side);

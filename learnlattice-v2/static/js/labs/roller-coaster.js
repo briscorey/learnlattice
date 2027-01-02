@@ -228,6 +228,7 @@
     step: function (s, dt, p) { return step(s, dt * (fastForward(s, p) ? 4 : 1), FR[p.f]); },
     done: over,
     say: outcome,
+    share: ['h1', 'h2'],
     drag: function (s) {
       var off = s.t > 0 && !over(s);
       function h(id, x, v, lim, name) { return { id: id, x: X(x), y: Y(v) + GRAB, label: 'Height of the ' + name + ' hill', value: v, min: lim[0], max: lim[1], step: 0.5, text: v + ' m', off: off, rearm: true, toValue: function (a, y) { return (GY + GRAB - y) / U; } }; }

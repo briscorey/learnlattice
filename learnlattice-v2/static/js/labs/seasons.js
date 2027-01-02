@@ -265,6 +265,7 @@
     actions: [{ id: 'lon', label: 'London 51.5° N' }, { id: 'syd', label: 'Sydney 34° S' }, { id: 'rov', label: 'Rovaniemi 66.5° N' }],
     init: function () { return { m: 3, lat: 51.5, lng: 0, name: 'London' }; },
     act: function (s, id) { var t = TOWNS[id]; return { m: s.m, lat: t.lat, lng: t.lng, name: t.name }; },
+    share: ['m', 'lat'],
     drag: function (s) {
       var q = orbitXY(aim(dayN(s.m)));
       return [

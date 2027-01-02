@@ -8,7 +8,6 @@
  *   (Many tables print a / f = 32 g at 20 degC. That leaves out the water inside the crystals, so the masses would not add up here.)
  * Mystery salt: ammonium chloride. A small spoon holds 0.9 to 1.1 g, a large one 9.6 to 10.4 g; the balance reads to 0.1 g.
  * A reading counts at saturation, when 0 to 1.3 g of solid is left. So a reading is up to about 1 g too high.
- * Heating, cooling, dissolving and growing are all much faster here than in a real beaker.
  */
 (function (root) {
   'use strict';
@@ -31,7 +30,7 @@
     return (2 * t3 - 3 * t2 + 1) * a + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * b + (t3 - t2) * m1;
   }
   // state: m = salt added, gr = loose grains, cr = crystals that grew, T = temperature now, set = the dial
-  function fresh(r) { return { m: 0, gr: 0, cr: 0, T: 20, set: 20, sp: 0, full: true, idle: 0, fall: 0, dish: null, plan: null, pred: 0, name: 0, used: false, r: r }; }
+  function fresh(r) { return { m: 0, gr: 0, cr: 0, T: 20, set: 20, sp: 0, full: true, idle: 0, fall: 0, dish: null, plan: null, pred: 0, name: 0, big: true, board: false, r: r }; }
   function copy(s) { var n = {}; for (var k in s) n[k] = s[k]; return n; }
   function relax(s, salt, dt) {   // move the beaker dt seconds closer to equilibrium (Infinity = all the way)
     var d = s.set - s.T; s.T = Math.abs(d) <= 22 * dt ? s.set : s.T + (d > 0 ? 22 : -22) * dt;
@@ -44,34 +43,43 @@
   }
   function settled(s, salt) { var u = s.gr + s.cr, e = Math.max(0, s.m - sat(salt, s.set)); return s.T === s.set && Math.abs(u - e) < 0.06; }
   function left(s) { return s.gr + s.cr; }
-  // e: the solid that can never dissolve at this temperature. Grains still dissolving do not count.
+  // e: solid that can never dissolve at this temperature; grains still dissolving do not count
   function ready(s, salt) { var e = s.m - sat(salt, s.set); return settled(s, salt) && e > 0.02 && e <= WINDOW; }
-  function addSalt(s, g) { var n = copy(s); n.m = Math.round((s.m + g) * 10) / 10; n.gr += n.m - s.m; n.plan = null; n.fall = 1; n.used = true; return n; }
+  function addSalt(s, g) { var n = copy(s); n.m = Math.round((s.m + g) * 10) / 10; n.gr += n.m - s.m; n.plan = null; n.fall = 1; return n; }
   function spoonful(kind, r) { return Math.round((kind === 'large' ? 9.6 + 0.8 * r() : 0.9 + 0.2 * r()) * 10) / 10; }
-  function turn(s, salt, v) {   // turn the dial; cooling locks the prediction, heating unlocks it
-    var n = copy(s), e = s.m - sat(salt, s.set); n.set = v; n.used = true;
-    if (v > s.set) n.plan = null;
-    else if (!s.plan && s.m > 0) n.plan = { from: s.set, full: e >= -0.05 && e <= WINDOW, pred: s.pred };
+  // the prediction is locked while more solid is due than a few grains; filtering or warming the solid away unlocks it
+  function locked(s, salt) { return !!s.plan && s.m - sat(salt, s.set) > WINDOW; }
+  function turn(s, salt, v) {   // the plan remembers where the cooling began
+    var n = copy(s), e = s.m - sat(salt, s.set); n.set = v;
+    if (v > s.set) { if (!locked(n, salt)) n.plan = null; }
+    else if (s.m > 0 && !locked(s, salt)) n.plan = { from: s.set, full: e >= -0.05 && e <= WINDOW, pred: s.pred };
     return n;
   }
-  function filter(s, salt) {   // the solid goes through filter paper, is dried and weighed; the solution goes back in the beaker
+  function filter(s, salt) {   // the solid is dried and weighed; the solution goes back
     var n = relax(copy(s), salt, Infinity), u = left(n); if (u < 0.1) return n;
     n.dish = { g: Math.max(0.1, Math.round((u + (n.r ? n.r() * 0.6 - 0.3 : 0)) * 10) / 10), grown: n.cr > n.gr, T: n.set, salt: salt, plan: n.plan };
-    n.m = n.m - u; n.gr = 0; n.cr = 0; n.plan = null; n.used = true; return n;
+    n.m = n.m - u; n.gr = 0; n.cr = 0; n.plan = null; return n;
   }
   var NAMES = ['', 'Sodium chloride', 'Potassium chloride', 'Ammonium chloride'], KEYS = ['', 'nacl', 'kcl', 'nh4cl'];
   function rowsOf(rows, name) { return rows.filter(function (r) { return r.vals.salt === name; }); }
   function temps(rs) { var t = {}; rs.forEach(function (r) { t[r.vals.T] = 1; }); return Object.keys(t).map(Number); }
   function span(t) { return t.length ? Math.max.apply(null, t) - Math.min.apply(null, t) : 0; }
+  // a check is a reading with a name on the card, at a new temperature, after three others over 40 degC; a wrong one uses up the evidence
+  function check(rows) {
+    var t = [], out = '', q = rowsOf(rows, 'Mystery salt'), i, v;
+    for (i = 0; i < q.length && out !== 'yes'; i++) {
+      v = q[i].vals; out = '';
+      if (t.indexOf(v.T) >= 0) continue;
+      if (v.name && t.length > 2 && span(t) >= 40) { out = v.name === 3 ? 'yes' : 'no'; t = []; } else t.push(v.T);
+    }
+    return out;
+  }
   var TEST = [
     function (rows) { var t = temps(rowsOf(rows, 'Sodium chloride')), k = temps(rowsOf(rows, 'Potassium nitrate')); return t.length > 2 && span(t) >= 50 && span(k) >= 20; },
     function (rows, s) { var d = s.dish, p = d && d.plan; return !!p && d.salt === 'kno3' && p.from === 60 && p.full && d.T === 20 && p.pred > 0 && Math.abs(p.pred - d.g) <= 4; },
-    function (rows) {
-      var q = rowsOf(rows, 'Mystery salt'), z = q[q.length - 1], before = temps(q.slice(0, -1));
-      return !!z && z.vals.name === 3 && before.length > 2 && span(before) >= 40 && before.indexOf(z.vals.T) < 0;
-    }
+    function (rows) { return check(rows) === 'yes'; }
   ];
-  var MODEL = { CRC: CRC, TABLE: TABLE, WINDOW: WINDOW, per100: per100, hydrate: hydrate, sat: sat, fresh: fresh, relax: relax, left: left, ready: ready, addSalt: addSalt, spoonful: spoonful, turn: turn, filter: filter, TEST: TEST };
+  var MODEL = { CRC: CRC, TABLE: TABLE, WINDOW: WINDOW, per100: per100, hydrate: hydrate, sat: sat, fresh: fresh, relax: relax, left: left, ready: ready, addSalt: addSalt, spoonful: spoonful, turn: turn, locked: locked, filter: filter, TEST: TEST };
   if (typeof module !== 'undefined' && module.exports) { module.exports = MODEL; return; }
   if (!root.LLLab) return;
 
@@ -82,10 +90,10 @@
   var SALT = {
     kno3: { name: 'Potassium nitrate', a: 0.5, b: 1.1, n: 44, full: 40 },
     nacl: { name: 'Sodium chloride', a: 0.02, b: 0.13, n: 16, full: 1.1 },
-    cuso4: { name: 'Copper sulfate', a: 0.5, b: 2.6, n: 21, full: 42 },
+    cuso4: { name: 'Copper sulfate (blue crystals)', a: 0.5, b: 2.6, n: 21, full: 42 },
     mystery: { name: 'Mystery salt', a: 0.3, b: 1, n: 26, full: 22 }
   };
-  var BX = 300, BY = 284, BW = 136, BL = BX - BW / 2 + 4, DX = 352, DY = 327, view = { t: 0, was: false };
+  var BX = 300, BY = 284, BW = 136, BL = BX - BW / 2 + 4, SY = 317, view = { t: 0, was: false, rows: [] };
   K.css('.$-set{fill:#0E7490}html.dark .$-set{fill:#67e8f9}.$-row{fill:#FDE68A}html.dark .$-row{fill:#6b4e0b}.$-trk{stroke:#cbd5e1}html.dark .$-trk{stroke:#43546f}');
   var SEEDS = (function () { var r = rng(29), a = []; for (var i = 0; i < 44; i++) a.push({ k: (i * 5) % 9, u: r(), v: r(), w: r(), z: r() }); return a; })();
   function size(o, i, cr) { var x = (cr - o.a - i * o.b) / o.full; return x <= 0 ? 0 : Math.pow(Math.min(1.25, x), 1 / 3); }
@@ -139,68 +147,79 @@
       S('rect', { x: (x - 1.9).toFixed(1), y: (y - 1.9).toFixed(1), width: 3.8, height: 3.8, rx: 0.8, fill: col, stroke: ed, 'stroke-width': 0.8 }, g);
     }
   }
+  function line(g, h) {   // the line of help on the front of the bench
+    while (g.firstChild) g.removeChild(g.firstChild);
+    S('rect', { x: 12, y: 367, width: h[0].length * 7 + 28, height: 27, rx: 13.5, fill: h[1] }, g); tx(g, 25, 386, h[0], '#fff', 15, 8, 'start');
+  }
   function spoonAt(v) { return { x: 95 + 185 * v, y: 196 - 84 * v - 34 * Math.sin(Math.PI * v) }; }
-  function angle(T) { return (T - TMIN) / (TMAX - TMIN) * 270 - 135; }
+  function slideX(T) { return 226 + (T - TMIN) / (TMAX - TMIN) * 148; }
+  function card() { return temps(rowsOf(view.rows, 'Mystery salt')).length > 2; }
   function trackX(v) { return 412 + v / 150 * 196; }
-  function status(s, p) {
-    var u = left(s), e = s.m - sat(p.salt, s.set);
-    if (!s.m) return ['clean water', '#475569'];
-    if (s.T !== s.set) return [s.set > s.T ? 'warming' : 'cooling', s.set > s.T ? '#B45309' : '#1F6FB2'];
-    if (!settled(s, p.salt)) return s.m - u > sat(p.salt, s.T) ? ['crystals are growing', '#7E22CE'] : ['dissolving', '#0E7490'];
-    if (s.plan && e > WINDOW) return ['crystals: filter and weigh', '#7E22CE'];
-    return e <= 0.02 ? [u < 0.001 ? 'all dissolved' : 'dissolving', '#0E7490'] : e <= WINDOW ? ['a few grains left: record', '#15803D'] : ['too much solid to read', '#B91C1C'];
+  function hint(s, p) {   // one line: what has happened or what to do next, and its colour
+    var u = left(s), cap = sat(p.salt, s.set), e = s.m - cap, mine = rowsOf(view.rows, SALT[p.salt].name), n = mine.length, z = n && mine[n - 1].vals, B = '#0E7490', G = '#15803D', V = '#7E22CE';
+    if (s.T !== s.set) return s.set > s.T ? ['The water is warming.', '#B45309'] : ['The water is cooling.', '#1F6FB2'];
+    if (!settled(s, p.salt)) return s.m - u > cap ? ['Crystals are growing.', V] : ['The salt is dissolving.', B];
+    if (ready(s, p.salt)) {
+      if (!z || z.T !== s.T || Math.abs(z.dis - s.m) > 0.06) return ['A few grains are left. Record the reading.', G];
+      if (p.salt === 'mystery' && check(view.rows) === 'no') return ['That name does not fit. Take three new readings.', V];
+      return n < 2 ? ['2. Now slide the temperature up and add more.', B] : ['Recorded. Try a new temperature.', G];
+    }
+    if (locked(s, p.salt)) return ['Filter and weigh the crystals.', V];
+    if (e > WINDOW) return ['Too much solid. Filter it, then add one small spoon.', '#B91C1C'];
+    if (s.dish && e > -0.05) return ['Filtered. Add one small spoon for a reading.', B];
+    return [n ? 'All dissolved. Add salt until a few grains stay.' : '1. Add salt until a few grains stay.', B];
   }
 
   root.LLLab.register('solubility', {
     title: 'How much dissolves?',
     mode: 'steps',
     controls: [
-      { id: 'salt', label: 'Salt', type: 'select', value: 'kno3', options: [{ v: 'kno3', label: 'Potassium nitrate' }, { v: 'nacl', label: 'Sodium chloride' }, { v: 'cuso4', label: 'Copper sulfate' }, { v: 'mystery', label: 'Mystery salt' }] },
-      { id: 'spoon', label: 'Spoon', type: 'select', value: 'large', live: true, options: [{ v: 'large', label: 'Large, about 10 g' }, { v: 'small', label: 'Small, about 1 g' }] }
+      { id: 'salt', label: 'Salt', type: 'select', value: 'kno3', options: [{ v: 'kno3', label: 'Potassium nitrate' }, { v: 'nacl', label: 'Sodium chloride' }, { v: 'cuso4', label: 'Copper sulfate (blue crystals)' }, { v: 'mystery', label: 'Mystery salt' }] }
     ],
-    actions: [{ id: 'add', label: 'Add one spoon', primary: true }, { id: 'filter', label: 'Filter and weigh the solid' }, { id: 'fresh', label: 'Fresh water' }],
-    canAct: function (s, id) { return id === 'add' ? s.m < 260 : s.m > 0; },
+    actions: [{ id: 'large', label: 'Add a large spoon (about 10 g)', primary: true }, { id: 'small', label: 'Add a small spoon (about 1 g)', primary: true }, { id: 'filter', label: 'Filter and weigh the solid' }, { id: 'fresh', label: 'Fresh water' }],
+    canAct: function (s, id) { return id.length === 5 && id !== 'fresh' ? s.m < 260 : s.m > 0; },
     init: function (p, r) { return fresh(r); },
     act: function (s, id, p) {
       var n;
-      if (id === 'add') { n = addSalt(s, spoonful(p.spoon, s.r)); n.sp = 1; n.full = false; n.idle = 0; n.auto = true; return n; }
+      if (id === 'large' || id === 'small') { n = addSalt(s, spoonful(id, s.r)); n.big = id === 'large'; n.sp = 1; n.full = false; n.idle = 0; n.auto = true; return n; }
       if (id === 'filter') return filter(s, p.salt);
       n = copy(s); n.m = n.gr = n.cr = 0; n.plan = n.dish = null; return n;
     },
     drag: function (s, p) {
-      var q = spoonAt(s.sp), a = angle(s.set) * Math.PI / 180, list = [
+      var q = spoonAt(s.sp), list = [
         { id: 'sp', x: q.x, y: q.y, label: 'Spoon of salt: pull it over the beaker', value: s.sp, min: 0, max: 1, step: 0.05, text: s.full ? 'full' : 'empty', off: s.m >= 260, toValue: function (x) { return (x - 95) / 185; } },
-        { id: 'set', x: DX + 22 * Math.sin(a), y: DY - 22 * Math.cos(a), label: 'Temperature dial', value: s.set, min: TMIN, max: TMAX, step: 5, text: s.set + ' °C',
-          toValue: function (x, y) { var w = Math.atan2(x - DX, DY - y) * 180 / Math.PI; if (Math.abs(w - angle(s.set)) > 190) return s.set; return TMIN + (Math.max(-135, Math.min(135, w)) + 135) / 270 * (TMAX - TMIN); } }];
-      if (p.salt === 'mystery') list.push({ id: 'name', x: 408, y: 46 + s.name * 24, label: 'Name of the mystery salt', value: s.name, min: 0, max: 3, step: 1, text: NAMES[s.name] || 'no name yet', toValue: function (x, y) { return (y - 46) / 24; } });
-      else list.push({ id: 'pred', x: trackX(s.pred), y: 84, label: 'Your prediction: mass of crystals after cooling', value: s.pred, min: 0, max: 150, step: 1, text: s.pred + ' g', off: !!s.plan, toValue: function (x) { return (x - 412) / 196 * 150; } });
+        { id: 'set', x: slideX(s.set), y: SY, label: 'Temperature of the water', value: s.set, min: TMIN, max: TMAX, step: 5, text: s.set + ' °C', toValue: function (x) { return TMIN + (x - 226) / 148 * (TMAX - TMIN); } }];
+      if (p.salt === 'mystery') { if (card()) list.push({ id: 'name', x: 408, y: 46 + s.name * 24, label: 'Name of the mystery salt', value: s.name, min: 0, max: 3, step: 1, text: NAMES[s.name] || 'no name yet', toValue: function (x, y) { return (y - 46) / 24; } }); }
+      else if (s.board) list.push({ id: 'pred', x: trackX(s.pred), y: 84, label: 'Your prediction: mass of crystals after cooling', value: s.pred, min: 0, max: 150, step: 1, text: s.pred + ' g', off: locked(s, p.salt), toValue: function (x) { return (x - 412) / 196 * 150; } });
       return list;
     },
     set: function (s, id, v, p) {
       var n;
       if (id === 'set') return turn(s, p.salt, v);
       if (id === 'sp') {
-        if (v >= 0.85 && s.full) { n = addSalt(s, spoonful(p.spoon, s.r)); n.full = false; } else { n = copy(s); if (v <= 0.15) n.full = true; }
-        n.sp = v; n.idle = 0; n.auto = false; n.used = true; return n;
+        if (v >= 0.85 && s.full) { n = addSalt(s, spoonful(s.big ? 'large' : 'small', s.r)); n.full = false; } else { n = copy(s); if (v <= 0.15) n.full = true; }
+        n.sp = v; n.idle = 0; n.auto = false; return n;
       }
-      n = copy(s); n[id] = v; n.used = true; return n;
+      n = copy(s); n[id] = v; return n;
     },
-    readings: function (s, p) { return { salt: SALT[p.salt].name, T: Math.round(s.T), dis: ready(s, p.salt) ? Math.round(s.m * 10) / 10 : null, name: p.salt === 'mystery' ? s.name : 0, mass: Math.round(s.m * 10) / 10, now: status(s, p)[0] }; },
-    recordHint: 'A reading counts when only a few grains are left. Add salt with the small spoon until that happens. Too much solid? Warm the water or take fresh water.',
-    readoutText: function (r) { return r.salt + ', ' + r.T + ' °C, ' + r.mass.toFixed(1) + ' g of salt in 100 g of water. In the beaker: ' + r.now + '.'; },
-    columns: [{ key: 'salt', label: 'Salt' }, { key: 'T', label: 'Temperature (°C)', dp: 0 }, { key: 'dis', label: 'Mass dissolved in 100 g of water (g)', dp: 1 }],
+    readings: function (s, p) { return { salt: SALT[p.salt].name, T: Math.round(s.T), dis: ready(s, p.salt) ? Math.round(s.m * 10) / 10 : null, name: p.salt === 'mystery' ? s.name : 0, mass: Math.round(s.m * 10) / 10, now: hint(s, p)[0] }; },
+    recordHint: 'A reading counts when only a few grains are left. Too little salt? Add more. Too much solid? Filter it, then add one small spoon.',
+    readoutText: function (r) { return r.salt + ', ' + r.T + ' °C, ' + r.mass.toFixed(1) + ' g of salt in 100 g of water. ' + r.now; },
+    columns: [{ key: 'salt', label: 'Salt' }, { key: 'T', label: 'Temperature (°C)', dp: 0 }, { key: 'dis', label: 'Mass dissolved (g)', dp: 1 }],
     tiles: ['T', 'dis'],
-    graph: { x: 'T', y: 'dis', xLabel: 'Temperature (°C)', yLabel: 'Mass dissolved in 100 g of water (g)', groupBySeries: true, xMax: function () { return 80; }, yMax: function () { return 60; }, series: function (p) { return SALT[p.salt].name; } },
+    graph: { x: 'T', y: 'dis', xLabel: 'Temperature (°C)', yLabel: 'Mass in 100 g of water (g)', groupBySeries: true, xMax: function () { return 80; }, yMax: function () { return 60; }, series: function (p) { return SALT[p.salt].name; } },
     sound: true,
+    emptyText: 'Add salt until a few grains stay, then press Record reading.',
+    say: function (s, p, i) { view.rows = i.rows; var h = hint(s, p); if (view.pill) line(view.pill, h); return h[0]; },
     challenges: [
       { text: 'Hot water makes almost no difference to one salt. Is it potassium nitrate or sodium chloride? Prove it with readings for both, over at least 50 °C for your choice.', hint: 'Three readings for your choice, and two for the other salt at least 20 °C apart. Start cold and go up.',
         done: 'Sodium chloride: about 36 g at 20 °C and 38 g at 80 °C. Its curve is almost flat.', test: TEST[0] },
-      { text: 'Make a saturated solution of potassium nitrate at 60 °C. Predict the mass of crystals when it cools to 20 °C and set it on the board. Then cool it, filter and weigh. Get within 4 g.', hint: 'Your graph shows how much 100 g of water can hold at 60 °C and at 20 °C. What happens to the difference?',
+      { text: 'Make a saturated solution of potassium nitrate at 60 °C. Predict the mass of crystals when it cools to 20 °C and set it on the board that appears. Then cool it, filter and weigh. Get within 4 g.', hint: 'Your graph shows how much 100 g of water can hold at 60 °C and at 20 °C. What happens to the difference?',
         done: 'The water held about 110 g at 60 °C, but it can hold only 32 g at 20 °C. The other 78 g had to come out as crystals.', test: TEST[1] },
-      { text: 'Name the mystery salt. Take readings at three temperatures, at least 40 °C apart. Set the name on the data card. Then check it with one more reading at a new temperature.', hint: 'At 20 °C the three salts on the card are almost the same. Where are they most different?',
-        done: 'It is ammonium chloride. One reading at 20 °C could not tell you, but the shape of the curve could.', test: TEST[2] }
+      { text: 'Name the mystery salt. Take readings at three temperatures, over at least 40 °C. Then a data card opens: set the name, and check it with one more reading at a new temperature.', hint: 'Where on the card are the three salts most different? A wrong name needs a new set of readings.',
+        done: 'It is ammonium chloride. At 20 °C the three salts are only 2 to 4 g apart. At 80 °C they are 13 g or more apart, so you can be sure.', test: TEST[2] }
     ],
-    notes: 'Data: CRC Handbook of Chemistry and Physics. Copper sulfate is the blue hydrate, CuSO₄·5H₂O, and the mass is the mass of blue crystals added. Tables for white, anhydrous copper sulfate give less: 20 g at 20 °C. The model leaves out water that evaporates, solutions that stay supersaturated for a while, and the heat taken in or given out when a salt dissolves. Real crystals grow far more slowly. A reading can be up to 1 g too high, because the last spoon does not fully dissolve.',
+    notes: 'Data: CRC Handbook of Chemistry and Physics. Books differ by a few grams. Copper sulfate is the blue hydrate, CuSO₄·5H₂O, and the mass is the mass of blue crystals added. Some tables for blue crystals give about 32 g at 20 °C and 84 g at 80 °C. They do not count the water inside the crystals. Tables for white, anhydrous copper sulfate give 20 g at 20 °C. The model leaves out water that evaporates, solutions that stay supersaturated for a while, and the heat taken in or given out when a salt dissolves. Real heating, cooling and crystals are far slower. A reading can be up to 1 g too high, because the last spoon does not fully dissolve.',
 
     ambient: true,
     bench: function (g, s, p, ctx) {
@@ -208,20 +227,20 @@
       ctx = ctx || {};
       var clock = ctx.clock || 0, dt = Math.max(0, Math.min(0.6, clock - view.t)), A = root.LLLab.art, o = SALT[p.salt], blue = p.salt === 'cuso4', myst = p.salt === 'mystery', i, q;
       view.t = clock;
-      // the beaker moves towards equilibrium while you watch; with reduced motion it is there at once
+      // with reduced motion the beaker is at equilibrium at once
       relax(s, p.salt, clock ? dt : Infinity);
       if (!clock) { s.fall = 0; if (s.auto) { s.sp = 0; s.full = true; s.auto = false; } }
       else {
         s.fall = Math.max(0, s.fall - dt * 1.5);
         if (!s.full) { s.idle += dt; if (s.idle > 0.35) { s.sp = Math.max(0, s.sp - dt * 2.4); if (!s.sp) s.full = true; } }
       }
-      var ok = ready(s, p.salt); if (ok && !view.was && ctx.blip) ctx.blip(880, 0.15); view.was = ok;
+      var ok = ready(s, p.salt); if (ok && !view.was && ctx.blip) ctx.blip(880, 0.15); view.was = ok; if (ok && s.set >= 40) s.board = true;
       var T = s.T, u = left(s), dis = s.m - u, hot = Math.max(0, (T - 20) / 60), cold = T < 16, stir = s.cr < 0.3;
       var d = K.room(g, { clock: clock, win: 30, wy: 22, ww: 140, wh: 92, lean: 60 });
       K.grad(d, 'sol-plate', [[0, '#ffffff'], [1, '#cfd8e2']], { v: 1 });
       K.grad(d, 'sol-body', [[0, '#475569'], [0.5, '#293548'], [1, '#182130']], { v: 1 });
       K.grad(d, 'sol-heat', [[0, hot > 0 ? '#ff6b2c' : '#38bdf8', 0.9], [1, hot > 0 ? '#ff6b2c' : '#38bdf8', 0]], { r: 0.5 });
-      K.grad(d, 'sol-knob', [[0, '#f8fafc'], [0.6, '#aab6c4'], [1, '#64748b']], { r: 0.75, cx: 0.35, cy: 0.3 });
+      K.grad(d, 'sol-knob', [[0, '#38bdf8'], [0.35, '#cbd5e1'], [1, '#f97316']]);
       K.grad(d, 'sol-salt', blue ? [[0, '#62b0f5'], [1, '#1b5fbe']] : [[0, '#ffffff'], [1, '#d5e0ec']], { v: 1 });
 
       // ---- the jar of salt on the balance
@@ -236,7 +255,7 @@
       S('path', { d: 'M62 214V222Q54 226 54 236V298Q54 308 64 308H126Q136 308 136 298V236Q136 226 128 222V214', fill: 'url(#ll-glass)', class: 'glass' }, g);
       S('rect', { x: 58, y: 208, width: 74, height: 8, rx: 4, fill: 'url(#ll-glass)', class: 'glass' }, g);
       S('rect', { x: 50, y: 258, width: 90, height: 38, rx: 4, class: 'sol-card', 'stroke-width': 1.2 }, g);
-      q = (myst && s.name ? NAMES[s.name] + '?' : o.name).split(' ');
+      var open = myst && card(); q = (open && s.name ? NAMES[s.name] + '?' : o.name).split(' ');
       tx(g, 95, 273, q[0], 'sol-ink', 13, 8); tx(g, 95, 289, q[1], 'sol-ink', 13, 8);
 
       // ---- the hotplate, which can also cool
@@ -245,24 +264,20 @@
           if (hot > 0.05 || cold) S('ellipse', { cx: BX, cy: 288, rx: 118, ry: 15, fill: 'url(#sol-heat)', opacity: (cold ? 0.6 : 0.25 + hot * 0.6).toFixed(2) }, g);
       S('rect', { x: 210, y: 284, width: 180, height: 10, rx: 4, fill: 'url(#sol-plate)', stroke: '#94a3b8', 'stroke-width': 1 }, g);
       if (cold) for (i = 0; i < 9; i++) S('circle', { cx: 217 + i * 21, cy: 289 + (i % 3) * 1.6, r: 1.7, fill: '#e0f2fe', stroke: '#7dd3fc', 'stroke-width': 0.7 }, g);
-      S('rect', { x: 210, y: 307, width: 92, height: 34, rx: 7, fill: '#06140c', stroke: '#000', 'stroke-opacity': 0.5 }, g);
-      K.txt(g, 256, 331, s.set + ' °C', 'lcd-text', 'font-size:20px');
-      tx(g, 256, 354, 'dial set to', '#cbd5e1', 12, 7);
-      function ray(a, r0, r1, col, w) { var X = Math.sin(a), Y = -Math.cos(a); ln(g, 'M' + (DX + r0 * X) + ' ' + (DY + r0 * Y) + 'L' + (DX + r1 * X) + ' ' + (DY + r1 * Y), col, w); }
-      for (i = TMIN; i <= TMAX; i += 10) { var a = angle(i) * Math.PI / 180; ray(a, 24, 29, i > s.set ? '#64748b' : i > 40 ? '#fb923c' : '#7dd3fc', 2.4); }
-      tx(g, 321, 357, '10', '#cbd5e1', 12, 7); tx(g, 384, 357, '80', '#cbd5e1', 12, 7);
-      S('circle', { cx: DX, cy: DY, r: 20, fill: 'url(#sol-knob)', stroke: '#0f172a', 'stroke-width': 1.5 }, g);
-      a = angle(s.set) * Math.PI / 180;
-      ray(a, 7, 17, '#C0186A', 4.5);
+      tx(g, 322, 350, 'set to', '#cbd5e1', 13, 7, 'end');
+      S('rect', { x: 328, y: 332, width: 66, height: 24, rx: 6, fill: '#06140c' }, g);
+      K.txt(g, 361, 350, s.set + ' °C', 'lcd-text', 'font-size:17px');
+      tx(g, 209, 322, '10', '#cbd5e1', 13, 7); tx(g, 391, 322, '80', '#cbd5e1', 13, 7);
+      S('rect', { x: 222, y: SY - 4, width: 156, height: 8, rx: 4, fill: 'url(#sol-knob)' }, g);
+      S('rect', { x: slideX(s.set) - 8, y: SY - 12, width: 16, height: 24, rx: 5, fill: '#C0186A', stroke: '#fff', 'stroke-width': 2.5 }, g);
 
       // ---- filter funnel in its flask, and the dish of dry crystals
       K.shadow(g, 462, 361, 52, 6);
       A.flask(g, { x: 462, top: 268, bot: 360, neck: 11, neckH: 26, w: 40, level: s.dish ? 344 : null, col: blue ? '#4aa3ee' : 'url(#ll-water)', op: 0.7 });
       S('path', { d: 'M436 226l24 34h4l24 -34z', fill: '#fdfdfb', stroke: '#b6c4d3', 'stroke-width': 1.2 }, g);
-      
       S('path', { d: 'M430 224l29 41v31l6 -4v-27l29 -41', fill: 'url(#ll-glass)', class: 'glass' }, g);
       K.shadow(g, 572, 360, 62, 6);
-      if (s.dish) { crystals(g, p.salt, s.dish.grown ? s.dish.g : Math.min(s.dish.g, 30), 532, 612, 349, 0.62); tx(g, 572, 384, s.dish.g.toFixed(1) + ' g, dry', '#fff', 16, 8); }
+      if (s.dish) { crystals(g, p.salt, s.dish.grown ? s.dish.g : Math.min(s.dish.g, 30), 532, 612, 349, 0.62); tx(g, 572, 384, s.dish.g.toFixed(1) + ' g, dry', '#fff', 15, 8); }
       A.dish(g, 572, 342, 54, null, 15);
 
       // ---- the beaker
@@ -278,49 +293,53 @@
           if (clock && s.fall > 0) for (j = 0; j < 16; j++) { var f = (1 - s.fall) * 1.7 - j * 0.045; if (f > 0 && f < 1) S('rect', { x: BX - 14 + (j * 11) % 26 + Math.sin(j + f * 5) * 5, y: 122 + f * 152, width: 3.6, height: 3.6, rx: 0.8, fill: blue ? '#2f7fdc' : '#fff', stroke: blue ? '#0e3a80' : '#8aa3bb', 'stroke-width': 0.8 }, c); }
           if (myst && clock && dis > sat(p.salt, T) + 0.3) for (j = 0; j < 8; j++) { k = (clock * 0.35 + j / 8) % 1; var x = BL + 12 + (j * 37) % 108 + Math.sin(clock + j) * 4, y = BY - lh + k * (lh - 20); ln(c, 'M' + (x - 4) + ' ' + y + 'h8M' + x + ' ' + (y - 4) + 'v8', '#fff', 1.6); }
         } });
+      tx(g, 290, 153, '100 g water', 'sol-ink', 13, 8);
       A.thermometer(g, 352, 98, 250, T / 100, Math.round(T) + ' °C');
       for (i = 0; i <= 10; i++) ln(g, 'M358 ' + (250 - i * 14.2) + 'h' + (i % 5 ? 3 : 6), '#64748b', 1.2);
       if (T > 50 && clock) for (i = 0; i < 4; i++) { q = (clock * 0.35 + i / 4) % 1; ln(g, 'M' + (262 + i * 22) + ' ' + (142 - q * 46) + 'q-7 -8 0 -16t0 -16', '#fff', 5, (Math.sin(q * 3.14) * (T - 50) / 60).toFixed(2)); }
 
       // ---- the spoon
-      q = spoonAt(s.sp); var rx = p.spoon === 'large' ? 19 : 11;
+      q = spoonAt(s.sp); var rx = s.big ? 19 : 11;
       var sg = S('g', { transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (s.sp > 0.8 ? 38 : 0) + ')' }, g);
       ln(sg, 'M' + (-rx + 3) + ' -1Q' + (-rx - 20) + ' -6 ' + (-rx - 48) + ' -30', '#64748b', 6.5);
       ln(sg, 'M' + (-rx + 3) + ' -2Q' + (-rx - 20) + ' -7 ' + (-rx - 48) + ' -31', '#dbe3ec', 3);
       if (s.full) S('path', { d: 'M' + (-rx + 2) + ' 0Q0 ' + (-rx * 1.15) + ' ' + (rx - 2) + ' 0z', fill: 'url(#sol-salt)', stroke: blue ? '#0e3a80' : '#8aa3bb', 'stroke-width': 1 }, sg);
       S('path', { d: 'M' + -rx + ' -1Q' + (-rx * 0.8) + ' ' + rx * 0.75 + ' 0 ' + rx * 0.75 + 'T' + rx + ' -1z', fill: 'url(#ll-metal)', stroke: '#64748b', 'stroke-width': 1.2 }, sg);
 
-      // ---- the board on the wall: a prediction, or the data card for the mystery
-      S('rect', { x: 394, y: 14, width: 236, height: myst ? 120 : 112, rx: 8, class: 'sol-card', 'stroke-width': 1.5, filter: 'url(#ll-shadow)' }, g);
+      // ---- the board on the wall comes when it is needed: a prediction, or the data card for the mystery
+      if (myst || s.board) {
+      S('rect', { x: 394, y: 14, width: 236, height: open ? 120 : myst ? 62 : 112, rx: 8, class: 'sol-card', 'stroke-width': 1.5, filter: 'url(#ll-shadow)' }, g);
       S('circle', { cx: 512, cy: 15, r: 5, fill: '#C0186A' }, g);
-      if (myst) {
+      }
+      if (myst && !open) { tx(g, 408, 38, 'Data card', 'sol-ink', 14, 8, 'start'); tx(g, 408, 60, 'Opens after 3 temperatures.', 'sol-mut', 13, 7, 'start'); }
+      if (open) {
         tx(g, 420, 36, 'Data card', 'sol-ink', 14, 8, 'start');
-        tx(g, 420, 52, s.name ? 'g in 100 g water' : 'Which salt is it?', 'sol-mut', 12, 7, 'start');
+        tx(g, 420, 52, s.name ? 'g in 100 g' : 'Which salt is it?', 'sol-mut', 13, 7, 'start');
         [20, 50, 80].forEach(function (t, j) { tx(g, 565 + j * 29, 50, t + '°', 'sol-mut', 13, 8, 'end'); });
         if (s.name) S('rect', { x: 400, y: 35 + s.name * 24, width: 226, height: 22, rx: 5, class: 'sol-row' }, g);
         for (i = 1; i < 4; i++) {
-          tx(g, 420, 51 + i * 24, NAMES[i], 'sol-ink', 12.5, 7, 'start');
+          tx(g, 420, 51 + i * 24, NAMES[i], 'sol-ink', 13, 7, 'start');
           [20, 50, 80].forEach(function (t, j) { tx(g, 565 + j * 29, 51 + i * 24, String(Math.round(sat(KEYS[i], t))), 'sol-ink', 13, 7, 'end'); });
         }
         S('path', { d: 'M402 ' + (39 + s.name * 24) + 'l12 7l-12 7z', fill: '#C0186A' }, g);
-      } else {
+      } else if (s.board) {
+        var lock = locked(s, p.salt), pl = s.dish && s.dish.plan;
         tx(g, 408, 37, 'My prediction', 'sol-ink', 14, 8, 'start');
         tx(g, 408, 56, 'Crystals after cooling', 'sol-mut', 13, 6, 'start');
-        tx(g, 616, 50, (s.plan ? s.plan.pred : s.pred) + ' g', 'sol-set', 24, 8, 'end');
+        tx(g, 616, 50, s.pred + ' g', 'sol-set', 24, 8, 'end');
         S('line', { x1: 412, x2: 608, y1: 84, y2: 84, class: 'sol-trk', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
         for (i = 0; i <= 150; i += 50) S('line', { x1: trackX(i), x2: trackX(i), y1: 78, y2: 90, class: 'sol-trk', 'stroke-width': 2 }, g);
         ln(g, 'M412 84H' + trackX(s.pred), '#0E7490', 6);
-        S('circle', { cx: trackX(s.pred), cy: 84, r: 9, fill: s.plan ? '#94a3b8' : '#C0186A', stroke: '#fff', 'stroke-width': 2.5 }, g);
-        tx(g, 408, 115, s.dish && !s.plan ? 'You collected ' + s.dish.g.toFixed(1) + ' g.' : s.plan ? 'Locked while it cools.' : 'Set it before you cool.', 'sol-mut', 13, 7, 'start');
+        S('circle', { cx: trackX(s.pred), cy: 84, r: 9, fill: lock ? '#94a3b8' : '#C0186A', stroke: '#fff', 'stroke-width': 2.5 }, g);
+        tx(g, 408, 115, lock ? 'Locked until you filter.' : !pl ? 'Set it before you cool.' : pl.full ? pl.from + ' to ' + s.dish.T + ' °C: ' + s.dish.g.toFixed(1) + ' g collected' : 'Not saturated at ' + pl.from + ' °C. Try again.', 'sol-mut', 13, 7, 'start');
       }
-      q = status(s, p); A.pill(g, BX, 381, q[0], q[1]);
-      if (!s.used) tx(g, 16, 385, 'Pull the spoon and the dial', '#fff', 13, 7, 'start');
+      view.pill = S('g', null, g); line(view.pill, hint(s, p));
     },
 
     particles: {
       focus: { x: 262, y: 262, r: 20 },
       title: 'ions at the crystal',
-      aria: 'A crystal of positive and negative ions at the bottom, with water molecules above it. Ions leave the crystal and join it. In a saturated solution both happen at the same rate',
+      aria: 'A crystal of positive and negative ions at the bottom, water molecules above it. Ions leave and join the crystal. In a saturated solution both happen at the same rate',
       legend: [{ color: '#D9660B', label: 'Positive ion (+)' }, { color: '#7E22CE', label: 'Negative ion (−)' }, { color: '#3B82F6', label: 'Water molecule' }],
       init: function (p, w, h, r) { var a = [], i; for (i = 0; i < 34; i++) a.push({ x: r() * w, y: r() * (h - 70), a: r() * 6.3, k: r() * 6.3 }); return { w: a, f: [], c: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], t: 0, l: 0, j: 0, r: r || rng(3) }; },
       frame: function (P, s, p, dt, w, h, g, cs) {
@@ -352,7 +371,7 @@
         P.w.forEach(function (m, i) {
           m.a += (R() - 0.5) * 6 * dt; m.x += Math.cos(m.a) * 26 * sp * dt; m.y += Math.sin(m.a) * 26 * sp * dt; m.k += sp * dt * (i % 2 ? 1.4 : -1.4);
           if (m.x < 6 || m.x > w - 6) { m.a = Math.PI - m.a; m.x = Math.max(6, Math.min(w - 6, m.x)); } var fl = h - 40 - n / N * D; if (m.y < 6 || m.y > fl) { m.a = -m.a; m.y = Math.max(6, Math.min(fl, m.y)); }
-          water(g, m.x, m.y, m.k, 0.5);
+          if (!solid || m.x < w - 84 || m.y > 190) water(g, m.x, m.y, m.k, 0.5);   // keep the words free
         });
         for (c = 0; c < N; c++) for (k = 0; k < P.c[c]; k++) { q = slot(c, k); var j = 0.5 + sp * 0.5; ion(g, q.x + Math.sin(P.t * 13 + c * 3 + k) * j, q.y + Math.cos(P.t * 11 + c + k * 5) * j, (c + k) % 2); }
         // free ions, each with water around it
@@ -382,7 +401,7 @@
           var L = 12 + Math.min(82, v * 30), m = 112, a = m + dir * L / 2, b = m - dir * L / 2; g.strokeStyle = g.fillStyle = col; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, b); g.lineTo(x, a - dir * 8); g.stroke();
           g.beginPath(); g.moveTo(x - 10, a - dir * 9); g.lineTo(x + 10, a - dir * 9); g.lineTo(x, a + dir * 4); g.fill(); g.lineCap = 'butt'; g.fillStyle = ink; g.font = 'bold 12px sans-serif'; g.textAlign = 'center'; g.fillText(name, x, 176);
         }
-        if (!s.m) return 'Water molecules move and turn all the time. There are no ions here yet.';
+        if (!s.m) return 'Ions are particles with a charge. A salt is made of them. Here there is only water, so add some salt.';
         if (!solid) return ratio > 0.995 ? 'Water surrounds every ion, and this water cannot hold any more.' : 'Water molecules surround every ion. There is still space for more ions between them.';
         if (ratio < 0.99) return 'Water molecules pull ions off the crystal and surround them. More ions leave than join, so the solid dissolves.';
         if (ratio > 1.01) return 'Cooler water can hold fewer ions. More ions join the crystal than leave it, so the crystal grows.';
