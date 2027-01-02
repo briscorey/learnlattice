@@ -19,7 +19,7 @@ html.dark .ph-k{color:#C4A3F0}
 .ph-more button{background:var(--ink-pen,#1F2A2E);color:var(--paper,#FBF6EC)}
 .ph-more input{flex:1 1 260px;max-width:420px;min-width:0;min-height:48px;padding:8px 20px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--ink-pen,#1F2A2E);background:var(--surface-card,#fff);color:var(--ink);font:400 17px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
 .ph-more :focus-visible,.ph a:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}
-.ph-art{flex:none;width:160px;color:var(--ink)}.ph-art svg{width:100%;height:auto;display:block}
+.ph-art{flex:none;width:160px;color:var(--ink)}.ph-art svg{width:100%;height:auto;display:block}.ph-art--pic{width:230px}.ph-art--pic img{width:100%;height:auto;display:block}
 .ph-icon svg{width:96px;height:96px}
 .ph-badge{flex:none;display:grid;place-items:center;width:112px;height:112px;border-radius:24px;transform:rotate(4deg);background:var(--rc,#1F6FB2);color:#fff;font:800 66px/1 'Fraunces','Fraunces Fallback',serif;box-shadow:6px 6px 0 rgba(31,42,46,.16)}
 @media (max-width:640px){.ph-wrap{padding:14px 14px 4px}.ph{padding:20px 18px 24px;border-radius:20px;gap:14px}.ph-art,.ph-icon{display:none}.ph-badge{width:64px;height:64px;border-radius:16px;font-size:38px;align-self:flex-start}}
