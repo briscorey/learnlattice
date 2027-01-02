@@ -240,7 +240,7 @@ html.dark .hf-games { --tk: #F0D48A; background: color-mix(in srgb, var(--wash-y
 @media (max-width: 960px) { .hf-trio { grid-template-columns: minmax(0, 1fr); } .hf-trio .hf-band + .hf-band { border-left: 0; border-top: 2px solid var(--i-); } }
 
 /* the whole units: the heading on one line above five picture cards */
-.hf-units { --t: var(--wash-blue); --tk: var(--wash-blue-ink); padding: clamp(36px, 4vw, 60px) 0; border-top: 2px solid var(--i-); background: color-mix(in srgb, var(--wash-blue) 22%, var(--p-)); }
+.hf-units { --t: var(--wash-blue); --tk: var(--wash-blue-ink); padding: clamp(36px, 4vw, 60px) 0; border-top: 2px solid var(--i-); background: color-mix(in srgb, var(--wash-blue) 15%, var(--p-)); }
 html.dark .hf-units { background: color-mix(in srgb, var(--wash-blue) 8%, var(--p-)); }
 .hf-units .hf-in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .hf-units .hf-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 4px 34px; align-items: end; }
