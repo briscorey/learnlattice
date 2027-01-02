@@ -28,7 +28,7 @@
     columns: [{ key: 'world', label: 'World' }, { key: 'mkg', label: 'Mass (kg)', dp: 1 }, { key: 'W', label: 'Weight (N)', dp: 2 }, { key: 'g', label: 'Weight ÷ mass (N/kg)', dp: 1 }],
     tiles: ['mkg', 'W', 'g'],
     recordHint: 'Hang a mass on the newtonmeter first: with no mass, weight ÷ mass has no value.',
-    graph: { x: 'mkg', y: 'W', xLabel: 'Mass (kg)', yLabel: 'Weight (N)', groupBySeries: true, xMax: function () { return 1; }, yMax: function () { return 30; },
+    graph: { fit: 'origin', x: 'mkg', y: 'W', xLabel: 'Mass (kg)', yLabel: 'Weight (N)', groupBySeries: true, xMax: function () { return 1; }, yMax: function () { return 30; },
       series: function (p) { return WORLD[p.w].name; } },
     notes: 'Mass is the amount of matter and is the same everywhere. Weight is the force of gravity on that mass, so it depends on the gravitational field strength: W = m × g. The gradient of each line is g for that world.',
 
