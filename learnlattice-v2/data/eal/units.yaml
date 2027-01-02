@@ -13,6 +13,7 @@
     - { label: "Particles and Mixtures unit (Grades 6 to 7)", url: "/sequences/particles-unit/" }
     - { label: "Comic: Can a filter take the salt out of the sea?", url: "/comics/can-a-filter-take-the-salt-out-of-the-sea/" }
     - { label: "Separating mixtures lab", url: "/labs/separating-mixtures/" }
+    - { label: "How much dissolves? lab", url: "/labs/solubility/" }
     - { label: "Iron, sand and salt companion lab", url: "/resources/grade-6-mixtures-and-separation-companion-lab/" }
 
 - id: particles-and-states
@@ -72,6 +73,8 @@
     - { label: "Friction lab", url: "/labs/friction/" }
     - { label: "Mass and weight on different worlds lab", url: "/labs/planet-weight/" }
     - { label: "Stretching a spring lab", url: "/labs/spring/" }
+    - { label: "Upthrust lab", url: "/labs/upthrust/" }
+    - { label: "Balancing a beam lab", url: "/labs/moments/" }
     - { label: "Pendulum lab", url: "/labs/pendulum/" }
     - { label: "Friction companion lab (Grade 6)", url: "/resources/grade-6-force-and-motion-companion-lab/" }
     - { label: "Forces and falling investigation", url: "/resources/forces-and-falling-investigation/" }
@@ -159,6 +162,7 @@
     - { label: "Make a salt: blue crystals", url: "/resources/make-a-salt-blue-crystals/" }
     - { label: "Neutralisation and indicators lab", url: "/labs/neutralisation/" }
     - { label: "Comparing indigestion remedies lab", url: "/labs/antacid/" }
+    - { label: "Titration lab", url: "/labs/titration/" }
     - { label: "Acids, bases and neutralisation investigation", url: "/resources/acids-bases-and-neutralisation-investigation/" }
     - { label: "Investigating indicators and pH", url: "/resources/investigating-indicators-and-ph/" }
     - { label: "The colour-changing cabbage", url: "/resources/the-colour-changing-cabbage/" }
@@ -194,6 +198,7 @@
     - { label: "The Leaky Food Chain (practical)", url: "/resources/the-leaky-food-chain/" }
     - { label: "Comic: Are rabbits better off without foxes?", url: "/comics/are-rabbits-better-off-without-foxes/" }
     - { label: "Quadrats lab", url: "/labs/quadrats/" }
+    - { label: "Predators and prey lab", url: "/labs/predator-prey/" }
     - { label: "What lives in our schoolyard?", url: "/resources/grade-6-schoolyard-ecosystem-investigation/" }
     - { label: "Biodiversity in two habitats", url: "/resources/investigating-biodiversity-in-two-habitats/" }
     - { label: "The Ecosystems Test (print)", url: "/resources/ecosystems-test-criterion-a/" }
@@ -230,6 +235,7 @@
     - { label: "Comic: Is your blood blue inside?", url: "/comics/is-your-blood-blue-inside/" }
     - { label: "Food tests lab", url: "/labs/food-tests/" }
     - { label: "Heart rate lab", url: "/labs/heart-rate/" }
+    - { label: "Stopping an outbreak lab", url: "/labs/outbreak/" }
     - { label: "Game: Blood Run", url: "/games/blood-run/" }
     - { label: "The Body at Work Test (Criterion A)", url: "/resources/the-body-at-work-test-criterion-a/" }
     - { label: "The Blood Bus (Criterion D)", url: "/resources/the-blood-bus-criterion-d/" }
@@ -325,6 +331,7 @@
     - { label: "Comic: Will a coat melt the snowman?", url: "/comics/will-a-coat-melt-the-snowman/" }
     - { label: "Comic: Why does metal feel colder?", url: "/comics/why-does-metal-feel-colder/" }
     - { label: "Insulation virtual lab", url: "/labs/insulation/" }
+    - { label: "Energy on a roller coaster lab", url: "/labs/roller-coaster/" }
     - { label: "Game: Energy Relay", url: "/games/energy-relay/" }
     - { label: "The Energy and Heat Test (Criterion A)", url: "/resources/the-energy-and-heat-test-criterion-a/" }
     - { label: "Keep the Soup Hot (Criterion B)", url: "/resources/keep-it-hot-insulation-challenge/" }
@@ -342,6 +349,7 @@
     - { label: "Rocks, volcanoes and moving plates unit (Grades 6 to 8)", url: "/sequences/rocks-unit/" }
     - { label: "Comic: Is there a sea of lava under your feet?", url: "/comics/is-there-a-sea-of-lava-under-your-feet/" }
     - { label: "Crystals virtual lab", url: "/labs/crystals/" }
+    - { label: "Find the earthquake lab", url: "/labs/earthquake/" }
     - { label: "Game: Rock Road", url: "/games/rock-road/" }
     - { label: "The Rocks and Plates Test (Criterion A)", url: "/resources/the-rocks-and-plates-test-criterion-a/" }
     - { label: "Granite or Basalt? (Criterion B)", url: "/resources/granite-or-basalt-cooling-crystals-challenge/" }
@@ -360,6 +368,7 @@
     - { label: "Comic: Is it Earth's shadow on the Moon?", url: "/comics/is-it-earths-shadow-on-the-moon/" }
     - { label: "Comic: Why is summer hot?", url: "/comics/why-is-summer-hot/" }
     - { label: "Phases of the Moon lab", url: "/labs/moon-phases/" }
+    - { label: "Seasons and the tilted Earth lab", url: "/labs/seasons/" }
     - { label: "The Space Test (Criterion A)", url: "/resources/space-test-criterion-a/" }
 - id: powers-and-roots
   title: Powers and roots
@@ -504,6 +513,7 @@
   big_idea: "Protons decide which element it is. Electrons in the outer shell decide how it reacts."
   links:
     - { label: "Atoms and the periodic table unit (Grades 8 to 9)", url: "/sequences/atoms-unit/" }
+    - { label: "Radioactive decay and half-life lab", url: "/labs/half-life/" }
     - { label: "Comic: Why don't we fall through the floor?", url: "/comics/why-dont-we-fall-through-the-floor/" }
     - { label: "Atomic structure worksheet generator", url: "/worksheets/science/chemistry/atomic-structure/" }
     - { label: "The Atoms Test (Criterion A)", url: "/resources/the-atoms-test-criterion-a/" }
@@ -539,6 +549,7 @@
   big_idea: "A wave carries energy from one place to another. The things that it passes through stay near the same place."
   links:
     - { label: "Waves unit (Grades 9 to 10)", url: "/sequences/waves-unit/" }
+    - { label: "Ripple tank lab", url: "/labs/ripple-tank/" }
     - { label: "Catch the Speed of Sound (practical)", url: "/resources/catch-the-speed-of-sound/" }
     - { label: "Comic: Does a louder shout travel faster?", url: "/comics/does-a-louder-shout-travel-faster/" }
     - { label: "Waves worksheet generator", url: "/worksheets/science/physics/waves/" }
@@ -557,6 +568,7 @@
   big_idea: "The body notices every change, decides and answers. This keeps the inside of the body in balance."
   links:
     - { label: "Body Control unit (Grades 9 to 10)", url: "/sequences/body-control-unit/" }
+    - { label: "Catch the ruler lab", url: "/labs/reaction-time/" }
     - { label: "Why Sweat Works (practical)", url: "/resources/why-sweat-works/" }
     - { label: "Mystery Samples (kidney practical)", url: "/resources/mystery-samples-kidneys/" }
     - { label: "Comic: Does your brain pull your hand away?", url: "/comics/does-your-brain-pull-your-hand-away/" }

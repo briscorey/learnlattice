@@ -103,6 +103,8 @@ html.dark .lh-float{border-color:#263244;background:#263244}
 .lh-chip i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--lh-line)}
 .lh-chip:hover,.lh-gchip:hover{transform:translateY(-1px)}
 .lh-chip.c-chemistry{border-color:var(--chem)}.lh-chip.c-biology{border-color:var(--bio)}.lh-chip.c-physics{border-color:var(--phy)}.lh-chip.c-earth{border-color:var(--earth)}
+.lh-chip.c-quest{border-color:#C0186A;--icon-accent:#C0186A}.lh-chip.c-quest.is-on{background:#C0186A;color:#fff}
+.lh-new{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border:2px solid #1F2A2E;border-radius:999px;background:#FFD976;color:#1F2A2E;font:700 12.5px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;box-shadow:2px 2px 0 #1F2A2E}.lh-new .ink-icon{width:16px;height:16px;color:#1F2A2E;--icon-accent:#C0186A}
 .lh-chip[data-subject=all].is-on{background:var(--ink-pen,#1F2A2E);border-color:var(--ink-pen,#1F2A2E);color:var(--paper,#FBF6EC)}
 .lh-chip.c-chemistry.is-on{background:var(--chem);color:#fff}.lh-chip.c-biology.is-on{background:var(--bio);color:#fff}
 .lh-chip.c-physics.is-on{background:var(--phy);color:#fff}.lh-chip.c-earth.is-on{background:var(--earth);color:#fff}

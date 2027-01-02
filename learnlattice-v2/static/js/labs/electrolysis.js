@@ -80,7 +80,7 @@
     },
     readoutText: function (r) { return 'Charge passed: ' + r.Q + ' C' + (r.cat != null ? '  ·  Cathode: +' + r.cat.toFixed(2) + ' g  ·  Anode: ' + (r.an > 0 ? '+' : '') + r.an.toFixed(2) + ' g' : '  ·  electrodes are weighed at the end'); },
     columns: [{ key: 'el', label: 'Electrodes' }, { key: 'I', label: 'Current (A)', dp: 2 }, { key: 'min', label: 'Time (min)', dp: 0 }, { key: 'Q', label: 'Charge (C)', dp: 0 }, { key: 'cat', label: 'Cathode change (g)', dp: 2 }, { key: 'an', label: 'Anode change (g)', dp: 2 }],
-    graph: { x: 'Q', y: 'cat', xLabel: 'Charge passed (C)', yLabel: 'Mass gained by the cathode (g)', groupBySeries: true, join: false, xMax: function () { return 720; }, yMax: function () { return 0.25; },
+    graph: { fit: 'line', x: 'Q', y: 'cat', xLabel: 'Charge passed (C)', yLabel: 'Mass gained by the cathode (g)', groupBySeries: true, join: false, xMax: function () { return 720; }, yMax: function () { return 0.25; },
       series: function (p) { return p.el + ' electrodes'; } },
     notes: 'Model uses Faraday\'s law: each copper ion needs 2 electrons, so 1 C deposits about 0.00033 g of copper. Electrodes are weighed after washing and drying, to 0.01 g. Charge = current × time in seconds.',
 

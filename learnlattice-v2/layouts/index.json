@@ -10,6 +10,7 @@
          exact searches: front matter search_terms, lower case, joined by "|": a search for one of them puts the page first
          subjects "Physics|Science"   grades "8|9|10" (Grades 8, 9 and 10; whole numbers, ascending, joined by "|";
          every grade in data/grades.yaml, including grades not live yet)   summary at most 39 characters
+         words that every virtual lab, comic or game has ("experiment", "cartoon", "play") are not in the file: TYPE_WORDS in static/js/search.js
        v2 (before Dec 2026) joined single digits: "678". static/js/search.js still reads a cached v2 index.
        tools/check_built.py reads the URLs; tests/search.test.js checks the ranking against a built index. */ -}}
 {{- $retired := site.Params.retired_urls | default slice -}}
@@ -47,7 +48,6 @@
         {{- if gt (len $parts) 1 }}{{ $kw = $kw | append (index $parts 1) }}{{ end -}}
         {{- with .Params.grades }}{{ range partial "grades/of.html" (dict "grades" .) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
         {{- range .Params.criteria }}{{ $kw = $kw | append (printf "Criterion %s" .) }}{{ end -}}
-        {{- $kw = $kw | append "experiment practical simulation lesson slides" -}}
       {{- else }}{{ $type = "Hub" }}{{ $subj = slice "Science" }}{{ $kw = $kw | append "virtual labs experiments" }}{{ end -}}
     {{- else if eq $sec "worksheets" -}}
       {{- $subj = cond (hasPrefix $u "/worksheets/science/") (slice "Science") (cond (eq $u "/worksheets/") (slice "Mathematics" "Science") (slice "Mathematics")) -}}
@@ -103,13 +103,13 @@
       {{- with .Params.criterion }}{{ $kw = $kw | append (printf "Criterion %s" .) }}{{ end -}}
       {{- $kw = $kw | append "rubric assessment marking" -}}
     {{- else if eq $sec "comics" -}}
-      {{- $type = cond .IsPage "Comic" "Hub" }}{{ $kw = $kw | append "comic cartoon story printable" -}}
+      {{- $type = cond .IsPage "Comic" "Hub" }}{{ if not .IsPage }}{{ $kw = $kw | append "comic cartoon story printable" }}{{ end -}}
       {{- with .Params.search_subjects }}{{ $subj = . }}{{ end }}{{ with findRE `\d+` (string (.Params.grades | default "")) }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
     {{- else if eq $sec "sequences" -}}
       {{- $type = "Unit plan" -}}
       {{- with .Params.search_subjects }}{{ $subj = . }}{{ end }}{{ with findRE `\d+` (string (.Params.grades | default "")) }}{{ range seq (int (index . 0)) (int (index . (sub (len .) 1))) }}{{ $grades = $grades | append . }}{{ end }}{{ end -}}
     {{- else if eq $sec "games" -}}
-      {{- $type = cond (or .Params.game .Params.topic) "Game" "Hub" }}{{ $kw = $kw | append "game games play review no prep" -}}
+      {{- $type = cond (or .Params.game .Params.topic) "Game" "Hub" }}{{ if eq $type "Hub" }}{{ $kw = $kw | append "game games play review no prep" }}{{ end -}}
       {{- with .Params.grades }}{{ range . }}{{ $grades = $grades | append (int (strings.TrimPrefix "Grade " .)) }}{{ end }}{{ end -}}
       {{- /* a game's subject: maths, its science shelf (data/topic_sets.yaml), or both for the class games of any topic */ -}}
       {{- $gt := .Params.topic_id | default (.Params.topic | default "") -}}

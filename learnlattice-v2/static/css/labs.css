@@ -54,7 +54,7 @@ html.dark .lab{--lab-well:#0b1424;--lab-glass:#8cbdeb;--c1:#8CBDEB}
 .lab-g-empty{fill:var(--lab-muted);font-size:13px}
 .lab-g-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--lab-muted);margin-top:6px}
 .lab-g-item{display:flex;align-items:center;gap:6px}
-.lab-note{font-size:.82rem;color:var(--lab-muted);margin:0;line-height:1.5}
+.lab-note{font-size:.95rem;color:var(--lab-muted);margin:0;line-height:1.5}
 /* bench drawing */
 .lab-bench .glass{fill:none;stroke:var(--lab-glass);stroke-width:2.5;stroke-linejoin:round}
 .lab-bench .label{fill:var(--lab-muted);font-size:13px;font-family:inherit}
@@ -147,7 +147,7 @@ html.dark .lab-bench .bench-top{fill:#3a3226}
 .lab-tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tile)}
 .lab-tile-v{display:flex;align-items:baseline;gap:5px;color:var(--tile);font-variant-numeric:tabular-nums}
 .lab-tile-v b{font-size:1.55rem;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
-.lab-tile-v small{font-size:.85rem;font-weight:700;opacity:.85}
+.lab-tile-v small{font-size:.85rem;font-weight:700}
 .lab-tile-l{display:block;font-size:.74rem;font-weight:700;color:var(--lab-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.dark .lab-tile-v{color:color-mix(in srgb,var(--tile) 50%,#fff)}
 .lab-flash .lab-tile{animation:labFlash .6s ease}
@@ -205,6 +205,29 @@ html.dark .lab-btn-rec{background:transparent;border-color:#F5A36B}html.dark .la
 @media (max-width:1100px) and (min-width:861px){.lh-go{max-width:400px}}
 @media (max-width:600px){.lh-go .ks{width:100%;flex-wrap:nowrap}.lh-go .ks .ks-b,.lh-pill{padding:4px 12px;font-size:.88rem;gap:6px}.labs-hero{padding-left:16px;padding-right:16px}.labs-hero .labs-meta{display:none}.labs-main{padding-left:12px;padding-right:12px}.lab{gap:10px}.lab-bench{padding:8px}.lab-tiles{margin-top:8px;gap:6px}.lab-tile{flex:1 1 90px;padding:6px 8px 6px 13px}
  .lab-bar{padding:8px;gap:6px}.lab-bar .lab-btn-go{padding-left:18px;padding-right:18px}}
+/* things to grab on the bench (spec.drag): a ring that says "pull me" until something has been moved */
+.lab-stage{position:relative}.lab-grabs{position:absolute;inset:0;pointer-events:none}
+.lab-grab{position:absolute;width:7.5%;min-width:44px;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:2.5px dashed transparent;border-radius:50%;background:transparent;cursor:grab;pointer-events:auto;touch-action:none}
+.lab-grab:disabled{display:none}.lab-grab.is-held{cursor:grabbing}.lab-grab:hover,.lab-grab.is-held{border-color:#C0186A;background:rgba(192,24,106,.1)}.lab-grab:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px;border-color:#fff}
+.lab-stage:not(.is-used) .lab-grab{border-color:#C0186A;box-shadow:0 0 0 3px rgba(255,255,255,.75)}
+@media (prefers-reduced-motion:no-preference){.lab-stage:not(.is-used) .lab-grab{animation:grabHint 1.6s ease-in-out infinite}}@keyframes grabHint{50%{transform:translate(-50%,-50%) scale(1.14)}}
+/* phones: the bench words as page text, and a picture twice as large that moves with a finger */
+.lab-under{display:none}
+@media (max-width:600px){.lab-under{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}.lab-say{flex:1 1 180px;margin:0;font-size:1rem;line-height:1.4;font-weight:700;color:var(--lab-ink)}.lab-under .lab-big{min-height:44px;margin-left:auto}
+ .lab-wide.is-big{overflow-x:auto;overscroll-behavior-x:contain;border-radius:12px}.lab-wide.is-big svg{width:200%;max-width:none!important}.lab-wide.is-big .lab-stage{width:200%;max-width:none!important}.lab-wide.is-big .lab-stage svg{width:100%}}
+@media print{.lab-under{display:none}}
+/* lab challenges (spec.challenges) */
+.lab-quest{padding:14px 18px 18px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:12px;background:var(--lab-card)}
+.lab-q-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px}.lab-q-head h2{margin:0;font:700 1.25rem/1.2 'Fraunces','Fraunces Fallback',serif;color:var(--lab-ink)}.lab-q-n{font-weight:700;color:var(--lab-muted)}
+.lab-quest ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 16px;margin:0 5px 0 0;padding:0;list-style:none}
+.lab-quest li{display:flex;gap:12px;padding:12px 14px;border:2px solid #1F2A2E;border-radius:12px;background:var(--lab-card);box-shadow:4px 4px 0 var(--k)}html.dark .lab-quest li,html.dark .lab-quest{border-color:#8C9BA1}
+.lab-quest li>i{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid #1F2A2E;border-radius:50%;background:var(--k);color:#1F2A2E;font:700 18px/1 'Fraunces','Fraunces Fallback',serif}
+.lab-quest li p{margin:0;font-size:1rem;line-height:1.45;color:var(--lab-ink)}.lab-quest summary{min-height:32px;padding:5px 0 0;font-size:.92rem;font-weight:700;color:var(--lab-muted);cursor:pointer}.lab-quest summary:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px}.lab-quest details p{font-size:.95rem;color:var(--lab-muted)}
+.lab-quest li.is-done{background:#E3F6E9;border-color:#15803D}.lab-quest li.is-done>i{background:#15803D;border-color:#15803D;color:#fff}.lab-quest li.is-done p{color:#1F2A2E}.lab-quest li .lab-q-done{margin-top:6px;font-weight:700}.lab-quest [hidden]{display:none}
+html.dark .lab-quest li.is-done{background:#1D3A2A;border-color:#8FD1A8}html.dark .lab-quest li.is-done p{color:#E6F5EA}html.dark .lab-quest li.is-done>i{background:#8FD1A8;color:#14201C}
+@media (prefers-reduced-motion:no-preference){.lab-quest li.is-new{animation:questPop .6s cubic-bezier(.3,1.6,.5,1)}}@keyframes questPop{from{transform:scale(.94)}}
+.lab-fit{margin-top:8px}.lab-fit-out{margin:6px 0 0;font-size:.95rem;font-weight:700;color:var(--lab-ink)}.lab-fit-out:empty{display:none}.lab-fit-line{stroke-width:2.5;stroke-dasharray:9 5}
+@media (max-width:860px){.lab-quest{order:6}.lab-note{order:7}}@media print{.lab-grabs,.lab-fit{display:none}}
 /* the few moments before the lab script arrives: an empty bench, not a blank page */
 [data-lab]:empty{border-radius:12px;background:linear-gradient(var(--border,#d5e5e0),var(--border,#d5e5e0)) 0 460px/100% 12px no-repeat,repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,150,180,.12) 27px 28px),repeating-linear-gradient(90deg,transparent 0 55px,rgba(120,150,180,.12) 55px 56px);background-size:100% 12px,100% 460px,100% 460px;background-repeat:no-repeat}
 /* full screen for projectors */

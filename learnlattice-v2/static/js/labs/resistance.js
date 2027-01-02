@@ -68,7 +68,7 @@
     },
     readoutText: function (r) { return 'Voltmeter: ' + r.V.toFixed(2) + ' V  ·  Ammeter: ' + (r.I == null ? 'off scale' : r.I.toFixed(2) + ' A') + (r.R != null ? '  ·  R = V ÷ I = ' + r.R.toFixed(2) + ' Ω' : ''); },
     columns: [{ key: 'mat', label: 'Wire' }, { key: 'd', label: 'Thickness (mm)', dp: 2 }, { key: 'L', label: 'Length (cm)', dp: 0 }, { key: 'V', label: 'Voltage (V)', dp: 2 }, { key: 'I', label: 'Current (A)', dp: 2 }, { key: 'R', label: 'Resistance (Ω)', dp: 2 }],
-    graph: { x: 'L', y: 'R', xLabel: 'Length of wire (cm)', yLabel: 'Resistance (Ω)', groupBySeries: true, xMax: function () { return 100; }, yMax: function () { return 10; },
+    graph: { fit: 'line', x: 'L', y: 'R', xLabel: 'Length of wire (cm)', yLabel: 'Resistance (Ω)', groupBySeries: true, xMax: function () { return 100; }, yMax: function () { return 10; },
       series: function (p) { return p.mat + ', ' + p.d + ' mm'; } },
     notes: 'Model: a 1.5 V cell, leads and clips of 0.1 Ω, meters reading to 0.01. Resistance is worked out as voltage ÷ current. Constantan is used in school because its resistance hardly changes as it warms; copper\'s resistance is too small for these meters to measure well.',
 

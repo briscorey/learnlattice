@@ -127,6 +127,7 @@ weeks:
       - focus: "Where did it begin?"
         steps:
           - { kind: interactive, page: "/interactives/plate-tectonics.html#earthquake", title: "Earth Explorer: Earthquake", why: "Read three traces, draw three circles and find one point." }
+          - { kind: lab, page: "/labs/earthquake/", title: "Find the earthquake", meta: "For Grades 7–8", why: "Students read a real-looking trace, measure the gap between two waves and find the rule for distance. Then they find a mystery earthquake." }
           - { kind: investigation, page: "/resources/grade-7-earths-dynamic-crust-companion-investigation-pack/", stretch: true, title: "Locate the Earthquake", meta: "For Grade 7: the first investigation, 1 lesson", why: "The same idea on paper, with string, a map and real cities." }
       - focus: "Criterion D task"
         span: 2

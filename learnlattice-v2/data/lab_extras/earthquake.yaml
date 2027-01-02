@@ -1,0 +1,32 @@
+sample:
+  caption: "One group's readings from the three known earthquakes, from the nearest station to the farthest"
+  columns: ["Earthquake", "Station", "P arrives (s)", "S arrives (s)", "Distance (km)", "Gap, S minus P (s)"]
+  rows:
+    - ["2", "Cove", "13.0", "19.5", "54", "6.5"]
+    - ["3", "Cove", "19.0", "30.0", "98", "11.0"]
+    - ["1", "Alder", "21.0", "34.5", "108", "13.5"]
+    - ["1", "Cove", "26.0", "41.5", "136", "15.5"]
+    - ["2", "Brook", "30.5", "49.0", "157", "18.5"]
+    - ["3", "Alder", "31.0", "52.0", "171", "21.0"]
+    - ["1", "Brook", "47.5", "79.0", "267", "31.5"]
+    - ["3", "Brook", "52.0", "87.5", "296", "35.5"]
+  plot: {xcol: 4, ycol: 5}
+  look_for:
+    - "The P wave always arrives first, and the S wave makes the larger shake."
+    - "The gap grows with the distance. The points lie close to a straight line through zero."
+    - "Distance divided by gap is between about 8 and 9 km for every second. The mean is about 8.5, and the wave speeds give 8.4."
+    - "The gradient of the best-fit line is about 0.12 s for each km. 1 ÷ gradient is about 8.4 km for each second."
+    - "Three circles for Mystery X meet near the plate boundary, in the north of the map."
+differentiation:
+  support:
+    - "Start with Cove and earthquake 2. The trace is short and the two waves are close together."
+    - "Use the arrow keys to move a marker in steps of half a second."
+    - "Sentence starter: When the station is farther from the earthquake, the gap is ... because the P wave ..."
+  challenge:
+    - "Predict the gap at a station that is 200 km away. Use your graph, then check with your rule."
+    - "Move one marker by 1 second. How many kilometres does that change your distance? What does this tell you about careful reading?"
+  eal:
+    - {word: "epicentre", simple: "the place on the surface right above the start of an earthquake", icon: "⭐"}
+    - {word: "station", simple: "a place with an instrument that records how the ground moves", icon: "📡"}
+    - {word: "gap", simple: "the time between two things", icon: "⏱️"}
+    - {word: "plate boundary", simple: "the line where two plates of the Earth's crust meet", icon: "🌍"}

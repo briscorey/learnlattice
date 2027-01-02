@@ -123,6 +123,11 @@ jobs:
       - name: Lab model tests
         if: always()
         run: node tests/labs.test.js
+
+      - name: The labs of January 2027, one test file each (tests/lab-*.test.js)
+        if: always()
+        run: |
+          fail=0; for f in tests/lab-*.test.js; do echo "$f"; node "$f" || fail=1; done; exit $fail
       - name: EAL home-language switch tests (static/js/eal-lang.js)
         if: always()
         run: node tests/eal-lang.test.js

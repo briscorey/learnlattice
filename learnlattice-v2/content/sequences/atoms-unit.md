@@ -105,6 +105,7 @@ weeks:
         span: 2
         steps:
           - { kind: lab, page: "/labs/flame-tests/", title: "Flame tests", why: "Heat moves electrons to a higher shell. When they fall back, they give out light. Each metal has its own colour." }
+          - { kind: lab, page: "/labs/half-life/", stretch: true, title: "Radioactive decay and half-life", meta: "For Grades 9–10", why: "Flame colours come from electrons. This time the nucleus changes. Students find a half-life from their own counts." }
           - { kind: investigation, page: "/resources/mystery-fireworks-flame-test-challenge/", stretch: true, title: "The Mystery Fireworks", meta: "2 lessons", why: "A second Criterion B task, for a class that did not do The Hidden Target." }
   - title: "Why has the table this shape?"
     question: "How did one man describe an element that nobody had found?"

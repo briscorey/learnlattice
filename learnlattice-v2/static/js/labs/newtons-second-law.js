@@ -141,7 +141,7 @@
     },
     readoutText: function (r) { return 'Pulling force: ' + r.F.toFixed(2) + ' N  ·  Gate 1: ' + (r.d1 == null ? '–' : r.d1.toFixed(3) + ' s') + '  ·  Gate 2: ' + (r.d2 == null ? '–' : r.d2.toFixed(3) + ' s') + (r.a != null ? '  ·  Acceleration: ' + r.a.toFixed(2) + ' m/s²' : ''); },
     columns: [{ key: 'F', label: 'Force (N)', dp: 2 }, { key: 'M', label: 'Trolley (kg)', dp: 2 }, { key: 'comp', label: 'Friction cancelled' }, { key: 'd1', label: 'Gate 1 (s)', dp: 3 }, { key: 'd2', label: 'Gate 2 (s)', dp: 3 }, { key: 'a', label: 'Acceleration (m/s²)', dp: 2 }],
-    graph: { x: 'F', y: 'a', xLabel: 'Pulling force (N)', yLabel: 'Acceleration (m/s²)', groupBySeries: true, xMax: function () { return 1.2; }, yMax: function () { return 2; },
+    graph: { fit: 'line', x: 'F', y: 'a', xLabel: 'Pulling force (N)', yLabel: 'Acceleration (m/s²)', groupBySeries: true, xMax: function () { return 1.2; }, yMax: function () { return 2; },
       series: function (p) { return (+p.M).toFixed(2) + ' kg trolley' + (p.comp === 'yes' ? '' : ', flat runway'); } },
     notes: 'Model: the falling masses are part of what accelerates, so the line curves slightly as you add them; to keep the total mass the same, real experiments move masses from the trolley to the hanger. Light gates time a 10.0 cm card to 0.001 s, 0.60 m apart.',
 

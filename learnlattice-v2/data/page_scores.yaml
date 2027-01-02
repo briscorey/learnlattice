@@ -203,6 +203,7 @@ pages:
 - {page: "labs/density", type: lab, score: 100, missing: []}
 - {page: "labs/diffusion", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/dissolving", type: lab, score: 100, missing: []}
+- {page: "labs/earthquake", type: lab, score: 100, missing: []}
 - {page: "labs/electrolysis", type: lab, score: 100, missing: []}
 - {page: "labs/electromagnet", type: lab, score: 100, missing: []}
 - {page: "labs/enzymes", type: lab, score: 94, missing: [lessons]}
@@ -213,6 +214,7 @@ pages:
 - {page: "labs/fuels", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/gas-pressure", type: lab, score: 100, missing: []}
 - {page: "labs/germination", type: lab, score: 100, missing: []}
+- {page: "labs/half-life", type: lab, score: 84, missing: [assess, lessons]}
 - {page: "labs/heart-rate", type: lab, score: 100, missing: []}
 - {page: "labs/heating-curve", type: lab, score: 100, missing: []}
 - {page: "labs/infrared", type: lab, score: 84, missing: [assess, lessons]}
@@ -220,25 +222,35 @@ pages:
 - {page: "labs/insulation", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/lenses", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/microscope", type: lab, score: 100, missing: []}
+- {page: "labs/moments", type: lab, score: 90, missing: [assess]}
 - {page: "labs/moon-phases", type: lab, score: 100, missing: []}
 - {page: "labs/natural-selection", type: lab, score: 100, missing: []}
 - {page: "labs/neutralisation", type: lab, score: 94, missing: [seo]}
 - {page: "labs/newtons-second-law", type: lab, score: 100, missing: []}
 - {page: "labs/osmosis", type: lab, score: 94, missing: [lessons]}
+- {page: "labs/outbreak", type: lab, score: 90, missing: [assess]}
 - {page: "labs/pendulum", type: lab, score: 100, missing: []}
 - {page: "labs/photosynthesis", type: lab, score: 100, missing: []}
 - {page: "labs/planet-weight", type: lab, score: 94, missing: [seo]}
+- {page: "labs/predator-prey", type: lab, score: 100, missing: []}
 - {page: "labs/quadrats", type: lab, score: 100, missing: []}
 - {page: "labs/ramp", type: lab, score: 100, missing: []}
 - {page: "labs/reaction-rates", type: lab, score: 94, missing: [seo]}
+- {page: "labs/reaction-time", type: lab, score: 100, missing: []}
 - {page: "labs/reactivity", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/reflection", type: lab, score: 94, missing: [lessons]}
 - {page: "labs/refraction", type: lab, score: 88, missing: [lessons, seo]}
 - {page: "labs/resistance", type: lab, score: 88, missing: [lessons, seo]}
+- {page: "labs/ripple-tank", type: lab, score: 100, missing: []}
+- {page: "labs/roller-coaster", type: lab, score: 100, missing: []}
 - {page: "labs/rusting", type: lab, score: 100, missing: []}
+- {page: "labs/seasons", type: lab, score: 100, missing: []}
 - {page: "labs/separating-mixtures", type: lab, score: 100, missing: []}
+- {page: "labs/solubility", type: lab, score: 90, missing: [assess]}
 - {page: "labs/sound-waves", type: lab, score: 100, missing: []}
 - {page: "labs/spring", type: lab, score: 94, missing: [lessons]}
+- {page: "labs/titration", type: lab, score: 100, missing: []}
+- {page: "labs/upthrust", type: lab, score: 90, missing: [assess]}
 - {page: "labs/water-filter", type: lab, score: 94, missing: [seo]}
 - {page: "labs/yeast", type: lab, score: 100, missing: []}
 - {page: "resources/a-ramp-for-everyone-criterion-d", type: task, score: 87, missing: [samples, hook, words]}

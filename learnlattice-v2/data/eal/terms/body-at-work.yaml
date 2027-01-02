@@ -428,3 +428,74 @@
   ko: "기증자"
   ja: "提供者"
   review: true
+
+- id: vaccine
+  term: vaccine
+  pos: noun
+  tier: 3
+  def: "A substance that prepares the body to fight a certain germ."
+  example: "In this model, the vaccine protects 9 in 10 people who get it."
+  family: [vaccinated, vaccinate, vaccination]
+  picture: bd-vaccine
+  zh_hans: "疫苗"
+  zh_hant: "疫苗"
+  ko: "백신"
+  ja: "ワクチン"
+  review: true
+
+- id: outbreak
+  term: outbreak
+  pos: noun
+  tier: 3
+  def: "When more people than usual in one place have the same illness."
+  example: "The outbreak ends when nobody is ill."
+  picture: bd-outbreak
+  zh_hans: "疾病暴发"
+  zh_hant: "疾病爆發"
+  ko: "집단 발병"
+  ja: "集団発生"
+  note: "zh_hant: 群聚感染 is used for a small group. ja: アウトブレイク is also used."
+  review: true
+
+- id: contagious
+  term: contagious
+  pos: adjective
+  tier: 3
+  def: "Able to pass from one person to another."
+  example: "A more contagious bug reaches more people."
+  confusion: "Not every illness is contagious. Hay fever does not pass between people."
+  picture: bd-contagious
+  zh_hans: "传染性的"
+  zh_hant: "傳染性的"
+  ko: "전염성의"
+  ja: "伝染性の"
+  note: "ja: うつりやすい is the everyday wording."
+  review: true
+
+- id: immune
+  term: immune
+  pos: adjective
+  tier: 3
+  def: "Protected from an illness because the body knows how to fight the germ."
+  example: "In this model, people are immune after they get well."
+  family: [immunity]
+  picture: bd-immune
+  zh_hans: "有免疫力的"
+  zh_hant: "有免疫力的"
+  ko: "면역이 있는"
+  ja: "免疫のある"
+  review: true
+
+- id: infection
+  term: infection
+  pos: noun
+  tier: 3
+  def: "When a germ gets into the body and makes more of itself."
+  example: "An infection can pass from one person to the next."
+  family: [infect, infected, infectious]
+  picture: bd-infection
+  zh_hans: "感染"
+  zh_hant: "感染"
+  ko: "감염"
+  ja: "感染"
+  review: true

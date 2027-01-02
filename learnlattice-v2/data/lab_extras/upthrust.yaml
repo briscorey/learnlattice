@@ -1,0 +1,31 @@
+sample:
+  caption: "One group's results for the aluminium block in fresh water"
+  columns: ["Volume under (cm³)", "Newton meter (N)", "Upthrust (N)", "Pushed out (g)", "Depth (cm)", "Object and liquid"]
+  rows:
+    - ["0", "5.30", "0.00", "0", "0.0", "Aluminium, water"]
+    - ["40", "4.90", "0.40", "39", "1.0", "Aluminium, water"]
+    - ["80", "4.50", "0.80", "79", "2.0", "Aluminium, water"]
+    - ["120", "4.10", "1.20", "119", "3.0", "Aluminium, water"]
+    - ["160", "3.70", "1.60", "159", "4.0", "Aluminium, water"]
+    - ["200", "3.35", "1.95", "199", "5.0", "Aluminium, water"]
+  plot: {xcol: 0, ycol: 2}
+  look_for:
+    - "The points lie on a straight line through the origin: double the volume under the water, double the upthrust."
+    - "The upthrust matches the weight of the water pushed out. For example, 119 g of water weighs 0.119 × 9.8 = 1.17 N, and the upthrust is 1.20 N."
+    - "Once the whole block is under, going deeper does not change the newton meter."
+    - "The balance can show about 1 g less than expected, because a drop stays on the spout."
+    - "Challenge 3: the crown weighs 5.00 N, so its mass is about 510 g. Its volume is 60 cm³, so its density is 8.5 g/cm³. It is brass, not gold."
+differentiation:
+  support:
+    - "Upthrust = reading in air − reading in the liquid. Try the first one together: 5.30 − 4.90 = 0.40 N."
+    - "100 g of water weighs about 1 N. Use this to check your answers in step 4."
+    - "Use the marks on the block to read the volume. Stop at 40, 80, 120, 160 and 200 cm³."
+    - "Sentence starter: When more of the block is under the water, the upthrust ..."
+  challenge:
+    - "Predict the newton meter reading with 100 cm³ of the block under salt water. Then test it."
+    - "The oak block floats in all three liquids. Explain why it pushes out about 150 g of liquid each time."
+  eal:
+    - {word: "upthrust", simple: "the upward push of a liquid on an object", icon: "⬆️"}
+    - {word: "newton meter", simple: "a tool that measures force in newtons", icon: "🧭"}
+    - {word: "push out (displace)", simple: "to move liquid away and take its place", icon: "💧"}
+    - {word: "float", simple: "to stay at the top of a liquid", icon: "⛵"}

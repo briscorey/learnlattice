@@ -1,0 +1,29 @@
+sample:
+  caption: "One group's level beams, with 4 N at 20 cm on the left"
+  columns: ["Left weight (N)", "Left distance (cm)", "Right weight (N)", "Right distance (cm)"]
+  rows:
+    - ["4", "20.0", "2", "40.0"]
+    - ["4", "20.0", "3", "26.5"]
+    - ["4", "20.0", "4", "20.0"]
+    - ["4", "20.0", "5", "16.0"]
+    - ["4", "20.0", "6", "13.5"]
+  plot: {xcol: 2, ycol: 3}
+  look_for:
+    - "A heavier weight must be closer to the pivot."
+    - "Weight × distance is about 80 N cm every time, the same as on the left."
+    - "The graph is a curve: twice the weight needs half the distance."
+    - "1 N would need 80 cm, but the beam is only 50 cm long on each side."
+    - "For the teacher: the mystery parcel weighs 2.7 N. With the parcel at 20 cm, 3 N balances at 18 cm and 2 N at 27 cm."
+differentiation:
+  support:
+    - "Use only 2 N, 4 N and 5 N on the right. They give whole numbers."
+    - "Add a column to your table for weight × distance and fill it in after every reading."
+    - "Sentence starter: When the weight is larger, it must be ... to the pivot, because ..."
+  challenge:
+    - "Predict where 3 N must hang to balance 2 N at 45 cm, then test it."
+    - "The pivot sticks a little. Find the longest and the shortest distance at which 1 N still balances 2 N at 20 cm."
+  eal:
+    - {word: "pivot", simple: "the point that something turns around", icon: "📍"}
+    - {word: "moment", simple: "the turning effect of a force", icon: "🔄"}
+    - {word: "level", simple: "flat, with both sides at the same height", icon: "➖"}
+    - {word: "beam", simple: "a long straight bar", icon: "📏"}
