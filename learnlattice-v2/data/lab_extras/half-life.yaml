@@ -1,0 +1,32 @@
+sample:
+  caption: "One group's run with protactinium-234m, large amount, tube at 5.0 cm. Background: 4.0 counts in 10 s"
+  columns: ["Time (s)", "Counts in 10 s", "Background", "Corrected count"]
+  rows:
+    - ["10", "590", "4.0", "586.0"]
+    - ["40", "434", "4.0", "430.0"]
+    - ["70", "322", "4.0", "318.0"]
+    - ["100", "275", "4.0", "271.0"]
+    - ["140", "164", "4.0", "160.0"]
+    - ["180", "114", "4.0", "110.0"]
+    - ["220", "80", "4.0", "76.0"]
+    - ["280", "49", "4.0", "45.0"]
+    - ["350", "25", "4.0", "21.0"]
+  plot: {xcol: 0, ycol: 3}
+  look_for:
+    - "The background is near 4 counts in 10 s, but single counts go from about 1 to 10. One count is not enough."
+    - "The corrected count falls fast at first, then more and more slowly. It halves about every 70 s."
+    - "Two different starting points give nearly the same half-life. Readings from 60 to 80 s are normal for protactinium-234m, because decay is random."
+    - "A larger amount or a closer tube gives higher counts, but the same half-life."
+differentiation:
+  support:
+    - "Use only protactinium-234m, with the large amount and the tube at 5 cm. Each run takes 360 s of lab time, about 18 s at Speed ×20."
+    - "Work out half of the count at marker A before you move marker B."
+    - "Sentence starter: The corrected count falls from ... to ... in ... s, so the half-life is ..."
+  challenge:
+    - "Predict the corrected count of protactinium-234m after three half-lives. Then read it from your curve."
+    - "Run the same source twice without a change. Why are the two tables different, and why is the half-life nearly the same?"
+  eal:
+    - {word: "nucleus", simple: "the tiny centre of an atom (two or more: nuclei)", icon: "⚛️"}
+    - {word: "decay", simple: "when a nucleus changes and sends out radiation", icon: "💥"}
+    - {word: "half-life", simple: "the time for half of the nuclei to decay", icon: "⏳"}
+    - {word: "background radiation", simple: "radiation that is always around us", icon: "🌍"}

@@ -383,7 +383,7 @@
       if (!auto) {
         var why = recBlock();
         if (why) { say(why, 'block'); return; }
-      }
+      } else if (!spec.graph.lines && spec.graph.y && blank(r[spec.graph.y])) return;   // nothing measured yet: no empty row
       var n = currentTrial();
       var prev = rows[rows.length - 1];
       if (prev && prev.trial === n && spec.columns.every(function (c) { return prev.vals[c.key] === r[c.key]; })) {
@@ -680,6 +680,7 @@
           if (due > lastRec) { lastRec = due; record(true); justRec = true; }
         }
         if (t >= spec.maxTime - 1e-9 || (spec.done && spec.done(state, params))) {
+          if (spec.graph.lines) { var fin = spec.readings(state, params); live.push([fin[spec.graph.x], fin]); }   // the last point belongs to the line
           running = false; finished = true; quest(); startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph();
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }

@@ -1,0 +1,37 @@
+sample:
+  caption: "One group's counts: 300 rabbits and 4 foxes at the start, 600 mm of rain a year"
+  columns: ["Year", "Rabbits", "Foxes", "Grass left (%)"]
+  rows:
+    - ["0", "300", "4", "75"]
+    - ["2", "902", "6", "25"]
+    - ["3", "908", "9", "24"]
+    - ["4", "824", "13", "31"]
+    - ["6", "372", "21", "69"]
+    - ["8", "85", "11", "93"]
+    - ["10", "208", "5", "83"]
+    - ["12", "651", "5", "46"]
+    - ["14", "834", "10", "31"]
+    - ["16", "507", "19", "58"]
+    - ["17", "282", "20", "77"]
+    - ["19", "129", "11", "89"]
+  plot: {xcol: 0, ycol: 1}
+  look_for:
+    - "The rabbits peak first (year 3), and the foxes peak about 3 years later (year 6)."
+    - "Both numbers rise and fall again and again. From one rabbit peak to the next takes about 11 years here."
+    - "There are always many more rabbits than foxes, even when the foxes are at their peak."
+    - "When there are few rabbits, the grass grows back. When there are many, little grass is left."
+    - "Every run is a little different, because some years are better than others. The order of the peaks stays the same."
+differentiation:
+  support:
+    - "Use only two starts: 300 rabbits with 0 foxes, and 300 rabbits with 4 foxes. Compare the two graphs."
+    - "Put one finger on a rabbit peak and one on the next fox peak. Count the years between them."
+    - "Sentence starter: When there are many foxes, the number of rabbits ... because ... Later the number of foxes ... because ..."
+  challenge:
+    - "In one run, let a disease come in year 5. Predict what happens to the foxes in the next five years, and then test it."
+    - "Use the zoom view to check one year: rabbits before + born − eaten − died = rabbits now."
+    - "Compare 300, 600 and 900 mm of rain. More food makes the waves bigger, not calmer. Suggest a reason."
+  eal:
+    - {word: "predator", simple: "an animal that hunts and eats other animals", icon: "🦊"}
+    - {word: "prey", simple: "an animal that is hunted and eaten", icon: "🐇"}
+    - {word: "population", simple: "all the animals of one kind in one place", icon: "👥"}
+    - {word: "peak", simple: "the highest point on a graph", icon: "⛰️"}
