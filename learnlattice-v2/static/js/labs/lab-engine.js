@@ -17,6 +17,17 @@
  *     bench(svg, state, params, ctx),          // draw/update the bench
  *     particles: {legend:[{color,label}], init(params, w, h), frame(p, state, params, dt, w, h, g)},
  *     notes: 'model note shown under the lab',
+ *     // ---- optional, January 2027 (a lab that leaves them out works as before) ----
+ *     drag: (state, params) -> [{id, x, y, label, value, min, max, step, text, toValue(x, y), off}],
+ *                              // things to grab on the bench (bench units, 640 x 400); also work with the arrow keys
+ *     set(state, id, value, params) -> state,   // a grabbed thing has a new value (already clamped and snapped to step)
+ *     controls: [{..., live: true}],            // this control changes the running experiment; it does not reset it
+ *     onLive(state, id, params) -> state,       // called after a live control changes
+ *     challenges: [{text, hint, test(rows, state, params) -> bool, done}],  // rows: [{trial, series, vals}], checked after every
+ *                              // reading, action and drag; done: one sentence shown when it is solved
+ *     graph: {..., fit: 'line' | 'origin'},     // adds a "Best-fit line" button (gradient, and intercept for 'line')
+ *     graph: {..., lines: [{key, label, color}]},   // several lines against x, for timed labs (graph.y is then not needed)
+ *     sound: true,             // adds a "Sound" button, off at first; ctx.blip(freq, seconds, volume) plays only when it is on
  *     ambient: true   // redraw the bench ~30 fps even when idle; bench gets ctx.clock (wall seconds, 0 if reduced motion)
  *   });
  */
@@ -104,7 +115,9 @@
     var bar = el('div', { class: 'lab-bar' }, root);
     var top = el('div', { class: 'lab-top' }, root);
     var benchWrap = el('figure', { class: 'lab-bench' }, top);
-    var bench = svg('svg', { viewBox: '0 0 640 400', role: 'img', 'aria-label': spec.title + ': lab bench' }, benchWrap);
+    var benchBox = spec.drag ? el('div', { class: 'lab-stage' }, benchWrap) : benchWrap;
+    var bench = svg('svg', { viewBox: '0 0 640 400', role: 'img', 'aria-label': spec.title + ': lab bench' }, benchBox);
+    var grabs = spec.drag ? el('div', { class: 'lab-grabs' }, benchBox) : null, grabEls = {}, holding = null;
     var ctlIds = (spec.controls || []).map(function (c) { return c.id; });
     var tileCols = spec.tiles ? spec.tiles.map(function (k) { return spec.columns.filter(function (c) { return c.key === k; })[0]; }).filter(Boolean)
       : spec.columns.filter(function (c) { return ctlIds.indexOf(c.key) < 0; }).slice(0, 4);
@@ -181,7 +194,15 @@
       }
       inputs[c.id] = inp;
       params[c.id] = c.type === 'select' ? String(value) : +value;
+      function live() {
+        params[c.id] = c.type === 'select' ? inp.value : +inp.value;
+        syncChips();
+        if (spec.onLive) state = spec.onLive(state, c.id, params) || state;
+        draw(); syncActions(); if (REDUCED || !pRunning) drawParticles(0);
+      }
+      if (c.live && c.type !== 'select') inp.addEventListener('input', live);
       inp.addEventListener('change', function () {
+        if (c.live) { live(); quest(); return; }
         params[c.id] = c.type === 'select' ? inp.value : +inp.value;
         if (spec.onParams) spec.onParams(params, inputs);
         syncChips(); reset();
@@ -212,6 +233,59 @@
     var linkBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '🔗', title: 'Copy a link that opens this lab with these settings' }, tools, 'Copy my setup');
     var fsBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'data-icon': '⛶', title: 'Full screen, for projecting to the class' }, tools, 'Full screen');
 
+    var soundOn = false, audio = null;
+    function blip(f, d, v) {
+      if (!soundOn || !audio) return;
+      var o = audio.createOscillator(), a = audio.createGain(), n = audio.currentTime; d = d || 0.05;
+      o.frequency.value = f || 880; a.gain.setValueAtTime(v || 0.08, n); a.gain.exponentialRampToValueAtTime(0.0001, n + d);
+      o.connect(a); a.connect(audio.destination); o.start(n); o.stop(n + d);
+    }
+    if (spec.sound && (window.AudioContext || window.webkitAudioContext)) {
+      var sndBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet', 'aria-pressed': 'false' }, tools, 'Sound: off');
+      sndBtn.addEventListener('click', function () {
+        soundOn = !soundOn; sndBtn.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); sndBtn.setAttribute('aria-pressed', String(soundOn));
+        if (soundOn) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); blip(660, 0.12); }
+      });
+    }
+
+    /* ---------- lab challenges: three things to make happen, checked from the readings ---------- */
+    var QKEY = 'll-labquest-' + slug, solved = {}, qCards = [], qCount, qSay;
+    if (spec.challenges) {
+      var qBox = el('section', { class: 'lab-quest', 'aria-label': 'Lab challenges' }, root), qh = el('div', { class: 'lab-q-head' }, qBox);
+      el('h2', null, qh, 'Lab challenges'); qCount = el('span', { class: 'lab-q-n' }, qh);
+      var qList = el('ol', null, qBox); qSay = el('p', { class: 'lab-sr', role: 'status' }, qBox);
+      spec.challenges.forEach(function (c, i) {
+        var li = el('li', { style: '--k:' + ['#FFD86B', '#A9D3F5', '#F7B2CC'][i % 3] }, qList);
+        el('i', { 'aria-hidden': 'true' }, li, String(i + 1));
+        var b = el('div', null, li); el('p', null, b, c.text);
+        var hint = null;
+        if (c.hint) { hint = el('details', null, b); el('summary', null, hint, 'Hint'); el('p', null, hint, c.hint); }
+        qCards.push({ li: li, box: b, hint: hint, done: el('p', { class: 'lab-q-done', hidden: '' }, b) });
+      });
+      try { solved = JSON.parse(sessionStorage.getItem(QKEY) || '{}') || {}; } catch (e) { solved = {}; }
+      paintQuest();
+    }
+    function paintQuest() {
+      var n = 0;
+      qCards.forEach(function (c, i) {
+        if (!solved[i]) return;
+        n++; c.li.classList.add('is-done'); c.li.firstChild.textContent = '★'; if (c.hint) c.hint.hidden = true;
+        c.done.hidden = false; c.done.textContent = spec.challenges[i].done || 'Solved.';
+      });
+      qCount.textContent = n + ' of ' + qCards.length + ' solved';
+    }
+    function quest() {
+      if (!qCards.length) return;
+      spec.challenges.forEach(function (c, i) {
+        if (solved[i]) return;
+        var yes = false; try { yes = !!c.test(rows, state, params); } catch (e) { yes = false; }
+        if (!yes) return;
+        solved[i] = 1; qCards[i].li.classList.add('is-new');
+        try { sessionStorage.setItem(QKEY, JSON.stringify(solved)); } catch (e) { /* storage full or blocked */ }
+        paintQuest(); qSay.textContent = 'Challenge ' + (i + 1) + ' solved. ' + (c.done || '');
+      });
+    }
+
     var results = el('div', { class: 'lab-results' }, root);
     var tWrap = el('div', { class: 'lab-table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Results table' }, results);
     var tHead = el('div', { class: 'lab-r-head' }, tWrap);
@@ -226,7 +300,12 @@
     var empty = el('p', { class: 'lab-empty' }, tWrap, timed ? 'Press Start. Readings appear here as you record them.' : 'Make a change, then press Record reading.');
     var gWrap = el('figure', { class: 'lab-graph' }, results);
     var graph = svg('svg', { viewBox: '0 0 520 340', role: 'img', 'aria-label': 'Graph of ' + spec.graph.yLabel + ' against ' + spec.graph.xLabel }, gWrap);
-    var gKey = el('figcaption', { class: 'lab-g-key' }, gWrap);
+    var gKey = el('figcaption', { class: 'lab-g-key' }, gWrap), fitOn = false;
+    if (spec.graph.fit) {
+      var fitBtn = el('button', { type: 'button', class: 'lab-btn lab-btn-quiet lab-fit', 'aria-pressed': 'false' }, gWrap, 'Show the best-fit line');
+      var fitOut = el('p', { class: 'lab-fit-out', role: 'status' }, gWrap);
+      fitBtn.addEventListener('click', function () { fitOn = !fitOn; fitBtn.setAttribute('aria-pressed', String(fitOn)); fitBtn.textContent = (fitOn ? 'Hide' : 'Show') + ' the best-fit line'; drawGraph(); });
+    }
 
     if (spec.notes) el('p', { class: 'lab-note' }, root, spec.notes);
 
@@ -305,7 +384,7 @@
       var row = { trial: n, series: spec.graph.series(params, r), vals: r };
       rows.push(row); addRow(row); keep(); cleared = null; clearBtn.textContent = 'Clear';
       if (!auto) { readout.setAttribute('data-flash', String(Date.now())); tilesBox.classList.remove('lab-flash'); void tilesBox.offsetWidth; tilesBox.classList.add('lab-flash'); }
-      drawGraph(true); mission();
+      drawGraph(true); mission(); quest();
     }
     function addRow(row) {
       empty.hidden = true;
@@ -320,13 +399,53 @@
     function doAction(id) {
       state = spec.act(state, id, params);
       if (pState && spec.particles.onAction) spec.particles.onAction(pState, id, state, params);
-      draw(); syncActions();
+      draw(); syncActions(); quest();
       if (REDUCED || !pRunning) drawParticles(0);
+    }
+
+    /* ---------- things to grab on the bench: real buttons over the drawing, so touch, mouse and arrow keys all work ---------- */
+    function setGrab(h, v) {
+      v = Math.max(h.min, Math.min(h.max, h.min + Math.round((v - h.min) / h.step) * h.step)); v = +v.toFixed(6);
+      if (v === h.value) return;
+      state = spec.set(state, h.id, v, params) || state;
+      draw(); syncActions(); wake(); if (REDUCED || !pRunning) drawParticles(0);
+    }
+    function grabbed(id) { return spec.drag(state, params).filter(function (h) { return h.id === id; })[0]; }
+    function syncGrabs() {
+      if (!grabs) return;
+      var seen = {};
+      spec.drag(state, params).forEach(function (h) {
+        var b = grabEls[h.id]; seen[h.id] = 1;
+        if (!b) {
+          b = grabEls[h.id] = el('button', { type: 'button', class: 'lab-grab', role: 'slider', 'data-grab': h.id }, grabs);
+          b.addEventListener('pointerdown', function (e) {
+            if (b.disabled) return; e.preventDefault(); b.focus({ preventScroll: true }); b.setPointerCapture(e.pointerId); holding = h.id; benchBox.classList.add('is-used'); b.classList.add('is-held');
+          });
+          b.addEventListener('pointermove', function (e) {
+            if (holding !== h.id) return;
+            var box = bench.getBoundingClientRect(), now = grabbed(h.id);
+            if (now && !now.off) setGrab(now, now.toValue((e.clientX - box.left) / box.width * 640, (e.clientY - box.top) / box.height * 400));
+          });
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { b.addEventListener(ev, function () { if (holding === h.id) { holding = null; b.classList.remove('is-held'); quest(); } }); });
+          b.addEventListener('keydown', function (e) {
+            var now = grabbed(h.id), k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+            if (!now || now.off) return;
+            if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); setGrab(now, e.key === 'Home' ? now.min : now.max); } else if (k) { e.preventDefault(); setGrab(now, now.value + k * now.step); } else return;
+            benchBox.classList.add('is-used'); quest();
+          });
+        }
+        b.hidden = false; b.disabled = !!h.off;
+        b.style.left = h.x / 6.4 + '%'; b.style.top = h.y / 4 + '%';
+        if (h.size) b.style.width = b.style.height = h.size / 6.4 + '%';
+        b.setAttribute('aria-label', h.label); b.setAttribute('aria-valuemin', h.min); b.setAttribute('aria-valuemax', h.max); b.setAttribute('aria-valuenow', h.value); b.setAttribute('aria-valuetext', h.text || String(h.value));
+      });
+      for (var id in grabEls) if (!seen[id]) grabEls[id].hidden = true;
     }
 
     /* ---------- drawing ---------- */
     function draw() {
-      spec.bench(bench, state, params, { t: t, svg: svg, running: running, reduced: REDUCED, clock: REDUCED ? 0 : (performance.now() - born) / 1000, timed: timed });
+      spec.bench(bench, state, params, { t: t, svg: svg, running: running, reduced: REDUCED, clock: REDUCED ? 0 : (performance.now() - born) / 1000, timed: timed, blip: blip });
+      syncGrabs();
       var r = spec.readings(state, params);
       var rt = spec.readoutText ? spec.readoutText(r, params) : '';
       if (readout.textContent !== rt) readout.textContent = rt;
@@ -344,7 +463,11 @@
           svg('line', { x1: hx, y1: hy, x2: hx + 14, y2: hy + 14, class: 'lab-lens-handle' }, lg);
         }
       }
-      if (timed && running && spec.graph.type !== 'bars') {
+      if (timed && running && spec.graph.lines) {
+        var lx = r[spec.graph.x], ll = live[live.length - 1];
+        if (typeof lx === 'number' && (!ll || ll[0] !== lx)) live.push([lx, r]);
+        var nw = performance.now(); if (nw - lastGraph > 120) { lastGraph = nw; drawGraph(); }
+      } else if (timed && running && spec.graph.type !== 'bars') {
         var gx = r[spec.graph.x], gy = r[spec.graph.y];
         if (typeof gx === 'number' && typeof gy === 'number') {
           var lp = live[live.length - 1];
@@ -371,6 +494,7 @@
       while (graph.firstChild) graph.removeChild(graph.firstChild);
       gKey.textContent = '';
       if (spec.graph.type === 'bars') { drawBars(); return; }
+      if (spec.graph.lines) { drawLines(); return; }
       var gx = spec.graph.x, gy = spec.graph.y;
       var pts = rows.filter(function (r) { return typeof r.vals[gx] === 'number' && typeof r.vals[gy] === 'number'; });
       var L = 62, R = 506, T = 18, B = 286;
@@ -424,9 +548,54 @@
         var lq = live[live.length - 1];
         svg('circle', { cx: X(lq[0]), cy: Y(lq[1]), r: 6, class: 'lab-live-dot' }, graph);
       }
+      if (spec.graph.fit) {
+        var said = [];
+        if (fitOn) order.forEach(function (k, i) {
+          var q = bySeries[k].pts, n = q.length, sx = 0, sy = 0, sxx = 0, sxy = 0, distinct = {};
+          q.forEach(function (p) { var a = p.vals[gx], b = p.vals[gy]; sx += a; sy += b; sxx += a * a; sxy += a * b; distinct[a] = 1; });
+          if (Object.keys(distinct).length < 2) return;
+          var m = spec.graph.fit === 'origin' ? sxy / sxx : (n * sxy - sx * sy) / (n * sxx - sx * sx), c0 = spec.graph.fit === 'origin' ? 0 : (sy - m * sx) / n;
+          if (!isFinite(m)) return;
+          // the part of the line that is inside the graph
+          var a0 = xmin, a1 = xmax, lim = function (y) { return (y - c0) / m; };
+          if (m) { var u = Math.min(lim(ymin), lim(ymax)), w = Math.max(lim(ymin), lim(ymax)); a0 = Math.max(a0, u); a1 = Math.min(a1, w); }
+          svg('line', { x1: X(a0), y1: Y(m * a0 + c0), x2: X(a1), y2: Y(m * a1 + c0), stroke: PALETTE[i % PALETTE.length], class: 'lab-fit-line' }, graph);
+          said.push(bySeries[k].label + ': gradient ' + +m.toPrecision(3) + (spec.graph.fit === 'line' ? ', meets the y-axis at ' + +c0.toPrecision(3) : ''));
+        });
+        fitOut.textContent = !fitOn ? '' : said.length ? said.join(' · ') : 'Record at least two different readings first.';
+      }
       if (!pts.length && live.length < 2) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = timed ? 'Press Start: the graph draws itself as the experiment runs' : 'Your recorded readings will be plotted here';
     }
 
+
+    /* several lines against x (populations, energies): the newest run solid, the run before it pale for comparing */
+    function drawLines() {
+      var G = spec.graph, L = 62, R = 506, T = 18, B = 286, sets = [], byTrial = {}, tr = [];
+      rows.forEach(function (q) { if (!byTrial[q.trial]) { byTrial[q.trial] = []; tr.push(q.trial); } byTrial[q.trial].push([q.vals[G.x], q.vals]); });
+      if (live.length > 1) { if (tr.length > 1 || (tr.length && tr[tr.length - 1] !== trial)) sets.push(byTrial[tr[tr.length - 1] === trial ? tr[tr.length - 2] : tr[tr.length - 1]]); sets.push(live); } else tr.slice(-2).forEach(function (k) { sets.push(byTrial[k]); });
+      var xmax = G.xMax ? G.xMax(params, rows) : 0, ymax = G.yMax ? G.yMax(params, rows) : 0;
+      sets.forEach(function (s) { s.forEach(function (q) { xmax = Math.max(xmax, q[0]); G.lines.forEach(function (l) { if (typeof q[1][l.key] === 'number') ymax = Math.max(ymax, q[1][l.key]); }); }); });
+      var xs = niceStep(xmax || 1, 6), ys = niceStep(ymax || 1, 5), v;
+      xmax = Math.ceil(xmax / xs - 1e-9) * xs || xs; ymax = Math.ceil(ymax / ys - 1e-9) * ys || ys;
+      var X = function (a) { return L + a / xmax * (R - L); }, Y = function (a) { return B - a / ymax * (B - T); }, axis = svg('g', { class: 'lab-axis' }, graph);
+      for (v = 0; v <= xmax + 1e-9; v += xs) { svg('line', { x1: X(v), x2: X(v), y1: T, y2: B, class: 'lab-grid' }, axis); svg('text', { x: X(v), y: B + 18, 'text-anchor': 'middle' }, axis).textContent = +v.toFixed(3); }
+      for (v = 0; v <= ymax + 1e-9; v += ys) { svg('line', { x1: L, x2: R, y1: Y(v), y2: Y(v), class: 'lab-grid' }, axis); svg('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, axis).textContent = +v.toFixed(3); }
+      svg('line', { x1: L, x2: R, y1: B, y2: B, class: 'lab-axis-line' }, axis); svg('line', { x1: L, x2: L, y1: T, y2: B, class: 'lab-axis-line' }, axis);
+      svg('text', { x: (L + R) / 2, y: 330, 'text-anchor': 'middle', class: 'lab-axis-title' }, axis).textContent = G.xLabel;
+      svg('text', { x: 16, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-axis-title', transform: 'rotate(-90 16 ' + (T + B) / 2 + ')' }, axis).textContent = G.yLabel;
+      sets.forEach(function (s, i) {
+        var old = i < sets.length - 1;
+        G.lines.forEach(function (l, j) {
+          var pts = s.filter(function (q) { return typeof q[1][l.key] === 'number'; }), col = l.color || PALETTE[j % PALETTE.length];
+          if (!pts.length) return;
+          svg('polyline', { points: pts.map(function (q) { return X(q[0]) + ',' + Y(q[1][l.key]); }).join(' '), fill: 'none', stroke: col, 'stroke-width': old ? 2 : 3, 'stroke-linejoin': 'round', opacity: old ? 0.35 : 1, 'stroke-dasharray': old ? '6 5' : l.dash || null }, graph);
+          if (!old) { var e = pts[pts.length - 1]; svg('circle', { cx: X(e[0]), cy: Y(e[1][l.key]), r: 5, fill: col, stroke: 'var(--lab-card)', 'stroke-width': 1.5 }, graph); }
+        });
+      });
+      G.lines.forEach(function (l, j) { var it = el('span', { class: 'lab-g-item' }, gKey); el('i', { style: 'background:' + (l.color || PALETTE[j % PALETTE.length]) }, it); el('span', null, it, l.label); });
+      if (sets.length > 1) el('span', { class: 'lab-g-item' }, gKey, 'Pale dashed: the run before');
+      if (!sets.length) svg('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle', class: 'lab-g-empty' }, graph).textContent = 'Press Start: the graph draws itself as the experiment runs';
+    }
 
     function drawBars() {
       var G = spec.graph, cats = G.bars, last = {}, order = [];
@@ -500,7 +669,7 @@
           if (due > lastRec) { lastRec = due; record(true); justRec = true; }
         }
         if (t >= spec.maxTime - 1e-9 || (spec.done && spec.done(state, params))) {
-          running = false; finished = true; startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph();
+          running = false; finished = true; quest(); startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph();
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();
@@ -600,7 +769,8 @@
     if (spec.onParams) spec.onParams(params, inputs);
     restore(); syncChips(); reset(); drawGraph(); mission();
     wake();
-    root._lab = { record: record, act: doAction, get state() { return state; }, get rows() { return rows; }, reset: reset, params: params, inputs: inputs };
+    quest();
+    root._lab = { record: record, act: doAction, set: function (id, v) { var h = grabbed(id); if (h && !h.off) { setGrab(h, v); quest(); } }, get solved() { return Object.keys(solved).length; }, get state() { return state; }, get rows() { return rows; }, reset: reset, params: params, inputs: inputs };
   }
 
   window.LLLab = {
