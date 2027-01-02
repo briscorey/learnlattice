@@ -147,7 +147,7 @@ html.dark .lab-bench .bench-top{fill:#3a3226}
 .lab-tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tile)}
 .lab-tile-v{display:flex;align-items:baseline;gap:5px;color:var(--tile);font-variant-numeric:tabular-nums}
 .lab-tile-v b{font-size:1.55rem;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
-.lab-tile-v small{font-size:.85rem;font-weight:700;opacity:.85}
+.lab-tile-v small{font-size:.85rem;font-weight:700}
 .lab-tile-l{display:block;font-size:.74rem;font-weight:700;color:var(--lab-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.dark .lab-tile-v{color:color-mix(in srgb,var(--tile) 50%,#fff)}
 .lab-flash .lab-tile{animation:labFlash .6s ease}

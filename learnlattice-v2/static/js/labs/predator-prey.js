@@ -9,50 +9,73 @@
  *   foxes die            M x F             M = 0.8 a year
  * Fewer than 2 animals cannot have young, so a population that falls below 2 rabbits or 1.5 foxes has died out.
  * With luck = 1 there is a balance at R = H x M / (C/40 - M) = 354 rabbits and F = 12.5 foxes. Waves around it take about 9 years.
- * B, D, C, H, M are chosen for believable numbers, not measured on a real island.
+ * B, D, C, H, M are chosen for believable numbers, not measured on a real island. The tenth is the school rule of thumb; a real fox keeps less.
+ * Grass left: 100% with no rabbits, 10% at the limit. There the grass grows as fast as it is eaten, so some is always there.
  * Checked against: rabbits rise when foxes are removed (Pech and others 1992, Oecologia 89:102, doi 10.1007/BF00319021); lynx numbers follow
  * hare numbers 1 to 2 years later (Burstahler and others 2016, doi 10.1002/ece3.2115); about 10% of the energy reaches the next level
  * (Barneche and others 2021, doi 10.1038/s41586-021-03352-2); the first myxomatosis outbreak in the UK killed 99% of rabbits
- * (Flowerdew and others 1992, doi 10.20506/rst.11.4.645). The disease here is milder: 7 in 10.
+ * (Flowerdew and others 1992, PubMed 1305856). The disease here is milder: 7 in 10.
  */
 (function (root) {
   'use strict';
-  var B = 2.4, D = 0.8, C = 70, H = 420, M = 0.8, EAT = 40, LUCK = 0.05, FEED = 2, N = 100, YEARS = 30, SICK = 0.7, BOAT = 4, SHOW = 25;
+  var B = 2.4, D = 0.8, C = 70, H = 420, M = 0.8, EAT = 40, LUCK = 0.05, FEED = 2, N = 100, YEARS = 30, SICK = 0.7, BOAT = 4, SHOW = 25, DRAWN = 5;
   function limit(rain) { return FEED * rain; }
   function rates(R, F, rain, luck) {
     var eaten = R > 0 ? C * F * R / (R + H) : 0;
     return { born: B * (luck == null ? 1 : luck) * R, died: D * R + (B - D) * R * R / limit(rain), eaten: eaten, fborn: eaten / EAT, fdied: M * F };
   }
-  function grass(R, rain) { return Math.max(0, Math.round(100 * (1 - R / limit(rain)))); }
-  function zero() { return { born: 0, eaten: 0, sick: 0, fborn: 0, ship: 0 }; }
-  function create(R, F, r) { return { t: 0, n: 0, R: R, F: F, rain: 600, r: r, luck: 1 + LUCK * (2 * r() - 1), sum: zero(), last: null, from: { R: R, F: F }, c: { y: 0, R: R, F: F }, note: [], change: 'none', ev: null }; }
+  function grass(R, rain) { return Math.max(5, Math.round(100 - 90 * R / limit(rain))); }
+  function zero() { return { born: 0, eaten: 0, sick: 0, fborn: 0, fdied: 0, died: 0, ship: 0 }; }
+  function create(R, F, r) { return { t: 0, n: 0, R: R, F: F, rain: 600, r: r, luck: 1 + LUCK * (2 * r() - 1), sum: zero(), last: null, from: { R: R, F: F }, c: { y: 0, R: R, F: F }, note: {}, change: 'none', ev: null }; }
+  function words(n) { return [n.take && 'foxes taken away', n.boat && n.boat * BOAT + ' foxes brought', n.sick && 'rabbit disease' + (n.sick > 1 ? ' × ' + n.sick : '')].filter(Boolean).join(', '); }
   function census(s) {
     // spring count; the year's births and deaths always add up to the change between two counts
     var a = s.from, q = s.sum, c = { y: Math.round(s.n / N), R: Math.round(s.R), F: Math.round(s.F) }, L = { R0: a.R, F0: a.F };
     L.born = Math.round(q.born); L.eaten = Math.round(q.eaten); L.sick = q.sick; L.died = a.R + L.born - L.eaten - L.sick - c.R;
     L.fborn = Math.round(q.fborn); L.ship = q.ship; L.fdied = a.F + L.fborn + L.ship - c.F;
+    L.dR = (q.born - q.eaten - q.died) / Math.max(1, c.R); L.dF = q.fborn - q.fdied;
     if (L.died < 0) { L.born -= L.died; L.died = 0; }
     if (L.fdied < 0) { L.fborn -= L.fdied; L.fdied = 0; }
-    s.last = L; s.c = c; s.from = { R: c.R, F: c.F }; s.sum = zero(); s.change = s.note.length ? s.note.join(', ') : 'none'; s.note = []; s.luck = 1 + LUCK * (2 * s.r() - 1);
+    s.last = L; s.c = c; s.from = { R: c.R, F: c.F }; s.sum = zero(); s.change = words(s.note) || 'none'; s.note = {}; s.luck = 1 + LUCK * (2 * s.r() - 1);
   }
   function tick(s) {
     var q = rates(s.R, s.F, s.rain, s.luck), h = 1 / N;
     s.R += (q.born - q.died - q.eaten) * h; s.F += (q.fborn - q.fdied) * h;
-    s.sum.born += q.born * h; s.sum.eaten += q.eaten * h; s.sum.fborn += q.fborn * h;
+    s.sum.born += q.born * h; s.sum.eaten += q.eaten * h; s.sum.fborn += q.fborn * h; s.sum.fdied += q.fdied * h; s.sum.died += q.died * h;
     if (s.R < 2) s.R = 0;
     if (s.F < 1.5) s.F = 0;
     s.n++; if (s.n % N === 0) census(s);
   }
   function step(s, dt) { s.t += dt; while (s.n < Math.min(YEARS * N, Math.floor(s.t * N + 1e-6))) tick(s); return s; }
   function act(s, id) {
-    var k = (s.ev ? s.ev.k : 0) + 1, had = Math.round(s.F), lost;
-    if (id === 'take') { s.sum.ship -= had; s.F = 0; s.note.push('foxes taken away'); s.ev = { k: k, id: id, say: 'A boat takes all the foxes away' }; }
-    if (id === 'boat') { s.sum.ship += BOAT; s.F += BOAT; s.note.push(BOAT + ' foxes brought'); s.ev = { k: k, id: id, say: 'A boat brings ' + BOAT + ' foxes' }; }
-    if (id === 'sick') { lost = Math.round(s.R * SICK); s.sum.sick += lost; s.R = Math.max(0, s.R - lost); s.note.push('rabbit disease'); s.ev = { k: k, id: id, say: 'A disease: 7 in 10 rabbits die' }; }
+    var had = Math.round(s.F), lost;
+    s.note[id] = (s.note[id] || 0) + 1; s.ev = { k: (s.ev ? s.ev.k : 0) + 1, id: id, n: s.n };
+    if (id === 'take') { s.sum.ship -= had; s.F = 0; }
+    if (id === 'boat') { s.sum.ship += BOAT; s.F += BOAT; }
+    if (id === 'sick') { lost = Math.round(s.R * SICK); s.sum.sick += lost; s.R = Math.max(0, s.R - lost); }
     s.c = { y: s.c.y, R: Math.round(s.R), F: Math.round(s.F) };   // the table names the change at the next count
     return s;
   }
-  // a whole run in one call, for the tests and the sample results: plan = {year: action or rain}
+  // in words: why the numbers rose or fell last year
+  function why(s) {
+    var L = s.last, R = s.from.R, F = s.from.F;
+    if (!R && !F) return 'No animals are left. The foxes ate almost all the rabbits, then had no food.';
+    if (!R) return 'The last rabbits are gone. Now the foxes have no food.';
+    if (!F && !L.eaten) return Math.abs(L.dR) < 0.12 && R > 0.8 * limit(s.rain) ? 'The grass grows only as fast as the rabbits eat it. No more can live here.' : L.dR > 0 ? 'No foxes and enough grass: more rabbits are born than die.' : 'Too little grass for so many rabbits: more die than are born.';
+    return L.dR >= 0 ? (L.dF >= 0 ? 'There is a lot of food for the foxes, so they raise more young.' : 'Fewer foxes hunt now, so more rabbits live.')
+      : (L.dF >= 0 ? 'The foxes eat many rabbits, so the number of rabbits falls.' : 'Few rabbits are left. The foxes are hungry, and more die than are born.');
+  }
+  // one drawn rabbit stands for 5, or for fewer when the picture would wrongly show more foxes than rabbits
+  function unit(R, F) { var u = DRAWN; while (u > 1 && R > F && Math.ceil(R / u) <= F) u--; return u; }
+  function say(s) {
+    var c = s.c, e = s.ev;
+    if (e && s.n - e.n < 150 && s.n < YEARS * N) return { take: 'A boat takes all the foxes away.', boat: 'A boat brings ' + BOAT + ' foxes.', sick: 'A disease: 7 in 10 rabbits die.' }[e.id];
+    if (!s.n) return 'Choose the animals, pull the cloud to change the rain, then press Start.';
+    if (s.n >= YEARS * N) return 'Year ' + YEARS + '. Now change the number of foxes and compare the two graphs.';
+    if (c.F && c.R > c.F && c.R <= DRAWN * (c.F + 1)) return 'Only ' + c.R + ' rabbits are left for ' + c.F + ' foxes.';
+    return s.last ? why(s) : 'The animals are counted once a year, in spring.';
+  }
+  // a whole run, for the tests: plan = {year: action or rain}
   function run(R, F, r, plan, years) {
     var s = create(R, F, r), out = [], y, todo;
     for (y = 0; y <= (years || YEARS); y++) {
@@ -67,11 +90,11 @@
   function steady(rows) {
     return trials(rows).some(function (v) {
       var w = v.filter(function (q) { return q.year <= 20; });
-      return w.length >= 18 && w[0].year === 0 && w[w.length - 1].year === 20 && w.every(function (q) { return q.R >= 200 && q.R <= 600 && q.F >= 2 && q.change === 'none' && q.rain === 600; });
+      return w.length >= 18 && w[0].year === 0 && w[w.length - 1].year === 20 && w.every(function (q) { return q.R >= 150 && q.R <= 650 && q.F >= 2 && q.change === 'none' && q.rain === 600; });
     });
   }
   function plateaus(rows) {
-    // four counts in a row with no foxes, the same rain and almost the same number of rabbits
+    // four steady counts in a row: no foxes, same rain
     var found = [];
     trials(rows).forEach(function (v) {
       for (var i = 0; i + 3 < v.length; i++) {
@@ -90,17 +113,17 @@
       return top.F >= 10 && top.year >= 19 && top.year <= 21 && last.year > top.year && last.F < top.F;
     });
   }
-  var MODEL = { limit: limit, rates: rates, grass: grass, create: create, step: step, act: act, run: run, steady: steady, limits: limits, rescue: rescue, EAT: EAT, YEARS: YEARS };
+  var MODEL = { limit: limit, rates: rates, grass: grass, create: create, step: step, act: act, run: run, why: why, say: say, steady: steady, limits: limits, rescue: rescue, EAT: EAT, YEARS: YEARS, unit: unit };
   if (typeof module !== 'undefined' && module.exports) { module.exports = MODEL; return; }
   if (!root.LLLab) return;
 
   var S = root.LLLab.svg, K = root.LLLab.scene('pre'), BLUE = '#1F6FB2', RED = '#C2410C', CX = 322, CY = 246, RX = 262, RY = 104;
-  var NR = 72, NF = 44, W = null, V = {};   // W: the drawn world, built once; V: what the eye sees (it follows the model smoothly)
+  var NR = 200, NF = 44, W = null, V = {};   // W: the drawn world, built once; V: what the eye sees (it follows the model smoothly)
   function rules(pre, list) { return list.split('|').map(function (q) { return pre + '.$-' + q + '}'; }).join(''); }
   var CSS = rules('', 's1{stop-color:#8fd0f7|s2{stop-color:#fdf3dc|o1{stop-color:#63bfe0|o2{stop-color:#1f7fb8|sunc{fill:#ffe08a|far{fill:#9cc3cf|shal{fill:#9fe6e0|pond{fill:#5fb6dc|foam{stroke:#fff|sandc{fill:#f3dfae|rock{fill:#b08a5c|rock2{fill:#8f6d46|cl{fill:#fff|wave{stroke:#fff|wood1{fill:#a8763f|wood2{fill:#7d5429|tuft{stroke:#3f8b34|bare{fill:#b98a50|trunk{fill:#7b5230|sign{fill:#fffdf6;stroke:#b9a27a|star{opacity:0') +
     rules('html.dark ', 's1{stop-color:#0a1534|s2{stop-color:#3a4a80|o1{stop-color:#22507c|o2{stop-color:#0c2343|sunc{fill:#eef2ff|far{fill:#1b335c|shal{fill:#2f7f93|pond{fill:#2b6a94|foam{stroke:#a9d4ea|sandc{fill:#a8946a|rock{fill:#6b5439|rock2{fill:#4b3a27|cl{fill:#b9c6de|wave{stroke:#9cc4e6|tuft{stroke:#1f5a2c|bare{fill:#6d5232|sign{fill:#15223a;stroke:#50658a|star{opacity:1') +
     '[data-lab=predator-prey] .lab-clock{display:none}[data-lab=predator-prey] .lab-bench path{stroke-linecap:round}';
-  function say(e, v) { if (e.textContent !== v) e.textContent = v; }
+  function text(e, v) { if (e.textContent !== v) e.textContent = v; }
   function hash(a, b) { var v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); }
   function mix(a, b, f) { var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), o = '#', s, i; for (i = 16; i >= 0; i -= 8) { s = Math.round(((x >> i) & 255) * (1 - f) + ((y >> i) & 255) * f); o += (s < 16 ? '0' : '') + s.toString(16); } return o; }
   function tr(x, y) { return 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'; }
@@ -126,6 +149,7 @@
         ['circle', { cx: 10.6, cy: -13, r: 1, fill: '#1c120b' }]]);
     }
     rabbit('r0', 0); rabbit('r1', 1);
+    ['p0', 'p1'].forEach(function (id, n) { var q = S('g', { id: 'pre-' + id }, d); S('use', { href: '#pre-r' + n, transform: 'translate(-9 -5)' }, q); S('use', { href: '#pre-r' + n, transform: 'translate(10 2)' }, q); });
     function fox(id, legs, tail) {
       sym(id, '#8a3b0c', [
         ['path', { d: legs, stroke: '#3b2417', 'stroke-width': 3, fill: 'none' }],
@@ -150,13 +174,13 @@
     K.grad(d, 'pre-lit', [[0, '#fff8cf', 0.42], [1, '#fff8cf', 0]], { r: 0.6, cx: 0.66, cy: 0.2 });
     animals(d);
     S('rect', { x: 0, y: 0, width: 640, height: 100, fill: 'url(#pre-sky)' }, g);
-    for (i = 0; i < 12; i++) S('circle', { cx: 20 + r() * 600, cy: 6 + r() * 60, r: 0.8 + r() * 0.8, fill: '#fff', class: 'pre-star' }, g);
+    for (i = 0; i < 9; i++) S('circle', { cx: 20 + r() * 600, cy: 6 + r() * 60, r: 0.8 + r() * 0.8, fill: '#fff', class: 'pre-star' }, g);
     S('circle', { cx: 486, cy: 40, r: 30, class: 'pre-sunc', opacity: 0.28 }, g); S('circle', { cx: 486, cy: 40, r: 18, class: 'pre-sunc' }, g);
     S('path', { d: 'M0 98Q40 80 84 92T170 98zM470 98Q520 78 566 90T640 84V98z', class: 'pre-far' }, g);
     o.sky = S('g', null, g);
     for (i = 0; i < 2; i++) S('path', { d: 'M-26 8a10 10 0 0 1 4 -18a16 16 0 0 1 30 -4a12 12 0 0 1 18 22z', class: 'pre-cl', opacity: 0.75 }, o.sky);
     S('rect', { x: 0, y: 97, width: 640, height: 303, fill: 'url(#pre-sea)' }, g);
-    for (i = 0; i < 18; i++) { y = 108 + i * 16; x = (i * 197) % 640; q = 5 + (y - 100) / 40; o.waves.push([S('path', { d: 'M' + -q + ' 0q' + q / 2 + ' ' + -q * 0.5 + ' ' + q + ' 0t' + q + ' 0', class: 'pre-wave', fill: 'none', 'stroke-width': 1.6, opacity: 0.5 }, g), x, y]); }
+    for (i = 0; i < 14; i++) { y = 108 + i * 19; x = (i * 197) % 640; q = 5 + (y - 100) / 40; o.waves.push([S('path', { d: 'M' + -q + ' 0q' + q / 2 + ' ' + -q * 0.5 + ' ' + q + ' 0t' + q + ' 0', class: 'pre-wave', fill: 'none', 'stroke-width': 1.6, opacity: 0.5 }, g), x, y]); }
     S('path', { d: coast(-26, 14), class: 'pre-shal', opacity: 0.35 }, g); S('path', { d: coast(-13, 12), class: 'pre-shal', opacity: 0.6 }, g);
     o.foam = S('path', { d: coast(-5, 12), fill: 'none', class: 'pre-foam', 'stroke-width': 3 }, g);
     S('path', { d: coast(0, 14), class: 'pre-rock2' }, g); S('path', { d: coast(1, 8), class: 'pre-rock' }, g); S('path', { d: coast(2, 0), class: 'pre-sandc' }, g);
@@ -164,13 +188,12 @@
     for (i = 0; i < 9; i++) S('ellipse', { cx: 250 + (i * 83) % 250, cy: 184 + i * 17, rx: 62 - i * 2, ry: 9 + i % 3 * 3, fill: i % 2 ? '#fff' : '#12401c', opacity: 0.07 }, g);
     for (i = 0; i < 20; i++) { y = CY - 72 + (i % 5) * 34 + r() * 18; q = span(y); x = q[0] + r() * (q[1] - q[0]); o.bare.push(S('ellipse', { cx: x, cy: y, rx: 22 + r() * 26, ry: 6 + r() * 6, class: 'pre-bare', opacity: 0 }, g)); }
     S('path', { d: coast(17, -1), fill: 'url(#pre-lit)' }, g);
-    // a low hill with a warren on the left, and a pond
     S('path', { d: 'M92 238Q104 180 158 172Q212 170 232 216Q240 240 214 246Q150 262 92 238z', fill: '#000', opacity: 0.1 }, g);
     o.hill = S('path', { d: 'M94 234Q108 176 160 168Q208 166 226 212Q232 236 206 241Q150 254 94 234z' }, g);
     S('path', { d: 'M108 212Q124 180 160 174Q190 172 206 190Q176 182 150 190Q124 198 108 212z', fill: '#fff', opacity: 0.16 }, g);
     [[150, 232, 9], [188, 226, 8]].forEach(function (h) { S('ellipse', { cx: h[0], cy: h[1] + 2, rx: h[2] + 5, ry: h[2] * 0.55 + 2, class: 'pre-bare' }, g); S('ellipse', { cx: h[0], cy: h[1], rx: h[2], ry: h[2] * 0.62, fill: '#33210f' }, g); });
     S('ellipse', { cx: 452, cy: 205, rx: 40, ry: 12, class: 'pre-sandc' }, g); S('ellipse', { cx: 452, cy: 204, rx: 34, ry: 9, class: 'pre-pond' }, g); S('path', { d: 'M430 202q8 -4 18 -4M446 208h22', stroke: '#fff', 'stroke-width': 1.5, opacity: 0.7, fill: 'none' }, g);
-    for (i = 0; i < 64; i++) { y = CY - 80 + (i + r()) * 2.55; q = span(y); x = q[0] + hash(i, 3) * (q[1] - q[0]); if (Math.abs(x - 452) < 44 && Math.abs(y - 205) < 16) x -= 90; if (x < 236 && y < 250) x += 130; var e = S('path', { class: 'pre-tuft', fill: 'none', 'stroke-width': 1.7, d: 'M-4 0q-1 -5 -4 -7M0 0q0 -6 1 -10M3 0q1 -5 5 -7' }, g); o.tufts.push([e, x, y, hash(i, 9)]); }
+    for (i = 0; i < 48; i++) { y = CY - 80 + (i + r()) * 3.4; q = span(y); x = q[0] + hash(i, 3) * (q[1] - q[0]); if (Math.abs(x - 452) < 44 && Math.abs(y - 205) < 16) x -= 90; if (x < 236 && y < 250) x += 130; var e = S('path', { class: 'pre-tuft', fill: 'none', 'stroke-width': 1.7, d: 'M-4 0q-1 -5 -4 -7M0 0q0 -6 1 -10M3 0q1 -5 5 -7' }, g); o.tufts.push([e, x, y, hash(i, 9)]); }
     for (i = 0; i < 14; i++) { y = CY - 62 + i * 11; q = span(y); x = q[0] + hash(i, 21) * (q[1] - q[0]); if (x < 236 && y < 250) x += 130; o.flowers.push(S('circle', { cx: x, cy: y, r: 2.4, fill: ['#fff', '#ffd64d', '#f49ac1'][i % 3] }, g)); }
     [[112, 196, 1], [140, 178, 1.15], [172, 166, 1], [88, 222, 0.85], [250, 158, 0.8], [392, 152, 0.8], [420, 158, 0.95], [526, 206, 0.95], [550, 226, 0.8]].forEach(function (t, n) {
       var h = S('g', { transform: 'translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ')' }, g); S('ellipse', { cx: 4, cy: 1, rx: 17, ry: 5, fill: '#0b1830', opacity: 0.2 }, h);
@@ -186,10 +209,10 @@
     for (i = 0; i < NR; i++) list.push({ fox: 0, i: i, y: CY - 72 + 154 * ((i * 0.618 + 0.45) % 1), h: (i * 0.755 + 0.2) % 1 });
     for (i = 0; i < NF; i++) list.push({ fox: 1, i: i, y: CY - 62 + 146 * ((i * 0.618 + 0.2) % 1), h: (i * 0.755 + 0.62) % 1 });
     list.sort(function (a, b) { return a.y - b.y; }).forEach(function (a) {
-      var w = span(a.y); a.lo = w[0]; a.hi = w[1]; if (a.y < 252) a.lo = Math.max(a.lo, 244); if (a.y > 188 && a.y < 222) a.hi = Math.min(a.hi, 404);
-      a.home = a.lo + (a.hi - a.lo) * a.h; a.k = (0.72 + (a.y - 175) / 300) * (a.fox ? 1.02 : 0.95); a.e = S('use', { display: 'none' }, g); a.e._display = 'none';
+      var w = span(a.y); a.lo = w[0]; a.hi = w[1]; if (a.y < 252) a.lo = Math.max(a.lo, a.y < 215 ? 190 : 140); if (a.y > 188 && a.y < 222) a.hi = Math.min(a.hi, 404);
+      a.home = a.lo + (a.hi - a.lo) * a.h; a.k = (0.72 + (a.y - 175) / 300) * (a.fox ? 0.82 : 0.64); a.e = S('use');
     });
-    o.beasts = list; o.foxes = list.filter(function (a) { return a.fox; });
+    o.beasts = list.reverse(); o.foxes = list.filter(function (a) { return a.fox; });
     for (i = 0; i < 4; i++) { var pg = S('g', { opacity: 0 }, g); [[-7, 0, 6], [6, -2, 7], [0, -8, 6], [1, 3, 5]].forEach(function (c) { S('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#fff', stroke: '#c9b79a', 'stroke-width': 0.8 }, pg); }); o.puffs.push(pg); }
     o.tint = S('rect', { x: 0, y: 97, width: 640, height: 303, opacity: 0 }, g);
     // the boat
@@ -197,7 +220,7 @@
     o.crew = S('g', null, o.boat); [[-14, -5], [12, -5]].forEach(function (c) { S('use', { href: '#pre-f0', transform: 'translate(' + c[0] + ' ' + c[1] + ') scale(-.8 .8)' }, o.crew); });
     S('path', { d: 'M-36 -10H36L28 7Q26 10 22 10H-22Q-27 10 -29 7z', fill: '#c23b4a', stroke: '#7b1f2b', 'stroke-width': 1.2 }, o.boat); S('path', { d: 'M-36 -10H36L34 -5H-34z', fill: '#fff' }, o.boat); S('path', { d: 'M-34 11q8 -4 17 0t17 0t17 0t17 0', stroke: '#fff', 'stroke-width': 2, fill: 'none', opacity: 0.8 }, o.boat);
     // the rain cloud
-    for (i = 0; i < 26; i++) o.rain.push(S('path', { d: 'M0 0l-3 11', stroke: '#2f86c9', 'stroke-width': 2 }, g));
+    for (i = 0; i < 20; i++) o.rain.push(S('path', { d: 'M0 0l-3 11', stroke: '#2f86c9', 'stroke-width': 2 }, g));
     o.cloud = S('g', null, g);
     o.cbody = S('path', { d: 'M-50 20a19 19 0 0 1 -2 -37a25 25 0 0 1 42 -19a30 30 0 0 1 50 11a22 22 0 0 1 11 45z', stroke: '#55708c', 'stroke-opacity': 0.5, 'stroke-width': 1.5, filter: 'url(#ll-shadow)' }, o.cloud);
     S('path', { d: 'M-52 -12a25 25 0 0 1 42 -20a30 30 0 0 1 38 -4q-30 2 -40 16q-20 -6 -40 8z', fill: '#fff', opacity: 0.5 }, o.cloud);
@@ -206,11 +229,10 @@
     S('rect', { x: 536, y: 12, width: 94, height: 42, rx: 9, class: 'pre-sign', 'stroke-width': 1.5, filter: 'url(#ll-shadow)' }, g);
     o.year = K.txt(g, 574, 30, '', 'pre-ink', 'font-size:15px;font-weight:800'); o.season = K.txt(g, 574, 47, '', 'pre-mut', 'font-size:13px;font-weight:700');
     o.ring = [0, 1, 2, 3].map(function (n) { var a = (n * 90 - 90) * Math.PI / 180 + 0.09, b = a + Math.PI / 2 - 0.18; return S('path', { d: 'M' + (615 + 8 * Math.cos(a)) + ' ' + (33 + 8 * Math.sin(a)) + 'A8 8 0 0 1 ' + (615 + 8 * Math.cos(b)) + ' ' + (33 + 8 * Math.sin(b)), fill: 'none', stroke: ['#4caf50', '#f2b705', '#e0702a', '#6fa8dc'][n], 'stroke-width': 4 }, g); });
-    S('rect', { x: 10, y: 360, width: 236, height: 31, rx: 10, class: 'pre-sign', 'stroke-width': 1.5 }, g);
-    S('use', { href: '#pre-r0', transform: 'translate(28 386) scale(.95)' }, g); K.txt(g, 46, 381, '= ' + SHOW + ' rabbits', 'pre-ink', 'font-size:14px;font-weight:700', 'start');
-    S('use', { href: '#pre-f0', transform: 'translate(162 385) scale(.95)' }, g); K.txt(g, 192, 381, '= 1 fox', 'pre-ink', 'font-size:14px;font-weight:700', 'start');
-    K.txt(g, 628, 381, 'Pull the cloud to change the rain', null, 'font-size:14px;font-weight:700;fill:#fff', 'end');
-    o.bar = S('g', { opacity: 0 }, g); S('rect', { x: 190, y: 106, width: 264, height: 28, rx: 14, fill: '#1e293b' }, o.bar); o.say = K.txt(o.bar, 322, 125, '', null, 'font-size:14.5px;font-weight:700;fill:#fff');
+    S('rect', { x: 8, y: 308, width: 112, height: 54, rx: 10, class: 'pre-sign', 'stroke-width': 1.5 }, g);
+    S('use', { href: '#pre-r0', transform: 'translate(24 332) scale(.72)' }, g); o.key = K.txt(g, 42, 331, '', 'pre-ink', 'font-size:14px;font-weight:700', 'start');
+    S('use', { href: '#pre-f0', transform: 'translate(29 354) scale(.66)' }, g); K.txt(g, 50, 354, '= 1 fox', 'pre-ink', 'font-size:14px;font-weight:700', 'start');
+    o.bar = S('g', null, g); S('rect', { x: 8, y: 368, width: 624, height: 27, rx: 13, fill: '#1e293b' }, o.bar); o.say = K.txt(o.bar, 320, 386.5, '', null, 'font-size:15px;font-weight:700;fill:#fff');
     var lab = g.closest && g.closest('.lab'), auto = lab && lab.querySelector('.lab-auto span'); if (auto) auto.textContent = 'Record every year';
     o.end = o.bar; return o;
   }
@@ -231,18 +253,17 @@
     if (!W || W.root !== g || W.end.parentNode !== g) { W = build(g); V = {}; }
     while (g.lastChild !== W.end) g.removeChild(g.lastChild);   // the lens ring that the engine adds
     var clock = ctx.clock || 0, o = W, dark = document.documentElement.classList.contains('dark'), i, q, dt = clock ? Math.min(0.1, Math.max(0, clock - (V.t || 0))) : 9, soft = 1 - Math.exp(-dt / 0.15);
-    var left = Math.max(0, 1 - s.R / limit(s.rain)), frac = s.n % N / N, sn = Math.min(3, Math.floor(frac * 4 + 1e-6)), wet = (s.rain - 300) / 600;
+    var left = Math.max(0.05, 1 - 0.9 * s.R / limit(s.rain)), frac = s.n % N / N, sn = Math.min(3, Math.floor(frac * 4 + 1e-6)), wet = (s.rain - 300) / 600;
     if (V.g == null || !clock) { V.g = left; V.se = [1, 0, 0, 0]; }
     V.t = clock; V.g += (left - V.g) * soft; for (i = 0; i < 4; i++) V.se[i] += ((i === sn ? 1 : 0) - V.se[i]) * soft;
     var lush = Math.round(V.g * 50) / 50, key = lush + '/' + s.rain + '/' + dark;
     if (V.key !== key) {
-      V.key = key; var col = mix(dark ? '#77613a' : '#d3ae68', dark ? '#2f7040' : '#7fc558', Math.pow(lush, 0.8));
+      V.key = key; var col = mix(dark ? '#77613a' : '#d3ae68', dark ? '#2f7040' : '#7fc558', Math.pow(lush, 0.65));
       o.field.setAttribute('fill', col); o.hill.setAttribute('fill', mix(col, dark ? '#16301f' : '#4d8f3a', 0.28));
-      o.bare.forEach(function (e, n) { e.setAttribute('opacity', (Math.max(0, Math.min(1, (0.62 - lush + 0.3 * (hash(n, 4) - 0.5)) * 2)) * 0.75).toFixed(2)); });
-      o.tufts.forEach(function (t) { var h = Math.max(0, Math.min(1, (lush - t[3] * 0.55) * 2.4)) * (0.75 + 0.6 * wet), yes = h > 0.08 && t[3] < 0.55 + 0.5 * wet; t[0].setAttribute('display', yes ? 'inline' : 'none'); if (yes) t[0].setAttribute('transform', tr(t[1], t[2]) + ' scale(' + (0.7 + 0.5 * h).toFixed(2) + ' ' + (0.3 + h).toFixed(2) + ')'); });
+      o.bare.forEach(function (e, n) { e.setAttribute('opacity', (Math.max(0, Math.min(1, (0.6 - lush + 0.3 * (hash(n, 4) - 0.5)) * 2)) * 0.55).toFixed(2)); });
+      o.tufts.forEach(function (t) { var h = Math.max(0, Math.min(1, (lush + 0.06 - t[3] * 0.55) * 2.4)) * (0.75 + 0.6 * wet), yes = h > 0.08 && t[3] < 0.55 + 0.5 * wet; t[0].setAttribute('display', yes ? 'inline' : 'none'); if (yes) t[0].setAttribute('transform', tr(t[1], t[2]) + ' scale(' + (0.7 + 0.5 * h).toFixed(2) + ' ' + (0.3 + h).toFixed(2) + ')'); });
       o.flowers.forEach(function (e, n) { e.setAttribute('display', lush > 0.45 + 0.03 * n ? 'inline' : 'none'); });
     }
-    // seasons: a little colour in the light and in the trees
     var se = V.se, leaf = mix(mix(mix('#8ccf5a', '#4f9e3c', se[1]), '#d98a32', se[2] * 0.8), '#8fa39a', se[3] * 0.6), fir = mix('#2f7d4a', '#5b8f86', se[3] * 0.5);
     if (dark) { leaf = mix(leaf, '#0c1c2c', 0.45); fir = mix(fir, '#0c1c2c', 0.45); }
     o.trees.forEach(function (t) { put(t[0], 'fill', t[1] ? fir : leaf); });
@@ -250,11 +271,14 @@
     o.waves.forEach(function (w, n) { w[0].setAttribute('transform', tr((w[1] + clock * (3 + n % 3)) % 680 - 20, w[2] + Math.sin(clock + n) * 1.5)); });
     o.foam.setAttribute('opacity', (0.6 + 0.3 * Math.sin(clock * 1.3)).toFixed(2));
     [0, 1].forEach(function (n) { o.sky.childNodes[n].setAttribute('transform', tr((n * 330 + 300 + clock * (3 + n)) % 720 - 40, 34 + n * 30) + ' scale(' + (0.9 - n * 0.25) + ')'); });
-    // animals: one drawn rabbit is 25 rabbits, one drawn fox is one fox
-    var nr = Math.ceil(s.R / SHOW - 1e-9), nf = Math.round(s.F);
+    // animals, from the front to the back; rabbits sit in pairs
+    var nf = Math.round(s.F), un = unit(Math.round(s.R), nf), nr = Math.ceil(Math.round(s.R) / un), next = o.puffs[0];
+    text(o.key, '= ' + un + (un > 1 ? ' rabbits' : ' rabbit'));
     o.beasts.forEach(function (a) {
-      var on = a.i < (a.fox ? nf : nr); put(a.e, 'display', on ? 'inline' : 'none'); if (!on) return;
-      var m = place(a, clock); put(a.e, 'href', '#pre-' + m.pose);
+      var two = !a.fox && nr > a.i * 2 + 1, on = a.fox ? a.i < nf : nr > a.i * 2;
+      if (!on) { if (a.e.parentNode) g.removeChild(a.e); return; }
+      if (!a.e.parentNode) g.insertBefore(a.e, next);
+      next = a.e; var m = place(a, clock); put(a.e, 'href', '#pre-' + (two ? m.pose.replace('r', 'p') : m.pose));
       a.e.setAttribute('transform', tr(m.x, m.y) + ' scale(' + (m.dir * a.k).toFixed(3) + ' ' + a.k.toFixed(3) + ')');
     });
     // a catch: a small puff in front of a fox
@@ -266,14 +290,14 @@
       e.setAttribute('transform', tr(m.x + m.dir * 26, m.y - 8 - f * 8) + ' scale(' + (0.5 + f * 0.8).toFixed(2) + ')');
     });
     // cloud and rain
-    var cx = cloudX(s.rain), ck = 0.82 + 0.3 * wet, nRain = Math.round(8 + 18 * wet);
+    var cx = cloudX(s.rain), ck = 0.82 + 0.3 * wet, nRain = Math.round(6 + 14 * wet);
     o.cloud.setAttribute('transform', tr(cx, 58 + Math.sin(clock * 0.9) * 1.5) + ' scale(' + ck.toFixed(3) + ')');
-    put(o.cbody, 'fill', mix(dark ? '#c3d0e4' : '#ffffff', dark ? '#8197b8' : '#a9bfd6', wet)); say(o.mm, s.rain + ' mm');
+    put(o.cbody, 'fill', mix(dark ? '#c3d0e4' : '#ffffff', dark ? '#8197b8' : '#a9bfd6', wet)); text(o.mm, s.rain + ' mm');
     o.rain.forEach(function (e, n) {
       var f = (clock * 1.5 + hash(n, 61)) % 1, on = n < nRain; put(e, 'display', on ? 'inline' : 'none');
       if (on) { e.setAttribute('transform', tr(cx + (hash(n, 62) - 0.5) * 92 * ck - f * 20, 82 + f * 96)); e.setAttribute('opacity', (0.85 * (1 - f * f)).toFixed(2)); }
     });
-    // the boat and the message after an action
+    // the boat
     if (!s.ev) { V.ev = 0; V.at = -99; } else if (V.ev !== s.ev.k) { V.ev = s.ev.k; V.at = clock; }
     var since = clock ? clock - V.at : 99, id = s.ev && s.ev.id, go = Math.min(1, since / 2.4), bx = 0;
     go = go * go * (3 - 2 * go);
@@ -281,13 +305,12 @@
     if (id === 'boat') bx = (1 - go) * 120; if (id === 'take') bx = go * 120;
     o.boat.setAttribute('transform', tr(588 + bx, 336 + Math.sin(clock * 1.6) * 1.6));
     put(o.crew, 'display', (id === 'take' || (id === 'boat' && go < 0.98)) ? 'inline' : 'none');
-    var show = s.ev && (clock ? since < 5 : true); put(o.bar, 'opacity', show ? (clock ? Math.min(1, 5 - since).toFixed(2) : 1) : 0); if (show) say(o.say, s.ev.say);
-    if (!show && s.R <= 0 && s.F <= 0) { put(o.bar, 'opacity', 1); say(o.say, 'No rabbits and no foxes are left'); }
-    say(o.year, 'Year ' + s.c.y); say(o.season, ['spring', 'summer', 'autumn', 'winter'][sn]);
+    text(o.say, say(s)); text(o.year, 'Year ' + s.c.y);
+    put(o.year, 'y', ctx.running ? 39 : 30); text(o.season, ctx.running ? '' : ['spring', 'summer', 'autumn', 'winter'][sn]);
+    ACTS.forEach(function (q) { if (q._btn) q._btn.disabled = !can(s, q.id); });
     o.ring.forEach(function (e, n) { put(e, 'opacity', n === sn ? 1 : 0.28); });
   }
 
-  // zoom view: one year in numbers
   function frame(P, s, p, dt, w, h, g, cs) {
     P.t += dt;
     var css = function (n, d) { return (cs && cs.getPropertyValue(n).trim()) || d; }, ink = css('--lab-ink', '#223'), mut = css('--lab-muted', '#667'), card = css('--lab-card', '#fff'), L = s.last, now = L ? s.from : s.c, GR = '#15803D', GY = '#64748b', HOT = '#B91C1C', B15 = 'bold 15px sans-serif', B13 = 'bold 13px sans-serif', i;
@@ -308,7 +331,7 @@
     if (L && L.ship) t(288, fy + 28, (L.ship > 0 ? '+' + L.ship : '\u2212' + -L.ship) + ' by boat', B13, mut);
     t(rx + 20, 126, num('\u2212', L && L.eaten) + ' eaten', B15, null, 'left');
     [[ry, 'rabbits', now.R, BLUE], [fy, 'foxes', now.F, RED]].forEach(function (n) { K.rr(g, rx - 46, n[0] - 32, 92, 62, 16); g.fillStyle = card; g.fill(); g.strokeStyle = n[3]; g.lineWidth = 3; g.stroke(); t(rx, n[0] + 1, String(n[2]), 'bold 24px sans-serif'); t(rx, n[0] + 20, n[1], B13, mut); });
-    // the food energy in ten parts: one becomes new fox, nine leave as heat and waste
+    // ten parts of food energy
     var flow = L ? L.eaten > 0 : s.F > 0 && s.R > 0, by = 256;
     for (i = 0; i < 10; i++) {
       var x = 24 + i * 31.4, u = (P.t * 0.4 + i * 0.37) % 1;
@@ -317,12 +340,10 @@
     }
     t(24, by + 33, '1/10 of the food: new fox', B13, null, 'left'); t(335, by + 33, '9/10: heat and waste', B13, null, 'right');
     if (!L) return 'Press Start. After each year you see who was born, who was eaten and who died.';
-    var y = 'Year ' + s.c.y + ': ', d = L.born - L.eaten - L.died - L.sick;
-    if (!now.R && !now.F) return y + 'no animals are left. Too many foxes ate almost all the rabbits, and then the foxes had no food.';
-    if (!now.R) return y + 'the last rabbits are gone, so the foxes have no food.';
-    if (!L.eaten && !now.F) return y + (Math.abs(d) < 0.08 * now.R ? 'nobody eats the rabbits, but about as many die as are born. Look at the grass.' : 'there are no foxes. Births and deaths of the rabbits depend on the grass only.');
-    return y + (Math.abs(d) < 0.05 * now.R ? 'the rabbits lost about as many as were born.' : d > 0 ? 'more rabbits were born than were lost.' : 'more rabbits were lost than were born.') + ' It takes about ' + EAT + ' eaten rabbits to make one new fox, so there are always far fewer foxes.';
+    return 'Year ' + s.c.y + ': ' + why(s) + (L.eaten ? ' About ' + EAT + ' eaten rabbits make one new fox, so there are always far fewer foxes.' : '');
   }
+  function can(s, id) { return s.n > 0 && s.n < YEARS * N && (id === 'take' ? s.F > 0 : id === 'sick' ? s.R >= 2 : s.F <= 38); }
+  var ACTS = [{ id: 'take', label: 'Take all foxes away' }, { id: 'boat', label: 'Bring 4 foxes' }, { id: 'sick', label: 'Rabbit disease' }];
 
   root.LLLab.register('predator-prey', {
     title: 'Predators and prey on an island',
@@ -331,27 +352,27 @@
       { id: 'foxes', label: 'Foxes at the start', type: 'range', min: 0, max: 40, step: 2, value: 4, unit: 'foxes' },
       { id: 'rabbits', label: 'Rabbits at the start', type: 'range', min: 50, max: 1000, step: 50, value: 300, unit: 'rabbits' }
     ],
-    actions: [{ id: 'take', label: 'Take all foxes away' }, { id: 'boat', label: 'Bring 4 foxes' }, { id: 'sick', label: 'Rabbit disease' }],
-    canAct: function (s, id) { return s.n < YEARS * N && (id === 'take' ? s.F > 0 : id === 'sick' ? s.R >= 2 : s.F <= 38); },
-    init: function (p, r) { return create(+p.rabbits, +p.foxes, r); },
+    actions: ACTS, vary: true, say: say,
+    canAct: can,
+    init: function (p, r) { var s = create(+p.rabbits, +p.foxes, r); if (V.rain) { s.rain = V.rain; V.rain = 0; } return s; },
     step: step,
     act: act,
     drag: function (s) {
-      return [{ id: 'rain', x: cloudX(s.rain), y: 54, size: 84, label: 'Rain on the island in one year', value: s.rain, min: 300, max: 900, step: 50, text: s.rain + ' millimetres a year', off: s.n >= YEARS * N, toValue: function (x) { return 300 + (x - 92) / 236 * 600; } }];
+      return [{ id: 'rain', x: cloudX(s.rain), y: 54, size: 72, label: 'Rain on the island in one year', value: s.rain, min: 300, max: 900, step: 50, text: s.rain + ' millimetres a year', rearm: true, toValue: function (x) { return 300 + (x - 92) / 236 * 600; } }];
     },
-    set: function (s, id, v) { s.rain = v; return s; },
+    set: function (s, id, v) { s.rain = v; if (s.n >= YEARS * N) V.rain = v; return s; },   // kept for the next run
     readings: function (s) { return { year: s.c.y, R: s.c.R, F: s.c.F, grass: grass(s.c.R, s.rain), rain: s.rain, change: s.change, F25: s.c.F * SHOW }; },
     readoutText: function (r) { return 'Year ' + r.year + '. ' + r.R + ' rabbits, ' + r.F + ' foxes. Grass left: ' + r.grass + '%. Rain: ' + r.rain + ' mm a year.'; },
-    columns: [{ key: 'year', label: 'Year', dp: 0 }, { key: 'R', label: 'Rabbits', dp: 0 }, { key: 'F', label: 'Foxes', dp: 0 }, { key: 'grass', label: 'Grass left (%)', dp: 0 }, { key: 'rain', label: 'Rain (mm)', dp: 0 }, { key: 'change', label: 'Change' }],
+    columns: [{ key: 'year', label: 'Year', dp: 0, color: '#475569' }, { key: 'R', label: 'Rabbits', dp: 0, color: BLUE }, { key: 'F', label: 'Foxes', dp: 0, color: RED }, { key: 'grass', label: 'Grass left (%)', dp: 0, color: '#15803D' }, { key: 'rain', label: 'Rain (mm)', dp: 0 }, { key: 'change', label: 'Change' }],
     tiles: ['year', 'R', 'F', 'grass'],
-    graph: { x: 'year', xLabel: 'Time (years)', yLabel: 'Number of animals', lines: [{ key: 'R', label: 'Rabbits (full line)', color: BLUE }, { key: 'F25', label: 'Foxes × ' + SHOW + ' (dotted line)', color: RED, dash: '3 3' }],
+    graph: { x: 'year', xLabel: 'Time (years)', yLabel: 'Rabbits, or foxes × ' + SHOW, lines: [{ key: 'R', label: 'Rabbits (full line)', color: BLUE }, { key: 'F25', label: 'Foxes × ' + SHOW + ' (dotted line): 500 on the axis means 20 foxes', color: RED, dash: '3 3' }],
       xMax: function () { return YEARS; }, yMax: function () { return 1000; }, series: function (p) { return p.rabbits + ' rabbits, ' + p.foxes + ' foxes'; } },
     challenges: [
-      { text: 'Find a start that keeps the island calm: from year 0 to year 20, every count is between 200 and 600 rabbits, and the foxes live too. Leave the rain at 600 mm.', hint: 'Look at a graph with big waves. Which numbers lie in the middle of the waves? Start there.', done: 'Near 350 rabbits and 12 foxes, about as many animals are born as are lost. Ecologists call this a balance.', test: steady },
+      { text: 'Find a start that keeps the island calm: from year 0 to year 20, every count is between 150 and 650 rabbits, and the foxes live too. Leave the rain at 600 mm.', hint: 'Look at a graph with big waves. Which numbers lie in the middle of the waves, for the rabbits and for the foxes? Start there. Good and bad years change each run, so test a good start twice.', done: 'Near 350 rabbits and 12 foxes, about as many animals are born as are lost. Ecologists call this a balance.', test: steady },
       { text: 'No foxes: find the largest number of rabbits that the island can feed. Then lower this limit without a fox and without a disease.', hint: 'What do the rabbits need, and what does that need? Wait until the rabbit number is steady for four years, both times.', done: 'The grass sets the limit. Half the rain grows half the grass, and that feeds half the rabbits.', test: limits },
-      { text: 'Start with 0 foxes. Bring them back with one boat, so that the foxes reach their first peak in year 20 (one year early or late is fine). Say the year of the boat before you press.', hint: 'Do a test run first. Count the years from the boat to the peak of the foxes.', done: 'Foxes need years to raise enough young. The rabbits are already falling when the foxes peak.', test: rescue }
+      { text: 'Start with 0 foxes. Bring them back with one boat, so that the foxes reach their first peak in year 20 (one year early or late is fine). Say the year of the boat before you press.', hint: 'Do a test run first: send a boat after year 2 and count the years from the boat to the peak of the foxes.', done: 'Foxes need years to raise enough young. The rabbits are already falling when the foxes peak.', test: rescue }
     ],
-    notes: 'Model: rabbits are born, go hungry when the grass runs out, and are caught by foxes that can only eat so much. About 40 rabbits feed one new fox. Each year is up to 5% better or worse than normal, so no two runs are the same. Fewer than 2 animals cannot have young, so they die out. On a real island foxes also eat mice, beetles and fruit, rabbits can hide, animals breed mostly in spring, and nobody can count every rabbit. The numbers are believable, but they do not come from one real island.',
+    notes: 'Model: rabbits are born, go hungry when the grass runs out, and are caught by foxes that can only eat so much. About 40 rabbits feed one new fox. The one tenth is a rule of thumb; a real fox keeps less. Each year is up to 5% better or worse than normal, so two groups with the same settings get different numbers. Fewer than 2 animals cannot have young, so they die out. On a real island foxes also eat mice, beetles and fruit, rabbits can hide, animals breed mostly in spring, and nobody can count every rabbit. The numbers are believable, but they do not come from one real island.',
     ambient: true,
     bench: bench,
     particles: {

@@ -3,8 +3,8 @@
  * pH at 25 degC from the charge balance [H+] + [Na+] = [OH-] + [A-], Kw = 1.0e-14; HCl is fully ionised, ethanoic acid has
  *   Ka = 1.75e-5 (pKa 4.756, CRC Handbook, 84th edition). Phenolphthalein starts to turn pink at pH 8.2 (usual range 8.2 to 10.0).
  *   The lab calls the flask "pale pink" up to pH 10.3, about two drops of spare alkali, and "bright pink" above that.
- * Vinegars: cider 0.86 mol/dm3 (5.2 g of ethanoic acid in 100 cm3, label 5%), white wine 0.94 mol/dm3 (5.6 g, label 6%), M = 60.05 g/mol.
- *   Both are typical (shop vinegar is about 4 to 7 g per 100 cm3) and both are diluted 10 times before the titration.
+ * Vinegars: cider 0.86 mol/dm3 (5.2 g of ethanoic acid in 100 cm3, label 5%), white wine 1.02 mol/dm3 (6.1 g, label 6%), M = 60.05 g/mol.
+ *   Both are invented examples with typical values (shop vinegar is about 4 to 7 g per 100 cm3) and both are diluted 10 times before the titration.
  * Real small errors: the pipette gives 25.00 +/- 0.05 cm3 (class B pipettes: +/- 0.06), one drop is 0.05 cm3, the burette is read to 0.05 cm3.
  * Flow: 1.0 cm3/s with the tap fully open, down to one drop every 2.5 s. Pink patches take longer to fade near the end point.
  */
@@ -13,7 +13,7 @@
   var KW = 1e-14, KA = 1.75e-5, VA = 25, CB = 0.100, DROP = 0.05, FULL = 50, STREAM = 0.25, PINK = 8.2, BRIGHT = 10.3, MR = 60.05;
   var ACIDS = {
     hcl: { name: 'Hydrochloric acid', strong: true }, eth: { name: 'Ethanoic acid' },
-    cider: { name: 'Cider vinegar', bottle: 0.86, label: '5% acidity' }, wine: { name: 'White wine vinegar', bottle: 0.94, label: '6% acidity' }
+    cider: { name: 'Cider vinegar', bottle: 0.86, label: '5% acidity' }, wine: { name: 'White wine vinegar', bottle: 1.02, label: '6% acidity' }
   };
   function conc(p) { var a = ACIDS[p.acid]; return a.bottle ? a.bottle / 10 : +p.conc; }   // in the flask, mol/dm3
   function veq(c, va) { return c * (va || VA) / CB; }                                       // cm3 of alkali that neutralises the acid
@@ -24,10 +24,12 @@
   }
   function flow(tap) { return tap <= 0 ? 0 : Math.pow(Math.min(90, tap) / 90, 1.36); }       // cm3/s; below STREAM it falls as drops
   function r05(v) { return Math.round(v * 20) / 20; }
-  function fresh(r, run) { return { r: r, run: run, start: r05(r()), va: VA + (r() - 0.5) * 0.1, vb: 0, tap: 0, acc: 0, drops: 0, flash: 0 }; }
+  var made = 0, past = {};   // past: for each concentration, the first titration that went past the end point (recorded or not)
+  function fresh(r, run) { return { id: ++made, r: r, run: run, start: r05(r()), va: VA + (r() - 0.5) * 0.1, vb: 0, tap: 0, acc: 0, drops: 0, flash: 0 }; }
   function copy(s) { var n = {}; for (var k in s) n[k] = s[k]; return n; }
   function left(s) { return Math.max(0, FULL - s.start - s.vb); }
   function near(s, p) { return Math.min(1, s.vb / veq(conc(p), s.va)); }
+  function mark(n, p) { var c = conc(p); if (!past[c] && n.vb > veq(c, n.va)) past[c] = n.id; return n; }
   function add(n, v) { v = Math.min(v, left(n)); if (v <= 0) return; n.vb += v; n.flash = 1; }
   function step(s, dt, p) {
     var n = copy(s), q = flow(s.tap);
@@ -35,7 +37,7 @@
     if (n.flash < 0.01) n.flash = 0;
     if (q >= STREAM) add(n, q * dt);
     else if (q > 0) { n.acc += q * dt; if (n.acc >= DROP) { n.acc -= DROP; if (left(n) > 0) n.drops++; add(n, DROP); } }
-    return n;
+    return mark(n, p);
   }
   function phNow(s, p) { return pH(!!ACIDS[p.acid].strong, conc(p), s.va, s.vb); }
   function colour(s, p) {
@@ -44,23 +46,24 @@
   }
   function readings(s, p) {
     var col = colour(s, p), end = r05(s.start + s.vb), ok = s.tap === 0 && s.flash <= 0.15 && (col === 'pale pink' || col === 'bright pink');
-    return { name: ACIDS[p.acid].name, conc: ACIDS[p.acid].bottle ? '?' : +p.conc, run: s.run, start: s.start, end: end, titre: ok ? Math.round((end - s.start) * 100) / 100 : null, col: col, over: s.vb - veq(conc(p), s.va) };
+    return { name: ACIDS[p.acid].name, conc: ACIDS[p.acid].bottle ? '?' : +p.conc, run: s.run, start: s.start, end: end, titre: ok ? Math.round((end - s.start) * 100) / 100 : null, col: col, over: s.vb - veq(conc(p), s.va),
+      open: s.tap ? flowWord(s.tap) : '', stays: phNow(s, p) >= PINK, cold: !past[conc(p)] || past[conc(p)] === s.id };
   }
   /* challenges: rows are the recorded readings */
   function good(v) { return v.col === 'pale pink' && v.titre > 0; }
   function pair(rows, ok) {   // index of the second of two concordant titres for the same acid, or -1
     for (var i = 1; i < rows.length; i++) for (var j = 0; j < i; j++) {
-      var a = rows[i].vals, b = rows[j].vals;
-      if (good(a) && good(b) && a.name === b.name && a.conc === b.conc && (!ok || ok(a)) && Math.abs(a.titre - b.titre) < 0.1001) return i;
+      var a = rows[i].vals, b = rows[j].vals, two = rows[i].trial !== rows[j].trial || a.run !== b.run;   // two titrations, not one recorded twice
+      if (two && good(a) && good(b) && a.name === b.name && a.conc === b.conc && (!ok || ok(a)) && Math.abs(a.titre - b.titre) < 0.1001) return i;
     }
     return -1;
   }
   function firstTime(rows) {
     return rows.some(function (q, i) {
-      var v = q.vals, seen = {};
-      if (!good(v) || v.run !== 1 || v.conc === '?' || v.over > DROP + 0.001) return false;
-      rows.slice(0, i).forEach(function (o) { if (o.vals.conc !== '?') seen[o.vals.conc] = 1; });
-      return !seen[v.conc] && Object.keys(seen).length >= 2;
+      var v = q.vals, seen = {}, ok = {};
+      if (!good(v) || v.run !== 1 || v.cold === false || v.conc === '?' || v.over > DROP + 0.001) return false;
+      rows.slice(0, i).forEach(function (o) { if (o.vals.conc !== '?') { seen[o.vals.conc] = 1; if (good(o.vals)) ok[o.vals.conc] = 1; } });
+      return !seen[v.conc] && Object.keys(ok).length >= 2;
     });
   }
   function matched(rows) {
@@ -69,15 +72,26 @@
       return i >= 0 && rows.slice(i + 1).some(function (q) { return good(q.vals) && q.vals.conc !== '?' && Math.abs(q.vals.conc - ACIDS[k].bottle / 10) < 0.0021; });
     });
   }
-  var MODEL = { ACIDS: ACIDS, KA: KA, VA: VA, CB: CB, DROP: DROP, MR: MR, conc: conc, veq: veq, pH: pH, flow: flow, fresh: fresh, step: step, colour: colour, readings: readings, add: add, copy: copy, pair: pair, firstTime: firstTime, matched: matched };
+  function flowWord(t) { var q = flow(t); return q === 0 ? 'closed' : q < STREAM ? 'drops' : 'stream'; }
+  function say(s, p, o) {   // what to do next: on the bench and, on a phone, under it
+    var col = colour(s, p), r = o && o.rows && o.rows[o.rows.length - 1], v = r && r.vals, now = readings(s, p);
+    if (left(s) <= 0) return 'Empty. Press Refill and repeat.';
+    if (!s.vb && !s.tap) return 'Pull the lever to the right to open the tap.';
+    if (now.titre != null && v && v.name === now.name && v.conc === now.conc && v.run === now.run && v.start === now.start && v.end === now.end) return 'Recorded. Press Refill and repeat.';
+    if (col === 'bright pink') return s.tap ? 'Too much alkali. Close the tap.' : 'Too much alkali. Refill and repeat.';
+    if (col === 'pale pink') return s.tap ? 'Close the tap now.' : 'The pink stays. Record the titre.';
+    if (s.tap) return 'Close the tap when the pink stays.';
+    return col === 'pink flash' ? 'Wait. Does the pink stay?' : 'The pink has gone. Add more alkali.';
+  }
+  var MODEL = { ACIDS: ACIDS, KA: KA, VA: VA, CB: CB, DROP: DROP, MR: MR, conc: conc, veq: veq, pH: pH, flow: flow, fresh: fresh, step: step, colour: colour, readings: readings, add: add, mark: mark, copy: copy, say: say, pair: pair, firstTime: firstTime, matched: matched };
   if (typeof module !== 'undefined' && module.exports) { module.exports = MODEL; return; }
   if (!root.LLLab) return;
 
   var S = root.LLLab.svg, A = root.LLLab.art, K = root.LLLab.scene('tit'), HOT = '#ec1e79';
-  var BX = 262, Y0 = 24, CM = 3.4, TX = BX + 20, TY = 219, R = 48, TIP = 249, FT = 262, FB = 352;
+  var BX = 262, Y0 = 24, CM = 3.4, TX = BX + 20, TY = 219, R = 42, TIP = 249, FT = 262, FB = 352;
   K.css('.$-tube{fill:#fff;fill-opacity:.55}html.dark .$-tube{fill:#dbeafe;fill-opacity:.2}.$-tick{stroke:#1e293b;fill:none}html.dark .$-tick{stroke:#e2e8f0}' +
     '.$-tile1{fill:#fff}.$-tile2{fill:#d5dee8}html.dark .$-tile1{fill:#e6edf5}html.dark .$-tile2{fill:#94a3b8}' +
-    '[data-lab="titration"] .lab-g-empty,[data-lab="titration"] .lab-live,[data-lab="titration"] .lab-live-dot{display:none}');
+    '[data-lab="titration"] .lab-live,[data-lab="titration"] .lab-live-dot{display:none}');
   var STILL = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var view = { fall: [], seen: 0, last: null, tuned: false };
 
@@ -89,7 +103,10 @@
   }
   function pinkness(h) { return h < PINK ? 0 : h < BRIGHT ? 0.16 + 0.2 * (h - PINK) / (BRIGHT - PINK) : Math.min(0.92, 0.36 + (h - BRIGHT) * 0.75); }
   function hand(tap) { var a = tap * Math.PI / 180; return { x: TX + R * Math.cos(a), y: TY + R * Math.sin(a) }; }
-  function flowWord(t) { var q = flow(t); return q === 0 ? 'closed' : q < STREAM ? 'drops' : 'stream'; }
+  /* the lever: drops get half of the track, because that is where care is needed */
+  var LX = 332, LY = 144;
+  function leverX(t) { return LX + (t <= 30 ? t * 2 : 30 + t); }
+  function leverT(x) { x -= LX; return x <= 60 ? x / 2 : x - 30; }
 
   function bottle(g, x, w, top, glass, liquid, cap, lines) {
     var l = x - w / 2, b = 358;
@@ -108,7 +125,7 @@
     mode: 'timed', maxTime: 1800, sound: true, ambient: true,
     controls: [
       { id: 'acid', label: 'In the flask (25.0 cm³)', type: 'select', value: 'hcl', options: [{ v: 'hcl', label: 'Hydrochloric acid' }, { v: 'eth', label: 'Ethanoic acid' }, { v: 'cider', label: 'Cider vinegar (diluted)' }, { v: 'wine', label: 'White wine vinegar (diluted)' }] },
-      { id: 'conc', label: 'Concentration of the acid', type: 'range', min: 0.04, max: 0.12, step: 0.002, unit: 'mol/dm³', value: 0.1 }
+      { id: 'conc', label: 'Concentration of the acid', type: 'range', min: 0.04, max: 0.12, step: 0.002, unit: 'mol/dm³', value: 0.08 }
     ],
     onParams: function (p, inputs) {
       // a vinegar has an unknown concentration; choosing a concentration goes back to ethanoic acid
@@ -122,25 +139,26 @@
     canAct: function (s, id) { return id === 'again' ? s.vb > 0 || s.tap > 0 : s.tap === 0 && left(s) > 0; },
     init: function (p, r) {
       // the engine opens long experiments at 20 times real time; a tap needs real time
-      if (!view.tuned) { view.tuned = true; var b = btn('.lab-btn[data-icon="⏩"]'); if (b && /20/.test(b.textContent)) b.click(); }
+      if (!view.tuned) { view.tuned = true; var b = btn('.lab-btn[data-icon="⏩"]'); if (b && /20/.test(b.textContent)) b.click(); b = root.document.querySelectorAll('[data-lab="titration"] .lab-tile-l')[1]; if (b) b.textContent = 'Burette now'; }
       view.fall = []; view.seen = 0;
       return fresh(r, 1);
     },
     step: step,
-    act: function (s, id) {
+    emptyText: 'Pull the lever to open the tap. Your titres appear here when you record them.',
+    say: function (s, p, o) { view.rows = o.rows; return say(s, p, o); },
+    act: function (s, id, p) {
       if (id === 'again') { view.fall = []; view.seen = 0; return fresh(s.r, s.run + 1); }
-      go(); var n = copy(s); n.drops++; add(n, DROP); return n;
+      go(); var n = copy(s); n.drops++; add(n, DROP); return mark(n, p);
     },
     drag: function (s) {
-      var h = hand(s.tap);
-      return [{ id: 'tap', x: h.x, y: h.y, label: 'Burette tap', value: s.tap, min: 0, max: 90, step: 5, text: s.tap ? s.tap + ' degrees open, ' + flowWord(s.tap) : 'closed',
-        toValue: function (x, y) { var a = Math.atan2(y - TY, x - TX) * 180 / Math.PI; return a < -90 || a > 170 ? 0 : a; } }];
+      return [{ id: 'tap', x: leverX(s.tap), y: LY, label: 'Burette tap. Right arrow opens it, left arrow closes it.', value: s.tap, min: 0, max: 90, step: 5, text: s.tap ? s.tap + ' degrees open, ' + flowWord(s.tap) : 'closed',
+        toValue: leverT }];
     },
     set: function (s, id, v) { if (v > 0) go(); var n = copy(s); n.tap = v; return n; },
     readings: readings,
     recordHint: 'The titre is ready when the tap is closed and a pink colour stays in the flask.',
-    readoutText: function (r) { return 'Run ' + r.run + '. Burette: start ' + r.start.toFixed(2) + ' cm³, now ' + r.end.toFixed(2) + ' cm³. Flask: ' + r.col + '.'; },
-    columns: [{ key: 'name', label: 'Acid' }, { key: 'conc', label: 'Concentration (mol/dm³)', dp: 3 }, { key: 'run', label: 'Run', dp: 0 }, { key: 'start', label: 'Start reading (cm³)', dp: 2 }, { key: 'end', label: 'End reading (cm³)', dp: 2 }, { key: 'titre', label: 'Titre (cm³)', dp: 2 }, { key: 'col', label: 'Flask' }],
+    readoutText: function (r) { return r.open ? 'Tap open, ' + r.open + '. ' + (r.stays ? 'The flask stays pink.' : 'The pink still fades.') : 'Tap closed. Run ' + r.run + '. Burette: start ' + r.start.toFixed(2) + ' cm³, now ' + r.end.toFixed(2) + ' cm³. Flask: ' + r.col + '.'; },
+    columns: [{ key: 'name', label: 'Acid' }, { key: 'conc', label: 'Concentration (mol/dm³)', dp: 3 }, { key: 'run', label: 'Run', dp: 0 }, { key: 'start', label: 'Start reading (cm³)', dp: 2 }, { key: 'end', label: 'End reading (cm³)', dp: 2 }, { key: 'titre', label: 'Titre (cm³)', dp: 2 }, { key: 'col', label: 'Flask', color: '#A21A63' }],
     tiles: ['start', 'end', 'titre', 'col'],
     graph: { x: 'conc', y: 'titre', xLabel: 'Concentration of the acid (mol/dm³)', yLabel: 'Titre (cm³)', groupBySeries: true, join: false, fit: 'origin', xMax: function () { return 0.12; }, yMax: function () { return 30; }, series: function (p) { return ACIDS[p.acid].name; } },
     challenges: [
@@ -151,7 +169,7 @@
       { text: 'Get two concordant titres for a vinegar and work out its concentration in the flask. Then prove it: titrate a known acid of that concentration.', hint: 'Moles of alkali = 0.100 × titre ÷ 1000. The acid has the same number of moles, in 25.0 cm³.', done: 'The vinegar and the known acid need the same volume. The vinegar in the bottle is 10 times more concentrated than in the flask.',
         test: function (rows) { return matched(rows); } }
     ],
-    notes: 'Model: 25 °C, sodium hydroxide 0.100 mol/dm³, 1 drop = 0.05 cm³. The pipette can be wrong by up to 0.05 cm³ and the burette is read to 0.05 cm³, so good titres differ a little. Pale pink means up to about two drops too many. The model leaves out carbon dioxide from the air, which makes a real pink slowly fade, and it counts all the acid in vinegar as ethanoic acid. The two vinegars are examples, not real products.',
+    notes: 'Model: 25 °C, sodium hydroxide 0.100 mol/dm³, 1 drop = 0.05 cm³. The pipette can be wrong by up to 0.05 cm³ and the burette is read to 0.05 cm³, so good titres differ a little. Pale pink means up to about two drops too many. The model leaves out carbon dioxide from the air, which makes a real pink slowly fade, and it counts all the acid in vinegar as ethanoic acid. The two bottles of vinegar are invented examples, not real products.',
 
     bench: function (g, s, p, ctx) {
       while (g.firstChild) g.removeChild(g.firstChild);
@@ -219,8 +237,8 @@
       if (!pouring && !empty) { t = 1 + 3 * s.acc / DROP; S('ellipse', { cx: BX, cy: TIP + t * 0.8, rx: t, ry: t * 1.25, fill: '#bfe0f7', stroke: '#3f7fb5', 'stroke-width': 0.8 }, g); }
 
       // flask
-      var base = a.bottle ? '#f8f4e4' : '#f1f7fc', f = S('g', { transform: 'translate(' + dx.toFixed(2) + ' 0) rotate(' + (dx * 0.5).toFixed(2) + ' ' + BX + ' ' + FT + ')' }, g);
-      A.flask(f, { x: BX, top: FT, bot: FB, neck: 17, neckH: 24, w: 72, level: lv, col: mix(base, HOT, pinkness(h)), op: 0.94,
+      var dark = root.document.documentElement.classList.contains('dark'), base = a.bottle ? '#f8f4e4' : '#f1f7fc', f = S('g', { transform: 'translate(' + dx.toFixed(2) + ' 0) rotate(' + (dx * 0.5).toFixed(2) + ' ' + BX + ' ' + FT + ')' }, g);
+      A.flask(f, { x: BX, top: FT, bot: FB, neck: 17, neckH: 24, w: 72, level: lv, col: mix(base, HOT, pinkness(h)), op: dark ? 0.3 + 0.64 * Math.min(1, pinkness(h) * 6) : 0.94,
         inside: function () {
           if (s.flash > 0.02) { var big = Math.max(1 - s.flash, Math.pow(nr, 6)), rx = 13 + 32 * big, ry = 8 + 12 * big; S('ellipse', { cx: BX - dx, cy: lv + ry * 0.8, rx: rx, ry: ry, fill: 'url(#tit-plume)', opacity: Math.min(1, s.flash * 1.1) }, f); }
           S('path', { d: 'M' + (BX - 26) + ' ' + (lv + 9) + 'q26 ' + (6 + dx) + ' 52 0', fill: 'none', stroke: '#fff', 'stroke-width': 1.6, 'stroke-opacity': 0.6 }, f);
@@ -231,10 +249,26 @@
       S('path', { d: 'M' + TX + ' ' + TY + 'L' + e.x + ' ' + e.y, stroke: '#3b8fd6', 'stroke-width': 11, 'stroke-linecap': 'round' }, g);
       S('circle', { cx: TX, cy: TY, r: 9, fill: 'url(#tit-tap)', stroke: '#123f6b', 'stroke-width': 1.2 }, g);
       S('circle', { cx: e.x, cy: e.y, r: 4, fill: '#fff', 'fill-opacity': 0.85 }, g);
-      K.txt(g, 290, 174, empty ? 'burette empty' : 'tap: ' + flowWord(s.tap), 'tit-ink', 'font-size:14px;font-weight:800', 'start');
+      // the lever that turns the tap, in the empty space beside the burette
+      var kx = leverX(s.tap), word = flowWord(s.tap);
+      S('path', { d: 'M' + (LX - 2) + ' 188Q' + (LX - 4) + ' ' + TY + ' ' + (TX + 9) + ' ' + TY, fill: 'none', stroke: '#64748b', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+      S('rect', { x: LX - 24, y: 122, width: 164, height: 68, rx: 12, class: 'tit-card', 'stroke-width': 1.5, filter: 'url(#ll-shadow)' }, g);
+      S('path', { d: 'M' + LX + ' ' + LY + 'h120', stroke: '#94a3b8', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+      if (s.tap) S('path', { d: 'M' + LX + ' ' + LY + 'H' + kx, stroke: '#3b8fd6', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+      S('circle', { cx: kx, cy: LY, r: 12, fill: 'url(#tit-tap)', stroke: '#123f6b', 'stroke-width': 1.5 }, g);
+      S('path', { d: 'M' + (kx - 3) + ' ' + (LY - 5) + 'v10M' + (kx + 3) + ' ' + (LY - 5) + 'v10', stroke: '#fff', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, g);
+      [['closed', LX], ['drops', LX + 52], ['stream', LX + 106]].forEach(function (w) { K.txt(g, w[1], 182, w[0], word === w[0] ? 'tit-ink' : 'tit-mut', 'font-size:13px;font-weight:' + (word === w[0] ? 800 : 500)); });
+
+      // until the first drop: what is in the burette and what is in the flask
+      if (!s.vb) [[300, 46, 148, ['Burette: alkali', '(sodium hydroxide)'], BX + 9, 66], [10, 212, 138, ['Flask: 25.0 cm³ acid', '+ phenolphthalein', '(the indicator)'], BX - 46, 330]].forEach(function (b, k) {
+        var H = b[3].length * 17 + 10, x1 = k ? b[0] + b[2] : b[0], y1 = b[1] + H / 2;
+        S('path', { d: 'M' + x1 + ' ' + y1 + 'L' + b[4] + ' ' + b[5], stroke: '#0E7490', 'stroke-width': 2 }, g); S('circle', { cx: b[4], cy: b[5], r: 3.5, fill: '#0E7490' }, g);
+        S('rect', { x: b[0], y: b[1], width: b[2], height: H, rx: 9, class: 'tit-card', style: 'stroke:#0E7490', 'stroke-width': 1.5 }, g);
+        b[3].forEach(function (w, i) { K.txt(g, b[0] + b[2] / 2, b[1] + 18 + i * 17, w, 'tit-ink', 'font-size:13px;font-weight:' + (i ? 600 : 800)); });
+      });
 
       A.pill(g, BX, 385, col, col === 'colourless' ? '#475569' : col === 'pale pink' ? '#15803D' : col === 'pink flash' ? '#A21A63' : '#B91C1C');
-      K.txt(g, 352, 389, empty ? 'The burette is empty. Press Refill and repeat.' : col === 'bright pink' ? 'Too much alkali. Refill and repeat.' : col === 'pale pink' ? (s.tap ? 'Close the tap now' : 'The pink stays. Record the titre.') : s.vb ? 'Close the tap as soon as the pink stays' : 'Pull the tap handle down to open it', null, 'font-size:14px;font-weight:700;fill:#fff', 'start');
+      K.txt(g, 348, 389, say(s, p, view), null, 'font-size:14px;font-weight:700;fill:#fff', 'start');
     },
 
     particles: {

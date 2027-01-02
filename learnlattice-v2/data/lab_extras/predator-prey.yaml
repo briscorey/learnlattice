@@ -2,25 +2,26 @@ sample:
   caption: "One group's counts: 300 rabbits and 4 foxes at the start, 600 mm of rain a year"
   columns: ["Year", "Rabbits", "Foxes", "Grass left (%)"]
   rows:
-    - ["0", "300", "4", "75"]
-    - ["2", "902", "6", "25"]
-    - ["3", "908", "9", "24"]
-    - ["4", "824", "13", "31"]
-    - ["6", "372", "21", "69"]
-    - ["8", "85", "11", "93"]
-    - ["10", "208", "5", "83"]
-    - ["12", "651", "5", "46"]
-    - ["14", "834", "10", "31"]
-    - ["16", "507", "19", "58"]
-    - ["17", "282", "20", "77"]
-    - ["19", "129", "11", "89"]
+    - ["0", "300", "4", "78"]
+    - ["2", "902", "6", "32"]
+    - ["3", "908", "9", "32"]
+    - ["4", "824", "13", "38"]
+    - ["6", "372", "21", "72"]
+    - ["8", "85", "11", "94"]
+    - ["10", "208", "5", "84"]
+    - ["12", "651", "5", "51"]
+    - ["14", "834", "10", "37"]
+    - ["16", "507", "19", "62"]
+    - ["17", "282", "20", "79"]
+    - ["19", "129", "11", "90"]
   plot: {xcol: 0, ycol: 1}
   look_for:
-    - "The rabbits peak first (year 3), and the foxes peak about 3 years later (year 6)."
-    - "Both numbers rise and fall again and again. From one rabbit peak to the next takes about 11 years here."
-    - "There are always many more rabbits than foxes, even when the foxes are at their peak."
-    - "When there are few rabbits, the grass grows back. When there are many, little grass is left."
-    - "Every run is a little different, because some years are better than others. The order of the peaks stays the same."
+    - "With 4 foxes at the start, the rabbits peak first (here year 3) and the foxes about 3 years later (here year 6). Then both fall and rise again."
+    - "Typical highest and lowest numbers of rabbits in 30 years: 0 foxes, 1270 and 300 (the start). 4 foxes, 890 and 120. 12 foxes, 530 and 210. 20 foxes, 780 and 110."
+    - "More foxes at the start does not mean fewer rabbits for ever. Near 12 foxes the waves are small. With 20 foxes the rabbits crash first, and then they rise higher."
+    - "There are always many more rabbits than foxes. On the graph the fox line is foxes × 25, so 500 on the axis means 20 foxes."
+    - "With no foxes, the rabbits stop near 1200, where the grass grows only as fast as they eat it."
+    - "Groups with the same settings get different numbers, because good and bad years come by chance. The pattern stays the same."
 differentiation:
   support:
     - "Use only two starts: 300 rabbits with 0 foxes, and 300 rabbits with 4 foxes. Compare the two graphs."

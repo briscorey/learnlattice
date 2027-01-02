@@ -20,7 +20,7 @@ ok(near(q.died, 336 + 1.6 * 420 * 420 / 1200, 1e-9), 'other deaths: 336 + 235.2 
 ok(near(q.fborn, 8.75, 1e-9) && near(q.fdied, 8, 1e-9), 'foxes: 350/40 = 8.75 born, 0.8 x 10 = 8 die');
 ok(P.limit(600) === 1200 && P.limit(300) === 600, 'the limit of the grass is 2 rabbits for each mm of rain');
 ok(near(1 * 6 / (P.EAT * 1.5), 0.10, 1e-9), 'one 6 kg fox from 40 rabbits of 1.5 kg: 10% passed on');
-ok(P.grass(300, 600) === 75 && P.grass(1200, 600) === 0 && P.grass(1500, 600) === 0, 'grass left: 75% at 300 rabbits, 0% at the limit and never below');
+ok(P.grass(0, 600) === 100 && P.grass(400, 600) === 70 && P.grass(1200, 600) === 10 && P.grass(1500, 600) === 5, 'grass left: 100% with no rabbits, 70% at 400, 10% at the limit, never below 5%');
 // balance point worked out by hand: 420 x 0.8/(70/40 - 0.8) = 353.7; 1.6 x (1 - 353.7/1200) x (353.7 + 420)/70 = 12.47
 const b = P.rates(353.684, 12.471, 600);
 ok(near(b.born - b.died - b.eaten, 0, 0.1) && near(b.fborn - b.fdied, 0, 0.01), 'nothing changes at 353.7 rabbits and 12.47 foxes');
@@ -48,6 +48,20 @@ ok(alive, '300 rabbits and 4 foxes: both live for 30 years');
 ok(bound, 'without foxes the rabbits stay below 1300');
 ok(P.run(300, 4, rng(5)).every((x) => x.R > 5 * x.F || x.F === 0), 'always far fewer foxes than rabbits after a normal start');
 
+// What the eye sees: the island never shows more foxes than rabbits when there are more rabbits
+ok([0, 4, 12, 20].every((F) => seeds.every((s) => P.run(300, F, rng(s)).every((x) => P.unit(x.R, x.F) === 5))), 'one drawn rabbit is 5 rabbits in every year, for 0, 4, 12 and 20 foxes');
+ok([300, 600, 900].every((mm) => [4, 20, 40].every((F) => seeds.every((s) => P.run(300, F, rng(s), { 0: mm }).every((x) => x.R <= x.F || Math.ceil(x.R / P.unit(x.R, x.F)) > x.F)))), 'more rabbits than foxes are drawn whenever it is true, in dry and wet years too');
+ok(P.unit(31, 14) === 2 && P.unit(20, 15) === 1 && P.unit(900, 20) === 5, 'the key: 31 rabbits and 14 foxes are drawn as 16 and 14');
+// The words match the numbers
+const at = (y) => { const s = P.create(300, 4, rng(seeds[0])); for (let i = 0; i < y * 10; i++) P.step(s, 0.1); return P.why(s); };
+ok(/a lot of food/.test(at(2)) && /eat many rabbits/.test(at(5)) && /foxes are hungry/.test(at(7)) && /Fewer foxes/.test(at(10)), 'years 2, 5, 7 and 10 show the four parts of a wave');
+// Typical highest and lowest numbers in the teacher notes (median of 40 runs)
+const med = (a) => a.sort((x, y) => x - y)[a.length >> 1];
+for (const [F, hi, lo] of [[0, 1270, 300], [4, 890, 120], [12, 530, 210], [20, 780, 110]]) {
+  const runs = seeds.map((s) => P.run(300, F, rng(s)).map((x) => x.R));
+  ok(near(med(runs.map((a) => Math.max(...a))), hi, 40) && near(med(runs.map((a) => Math.min(...a))), lo, 20), 'typical highest and lowest with ' + F + ' foxes');
+}
+
 // Too many foxes, and the actions
 ok(seeds.every((s) => { const a = P.run(300, 40, rng(s)); return a[3].R < 20 && a[10].F === 0; }), '40 foxes: the rabbits crash and then the foxes die out');
 const taken = P.run(300, 4, rng(seeds[0]), { 6: 'take' });
@@ -60,6 +74,11 @@ ok(ill.every((x, i) => !i || (ill[i - 1].R + x.last.born - x.last.eaten - x.last
 const live = P.create(300, 4, rng(seeds[0])); for (let i = 0; i < 1700; i++) P.step(live, i % 2 ? 0.0167 : 0.0199);
 ok(live.c.y === 30 && live.c.R === well[30].R && live.c.F === well[30].F, 'same seed, same result at any frame rate, and the clock stops at year 30');
 
+// Challenges are fair for any luck
+const share = (f) => seeds.filter(f).length / seeds.length;
+ok(share((s) => P.steady(rows(P.run(350, 12, rng(s))))) >= 0.95 && share((s) => P.steady(rows(P.run(500, 12, rng(s))))) >= 0.7, 'challenge 1: a start that follows the hint passes in most runs');
+ok(share((s) => P.steady(rows(P.run(300, 4, rng(s))))) === 0, 'challenge 1: the opening settings never pass');
+ok(share((s) => P.limits(rows(P.run(300, 0, rng(s), { 12: 300 })))) === 1 && share((s) => P.rescue(rows(P.run(300, 0, rng(s), { 15: 'boat' })))) > 0.7 && share((s) => P.rescue(rows(P.run(300, 0, rng(s), { 10: 'boat' })))) === 0, 'challenges 2 and 3: fair, and not by chance');
 // Challenges are strict
 ok(P.steady(rows(P.run(350, 12, even))) && !P.steady(rows(P.run(300, 4, rng(seeds[0])))) && !P.steady(rows(P.run(350, 0, even))) && !P.steady(rows(P.run(350, 12, even).slice(0, 15))), 'challenge 1: only a calm start with foxes, for 20 years');
 ok(P.limits(rows(P.run(300, 0, rng(7), { 12: 300 }))) && !P.limits(rows(P.run(300, 0, rng(7)))) && !P.limits(rows(P.run(300, 4, rng(7), { 12: 300 }))), 'challenge 2: two limits, without foxes');

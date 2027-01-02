@@ -698,7 +698,7 @@
         }
         if (t >= spec.maxTime - 1e-9 || (spec.done && spec.done(state, params))) {
           if (spec.graph.lines) { var fin = spec.readings(state, params); live.push([fin[spec.graph.x], fin]); }   // the last point belongs to the line
-          running = false; finished = true; quest(); startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph();
+          running = false; finished = true; quest(); startBtn.textContent = 'Finished'; startBtn.setAttribute('data-icon', '✓'); drawGraph(); syncActions();
           if (!justRec && ((autoBox && autoBox.checked) || spec.recordOnDone)) record(true);
         }
         draw();

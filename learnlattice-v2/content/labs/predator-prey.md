@@ -17,9 +17,9 @@ variables:
   controlled: "Rabbits at the start (300), rain (600 mm a year), size of the island, no boat and no disease"
 steps:
   - "Draw the graph that you expect for 300 rabbits and 4 foxes. Then press Start and let 30 years pass."
-  - "Which animal reaches its highest number first? Count the years between the two peaks."
-  - "Run the lab again with 0, 12 and 20 foxes. Write down the highest and the lowest number of rabbits each time."
-  - "With no foxes, the rabbits stop rising. Look at the grass and explain why."
+  - "Run 4 foxes again and press Pause near years 2, 5, 7 and 10. Read the zoom view each time. Which animal peaks first? Read the fox numbers from the table."
+  - "Run the lab with 0, 12 and 20 foxes too. Make a table with four rows: foxes at the start, highest number of rabbits, lowest number of rabbits."
+  - "With no foxes, the rabbits stop rising. Look at the grass and the zoom view and explain why."
   - "Extension: pull the cloud to change the rain. Does more rain help the rabbits, the foxes or both? Use your numbers."
 grade10: "Measure the time between two rabbit peaks and the delay before the foxes peak, in three runs. Give the mean and the range. Then explain the waves with the words birth rate, death rate and negative feedback."
 safety: "If you study real animals outside, watch from a distance, leave nests and burrows alone, and wash your hands afterwards."

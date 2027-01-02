@@ -21,7 +21,7 @@ const hcl = c => ({ acid: 'hcl', conc: c }), eth = c => ({ acid: 'eth', conc: c 
 ok(near(T.veq(0.100), 25.0, 1e-9), '0.100 mol/dm3 needs 25.0 cm3');
 ok(near(T.veq(0.040), 10.0, 1e-9) && near(T.veq(0.120), 30.0, 1e-9), '0.040 needs 10.0 cm3, 0.120 needs 30.0 cm3');
 ok(near(T.conc({ acid: 'cider', conc: 0.1 }), 0.086, 1e-12) && near(T.veq(0.086), 21.5, 1e-9), 'cider vinegar needs 21.5 cm3');
-ok(near(T.veq(T.conc({ acid: 'wine' })), 23.5, 1e-9), 'white wine vinegar needs 23.5 cm3');
+ok(near(T.veq(T.conc({ acid: 'wine' })), 25.5, 1e-9), 'white wine vinegar needs 25.5 cm3');
 
 // pH, by hand
 ok(near(T.pH(true, 0.1, 25, 0), 1.00, 0.005), 'pH of 0.100 HCl is 1.00');
@@ -57,12 +57,29 @@ for (let k = 1; k <= SEEDS; k++) for (const q of [hcl(0.1), eth(0.06), { acid: '
 ok(worst < 0.1501, 'worst careful titre is within 0.15 cm3: ' + worst.toFixed(3));
 ok(agree / (SEEDS * 3) > 0.9 && same / (SEEDS * 3) < 0.7, 'careful pairs usually agree, but not always exactly');
 
-// labels: 5.2 g and 5.6 g of ethanoic acid in 100 cm3
-ok(near(T.ACIDS.cider.bottle * 60.05 / 10, 5.16, 0.01) && near(T.ACIDS.wine.bottle * 60.05 / 10, 5.64, 0.01), 'cider 5.2 g, white wine 5.6 g per 100 cm3');
+// labels: 5.2 g and 6.1 g of ethanoic acid in 100 cm3
+ok(near(T.ACIDS.cider.bottle * 60.05 / 10, 5.16, 0.01) && near(T.ACIDS.wine.bottle * 60.05 / 10, 6.13, 0.01), 'cider 5.2 g, white wine 6.1 g per 100 cm3');
 
 // challenges cannot be solved by pressing buttons
-const row = (name, conc, run, titre, over, col) => ({ vals: { name, conc, run, titre, over: over == null ? 0.02 : over, col: col || 'pale pink' } });
 const H = 'Hydrochloric acid', C = 'Cider vinegar';
+const row = (name, conc, run, titre, over, col) => ({ vals: { name, conc, run, titre, over: over == null ? 0.02 : over, col: col || 'pale pink' } });
+const twice = [row(H, 0.1, 1, 25.05), row(H, 0.1, 1, 25.1)]; twice.forEach(r => { r.trial = 1; });
+ok(T.pair(twice) < 0, 'challenge 1: one titration recorded twice does not count');
+const reset = [row(H, 0.1, 1, 25.05), row(H, 0.1, 1, 25.1)]; reset.forEach((r, i) => { r.trial = i + 1; });
+ok(T.pair(reset) === 1, 'challenge 1: two titrations with Reset between them count');
+ok(!T.matched([row(C, '?', 1, 21.5), row(C, '?', 1, 21.55), row(H, 0.086, 1, 21.5)]), 'challenge 3: the vinegar needs two titrations as well');
+{ // a rough run that was not recorded, then Reset
+  const q = hcl(0.11), r = rng(5); let a = T.fresh(r, 1); ok(T.readings(a, q).cold, 'a new concentration is a first try');
+  T.add(a, 28.5); T.mark(a, q); ok(T.readings(a, q).cold, 'the first try stays a first try');
+  const b = T.fresh(r, 1), v = T.readings(b, q); ok(!v.cold, 'after a rough run and Reset it is not a first try');
+  const last = row(H, 0.11, 1, 27.5, 0.02); last.vals.cold = v.cold;
+  ok(!T.firstTime([row(H, 0.1, 1, 25), row(H, 0.06, 1, 15), last]), 'challenge 2: not after a hidden rough run');
+}
+{ // the words on the bench
+  const q = hcl(0.08), b = T.fresh(rng(2), 1), all = [T.say(b, q)];
+  b.tap = 10; all.push(T.say(b, q)); b.tap = 0; b.vb = 5; all.push(T.say(b, q)); b.flash = 1; all.push(T.say(b, q)); b.flash = 0; b.va = 25; b.vb = 20.05; all.push(T.say(b, q)); all.push(T.say(b, q, { rows: [{ vals: T.readings(b, q) }] })); b.vb = 21; all.push(T.say(b, q)); b.vb = 50; all.push(T.say(b, q));
+  ok(new Set(all).size === 8 && all.every(t => t.length < 46), 'eight different short messages that fit on the bench: ' + all.join(' | '));
+}
 ok(T.pair([row(H, 0.1, 1, 25.0), row(H, 0.1, 2, 25.1)]) === 1, 'challenge 1: 0.10 apart is concordant');
 ok(T.pair([row(H, 0.1, 1, 25.0), row(H, 0.1, 2, 25.15)]) < 0 && T.pair([row(H, 0.1, 1, 25.6, 0.6, 'bright pink'), row(H, 0.1, 2, 25.6, 0.6, 'bright pink')]) < 0 && T.pair([row(H, 0.1, 1, 25), row(C, '?', 1, 25)]) < 0, 'challenge 1: not for 0.15 apart, bright pink or different acids');
 ok(T.firstTime([row(H, 0.1, 1, 25.3), row(H, 0.06, 1, 15), row(H, 0.08, 1, 20.05, 0.04)]), 'challenge 2: a new concentration, first run, first drop');

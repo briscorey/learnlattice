@@ -5,7 +5,7 @@ const M = require(path.join(__dirname, '../static/js/labs/half-life.js'));
 let pass = 0, fail = 0;
 function ok(cond, msg) { if (cond) pass++; else { fail++; console.log('FAIL', msg); } }
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
-// the engine's own random numbers, and the seeds of the first runs after the page opens
+// the engine's own random numbers, with fixed seeds here (in the browser every page gets its own seed)
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
 const next = (x) => (x * 16807) % 2147483647, SEED1 = next(1), SEED2 = next(SEED1);
 const run = (src, size, d, seed, t) => M.advance(M.make(rng(seed)), t || M.ISO[src].run, src, size, d);
@@ -62,9 +62,18 @@ for (const t of [20, 60, 120, 200]) ok(near(M.smooth(exact, 4, t, M.width('pa'))
 function half(s, k, t1) { const w = M.width(k), v1 = M.smooth(s.pts, 4, t1, w); let m = null; for (let t = t1 + 5; t <= M.ISO[k].run; t += 5) { const v2 = M.smooth(s.pts, 4, t, w); if (!m || Math.abs(v2 / v1 - 0.5) < Math.abs(m.v2 / v1 - 0.5)) m = { t1, v1, t2: t, v2 }; } return m; }
 const perfect = half({ pts: exact }, 'pa', 20);
 ok(near(perfect.t2 - perfect.t1, 69.54, 3), 'a perfect decay reads as 70 s on the 5 s steps of the markers');
-for (const [k, d] of [['pa', 5], ['ba', 5], ['x', 4]]) { let n = 0, sum = 0; for (let i = 0; i < 400; i++) { sd = next(sd); const m = half(run(k, 'large', d, sd), k, 30); if (M.good(k, m)) n++; sum += m.t2 - m.t1; } ok(n >= 372, k + ': an honest reading passes at least 93 times in 100, got ' + n / 4); ok(near(sum / 400 / M.ISO[k].T, 1, 0.03), k + ': mean reading is right'); }
+for (const [k, d] of [['pa', 5], ['ba', 5], ['x', 4]]) { let n = 0, sum = 0; for (let i = 0; i < 400; i++) { sd = next(sd); const m = half(run(k, 'large', d, sd), k, 30); if (M.good(k, m)) n++; sum += m.t2 - m.t1; } ok(n >= 396, k + ': an honest reading passes at least 99 times in 100, got ' + n / 4); ok(near(sum / 400 / M.ISO[k].T, 1, 0.03), k + ': mean reading is right'); }
 
 // Challenge tests are strict
+// two honest readings from one run, over many seeds
+for (const [k, size, d, t1, t2, min] of [['pa', 'large', 5, 20, 90, 97], ['pa', 'small', 5, 20, 90, 90], ['pa', 'large', 3, 20, 90, 99], ['ba', 'large', 5, 20, 120, 98], ['x', 'large', 5, 20, 120, 98]]) {
+  let n = 0; for (let i = 0; i < 400; i++) { sd = next(sd); const s = run(k, size, d, sd); if (M.twoStarts(k, [half(s, k, t1), half(s, k, t2)])) n++; }
+  ok(n / 4 >= min, `${k} ${size} ${d} cm: two honest readings pass in ${n / 4}% of runs, want ${min}%`);
+}
+// every refusal has a reason
+ok(/not at half/.test(M.reply('pa', [], { t1: 20, v1: 500, t2: 90, v2: 400 })), 'says that B is not at half');
+ok(/closer/.test(M.reply('pa', [], { t1: 20, v1: 50, t2: 140, v2: 25 })), 'says that few counts make a rough curve');
+ok(/40 s/.test(M.reply('pa', [1], { t1: 20, v1: 500, t2: 90, v2: 250 })) && /list/.test(M.reply('x', [1], { t1: 20, v1: 400, t2: 245, v2: 200 })), 'says what comes next after a good save');
 const m1 = { t1: 20, v1: 500, t2: 90, v2: 250 }, m2 = { t1: 90, v1: 250, t2: 160, v2: 125 };
 ok(M.twoStarts('pa', [m1, m2]), 'two good readings from different starts');
 ok(!M.twoStarts('pa', [m1, m1]) && !M.twoStarts('pa', [m1]), 'one start is not enough');
@@ -73,9 +82,9 @@ ok(!M.good('x', { t1: 20, v1: 400, t2: 163, v2: 200 }), 'the half-life of silver
 const rows = [7, 1, 3, 1, 7, 3, 5, 3, 4, 10, 2, 3].map((x) => ({ trial: 1, vals: { src: 'none', c: x } }));
 ok(M.backgroundOK(rows, 4) && !M.backgroundOK(rows, 5) && !M.backgroundOK(rows, 3) && !M.backgroundOK(rows, null) && !M.backgroundOK(rows.slice(0, 11), 4), 'background: 12 counts and the line at their mean (4.1)');
 
-// Sample results on the teacher page: the first protactinium run after the page opens, tube at 5 cm
+// Sample results on the teacher page: one run of the model with a fixed seed, tube at 5 cm
 const bgRun = run('none', 'large', 5, SEED1);
-ok(bgRun.pts.map((p) => p.c).join() === '7,1,3,1,7,3,5,3,4,10,2,3', 'the first background run');
+ok(bgRun.pts.map((p) => p.c).join() === '7,1,3,1,7,3,5,3,4,10,2,3', 'a background run with a fixed seed');
 const y = fs.readFileSync(path.join(__dirname, '../data/lab_extras/half-life.yaml'), 'utf8'), sample = [...y.matchAll(/^ {4}- \["(\d+)", "(\d+)", "([\d.]+)", "([\d.]+)"\]/gm)];
 ok(sample.length >= 5, 'sample rows found');
 for (const q of sample) { const p = big.pts[q[1] / 10 - 1]; ok(p && p.c === +q[2] && near(+q[4], p.c - +q[3], 1e-9) && +q[3] === 4, 'sample row at ' + q[1] + ' s'); }

@@ -1,5 +1,5 @@
 sample:
-  caption: "One group's run with protactinium-234m, large amount, tube at 5.0 cm. Background: 4.0 counts in 10 s"
+  caption: "One group's run with protactinium-234m, large amount, tube at 5.0 cm. Background: 4.0 counts in 10 s. Your counts will be different, because decay is random"
   columns: ["Time (s)", "Counts in 10 s", "Background", "Corrected count"]
   rows:
     - ["10", "590", "4.0", "586.0"]
@@ -15,7 +15,8 @@ sample:
   look_for:
     - "The background is near 4 counts in 10 s, but single counts go from about 1 to 10. One count is not enough."
     - "The corrected count falls fast at first, then more and more slowly. It halves about every 70 s."
-    - "Two different starting points give nearly the same half-life. Readings from 60 to 80 s are normal for protactinium-234m, because decay is random."
+    - "Two different starting points give nearly the same half-life. Readings from 60 to 80 s are normal for protactinium-234m at 5 cm, because decay is random."
+    - "Every group gets different counts, like in a real lab. Put the half-lives of the class together and find the mean: it is close to 70 s."
     - "A larger amount or a closer tube gives higher counts, but the same half-life."
 differentiation:
   support:

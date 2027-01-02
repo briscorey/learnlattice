@@ -48,15 +48,26 @@
     var q = a * c - b * b; return q > 1e-9 ? (e * c - f * b) / q : a ? e / a : 0;
   }
   function width(src) { return ISO[src].run / 10; }
-  // a saved pair of markers is a half-life when the curve really fell to half and the gap is close to the true value
-  function good(src, m) { return m.v1 > 0 && Math.abs(m.v2 / m.v1 - 0.5) <= 0.05 && Math.abs((m.t2 - m.t1) / ISO[src].T - 1) <= 0.15; }
+  // is marker B at half of marker A? (within 5 parts in 100 of A)
+  function halved(m) { return m.v1 > 0 && Math.abs(m.v2 / m.v1 - 0.5) <= 0.05; }
+  // a half-life: the curve fell to half, and the gap is within 25% of the true value (random counts bend the curve)
+  function good(src, m) { return halved(m) && Math.abs((m.t2 - m.t1) / ISO[src].T - 1) <= 0.25; }
+  function avg(c) { return c.reduce(function (x, y) { return x + y; }, 0) / c.length; }
+  function atMean(c, bg) { return typeof bg === 'number' && c.length >= 12 && Math.abs(bg - avg(c)) <= 0.6; }
   function backgroundOK(rows, bg) {
     var last = null, c = [];
     rows.forEach(function (q) { if (q.vals.src === 'none' && typeof q.vals.c === 'number') { if (q.trial !== last) { last = q.trial; c = []; } c.push(q.vals.c); } });
-    return typeof bg === 'number' && c.length >= 12 && Math.abs(bg - c.reduce(function (x, y) { return x + y; }, 0) / c.length) <= 0.6;
+    return atMean(c, bg);
   }
   function twoStarts(src, saved) { var g = saved.filter(function (m) { return good(src, m); }); return g.some(function (m) { return g.some(function (n) { return n.t1 - m.t1 >= 40; }); }); }
-  var MODEL = { BG: BG, EVERY: EVERY, ISO: ISO, LIST: LIST, D0: D0, DMIN: DMIN, DMAX: DMAX, geom: geom, rate0: rate0, left: left, mean: mean, make: make, advance: advance, smooth: smooth, width: width, good: good, backgroundOK: backgroundOK, twoStarts: twoStarts };
+  // what a saved pair tells the student next
+  function reply(src, saved, m) {
+    if (!halved(m)) return 'Not saved: B is not at half of A yet. Pull B and try again';
+    if (!good(src, m)) return 'Few counts make a rough curve. Move the tube closer, run again';
+    if (src === 'x') return 'Saved. Compare it with the list, then choose the name below';
+    return twoStarts(src, saved) ? 'Saved. Compare your half-lives. Then change one thing and run again' : saved.length > 1 ? 'Saved. Move A at least 40 s away from your first start' : 'Saved. Now move A at least 40 s later, and find half again';
+  }
+  var MODEL = { BG: BG, EVERY: EVERY, ISO: ISO, LIST: LIST, D0: D0, DMIN: DMIN, DMAX: DMAX, geom: geom, rate0: rate0, left: left, mean: mean, make: make, advance: advance, smooth: smooth, width: width, good: good, halved: halved, atMean: atMean, reply: reply, backgroundOK: backgroundOK, twoStarts: twoStarts };
   if (typeof module !== 'undefined' && module.exports) { module.exports = MODEL; return; }
   if (!root.LLLab) return;
 
@@ -65,11 +76,26 @@
   var CA = '#FDBA74', CB = '#7DD3FC', ORANGE = '#C2410C', BLUE = '#1F6FB2';
   var SX = 196, AY = 262, CM = 17;                       // front of the source, axis of the tube, units per cm
   var L = 270, R = 608, T = 52, B = 146;                 // the plot on the screen
-  var mem = { d: D0, bg: null };                         // the tube and the background line stay where the student left them
+  var mem = { d: D0, bg: null, log: [] };                // the tube, the background line and the saved half-lives stay when a new run begins
   var view = { total: 0, click: -1, lamp: -9 };
   function wx(d) { return SX + d * CM; }
   function up(v) { var m = Math.pow(10, Math.floor(Math.log10(v))), n = v / m; return [1, 1.2, 1.6, 2, 3, 4, 5, 6, 8, 10].filter(function (k) { return n <= k + 1e-9; })[0] * m; }
   function ready(s, p) { return p.src !== 'none' && mem.bg != null && s.pts.length >= 6; }
+  function over(s, p) { return s.t >= ISO[p.src].run - 1e-6; }
+  function counts(s) { return s.pts.map(function (q) { return q.c; }); }
+  // what to do now: the same words on the bench and, on a phone, under the picture
+  function words(s, p, running) {
+    var b = mem.bg, end = over(s, p), stop = 'Paused. Press Start to go on, or Reset to begin again';
+    if (p.src === 'none') {
+      if (b == null) return end ? '2. Pull the yellow line to the mean of the 12 bars' : running ? '1. Counting the background. Wait for 12 counts' : s.t ? stop : '1. Press Start and count with no source for 2 minutes';
+      if (end && !atMean(counts(s), b)) return '2. Is the line at the mean? Add the 12 counts, divide by 12';
+      return running ? 'Counting the background again' : s.t && !end ? stop : '3. Choose a source below, then press Start';
+    }
+    if (b == null) return s.t ? 'This run is not corrected. Choose No source and measure first' : 'Measure the background first: choose No source';
+    if (!s.t) return '3. Pull the tube to a distance, then press Start';
+    if (!end) return running ? 'Counting. Keep the tube still until the run ends' : stop;
+    return s.msg || (s.b == null ? '4. Pull A to a count. Pull B to half of that count' : '4. Is B at half of A? Then press Save A to B');
+  }
   function lastT(s) { return s.pts.length * EVERY; }
   function mark(s, p) {
     var a = s.a == null ? EVERY : s.a, b = s.b == null ? lastT(s) : s.b, w = width(p.src);
@@ -151,7 +177,7 @@
   }
 
   function screen(g, d, s, p) {
-    var q = scale(s, p), none = p.src === 'none', i, v, step = none ? 2 : q.top / 4, t0 = 'font-size:12px;font-weight:700;fill:#b6c6da', h = 'font-size:14px;font-weight:800;fill:#eef4fb';
+    var q = scale(s, p), none = p.src === 'none', i, v, step = none ? 2 : q.top / 4, t0 = 'font-size:13px;font-weight:700;fill:#b6c6da', h = 'font-size:14px;font-weight:800;fill:#eef4fb';
     K.grad(d, 'hlf-case', [[0, '#3b4a5e'], [1, '#141d2b']], { v: 1 });
     K.grad(d, 'hlf-lcd', [[0, '#12263f'], [1, '#0a1728']], { v: 1 });
     S('path', { d: 'M392 0h14v14h-14zM440 0h14v14h-14z', fill: 'url(#ll-steel)' }, g);
@@ -162,21 +188,21 @@
       if (!none || v % 4 === 0) K.txt(g, L - 7, q.Y(v) + 4, String(+v.toFixed(1)), null, t0, 'end');
     }
     for (i = 0; i <= q.run; i += none ? 20 : 60) { S('line', { x1: q.X(i), x2: q.X(i), y1: B, y2: B + 4, stroke: '#9db7d6', 'stroke-width': 1 }, g); if (none || q.run < 400 || i % 120 === 0) K.txt(g, q.X(i), B + 16, i + (i >= q.run ? ' s' : ''), null, t0); }
-    K.txt(g, 236, 34, none ? 'Counts in each 10 s' : mem.bg == null ? 'Counts in each 10 s, not corrected' : 'Corrected count in each 10 s', null, h, 'start');
+    K.txt(g, 236, 36, none ? 'Background: counts in each 10 s' : mem.bg == null ? 'Counts in each 10 s, not corrected' : 'Corrected count in each 10 s', null, h, 'start');
     if (none) {
       s.pts.forEach(function (c) { S('rect', { x: q.X(c.t - EVERY) + 3, y: q.Y(c.c), width: (R - L) / 12 - 6, height: Math.max(1.5, B - q.Y(c.c)), rx: 2, fill: '#5eead4', 'fill-opacity': 0.85 }, g); });
-      if (mem.bg != null || s.n >= 3) {
+      if (mem.bg != null || over(s, p)) {
         var y = q.Y(mem.bg || 0);
         S('line', { x1: L, x2: R + 2, y1: y, y2: y, stroke: '#FDE047', 'stroke-width': 2.5, 'stroke-dasharray': '8 4' }, g);
         S('path', { d: 'M' + (R - 4) + ' ' + y + 'l9 -9h10v18h-10z', fill: '#FDE047' }, g);
       }
-      K.txt(g, 424, 182, s.n < 3 && mem.bg == null ? (s.t ? 'Counting. This radiation is always here' : 'Press Start to count with no source') : mem.bg == null ? 'Pull the yellow line to the mean of the bars' : 'Background line: ' + mem.bg.toFixed(1) + ' counts in 10 s', null, 'font-size:14px;font-weight:800;fill:#FDE047');
+      if (mem.bg != null) K.txt(g, 424, 184, 'Background line: ' + mem.bg.toFixed(1) + ' counts in 10 s', null, 'font-size:14px;font-weight:800;fill:#FDE047');
       return;
     }
     var bg = mem.bg || 0;
     s.pts.forEach(function (c) { S('circle', { cx: q.X(c.t), cy: q.Y(c.c - bg), r: 3, fill: '#5eead4', 'fill-opacity': 0.9 }, g); });
     if (!ready(s, p)) {
-      K.txt(g, 424, 182, mem.bg == null ? 'First choose “No source” and measure the background' : s.n ? 'Counting. The smooth curve needs 6 counts' : 'Press Start', null, 'font-size:14px;font-weight:800;fill:' + (mem.bg == null ? '#FDE047' : '#eef4fb'));
+      K.txt(g, 424, 184, mem.bg == null ? 'No background yet' : s.n ? 'The smooth curve needs 6 counts' : 'Background: ' + mem.bg.toFixed(1) + ' counts in 10 s', null, 'font-size:14px;font-weight:800;fill:#FDE047');
       return;
     }
     var key = s.pts.length + '|' + bg + '|' + q.top;
@@ -191,25 +217,43 @@
       S('rect', { x: x - 10, y: fy - 10, width: 20, height: 20, rx: 6, fill: o[3] }, g);
       K.txt(g, x, fy + 5, o[0], null, 'font-size:14px;font-weight:800;fill:#0f172a');
     });
-    K.txt(g, 236, 182, 'A: ' + m.a + ' s, ' + Math.round(m.va), null, 'font-size:14px;font-weight:800;fill:' + CA, 'start');
-    K.txt(g, 352, 182, 'B: ' + m.b + ' s, ' + Math.round(m.vb), null, 'font-size:14px;font-weight:800;fill:' + CB, 'start');
-    K.txt(g, 612, 182, 'A to B: ' + Math.abs(m.b - m.a) + ' s', null, 'font-size:14px;font-weight:800;fill:#fff', 'end');
-    if (s.saved.length) K.txt(g, 612, 34, 'Saved: ' + s.saved.slice(-3).map(function (o) { return o.t2 - o.t1; }).join(', ') + ' s', null, 'font-size:13px;font-weight:800;fill:#FDE047', 'end');
+    K.txt(g, 236, 184, 'A: ' + m.a + ' s, ' + Math.round(m.va), null, 'font-size:14px;font-weight:800;fill:' + CA, 'start');
+    K.txt(g, 352, 184, 'B: ' + m.b + ' s, ' + Math.round(m.vb), null, 'font-size:14px;font-weight:800;fill:' + CB, 'start');
+    K.txt(g, 612, 184, 'A to B: ' + Math.abs(m.b - m.a) + ' s', null, 'font-size:14px;font-weight:800;fill:#fff', 'end');
+  }
+
+  // the saved half-lives wait on the wall, so that runs can be compared
+  function notes(g) {
+    S('rect', { x: 16, y: 117, width: 188, height: 95, rx: 5, class: 'hlf-card', 'stroke-width': 1.5, filter: 'url(#ll-shadow)' }, g);
+    S('circle', { cx: 110, cy: 119, r: 4.5, fill: ORANGE, stroke: '#7c2d12', 'stroke-width': 1 }, g);
+    K.txt(g, 26, 136, 'Our half-lives', 'hlf-ink', 'font-size:14px;font-weight:800', 'start');
+    var rows = mem.log.slice(-4);
+    rows.forEach(function (o, i) {
+      var y = 154 + i * 17;
+      K.txt(g, 26, y, ISO[o.src].short + ', ' + o.size + ', ' + o.d + ' cm', 'hlf-mut', 'font-size:13px;font-weight:700', 'start');
+      K.txt(g, 195, y, (o.t2 - o.t1) + ' s', 'hlf-ink', 'font-size:13px;font-weight:800', 'end');
+    });
+    for (var i = rows.length; i < 4; i++) S('path', { d: 'M26 ' + (156 + i * 17) + 'H195', class: 'hlf-str', 'stroke-opacity': 0.25, 'stroke-width': 1 }, g);
   }
 
   root.LLLab.register('half-life', {
     title: 'Radioactive decay and half-life',
-    mode: 'timed', maxTime: 600, autoRecordEvery: EVERY, sound: true, ambient: true,
+    mode: 'timed', maxTime: 600, autoRecordEvery: EVERY, sound: true, ambient: true, vary: true,
+    emptyText: 'Press Start to count the background. Each count appears here.',
+    say: function (s, p, o) { return words(s, p, o.running); },
     controls: [
       { id: 'src', label: 'Source', type: 'select', value: 'none', options: [{ v: 'none', label: 'No source' }, { v: 'pa', label: 'Protactinium-234m' }, { v: 'ba', label: 'Barium-137m' }, { v: 'x', label: 'Mystery sample' }] },
       { id: 'size', label: 'Amount of source', type: 'select', value: 'large', options: [{ v: 'small', label: 'Small' }, { v: 'large', label: 'Large' }] },
-      { id: 'guess', label: 'The mystery sample is', type: 'select', value: 'no', live: true, options: [{ v: 'no', label: 'Not sure yet' }, { v: 'ag110', label: 'Silver-110' }, { v: 'ag108', label: 'Silver-108' }, { v: 'v52', label: 'Vanadium-52' }, { v: 'i128', label: 'Iodine-128' }] }
+      { id: 'guess', label: 'Challenge 3: the mystery sample is', type: 'select', value: 'no', live: true, options: [{ v: 'no', label: 'Not sure yet' }, { v: 'ag110', label: 'Silver-110' }, { v: 'ag108', label: 'Silver-108' }, { v: 'v52', label: 'Vanadium-52' }, { v: 'i128', label: 'Iodine-128' }] }
     ],
     actions: [{ id: 'save', label: 'Save A to B' }],
     canAct: function (s, id, p) { return ready(s, p) && mark(s, p).a !== mark(s, p).b; },
     act: function (s, id, p) {
       var m = mark(s, p), f = m.a < m.b;
-      if (ready(s, p) && m.a !== m.b) s.saved.push({ t1: f ? m.a : m.b, v1: f ? m.va : m.vb, t2: f ? m.b : m.a, v2: f ? m.vb : m.va });
+      if (!ready(s, p) || m.a === m.b) return s;
+      var o = { src: p.src, size: p.size, d: s.pts[0].d, t1: f ? m.a : m.b, v1: f ? m.va : m.vb, t2: f ? m.b : m.a, v2: f ? m.vb : m.va };
+      if (halved(o)) { s.saved.push(o); mem.log.push(o); }
+      s.msg = reply(p.src, s.saved, o);
       return s;
     },
     init: function (p, r) { view.total = 0; return make(r); },
@@ -219,37 +263,38 @@
       var q = scale(s, p), on = ready(s, p), none = p.src === 'none', m = on ? mark(s, p) : { a: EVERY, b: EVERY, va: 0, vb: 0 }, end = Math.max(EVERY, lastT(s));
       function h(id, x, y, label, v, txt) { return { id: id, x: x, y: y, label: label, value: v, min: EVERY, max: end, step: 5, text: txt, off: !on, toValue: function (px) { return q.t(px); } }; }
       return [
-        { id: 'd', x: wx(mem.d) + 46, y: 318, label: 'Distance from the source to the GM tube', value: mem.d, min: DMIN, max: DMAX, step: 0.5, text: mem.d.toFixed(1) + ' cm', toValue: function (x) { return (x - 46 - SX) / CM; } },
-        { id: 'bg', x: R + 8, y: q.Y(mem.bg || 0), label: 'Background line', value: mem.bg || 0, min: 0, max: 12, step: 0.5, text: (mem.bg || 0) + ' counts in 10 s', off: !none || (mem.bg == null && s.n < 3), toValue: function (x, y) { return q.v(y); } },
+        { id: 'd', x: wx(mem.d) + 46, y: 318, label: 'Distance from the source to the GM tube', value: mem.d, min: DMIN, max: DMAX, step: 0.5, text: mem.d.toFixed(1) + ' cm', rearm: true, off: s.t > 0 && (!over(s, p) || (none && mem.bg == null)), toValue: function (x) { return (x - 46 - SX) / CM; } },
+        { id: 'bg', x: R + 8, y: q.Y(mem.bg || 0), label: 'Background line', value: mem.bg || 0, min: 0, max: 12, step: 0.5, text: (mem.bg || 0) + ' counts in 10 s', off: !none || (mem.bg == null && !over(s, p)), toValue: function (x, y) { return q.v(y); } },
         h('a', q.X(m.a), T - 2, 'Marker A on the time axis', m.a, m.a + ' s, curve at ' + Math.round(m.va)),
         h('b', q.X(m.b), B - 8, 'Marker B on the time axis', m.b, m.b + ' s, curve at ' + Math.round(m.vb))
       ];
     },
-    set: function (s, id, v) { if (id === 'd' || id === 'bg') mem[id] = v; else s[id] = v; return s; },
+    set: function (s, id, v) { if (id === 'd' || id === 'bg') mem[id] = v; else { s[id] = v; s.msg = ''; } return s; },
     readings: function (s, p) {
-      var l = s.pts[s.pts.length - 1], none = p.src === 'none';
-      return { src: p.src, name: ISO[p.src].short, d: mem.d, t: lastT(s), c: l ? l.c : '–', bg: mem.bg == null ? '–' : mem.bg, corr: !l ? '' : none || mem.bg == null ? '–' : Math.round((l.c - mem.bg) * 10) / 10 };
+      var l = s.pts[s.pts.length - 1], raw = p.src === 'none' || mem.bg == null, corr = !l ? '' : raw ? '–' : Math.round((l.c - mem.bg) * 10) / 10;
+      // plot: the count on the large graph, corrected when the background is known, as on the bench
+      return { src: p.src, name: ISO[p.src].short, d: l ? l.d : mem.d, t: lastT(s), c: l ? l.c : '–', bg: mem.bg == null ? '–' : mem.bg, corr: corr, plot: !l ? '' : raw ? l.c : corr };
     },
     recordHint: 'No count is ready yet. Press Start: each count takes 10 s.',
     readoutText: function (r) { return 'Time ' + r.t + ' s. Last count: ' + r.c + ' in 10 s. Background: ' + r.bg + '. Corrected count: ' + (r.corr === '' ? '–' : r.corr) + '. Tube at ' + r.d + ' cm.'; },
-    columns: [{ key: 'name', label: 'Source' }, { key: 'd', label: 'Tube (cm)', dp: 1 }, { key: 't', label: 'Time (s)', dp: 0 }, { key: 'c', label: 'Counts in 10 s', dp: 0 }, { key: 'bg', label: 'Background', dp: 1 }, { key: 'corr', label: 'Corrected count', dp: 1 }],
+    columns: [{ key: 'name', label: 'Source' }, { key: 'd', label: 'Tube (cm)', dp: 1 }, { key: 't', label: 'Time (s)', dp: 0 }, { key: 'c', label: 'Counts in 10 s', dp: 0, color: '#0F766E' }, { key: 'bg', label: 'Background', dp: 1, color: '#A16207' }, { key: 'corr', label: 'Corrected count', dp: 1, color: '#BE185D' }],
     tiles: ['t', 'c', 'bg', 'corr'],
     graph: {
-      x: 't', y: 'corr', xLabel: 'Time (s)', yLabel: 'Corrected count in 10 s', join: false,
+      x: 't', y: 'plot', xLabel: 'Time (s)', yLabel: 'Count in 10 s', join: false,
       // after a page refresh the table still knows the background that the student chose
       xMax: function (p, pts) { if (mem.bg == null) pts.forEach(function (q) { if (typeof q.vals.bg === 'number') mem.bg = q.vals.bg; }); return ISO[p.src].run; },
       yMax: function () { return 10; },
-      series: function (p, r) { return r.name + (p.src === 'none' ? '' : ', ' + p.size + ', ' + r.d + ' cm'); }
+      series: function (p, r) { return p.src === 'none' ? 'No source' : r.name + ', ' + p.size + ', ' + r.d + ' cm' + (r.corr === '–' ? ', not corrected' : ', corrected'); }
     },
     challenges: [
       { text: 'Measure the background. Count for 2 minutes with no source, then pull the yellow line to the mean of your counts.', hint: 'Add the 12 counts and divide by 12. The line moves in steps of 0.5.', done: 'Radiation from rocks, the air, buildings and space is always there, so you subtract it from every count.',
-        test: function (rows) { return backgroundOK(rows, mem.bg); } },
-      { text: 'Use one run. Find the half-life from two different starting points on the curve, and save both.', hint: 'Pull A to a count, and B to the place where the curve is at half of that count. Press Save A to B. Then start at least 40 s later. A closer tube gives more counts and a smoother curve.', done: 'The time to fall by half is the same wherever you start. That time is the half-life.',
+        test: function (rows, s, p) { return backgroundOK(rows, mem.bg) || (p.src === 'none' && atMean(counts(s), mem.bg)); } },
+      { text: 'Use one run. Find the half-life from two different starting points on the curve, and save both.', hint: 'Pull A to a count, and B to the place where the curve is at half of that count. Press Save A to B. Then start at least 40 s later. Decay is random, so the two times are close but not equal. A closer tube gives a smoother curve.', done: 'The time to fall by half is the same wherever you start. That time is the half-life.',
         test: function (rows, s, p) { return p.src !== 'none' && twoStarts(p.src, s.saved); } },
       { text: 'What is the mystery sample? Save its half-life, then choose its name.', hint: 'Half-lives: silver-110, 25 s. Silver-108, 2.4 minutes. Vanadium-52, 3.7 minutes. Iodine-128, 25 minutes.', done: 'It is vanadium-52. Its half-life is 225\u00a0s, or 3.7 minutes. No other source on the list matches your curve.',
-        test: function (rows, s, p) { return p.src === 'x' && p.guess === 'v52' && s.saved.some(function (m) { return good('x', m); }); } }
+        test: function (rows, s, p) { return p.guess === 'v52' && mem.log.some(function (m) { return m.src === 'x' && good('x', m); }); } }
     ],
-    notes: 'Model: each nucleus has the same chance of decay in every second, so the mean count rate halves in each half-life, and each count is random (a Poisson count). The time in the table is the end of each 10 s count. Half-lives come from the US National Nuclear Data Center. The distance changes the count because a closer tube catches a larger share of the radiation. Left out: the short time after each count when a real tube cannot count (an effect under 2% here), and the little radiation that air absorbs.',
+    notes: 'Model: each nucleus has the same chance of decay in every second, so the mean count rate halves in each half-life, and each count is random (a Poisson count). Each time the page opens the luck is new, so two groups get different counts and slightly different half-lives. Late in a run a corrected count can be below 0, because both counts are random. The time in the table is the end of each 10 s count. Half-lives come from the US National Nuclear Data Center. The distance changes the count because a closer tube catches a larger share of the radiation. Left out: the short time after each count when a real tube cannot count (an effect under 2% here), and the little radiation that air absorbs.',
 
     bench: function (g, s, p, ctx) {
       while (g.firstChild) g.removeChild(g.firstChild);
@@ -265,7 +310,8 @@
         view.total = s.total;
       }
       var lamp = clock ? Math.max(0, 1 - (clock - view.lamp) / 0.3) : 0;
-      var d = K.room(g, { clock: clock, win: 30, wy: 28, ww: 148, wh: 112, lean: 40 });
+      var d = K.room(g, { clock: clock, win: 34, wy: 20, ww: 148, wh: 70, lean: 40 });
+      notes(g);
       screen(g, d, s, p);
       // yellow and black tape marks the part of the bench where the source stands
       var pt = S('pattern', { id: 'hlf-haz', width: 16, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'skewX(-35)' }, d);
@@ -276,8 +322,8 @@
       K.shadow(g, 316, 361, 172, 5);
       S('rect', { x: 152, y: 339, width: 338, height: 21, rx: 2, class: 'hlf-rule', stroke: '#8a6238', 'stroke-width': 1 }, g);
       for (i = 0; i <= 34; i++) { var tx = SX + i * CM / 2; if (tx < 486) S('line', { x1: tx, x2: tx, y1: 339, y2: i % 2 ? 343 : 346, class: 'hlf-rt', 'stroke-width': i % 2 ? 0.8 : 1.3 }, g); }
-      for (i = 0; i <= 16; i += 2) K.txt(g, SX + i * CM, 357, String(i), 'hlf-rn', 'font-size:11.5px;font-weight:800');
-      K.txt(g, 168, 355, 'cm', 'hlf-rn', 'font-size:11.5px;font-weight:800');
+      for (i = 0; i <= 16; i += 2) K.txt(g, SX + i * CM, 357, String(i), 'hlf-rn', 'font-size:13px;font-weight:800');
+      K.txt(g, 168, 355, 'cm', 'hlf-rn', 'font-size:13px;font-weight:800');
       source(g, d, p);
       tube(g, d, x);
       // distance from the source to the window
@@ -285,11 +331,11 @@
       A.pill(g, (SX + x) / 2, 219, mem.d.toFixed(1) + ' cm', ORANGE);
       // the counter
       K.shadow(g, 570, 361, 66, 7);
-      K.lcd(g, d, 508, 256, 122, 102, String(s.cur), 'counting', { size: 32, button: false });
+      K.lcd(g, d, 508, 256, 122, 102, String(s.cur), ctx.running ? 'counting' : 'counter', { size: 32, button: false });
       S('circle', { cx: 614, cy: 348, r: 5, fill: lamp > 0 ? '#fb7185' : '#7f1d1d', 'fill-opacity': lamp > 0 ? 0.45 + 0.55 * lamp : 1, stroke: '#0f172a' }, g);
       S('rect', { x: 524, y: 322, width: 90, height: 4, rx: 2, fill: '#1f4a33' }, g);
       S('rect', { x: 524, y: 322, width: Math.max(0, 90 * (s.t - s.n * EVERY) / EVERY), height: 4, rx: 2, fill: '#86efac' }, g);
-      K.txt(g, 320, 390, ready(s, p) ? 'Pull markers A and B along the curve' : none && s.n >= 3 ? 'Pull the yellow line on the screen' : none ? 'Count with no source first' : 'Pull the tube closer or further', null, 'font-size:14px;font-weight:700;fill:#fff');
+      K.txt(g, 320, 390, words(s, p, ctx.running), null, 'font-size:15px;font-weight:700;fill:#fff');
     },
 
     particles: {
