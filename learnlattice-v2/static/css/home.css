@@ -149,5 +149,5 @@ html.dark .hc-blob{opacity:.32;mix-blend-mode:normal}
 .hc-still .hc-motion-i{border:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;width:0;height:0}
 .hc-motion--map{order:1}
 .hc-still :is(.hc-obj-i,.hc-links path,.hc-tail-ring,.hm-ants,.hm-node-hl,.hm-boat,.hm-boat .art,.hm-weather){animation:none!important}
-html.dark .hc-motion{background:#1e293b;color:#e2e8f0;border-color:#94a3b8}
+html.dark .hc-motion{background:#27362F;color:#e2e8f0;border-color:#94a3b8}
 @media (prefers-reduced-motion:reduce){.hc-motion{display:none!important}}

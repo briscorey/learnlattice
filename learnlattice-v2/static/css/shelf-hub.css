@@ -22,7 +22,7 @@ html.dark .sp{
   --geo:#8FD1A8; --geo-w:rgba(143,209,168,.14);
   --stat:#F39AC4; --stat-w:rgba(243,154,196,.14);
   --sk:#7DD3E0; --sk-w:rgba(125,211,224,.14);
-  --ink:#EEF2EC; --muted:#B9C4BD; --card:#1e293b; --line:#334155; --soft:#172131; --on:#EEF2EC; --on-t:#141c26;
+  --ink:#EEF2EC; --muted:#B9C4BD; --card:#27362F; --line:#3E5048; --soft:#24332E; --on:#EEF2EC; --on-t:#22332D;
   --acc:var(--alg); --acc-w:var(--alg-w);
 }
 /* the page accent (search, links, kicker): purple on maths, teal on science; set again in dark mode because a custom
@@ -53,7 +53,7 @@ html.dark .sp{
 .sp--science .sp-hero{border-color:rgba(14,106,128,.16);
   background:radial-gradient(circle at 6% 20%,rgba(14,106,128,.16),transparent 40%),radial-gradient(circle at 96% 0%,rgba(31,111,178,.16),transparent 45%),
   radial-gradient(circle at 60% 130%,rgba(46,122,76,.14),transparent 45%),radial-gradient(circle at 98% 110%,rgba(147,76,10,.13),transparent 40%),linear-gradient(135deg,#F2FAF8,#FFF8EE)}
-html.dark .sp-hero{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.13),transparent 40%),radial-gradient(circle at 96% 0%,rgba(196,163,240,.15),transparent 45%),linear-gradient(135deg,#141c26,#1c2236);border-color:#334155}
+html.dark .sp-hero{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.13),transparent 40%),radial-gradient(circle at 96% 0%,rgba(196,163,240,.15),transparent 45%),linear-gradient(135deg,#22332D,#2A3B3A);border-color:#3E5048}
 .sp-hero-copy{flex:1;min-width:0}
 .sp-kicker{display:inline-block;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);
   font:700 12.5px/1.2 'Atkinson Hyperlegible',sans-serif;letter-spacing:.04em;color:var(--acc)}
@@ -249,7 +249,7 @@ html.dark .sp-chip[aria-pressed="true"]{color:#141c26}
 .st .st-hero{border-color:color-mix(in srgb,var(--c) 22%,transparent);
   background:radial-gradient(circle at 96% 0%,color-mix(in srgb,var(--c) 20%,transparent),transparent 48%),linear-gradient(135deg,var(--card),var(--cw))}
 html.dark .st .st-hero{border-color:color-mix(in srgb,var(--c) 34%,transparent);
-  background:radial-gradient(circle at 96% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 52%),linear-gradient(135deg,#141c26,color-mix(in srgb,var(--c) 12%,#18212e))}
+  background:radial-gradient(circle at 96% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 52%),linear-gradient(135deg,#22332D,color-mix(in srgb,var(--c) 12%,#18212e))}
 .st .sp-h-sub{color:var(--c)}
 .st .sp-hero-art{width:210px;margin-right:14px}
 .st-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0 0 10px;font-size:14px;color:var(--muted)}

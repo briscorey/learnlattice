@@ -6,7 +6,7 @@
    Colours live on :root so printed sheets keep them. */
 :root{--ap-ink:#1F2A2E;--ap-k:#1F6FB2;--ap-x:#D9480F;--ap-h:#7B3FBF;--ap-f1:#E3F4E8;--ap-f2:#FFE3C2;--ap-sh:#2B9348;--ap-paper:#fff;--ap-ok:#2E7A4C;
   --ap-rf:#7B3FBF;--ap-rc:#0C8599;--ap-rn:#C2255C;--ap-ru:#A16207;--ap-rk:#2E7A4C}
-html.dark .ws-preview--online{--ap-ink:#E8EEF4;--ap-k:#8CBDEB;--ap-x:#FFA472;--ap-h:#C4A3F0;--ap-f1:#1C3326;--ap-f2:#3D2B16;--ap-sh:#8FD1A8;--ap-paper:#1e293b;--ap-ok:#8FD1A8;
+html.dark .ws-preview--online{--ap-ink:#E8EEF4;--ap-k:#8CBDEB;--ap-x:#FFA472;--ap-h:#C4A3F0;--ap-f1:#1C3326;--ap-f2:#3D2B16;--ap-sh:#8FD1A8;--ap-paper:#27362F;--ap-ok:#8FD1A8;
   --ap-rf:#C4A3F0;--ap-rc:#66D9E8;--ap-rn:#F39AC4;--ap-ru:#F2C14E;--ap-rk:#8FD1A8}
 .wap-rf{--k:var(--ap-rf)}.wap-rc{--k:var(--ap-rc)}.wap-rn{--k:var(--ap-rn)}.wap-ru{--k:var(--ap-ru)}.wap-rk{--k:var(--ap-rk)}
 
@@ -77,7 +77,7 @@ html.dark .ws-preview--online .wap-chip{background:color-mix(in srgb,var(--k) 18
 /* ── hero: a 6 by 4 rectangle filled with squares, walked round, then cut in half ── */
 .wpv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--g:#2B9348;--o:#D9480F;--b:#1F6FB2;--p:#7B3FBF;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(43,147,72,.2);box-shadow:0 10px 30px rgba(43,147,72,.12)}
-html.dark .wpv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--g:#8FD1A8;--o:#FFA472;--b:#8CBDEB;--p:#C4A3F0;border-color:#334155;box-shadow:none}
+html.dark .wpv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--g:#8FD1A8;--o:#FFA472;--b:#8CBDEB;--p:#C4A3F0;border-color:#3E5048;box-shadow:none}
 .wpv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wpv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g);background:color-mix(in srgb,var(--g) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wpv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

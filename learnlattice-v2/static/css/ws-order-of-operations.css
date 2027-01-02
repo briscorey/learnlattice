@@ -64,7 +64,7 @@ html.dark .ws-preview--online .wbd-ok{background:rgba(143,209,168,.14)}
 /* ── hero: 2 + 3 × (7 − 4)², one BIDMAS step at a time ── */
 .wbv{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--B:#7B3FBF;--I:#E8590C;--M:#1F6FB2;--A:#2B9348;--X:#E03131;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12);color:var(--ink)}
-html.dark .wbv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--B:#C4A3F0;--I:#FFA472;--M:#8CBDEB;--A:#8FD1A8;--X:#FF8787;border-color:#334155;box-shadow:none}
+html.dark .wbv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--B:#C4A3F0;--I:#FFA472;--M:#8CBDEB;--A:#8FD1A8;--X:#FF8787;border-color:#3E5048;box-shadow:none}
 .wbv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .wbv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--M);background:color-mix(in srgb,var(--M) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wbv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

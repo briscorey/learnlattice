@@ -110,7 +110,7 @@
 .rc-type::before { content: "·"; margin-right: 8px; color: var(--ink-muted); }
 .rc-formula { margin: 0 0 8px !important; padding: 6px 10px; border-left: 3px solid var(--sc, var(--teal)); background: var(--surface-warm, #F6F3EA); border-radius: 0 6px 6px 0; font: 400 .8rem/1.45 'JetBrains Mono', 'Atkinson Hyperlegible', monospace !important; color: var(--ink) !important; flex: none !important; overflow-wrap: anywhere; }
 .rc-inkcard .resource-meta { margin-top: auto; }
-html.dark .rc-inkcard .resource-thumb.rc-art { background: var(--paper, #16201C) !important; border-bottom-color: #334155; }
+html.dark .rc-inkcard .resource-thumb.rc-art { background: var(--paper, #16201C) !important; border-bottom-color: #3E5048; }
 html.dark .rc-formula { background: rgba(148,163,184,.1); }
 @media (prefers-reduced-motion: reduce) { .rc-art .art-card { transition: none; } .rc-inkcard:hover .art-card { transform: none; } }
 /* /assessment/: the four criterion cards in one row on wide screens, so D is not left alone */

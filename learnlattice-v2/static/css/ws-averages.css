@@ -4,7 +4,7 @@
    animated hero (layouts/partials/worksheets/visual-averages.html). The paper preview stays white in dark mode;
    the online page follows the site theme. */
 :root{--av-ink:#1F2A2E;--av-mute:#5C6366;--av-a:#2E7A4C;--av-s:#1F6FB2;--av-d:#C2255C;--av-o:#7B3FBF;--av-m:#B4570C;--av-lo:#1F6FB2;--av-hi:#E8590C;--av-hl:#F59F00;--av-dot:#0C8599;--av-paper:#fff}
-html.dark .ws-preview--online{--av-ink:#E8EEF4;--av-mute:#A9B4BC;--av-a:#8FD1A8;--av-s:#8CBDEB;--av-d:#F39AC4;--av-o:#C4A3F0;--av-m:#FFB27A;--av-lo:#8CBDEB;--av-hi:#FFA472;--av-hl:#FFD43B;--av-dot:#66D9E8;--av-paper:#1e293b}
+html.dark .ws-preview--online{--av-ink:#E8EEF4;--av-mute:#A9B4BC;--av-a:#8FD1A8;--av-s:#8CBDEB;--av-d:#F39AC4;--av-o:#C4A3F0;--av-m:#FFB27A;--av-lo:#8CBDEB;--av-hi:#FFA472;--av-hl:#FFD43B;--av-dot:#66D9E8;--av-paper:#27362F}
 .wav-ra,.wav-ra .wav-chip{--k:var(--av-a)}.wav-rs{--k:var(--av-s)}.wav-rd{--k:var(--av-d)}.wav-ro{--k:var(--av-o)}.wav-rm{--k:var(--av-m)}.wav-rlo{--k:var(--av-lo)}.wav-rhi{--k:var(--av-hi)}
 
 /* ── question ── */
@@ -25,7 +25,7 @@ html.dark .ws-preview--online{--av-ink:#E8EEF4;--av-mute:#A9B4BC;--av-a:#8FD1A8;
 .wav-tl i{font-style:normal;font-weight:700;min-width:1.9em;padding:.12em .4em;text-align:center;border-radius:.45em;border:1.5px solid var(--t);background:var(--b);color:var(--t);font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .wav-c0{--b:#FFE3E3;--t:#C92A2A}.wav-c1{--b:#E7F5FF;--t:#1864AB}.wav-c2{--b:#EBFBEE;--t:#2B8A3E}.wav-c3{--b:#FFF3BF;--t:#7A5200}
 .wav-c4{--b:#F3F0FF;--t:#5F3DC4}.wav-c5{--b:#FFF0F6;--t:#A61E4D}.wav-c6{--b:#E3FAFC;--t:#0B7285}.wav-c7{--b:#FFF4E6;--t:#B4410C}
-html.dark .ws-preview--online .wav-tl i{background:color-mix(in srgb,var(--t) 22%,#1e293b);color:#fff;border-color:color-mix(in srgb,var(--t) 70%,#fff)}
+html.dark .ws-preview--online .wav-tl i{background:color-mix(in srgb,var(--t) 22%,#27362F);color:#fff;border-color:color-mix(in srgb,var(--t) 70%,#fff)}
 .wav-tl i.wav-hl{box-shadow:0 0 0 3px var(--av-hl);transform:translateY(-2px)}
 .wav-tl i.wav-lo{background:var(--av-lo);border-color:var(--av-lo);color:#fff}
 .wav-tl i.wav-hi{background:var(--av-hi);border-color:var(--av-hi);color:#fff}
@@ -70,7 +70,7 @@ html.dark .ws-preview--online .wav-tb i.wav-hl{background:#5c4a00;color:#fff}
 
 /* ── hero: 5, 2, 8, 3, 7 in order, the median, then the mean as levelled towers ── */
 .wavh{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--c:#0C8599;--hl:#F59F00;--m:#C2255C;position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(12,133,153,.2);box-shadow:0 10px 30px rgba(12,133,153,.12)}
-html.dark .wavh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--c:#66D9E8;--hl:#FFD43B;--m:#F39AC4;border-color:#334155;box-shadow:none}
+html.dark .wavh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--c:#66D9E8;--hl:#FFD43B;--m:#F39AC4;border-color:#3E5048;box-shadow:none}
 .wavh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wavh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wavh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

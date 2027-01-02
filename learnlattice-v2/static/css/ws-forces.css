@@ -5,7 +5,7 @@
    velocity teal, time and distance brown, momentum magenta. Colours live on :root so printed sheets keep them. */
 :root{--fo-f:#C2410C;--fo-m:#7B3FBF;--fo-a:#1F6FB2;--fo-v:#0B7285;--fo-t:#8A5A00;--fo-p:#A61E4D;--fo-ok:#2E7A4C;--fo-un:#D6336C;--fo-ink:#1F2A2E;--fo-paper:#fff;--fo-grid:#D9E1E6;
   --fo-kf:#7B3FBF;--fo-ks:#1F6FB2;--fo-kc:#C2410C;--fo-kr:#0C8599;--fo-kk:#2B8A3E;--fo-ku:#A61E4D;--fo-body:#FFC078;--fo-glass:#D0EBFF;--fo-dim:#5C6B73}
-html.dark .ws-preview--online{--fo-f:#FFA472;--fo-m:#C4A3F0;--fo-a:#8CBDEB;--fo-v:#66D9E8;--fo-t:#F2C94C;--fo-p:#F39AC4;--fo-ok:#8FD1A8;--fo-un:#FF8FB8;--fo-ink:#E8EEF4;--fo-paper:#1e293b;--fo-grid:#3B4A5E;
+html.dark .ws-preview--online{--fo-f:#FFA472;--fo-m:#C4A3F0;--fo-a:#8CBDEB;--fo-v:#66D9E8;--fo-t:#F2C94C;--fo-p:#F39AC4;--fo-ok:#8FD1A8;--fo-un:#FF8FB8;--fo-ink:#E8EEF4;--fo-paper:#27362F;--fo-grid:#3B4A5E;
   --fo-kf:#C4A3F0;--fo-ks:#8CBDEB;--fo-kc:#FFA472;--fo-kr:#66D9E8;--fo-kk:#8FD1A8;--fo-ku:#F39AC4;--fo-dim:#A9B4BC}
 
 /* ── question: the drawing beside the words ── */
@@ -92,7 +92,7 @@ html.dark .ws-preview--online .wfo-ext{color:#141c26}
 /* ── hero: forces on a trolley, the resultant, the acceleration, then a collision ── */
 .wfh{--ink:#1F2A2E;--card:rgba(255,255,255,.9);--f:#C2410C;--m:#7B3FBF;--a:#1F6FB2;--v:#0B7285;--p:#A61E4D;--g:#2E7A4C;--ln:#1F6FB2;--track:#8FA1AC;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.2);box-shadow:0 10px 30px rgba(31,111,178,.12)}
-html.dark .wfh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--f:#FFA472;--m:#C4A3F0;--a:#8CBDEB;--v:#66D9E8;--p:#F39AC4;--g:#8FD1A8;--ln:#8CBDEB;--track:#5B6B80;border-color:#334155;box-shadow:none}
+html.dark .wfh{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--f:#FFA472;--m:#C4A3F0;--a:#8CBDEB;--v:#66D9E8;--p:#F39AC4;--g:#8FD1A8;--ln:#8CBDEB;--track:#5B6B80;border-color:#3E5048;box-shadow:none}
 .wfh-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wfh-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ln);background:color-mix(in srgb,var(--ln) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wfh-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

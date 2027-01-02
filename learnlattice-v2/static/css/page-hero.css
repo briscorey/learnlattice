@@ -7,7 +7,7 @@
 .ph--pink{background:radial-gradient(circle at 6% 20%,rgba(192,24,106,.15),transparent 42%),radial-gradient(circle at 96% 0%,rgba(123,63,191,.16),transparent 45%),linear-gradient(135deg,#FFF3F8,#FFF8EE)}
 .ph--amber{background:radial-gradient(circle at 6% 20%,rgba(194,122,30,.2),transparent 42%),radial-gradient(circle at 96% 0%,rgba(192,24,106,.13),transparent 45%),linear-gradient(135deg,#FFF6E6,#FFF8EE)}
 .ph--blue{background:radial-gradient(circle at 6% 20%,rgba(31,111,178,.22),transparent 42%),radial-gradient(circle at 96% 0%,rgba(46,122,76,.14),transparent 45%),linear-gradient(135deg,#EFF6FD,#FFF8EE)}
-html.dark .ph{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.13),transparent 40%),radial-gradient(circle at 96% 0%,rgba(196,163,240,.15),transparent 45%),linear-gradient(135deg,#141c26,#1c2236);border-color:#334155}
+html.dark .ph{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.13),transparent 40%),radial-gradient(circle at 96% 0%,rgba(196,163,240,.15),transparent 45%),linear-gradient(135deg,#22332D,#2A3B3A);border-color:#3E5048}
 .ph-copy{flex:1;min-width:0}
 .ph h1{margin:0 0 8px;font:700 clamp(30px,4vw,46px)/1.08 'Fraunces','Fraunces Fallback',serif;letter-spacing:-.025em;color:var(--ink)}
 .ph-k{display:inline-block;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:var(--surface-card,#fff);border:1px solid var(--border);font:700 12.5px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.04em;color:#7B3FBF}

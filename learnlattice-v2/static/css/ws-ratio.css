@@ -56,7 +56,7 @@ html.dark .ws-oq .wrt-rq{background:rgba(140,189,235,.16)}
 .wrt-tr i.wrt-q{background:#fff;border:1.5px dashed var(--rt-d);color:var(--rt-d)}
 .wrt-tr em{font-style:normal;align-self:center;justify-self:start;padding:0 .45em;border-radius:999px;font-size:.72em;font-weight:700;color:#fff;background:var(--rt-m)}
 .wrt-tr em:empty{background:none}
-html.dark .ws-preview--online .wrt-tr i{background:#1e293b}
+html.dark .ws-preview--online .wrt-tr i{background:#27362F}
 
 /* ── online ── */
 .ws-oq .wrt-q{white-space:normal}
@@ -65,7 +65,7 @@ html.dark .ws-preview--online .wrt-tr i{background:#1e293b}
 /* ── hero: share £40 in the ratio 3 : 5 ── */
 .wrv{--ink:#1F2A2E;--card:rgba(255,255,255,.88);--a:#1F6FB2;--b:#E8590C;--p:#7B3FBF;--ok:#2E7A4C;
   position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);border:1px solid rgba(31,111,178,.18);box-shadow:0 10px 30px rgba(31,111,178,.12)}
-html.dark .wrv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--a:#8CBDEB;--b:#FFA472;--p:#C4A3F0;--ok:#8FD1A8;border-color:#334155;box-shadow:none}
+html.dark .wrv{--ink:#E8EEF4;--card:rgba(20,28,38,.86);--a:#8CBDEB;--b:#FFA472;--p:#C4A3F0;--ok:#8FD1A8;border-color:#3E5048;box-shadow:none}
 .wrv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wrv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--a);background:color-mix(in srgb,var(--a) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wrv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

@@ -56,7 +56,7 @@ html.dark .ws-examples{--wdF:#8CBDEB;--wdFw:rgba(140,189,235,.14);--wdO:#8FD1A8;
 /* ── hero: (x + 3)(x + 5) as a rectangle; the four parts appear one at a time, then the like terms join ── */
 .wdv{--ink:#1F2A2E;--card:rgba(255,255,255,.84);position:relative;z-index:1;margin:0;padding:14px 16px 12px;border-radius:22px;background:var(--card);
   border:1px solid rgba(31,111,178,.16);box-shadow:0 10px 30px rgba(31,70,120,.1)}
-html.dark .wdv{--ink:#E8EEF4;--card:rgba(20,28,38,.84);border-color:#334155;box-shadow:none}
+html.dark .wdv{--ink:#E8EEF4;--card:rgba(20,28,38,.84);border-color:#3E5048;box-shadow:none}
 .wdv-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px;color:var(--ink)}
 .wdv-kind{font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--wdF);background:color-mix(in srgb,var(--wdF) 13%,transparent);padding:5px 9px;border-radius:999px}
 .wdv-head b{font:600 17px/1.2 'Fraunces',Georgia,serif}

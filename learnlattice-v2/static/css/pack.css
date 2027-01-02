@@ -6,7 +6,7 @@
   --pv-a:#7B3FBF;--pv-b:#E07A1F;--pv-c:#C0186A;--pv-d:#1F6FB2;--pv-e:#2E7A4C;--pv-fish:#3E7FB8;
   position:relative;border-radius:24px;background:var(--pv-paper);border:1px solid var(--pv-line);
   box-shadow:0 12px 36px -22px rgba(30,40,80,.35);padding:10px}
-html.dark .pv{--pv-ink:#EEF2F6;--pv-muted:#A9B5C2;--pv-line:#334155;--pv-paper:#0f172a;
+html.dark .pv{--pv-ink:#EEF2F6;--pv-muted:#A9B5C2;--pv-line:#3E5048;--pv-paper:#1E2A26;
   --pv-a:#B98CF0;--pv-b:#F3A35A;--pv-c:#F39AC4;--pv-d:#8CBDEB;--pv-e:#8FD1A8;--pv-fish:#7FB4E6;box-shadow:none}
 .pv svg{display:block;width:100%;height:auto;overflow:visible;font-family:'Atkinson Hyperlegible','Atkinson Fallback',system-ui,sans-serif}
 .pv-text{font-size:17px;fill:var(--pv-ink)}

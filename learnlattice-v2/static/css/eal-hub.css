@@ -17,7 +17,7 @@ html.dark .eh{
   --c4:#EDB06A; --c4w:rgba(237,176,106,.14);
   --c5:#C4A3F0; --c5w:rgba(196,163,240,.14);
   --c6:#7FD6C2; --c6w:rgba(127,214,194,.14);
-  --eh-ink:#EEF2EC; --eh-muted:#B9C4BD; --eh-card:#1e293b; --eh-line:#334155; --eh-soft:#172131;
+  --eh-ink:#EEF2EC; --eh-muted:#B9C4BD; --eh-card:#27362F; --eh-line:#3E5048; --eh-soft:#24332E;
 }
 .eh *,.eh *::before,.eh *::after{box-sizing:border-box}
 .eh-wrap{max-width:1200px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
@@ -45,7 +45,7 @@ html.dark .eh-hero{background:
     radial-gradient(circle at 10% 15%,rgba(243,154,196,.14),transparent 40%),
     radial-gradient(circle at 92% 10%,rgba(140,189,235,.16),transparent 44%),
     radial-gradient(circle at 75% 96%,rgba(127,214,194,.12),transparent 44%),
-    linear-gradient(135deg,#141c26,#1a2433);border-color:#334155}
+    linear-gradient(135deg,#22332D,#26382F);border-color:#3E5048}
 .eh-kicker{display:inline-block;font:700 12.5px/1 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;letter-spacing:.08em;text-transform:uppercase;
   color:var(--c1);background:var(--eh-card);border:1.5px solid color-mix(in srgb,var(--c1) 30%,transparent);padding:8px 14px;border-radius:999px;margin-bottom:18px}
 .eh-hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.03;letter-spacing:-.03em;margin-bottom:16px}
@@ -402,7 +402,7 @@ html.dark .eh-org-n{color:#141c26}
 .eh-org-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .eh-org-meta .eh-chip{background:var(--pw);color:var(--pc);border-color:transparent}
 .eh-org-sheet{background:#fff;color:#1F2A2E;border-radius:20px;padding:22px 24px;border:2px solid var(--pc);box-shadow:0 10px 30px rgba(31,42,46,.08)}
-html.dark .eh-org-sheet{border-color:#334155}
+html.dark .eh-org-sheet{border-color:#3E5048}
 .eh-org-sheet h3,.eh-org-ex h3{font-family:'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;font-size:14px;font-weight:700;letter-spacing:.02em;color:inherit}
 .eh-org-name{display:flex;gap:10px;align-items:flex-end;font-size:13px;font-weight:700;margin-bottom:14px}
 .eh-org-name .eh-line{flex:1;height:20px}
@@ -531,7 +531,7 @@ html.dark .lf{color:#1F2A2E}
 .eh-stages li::before{content:counter(st) ". "}
 .eh-wg-body{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
 .eh-model{background:#fff;color:#1F2A2E;border-radius:20px;padding:22px 26px;border:2px solid var(--pc);box-shadow:0 10px 30px rgba(31,42,46,.08)}
-html.dark .eh-model{border-color:#334155}
+html.dark .eh-model{border-color:#3E5048}
 .eh-model-t{font-size:19px!important;color:#1F2A2E!important;margin-bottom:14px!important;padding-bottom:12px;border-bottom:2px dashed #E2E8E4}
 .eh-model p{font-size:16.5px;line-height:2;margin-bottom:10px!important}
 .eh-stage{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#fff;background:#566065;padding:3px 8px;border-radius:6px;margin-right:6px;vertical-align:2px;line-height:1.3}

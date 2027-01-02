@@ -6,7 +6,7 @@
 .wso-pack{position:relative;display:grid;grid-template-columns:minmax(240px,.8fr) 1.2fr;gap:34px;align-items:center;margin-top:44px;padding:30px 34px;border-radius:28px;overflow:hidden;
   border:2px solid var(--alg-w);
   background:radial-gradient(circle at 0% 0%,rgba(180,87,12,.16),transparent 38%),radial-gradient(circle at 100% 100%,rgba(31,111,178,.16),transparent 42%),linear-gradient(135deg,#FFF9F0,#F5F0FD)}
-html.dark .wso-pack{background:radial-gradient(circle at 0% 0%,rgba(237,176,106,.12),transparent 38%),radial-gradient(circle at 100% 100%,rgba(140,189,235,.12),transparent 42%),linear-gradient(135deg,#171f2b,#1d2238);border-color:#334155}
+html.dark .wso-pack{background:radial-gradient(circle at 0% 0%,rgba(237,176,106,.12),transparent 38%),radial-gradient(circle at 100% 100%,rgba(140,189,235,.12),transparent 42%),linear-gradient(135deg,#171f2b,#1d2238);border-color:#3E5048}
 .wso-art{position:relative;height:300px}
 .wso-paper{--c:var(--bronze);position:absolute;width:62%;top:16px;left:4%;padding:14px 14px 10px;border-radius:8px;background:#fff;color:#1F2A2E;
   border-top:7px solid var(--c);box-shadow:0 14px 30px rgba(31,42,46,.18),0 0 0 1px rgba(31,42,46,.06);transform:rotate(-7deg);transition:transform .25s}

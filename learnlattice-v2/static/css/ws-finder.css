@@ -6,7 +6,7 @@
 .wsf-hero{position:relative;overflow:hidden;padding:26px 30px 22px;border-radius:26px;border:1px solid rgba(123,63,191,.14);
   background:radial-gradient(circle at 6% 20%,rgba(31,111,178,.16),transparent 40%),radial-gradient(circle at 96% 0%,rgba(123,63,191,.18),transparent 45%),
   radial-gradient(circle at 60% 130%,rgba(46,122,76,.14),transparent 45%),radial-gradient(circle at 98% 110%,rgba(192,24,106,.14),transparent 40%),linear-gradient(135deg,#FFF8EE,#F3F1FD)}
-html.dark .wsf-hero{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.13),transparent 40%),radial-gradient(circle at 96% 0%,rgba(196,163,240,.15),transparent 45%),linear-gradient(135deg,#141c26,#1c2236);border-color:#334155}
+html.dark .wsf-hero{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.13),transparent 40%),radial-gradient(circle at 96% 0%,rgba(196,163,240,.15),transparent 45%),linear-gradient(135deg,#22332D,#2A3B3A);border-color:#3E5048}
 .wsf-hero>*:not(.mh-symbols){position:relative;z-index:1}
 .wsf-hero .mh-kicker{margin-bottom:12px;font-size:12px;padding:7px 12px}
 .wsf-hero h1{font-family:'Fraunces','Fraunces Fallback',serif;font-size:clamp(28px,3.8vw,44px);line-height:1.06;letter-spacing:-.025em;margin:0 0 8px}
@@ -15,7 +15,7 @@ html.dark .wsf-hero{background:radial-gradient(circle at 6% 20%,rgba(140,189,235
 /* the science hub (/worksheets/science/): the same hero in the labs' blue, green, pink and teal */
 .wsf-page--sci .wsf-hero{border-color:rgba(14,106,128,.18);background:radial-gradient(circle at 6% 20%,rgba(31,111,178,.15),transparent 40%),radial-gradient(circle at 96% 0%,rgba(14,116,144,.18),transparent 45%),
   radial-gradient(circle at 60% 130%,rgba(46,122,76,.16),transparent 45%),radial-gradient(circle at 98% 110%,rgba(192,24,106,.13),transparent 40%),linear-gradient(135deg,#F3FAF7,#EEF6FB)}
-html.dark .wsf-page--sci .wsf-hero{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.12),transparent 40%),radial-gradient(circle at 96% 0%,rgba(125,211,224,.14),transparent 45%),linear-gradient(135deg,#141c26,#14262a)}
+html.dark .wsf-page--sci .wsf-hero{background:radial-gradient(circle at 6% 20%,rgba(140,189,235,.12),transparent 40%),radial-gradient(circle at 96% 0%,rgba(125,211,224,.14),transparent 45%),linear-gradient(135deg,#22332D,#14262a)}
 
 /* ── Finder: search + grade chips ──────────────── */
 .wsf{margin:-14px 12px 0;position:relative;z-index:2;padding:14px;border-radius:22px;background:var(--mh-card);border:1px solid var(--mh-line);
