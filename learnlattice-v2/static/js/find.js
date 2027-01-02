@@ -55,12 +55,21 @@
     while (out.length < list.length) names.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
     return out;
   }
+  /* whole units open the list (four of them), then the other types in turn: "Teach a lesson" is not a page of comics */
+  function lead(list, byType) {
+    var u = list.filter(function (it) { return it.type === 'Unit plan'; }).slice(0, 4), rest = list.filter(function (it) { return u.indexOf(it) < 0; });
+    if (!byType) return u.concat(mix(rest));
+    var by = {}, names = [], out = u;
+    rest.forEach(function (it) { if (!by[it.type]) { by[it.type] = []; names.push(it.type); } by[it.type].push(it); });
+    while (out.length < list.length) names.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
+    return out;
+  }
   /* the class games fit every topic of both subjects: with no words typed they come after the pages about the subject */
   function general(it) { return it.type === 'Game' && it.subjects.indexOf('Mathematics') > -1 && it.subjects.indexOf('Science') > -1; }
   function results(S, items, s) {
     var r = order(S, pool(items, s), s.q);
     if (!s.q) r.hits = r.hits.filter(function (it) { return !general(it); }).concat(r.hits.filter(general));
-    if (!s.q && !s.need && !s.type) r.hits = mix(r.hits);
+    if (!s.q && !s.type) r.hits = lead(r.hits, !!s.need);
     return r;
   }
   /* how many results a chip would give, with everything else as it is */

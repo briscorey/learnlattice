@@ -7,6 +7,7 @@ seo_description: "Free eight-week MYP chemical reactions unit for Grades 7–9: 
 date: 2026-12-29
 url: "/sequences/reactions-unit/"
 layout: "unit"
+share_image: "img/og/units/reactions.jpg"
 search_subjects: ["Chemistry", "Science"]
 search_terms: ["reactions unit", "chemical reactions unit", "chemical reactions unit plan", "chemistry unit plan", "chemical change unit"]
 math: false

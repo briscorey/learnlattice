@@ -1,0 +1,2 @@
+{{- /* One unit as a picture card. Input: an item of units/data.html. Styles: units/css.html (once a page). */ -}}
+<li data-s="{{ .subj }}" data-g="{{ delimit .g " " }}"><a class="un un--{{ .tone }}" href="{{ .url }}"><img src="/img/units/{{ .id }}.webp" alt="" width="600" height="375" loading="lazy" decoding="async"><span class="un-k">{{ .strand }}</span><b>{{ .title }}</b><small>{{ .grades }} · {{ .weeks }} weeks</small></a></li>

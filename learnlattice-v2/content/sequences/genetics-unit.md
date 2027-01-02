@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP genetics unit for Grades 8–10: DNA, Punn
 date: 2026-12-29
 url: "/sequences/genetics-unit/"
 layout: "unit"
+share_image: "img/og/units/genetics.jpg"
 search_subjects: ["Biology", "Science"]
 search_terms: ["genetics unit", "genetics unit plan", "inheritance unit", "dna unit", "heredity unit"]
 math: false

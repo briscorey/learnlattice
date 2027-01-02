@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP area, perimeter and circles unit for Grade
 date: 2026-12-31
 url: "/sequences/area-unit/"
 layout: "unit"
+share_image: "img/og/units/area.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["area unit", "area and perimeter unit plan", "circles unit", "geometry unit plan", "measurement unit", "area and volume unit"]
 math: false

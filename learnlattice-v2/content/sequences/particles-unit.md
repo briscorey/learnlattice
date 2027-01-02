@@ -1,12 +1,13 @@
 ---
 title: "Particles and Mixtures: a Free MYP Science Unit (Grades 6–7)"
-card_title: "Particles and Mixtures"
+card_title: "Particles and mixtures"
 seo_title: "Free MYP Particles and Mixtures Unit (Grades 6–7)"
 description: "A free seven-week MYP Sciences unit on particles and mixtures for Grades 6–7: solids, liquids and gases, melting and boiling, dissolving, diffusion, filtering, evaporating and chromatography. Virtual labs, an explorer, comics, games and printable assessments for Criteria A, B, C and D, in teaching order."
 seo_description: "Free seven-week MYP Science unit for Grades 6–7: particles, states of matter, dissolving and separating mixtures, with labs, games and Criteria A to D."
 date: 2026-12-31
 url: "/sequences/particles-unit/"
 layout: "unit"
+share_image: "img/og/units/particles.jpg"
 search_subjects: ["Chemistry", "Science"]
 search_terms: ["particles unit", "mixtures unit", "separating mixtures unit plan", "states of matter unit", "particle model unit plan", "grade 6 chemistry unit"]
 math: false

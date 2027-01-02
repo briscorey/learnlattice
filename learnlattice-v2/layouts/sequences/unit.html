@@ -113,9 +113,8 @@
 
 <div class="mh au b-{{ $ui.theme }}" data-unit>
 <section class="mh-hero au-hero" aria-labelledby="mh-h">
-  <div class="mh-symbols" aria-hidden="true">{{ range $ui.symbols }}<i>{{ . }}</i>{{ end }}</div>
   <div class="mh-hero-copy">
-    <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $ui.subject_url }}">{{ $ui.subject }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="/sequences/">Teaching sequences</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $ui.crumb }}</span></div>
+    <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $ui.subject_url }}">{{ $ui.subject }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="/sequences/">Units</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $ui.crumb }}</span></div>
     <p class="mh-kicker">Free MYP unit · {{ .Params.grades }} · {{ .Params.length | lower }}</p>
     <h1 id="mh-h">{{ .Params.card_title | default .Title }} <span class="mh-h-sub">{{ $ui.sub }}</span></h1>
     <p class="mh-lead">{{ $ui.lead | safeHTML }}</p>
@@ -124,32 +123,24 @@
       <div class="mh-stat s1"><b>{{ len $weeks }}</b><span>weeks</span></div>
       <div class="mh-stat s2"><b>{{ $nLessons }}</b><span>lessons</span></div>
       <div class="mh-stat s3"><b>{{ len $pages }}</b><span>free resources</span></div>
-      {{- if $gens }}
-      <div class="mh-stat s4"><b>{{ len $gens }}</b><span>{{ cond (eq (len $gens) 1) "worksheet maker" "generators" }}</span></div>
-      {{- end }}
     </div>
     <div class="mh-actions">
-      <a class="mh-btn mh-btn-go" href="#route">See the route</a>
-      <a class="mh-btn" href="#overview">MYP framing</a>
+      <a class="mh-btn mh-btn-go" href="#week-1">Start at week 1</a>
+      <a class="mh-btn au-btn-plan" href="#overview">MYP planner notes</a>
       {{ with $pack }}<a class="mh-btn au-btn-pack" href="#pack">{{ $.Params.pack_label }} preview</a>{{ end }}
     </div>
+    <div class="au-keep">{{ partial "keep-share.html" (dict "page" . "type" "Unit plan" "bare" true) }}<button type="button" class="au-copy" data-au-copy hidden>{{ partial "icon.html" "share" }}<span aria-live="polite">Copy link for a colleague</span></button></div>
   </div>
-  <div class="au-hero-art" aria-hidden="true">
-    {{ range $i, $t := $ui.tiles }}<span class="au-tile t{{ add $i 1 }}">{{ $t }}</span>{{ end }}
+  <div class="au-pic" aria-hidden="true"><img src="/img/units/{{ strings.TrimSuffix "-unit" .File.ContentBaseName }}.webp" alt="" width="600" height="375" decoding="async" fetchpriority="high">
   </div>
 </section>
 
 <section class="mh-sec au-route-sec" id="route" aria-labelledby="au-route-h">
   <div class="mh-sec-head"><div>
     <span class="mh-sec-k">The route at a glance</span>
-    <h2 id="au-route-h">{{ len $weeks }} weeks, {{ $nCards }} steps, one big idea</h2>
-    <p class="mh-sec-lead">Every week moves through the same five stages. Tap a week to jump to its lessons.</p>
+    <h2 id="au-route-h">One big question a week</h2>
+    <p class="mh-sec-lead">Tap a week to jump to its lessons.</p>
   </div></div>
-  <ol class="au-stages" aria-label="The five stages">
-    {{- range $stages }}
-    <li class="au-stage st-{{ .k }}">{{ partial "icon.html" .i }}<b>{{ .n }}</b><small>{{ .d }}</small><em>{{ index $stageN .k | default 0 }} steps</em></li>
-    {{- end }}
-  </ol>
   <ol class="au-route">
     {{- range $weeks }}
     <li class="au-stop w{{ .n }}"><a href="#week-{{ .n }}">
@@ -163,12 +154,14 @@
   </ol>
 </section>
 
-<section class="mh-sec" id="overview" aria-labelledby="au-ov-h">
-  <div class="mh-sec-head"><div>
-    <span class="mh-sec-k">Unit overview</span>
-    <h2 id="au-ov-h">MYP framing</h2>
-    <p class="mh-sec-lead">{{ .Params.grades }} ({{ .Params.myp_years }}), {{ .Params.length | lower }}, {{ .Params.lessons_per_week }}. Adapt the concepts and questions to your own unit planner.</p>
-  </div></div>
+<section class="mh-sec au-plan" id="overview" aria-labelledby="au-ov-h">
+  <figure class="au-soi">
+    <span class="au-fk">Statement of inquiry</span>
+    <blockquote>{{ .Params.soi }}</blockquote>
+    <figcaption>Key concept + related concepts + global context in one transferable sentence. <a href="/statement-of-inquiry/">How to write your own, with the builder and 40 examples →</a></figcaption>
+  </figure>
+  <details class="au-fold" data-au-fold><summary>{{ partial "icon.html" "compass" }}<span><b id="au-ov-h">Notes for your MYP unit planner</b><small>Concepts, global context, inquiry questions and criteria</small></span></summary><div>
+  <p class="mh-sec-lead">{{ .Params.grades }} ({{ .Params.myp_years }}), {{ .Params.length | lower }}, {{ .Params.lessons_per_week }}. Adapt the concepts and questions to your own unit planner.</p>
   <div class="au-frame">
     <a class="au-fcard f-kc" href="{{ partial "term-url.html" (dict "tax" "key-concepts" "term" .Params.myp_key_concept) }}">
       <span class="au-fk">Key concept</span><b>{{ .Params.myp_key_concept }}</b><small>{{ .Params.myp_key_concept_why }}</small></a>
@@ -179,11 +172,6 @@
     <a class="au-fcard f-gc" href="{{ partial "term-url.html" (dict "tax" "global-contexts" "term" .Params.myp_global_context) }}">
       <span class="au-fk">Global context</span><b>{{ .Params.myp_global_context }}</b><small>{{ .Params.myp_global_context_why }}</small></a>
   </div>
-  <figure class="au-soi">
-    <span class="au-fk">Statement of inquiry</span>
-    <blockquote>{{ .Params.soi }}</blockquote>
-    <figcaption>Key concept + related concepts + global context in one transferable sentence. <a href="/statement-of-inquiry/">How to write your own, with the builder and 40 examples →</a></figcaption>
-  </figure>
   <div class="au-iq">
     {{- range slice (dict "k" "factual" "n" "Factual") (dict "k" "conceptual" "n" "Conceptual") (dict "k" "debatable" "n" "Debatable") }}
     <div class="au-iq-col iq-{{ .k }}"><h3>{{ .n }} questions</h3><ul>{{ range index $.Params.inquiry_questions .k }}<li>{{ . }}</li>{{ end }}</ul></div>
@@ -195,19 +183,20 @@
     <div class="au-crit-c cr-{{ lower .letter }}"><b>{{ .letter }}</b><span><strong>{{ .name }}</strong>{{ .how }}</span></div>
     {{- end }}
   </div>
+  </div></details>
 </section>
 
 {{- range $weeks }}
 {{- $wk := . }}
-<section class="mh-sec au-week w{{ .n }}" id="week-{{ .n }}" aria-labelledby="au-w{{ .n }}-h">
-  <header class="au-week-head">
+<section class="mh-sec au-week w{{ .n }}" id="week-{{ .n }}" aria-labelledby="au-w{{ .n }}-h"><details open data-au-week>
+  <summary class="au-week-head">
     <span class="au-week-n"><small>Week</small>{{ .n }}</span>
     <div>
       <h2 id="au-w{{ .n }}-h">{{ .w.title }}</h2>
       <p class="au-week-q">{{ partial "icon.html" .w.icon }}<span>Big question: {{ .w.question }}</span></p>
     </div>
     {{- with .marks }}<span class="au-stop-marks">{{ range . }}<i>{{ . }}</i>{{ end }}</span>{{ end }}
-  </header>
+  </summary>
   <ol class="au-lessons">
     {{- range .lessons }}
     <li class="au-lesson">
@@ -233,9 +222,16 @@
       {{- end }}
     </li>
     {{- end }}
-  </ol>
+  </ol></details>
 </section>
 {{- end }}
+{{- /* Phones: week 1 open, the others closed until they are tapped. A link to a closed part opens it; printing opens all. */}}
+<script>(function(){var D=document,w=[].slice.call(D.querySelectorAll('[data-au-week]')),all=w.concat([].slice.call(D.querySelectorAll('[data-au-fold]'))),c=D.querySelector('[data-au-copy]');
+if(matchMedia('(max-width:700px)').matches)w.forEach(function(d,i){d.open=i<1});
+function go(){var t=location.hash.length>1&&D.getElementById(location.hash.slice(1)),d=t&&t.querySelector('details');if(d&&!d.open){d.open=true;t.scrollIntoView()}}
+addEventListener('hashchange',go);go();D.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)go()});
+addEventListener('beforeprint',function(){all.forEach(function(d){d.open=true})});
+if(c&&navigator.clipboard){c.hidden=false;c.onclick=function(){navigator.clipboard.writeText(location.href.split('#')[0]).then(function(){c.lastChild.textContent='Link copied'})}}})();</script>
 
 {{- with $pack }}
 {{- $isLive := and (eq .status "live") .price .buy_url }}
@@ -274,7 +270,7 @@
 
 <section class="mh-sec" aria-label="More planning">
   <div class="au-more">
-    <a href="/sequences/">{{ partial "icon.html" "clipboard" }}<b>Shorter sequences</b><small>Six 2 to 3 week sequences for other topics</small></a>
+    <a href="/sequences/">{{ partial "icon.html" "clipboard" }}<b>All whole units</b><small>{{ len (partialCached "units/data.html" site "units").all }} units, by subject and grade</small></a>
     <a href="{{ $ui.generators_url }}">{{ partial "icon.html" "note" }}<b>All worksheet generators</b><small>Free, printable, with answer keys</small></a>
     <a href="/unit-planning/">{{ partial "icon.html" "compass" }}<b>Unit planning hub</b><small>Concepts, contexts and unit plans</small></a>
   </div>

@@ -1,0 +1,24 @@
+{{- /* The whole units (data/units.yaml + content/sequences/*-unit.md). Cached: partialCached "units/data.html" site.
+       Returns {all: [item], maths: [item], science: [item], at: {address of a step: {url, name, week, weeks}}}.
+       An item: id, url, title, grades ("Grades 7–9"), g [7 8 9], weeks (7), subj, strand, tone (a colour class).
+       The build stops if a unit page is missing from the data file, or the other way round. */ -}}
+{{- $tone := dict "Number" "num" "Algebra" "alg" "Shape" "shp" "Data" "dat" "Physics" "phy" "Chemistry" "che" "Biology" "bio" "Earth and space" "ear" -}}
+{{- $S := newScratch -}}{{- $seen := slice -}}
+{{- range $subj := slice "maths" "science" -}}{{- $S.Set $subj slice -}}
+{{- range index site.Data.units $subj -}}{{- $u := . -}}
+  {{- with site.GetPage (printf "/sequences/%s-unit" .id) -}}
+    {{- $seen = $seen | append .RelPermalink -}}{{- $g := partial "grades/of.html" (dict "grades" .Params.grades) -}}
+    {{- $n := len .Params.weeks -}}
+    {{- $item := dict "id" $u.id "url" .RelPermalink "title" .Params.card_title "grades" .Params.grades "g" $g "weeks" $n "subj" $subj "strand" $u.strand "tone" (index $tone $u.strand) -}}
+    {{- if not $item.tone -}}{{- errorf "data/units.yaml: %s has an unknown strand %q" $u.id $u.strand -}}{{- end -}}
+    {{- if not (fileExists (printf "static/img/units/%s.webp" $u.id)) -}}{{- errorf "data/units.yaml: no picture static/img/units/%s.webp (run tools/comics/unit_art.py)" $u.id -}}{{- end -}}
+    {{- $S.Add $subj (slice $item) -}}
+    {{- $url := .RelPermalink -}}{{- $name := .Params.card_title -}}
+    {{- range $i, $w := .Params.weeks -}}{{- range $w.lessons -}}{{- range .steps -}}
+      {{- $a := printf "%s/" (strings.TrimSuffix "/" (index (split .page "#") 0)) -}}{{- if hasSuffix $a ".html/" -}}{{- $a = strings.TrimSuffix "/" $a -}}{{- end -}}
+      {{- if not (index ($S.Get "at" | default dict) $a) -}}{{- $S.SetInMap "at" $a (dict "url" $url "name" $name "week" (add $i 1) "weeks" $n) -}}{{- end -}}
+    {{- end -}}{{- end -}}{{- end -}}
+  {{- else -}}{{- errorf "data/units.yaml: no unit page for %s" .id -}}{{- end -}}
+{{- end -}}{{- end -}}
+{{- range where (where site.RegularPages "Section" "sequences") "Params.layout" "unit" -}}{{- if not (in $seen .RelPermalink) -}}{{- errorf "%s is missing from data/units.yaml" .File.Path -}}{{- end -}}{{- end -}}
+{{- return dict "maths" ($S.Get "maths") "science" ($S.Get "science") "all" (append ($S.Get "science") ($S.Get "maths")) "at" ($S.Get "at") -}}

@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP unit on energy, heat and insulation, Grade
 date: 2027-01-01
 url: "/sequences/energy-unit/"
 layout: "unit"
+share_image: "img/og/units/energy.jpg"
 search_subjects: ["Physics", "Science"]
 search_terms: ["energy unit", "heat unit", "energy transfer unit", "heat transfer unit plan", "insulation unit", "conduction convection radiation unit"]
 math: false

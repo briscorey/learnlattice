@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP angles unit for Grades 6–8: lines, trian
 date: 2027-01-01
 url: "/sequences/angles-unit/"
 layout: "unit"
+share_image: "img/og/units/angles.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["angles unit", "angles and shapes unit", "angles unit plan", "polygons unit", "triangles and angles unit", "parallel lines unit"]
 math: false

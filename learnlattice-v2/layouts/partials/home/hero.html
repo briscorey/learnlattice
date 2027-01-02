@@ -24,7 +24,7 @@
           {{- range partial "grades/list.html" "live" }}<label><input type="radio" name="grade" value="{{ .num }}"><span><span class="hc-sr">Grade </span>{{ .num }}</span></label>{{ end }}</div></fieldset>
         <button type="submit" class="hc-btn hc-btn--ink">Show me what you have</button>
       </form>
-      <p class="hc-also"><a href="/labs/">Try a lab</a> <a href="/students/">I'm a student</a> <a href="/us-standards/">Not an IB school?</a></p>
+      <p class="hc-also"><a href="/sequences/">Whole units</a> <a href="/students/">I'm a student</a> <a href="/us-standards/">Not an IB school?</a> <a href="/resources/#my-shelf" data-hc-shelf hidden>My shelf</a></p>
       {{ partial "home/season.html" . }}
     </div>
 

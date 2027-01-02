@@ -7,6 +7,7 @@ seo_description: "Free eight-week MYP Science unit on forces and motion, Grades 
 date: 2026-12-29
 url: "/sequences/forces-unit/"
 layout: "unit"
+share_image: "img/og/units/forces.jpg"
 search_subjects: ["Physics", "Science"]
 search_terms: ["forces unit", "forces unit plan", "forces and motion unit"]
 math: false

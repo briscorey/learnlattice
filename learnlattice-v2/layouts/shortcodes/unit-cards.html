@@ -1,5 +1,4 @@
-{{- /* {{< unit-cards >}}: the full units (content/sequences, layout "unit") and the short maths sequences, on /unit-planning/ */ -}}
-<div class="ll-cards">
-{{- range $i, $p := where (where site.RegularPages "Section" "sequences") "Params.layout" "unit" }}<a class="ll-card {{ index (slice "ll-c-sun" "ll-c-violet") (mod $i 2) }}" href="{{ .RelPermalink }}"><span class="ll-card-icon">{{ partial "icon.html" "calendar-week" }}</span><strong>{{ .Params.card_title }}</strong><small>{{ .Params.grades }}. {{ .Params.length }}, with lessons, practice and assessments in order.</small></a>{{ end }}
-{{- with site.GetPage "/sequences" }}{{ $s := .Params.sequences }}<a class="ll-card ll-c-teal" href="{{ .RelPermalink }}"><span class="ll-card-icon">{{ partial "icon.html" "ladder" }}</span><strong>{{ len $s }} short maths sequences</strong><small>Four or five tasks in teaching order, from an easy start to an assessed task.</small></a>{{ end }}
-</div>
+{{- /* {{< unit-cards >}}: five of the whole units as picture cards and the link to all of them, on /unit-planning/ */ -}}
+{{- $U := partialCached "units/data.html" site "units" -}}{{- partial "units/css.html" .Page -}}
+<ul class="uns uns--row">{{ range slice 0 1 2 3 4 }}{{ $l := cond (modBool . 2) $U.maths $U.science }}{{ partial "units/card.html" (index $l (mul . 2)) }}{{ end }}</ul>
+<p style="margin-top:18px"><a href="/sequences/"><b>See all {{ len $U.all }} whole units</b></a>, by subject and grade. Only two or three weeks? There are also <a href="/sequences/#short">six short maths sequences</a>.</p>

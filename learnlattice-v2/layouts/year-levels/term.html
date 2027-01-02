@@ -77,6 +77,10 @@
 </div>
 {{ partial "find/panel.html" (dict "page" . "grade" $gradeNum) }}
 <section class="fd-topics" aria-labelledby="gs-h" data-fd-topics>
+  {{- $U := partialCached "units/data.html" site "units" }}{{ $us := slice }}{{ $um := slice }}
+  {{- range $U.science }}{{ if in .g $gradeNum }}{{ $us = $us | append . }}{{ end }}{{ end }}{{ range $U.maths }}{{ if in .g $gradeNum }}{{ $um = $um | append . }}{{ end }}{{ end }}
+  {{- $row := slice (index $us 0) (index $um 0) (index $us 1) (index $um 1) (index $us 2) }}{{ $nu := add (len $us) (len $um) }}
+  {{ partial "units/row.html" (dict "page" . "items" $row "title" (printf "Whole units for %s" $gradeTitle) "more" (printf "See all %d units for %s" $nu $gradeTitle) "url" (printf "/sequences/#grade-%d" $gradeNum) "id" "units") }}
   <h2 id="gs-h">Good places to start</h2>
   <div class="fd-grid">{{ range first 6 $cards }}{{ partial "find/card.html" . }}{{ end }}</div>
 </section>

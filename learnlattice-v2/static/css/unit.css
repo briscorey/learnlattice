@@ -35,32 +35,17 @@ html.dark .au{
 .au .ink-icon{width:1.2em;height:1.2em;flex:none;vertical-align:-.2em}
 .au .w1{--wc:var(--w1)}.au .w2{--wc:var(--w2)}.au .w3{--wc:var(--w3)}.au .w4{--wc:var(--w4)}.au .w5{--wc:var(--w5)}.au .w6{--wc:var(--w6)}.au .w7{--wc:var(--w7)}.au .w8{--wc:var(--w8)}
 .au .breadcrumbs{margin-bottom:14px;font-size:14px}
-.au .mh-hero{grid-template-columns:1.25fr .75fr}
+.au .mh-hero{grid-template-columns:1.1fr .9fr}
 
-/* hero art: equation tiles */
-.au-hero-art{position:relative;z-index:1;display:grid;gap:12px;justify-items:start}
-.au-tile{font:700 clamp(16px,1.8vw,21px)/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;padding:12px 18px;border-radius:16px;
-  background:var(--mh-card);border:2px solid var(--tc);color:var(--tc);box-shadow:6px 6px 0 var(--tcw);white-space:nowrap}
-.au-tile.t1{--tc:var(--w1);--tcw:var(--k-explainer-w);transform:rotate(-2deg)}
-.au-tile.t2{--tc:var(--w2);--tcw:var(--k-generator-w);margin-left:28px;transform:rotate(1.5deg)}
-.au-tile.t3{--tc:var(--w4);--tcw:var(--k-checkpoint-w);margin-left:6px;transform:rotate(-1deg)}
-.au-tile.t4{--tc:var(--w5);--tcw:var(--k-investigation-w);margin-left:40px;transform:rotate(2deg)}
-.au-tile.t5{--tc:var(--w3);--tcw:var(--k-task-w);margin-left:14px;transform:rotate(-1.5deg)}
 .au-btn-pack{border-color:var(--k-task);color:var(--k-task)}
 
-/* the five stages */
-.au-stages{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.au-stage{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "i s" "i e";column-gap:10px;align-items:center;
-  padding:14px 18px 14px 30px;color:#fff;background:var(--sc);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
-.au-stage:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);border-radius:18px 0 0 18px;padding-left:18px}
-.au-stage:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,18px 50%);border-radius:0 18px 18px 0}
-.au-stage .ink-icon{grid-area:i;width:30px;height:30px}
-.au-stage b{grid-area:b;font:700 17px/1.1 'Fraunces','Fraunces Fallback',serif}
-.au-stage small{grid-area:s;font-size:12.5px;line-height:1.3;}
-.au-stage em{grid-area:e;font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;margin-top:4px}
-.au-stage.st-explain{--sc:var(--k-explainer)}.au-stage.st-practise{--sc:var(--k-generator)}.au-stage.st-investigate{--sc:var(--k-investigation)}
-.au-stage.st-apply{--sc:var(--k-task)}.au-stage.st-assess{--sc:var(--k-summative)}
-html.dark .au-stage{color:#141c26}
+/* the hero picture (static/img/units), one example taped to it, and the keep and copy buttons */
+.au-pic{position:relative;z-index:1;padding:0 10px 10px 0}.au-pic img{display:block;width:100%;height:auto;border:2.5px solid var(--ink-pen,#1F2A2E);border-radius:14px;box-shadow:9px 9px 0 color-mix(in srgb,var(--c,var(--alg)) 38%,var(--mh-card))}
+.au-keep{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px}.au-copy{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 14px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:999px;background:var(--mh-card);color:var(--ink);font:700 15px/1.2 'Atkinson Hyperlegible',sans-serif;cursor:pointer}.au-copy[hidden]{display:none}.au-copy:hover{background:#FBE896;color:#1F2A2E}.au-copy:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}
+/* planner notes, closed; weeks that fold */
+.au-plan{scroll-margin-top:84px}.au-fold{margin-top:20px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:12px;background:var(--mh-card)}.au-fold>summary{display:flex;align-items:center;gap:14px;min-height:44px;padding:14px 20px;cursor:pointer;list-style:none}.au-fold>summary::-webkit-details-marker,.au-week summary::-webkit-details-marker{display:none}.au-fold>summary .ink-icon{width:32px;height:32px}.au-fold summary b{display:block;font:700 20px/1.25 'Fraunces','Fraunces Fallback',serif;color:var(--mh-ink)}.au-fold summary small{font-size:15px;color:var(--mh-muted)}
+.au-fold>summary::after,.au-week summary::after{content:"+";flex:none;margin-left:auto;font:700 30px/1 'Atkinson Hyperlegible',sans-serif;color:var(--mh-ink)}.au-fold[open]>summary::after,.au-week details[open]>summary::after{content:"−"}.au-fold>div{padding:4px 20px 22px}
+.au-week summary{list-style:none;cursor:pointer}.au-week details:not([open])>summary{margin-bottom:0}.au-week summary:focus-visible,.au-fold>summary:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}
 
 /* the route map: seven stops on a rainbow track */
 .au-route{list-style:none;margin:0;padding:22px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;position:relative}
@@ -200,21 +185,16 @@ html.dark .au-go{color:#141c26}
 @media (max-width:1100px){
   .au-route{grid-template-columns:repeat(4,1fr);row-gap:22px}
   .au-route::before{display:none}
-  .au-stages{grid-template-columns:repeat(3,1fr);row-gap:8px}
-  .au-stage,.au-stage:first-child,.au-stage:last-child{clip-path:none;border-radius:16px;padding:12px 14px;margin:0 4px}
   .au-crit{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:860px){
+  .au-pic{order:-1;max-width:420px}.au-btn-plan{display:none!important}
   .au .mh-hero{grid-template-columns:1fr}
-  .au-hero-art{grid-template-columns:1fr 1fr;justify-items:stretch}
-  .au-tile{margin-left:0!important;white-space:normal;text-align:center}
-  .au-frame,.au-iq{grid-template-columns:1fr}
+      .au-frame,.au-iq{grid-template-columns:1fr}
   .au-pack{grid-template-columns:1fr;padding:22px 18px}
   .au-more{grid-template-columns:1fr}
 }
 @media (max-width:560px){
-  .au-hero-art{display:none}
-  .au-stages{grid-template-columns:1fr 1fr}
   .au-route{grid-template-columns:1fr;gap:10px;padding-left:8px}
   .au-route::before{display:block;left:39px;right:auto;top:20px;bottom:20px;width:6px;height:auto;
     border-top:0;border-left:3px dashed color-mix(in srgb,var(--ink-pen,#1F2A2E) 45%,transparent)}

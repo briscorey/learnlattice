@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP Science unit on cells for Grades 7–9: mi
 date: 2026-12-29
 url: "/sequences/cells-unit/"
 layout: "unit"
+share_image: "img/og/units/cells.jpg"
 search_subjects: ["Biology", "Science"]
 search_terms: ["cells unit", "cells unit plan", "cell biology unit", "cells and life unit"]
 math: false

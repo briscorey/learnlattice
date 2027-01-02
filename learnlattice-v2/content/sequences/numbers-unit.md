@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP unit on negative numbers, order of operati
 date: 2027-01-01
 url: "/sequences/numbers-unit/"
 layout: "unit"
+share_image: "img/og/units/numbers.jpg"
 search_subjects: ["Mathematics"]
 search_terms: ["negative numbers unit", "integers unit", "factors and multiples unit", "number unit plan", "prime numbers unit", "grade 6 number unit"]
 math: false

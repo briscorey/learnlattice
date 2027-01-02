@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP waves unit for Grades 9–10: the wave equ
 date: 2026-12-31
 url: "/sequences/waves-unit/"
 layout: "unit"
+share_image: "img/og/units/waves.jpg"
 search_subjects: ["Physics", "Science"]
 search_terms: ["waves unit", "waves unit plan", "waves and sound unit", "sound unit", "wave equation unit"]
 math: false

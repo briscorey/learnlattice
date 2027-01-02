@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP unit on rocks, volcanoes and plate tectoni
 date: 2027-01-01
 url: "/sequences/rocks-unit/"
 layout: "unit"
+share_image: "img/og/units/rocks.jpg"
 search_subjects: ["Earth Science", "Science"]
 search_terms: ["rocks unit", "rock cycle unit", "plate tectonics unit", "volcanoes unit", "earth science unit plan", "earthquakes and volcanoes unit"]
 math: false

@@ -49,3 +49,6 @@ html.dark .fd-shelf { background: color-mix(in srgb, #FBE896 9%, var(--card)); }
 .fd-card--pic:hover .fd-p svg { transform: translateY(-3px) scale(1.02); }
 @media (max-width: 640px) { .sp .fd-card--pic { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 12px; padding: 0 12px 12px 0; justify-items: start; } .fd-p { grid-row: 1 / 6; justify-self: stretch; height: auto; min-height: 104px; margin: 0 0 -12px; } .fd-p svg { width: 96px; height: auto; } .fd-card--pic .sr-type { margin-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { .fd-p svg { transition: none; } .fd-card--pic:hover .fd-p svg { transform: none; } }
+
+/* room for the counts before they arrive, so the chips do not wrap a second time */
+.fd .sp-f i { display: inline-block; min-width: 1.9em; }

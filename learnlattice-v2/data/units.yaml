@@ -1,0 +1,38 @@
+# The whole units, in the order the library shows them (lowest grade first inside a group). Read by
+# layouts/partials/units/*.html (cards on /sequences/, home, subject pages, grade pages) and by tools/comics/unit_art.py.
+#   id      content/sequences/<id>-unit.md: the title, grades and weeks on a card come from that page
+#   strand  the colour and the small label of the card
+#   art     the picture: a comic, its panel and the top of the crop (0 to 95); or a scene in tools/comics/unit-scenes.js
+# After a change to `art`: CHROME=... python3 tools/comics/unit_art.py
+maths:
+  - {id: numbers, strand: Number, art: [below-zero, 4, 95]}
+  - {id: fractions, strand: Number, art: [does-a-half-plus-a-third-make-two-fifths, 6, 95]}
+  - {id: ratio, strand: Number, art: [does-adding-the-same-keep-the-taste, 1, 95]}
+  - {id: angles, strand: Shape, art: [do-longer-lines-make-a-bigger-angle, 1, 95]}
+  - {id: area, strand: Shape, art: [same-fence-same-field, 3, 95]}
+  - {id: algebra, strand: Algebra, art: [scene, algebra, 48]}
+  - {id: statistics, strand: Data, art: [is-the-average-what-most-people-have, 8, 95]}
+  - {id: transformations, strand: Shape, art: [does-a-mirror-swap-left-and-right, 7, 95]}
+  - {id: powers, strand: Number, art: [is-two-cubed-the-same-as-two-times-three, 1, 95]}
+  - {id: graphs, strand: Algebra, art: [is-that-graph-a-hill, 5, 82]}
+  - {id: quadratics, strand: Algebra, art: [is-x-plus-3-squared-x-squared-plus-9, 6, 95]}
+  - {id: trigonometry, strand: Shape, art: [does-double-the-angle-make-double-the-height, 1, 95]}
+  - {id: probability, strand: Data, art: [six-must-be-next, 8, 95]}
+science:
+  - {id: particles, strand: Chemistry, art: [where-did-the-sugar-go, 7, 60]}
+  - {id: ecosystems, strand: Biology, art: [are-rabbits-better-off-without-foxes, 1, 95]}
+  - {id: energy, strand: Physics, art: [why-does-metal-feel-colder, 1, 95]}
+  - {id: rocks, strand: Earth and space, art: [is-there-a-sea-of-lava-under-your-feet, 7, 24]}
+  - {id: space, strand: Earth and space, art: [is-it-earths-shadow-on-the-moon, 1, 60]}
+  - {id: cells, strand: Biology, art: [do-big-animals-have-big-cells, 4, 80]}
+  - {id: reactions, strand: Chemistry, art: [does-fire-destroy-things, 4, 95]}
+  - {id: acids, strand: Chemistry, art: [are-all-acids-dangerous, 1, 95]}
+  - {id: forces, strand: Physics, art: [do-moving-things-need-a-push, 5, 85]}
+  - {id: electricity, strand: Physics, art: [do-lamps-use-up-current, 2, 95]}
+  - {id: light, strand: Physics, art: [scene, light, 60]}
+  - {id: atoms, strand: Chemistry, art: [why-dont-we-fall-through-the-floor, 4, 95]}
+  - {id: genetics, strand: Biology, art: [is-the-dominant-gene-the-most-common, 1, 95]}
+  - {id: body-control, strand: Biology, art: [does-your-brain-pull-your-hand-away, 2, 95]}
+  - {id: waves, strand: Physics, art: [does-a-louder-shout-travel-faster, 3, 95]}
+  - {id: moles, strand: Chemistry, art: [does-a-mole-of-everything-weigh-the-same, 1, 95]}
+  - {id: climate, strand: Earth and space, art: [does-one-cold-day-end-global-warming, 1, 92]}

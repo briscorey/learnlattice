@@ -52,8 +52,8 @@ body{margin:0}
 .hc-opts input:checked+span{background:var(--wash-teal);box-shadow:inset 0 0 0 2px var(--hc-ink)}
 .hc-opts input:focus-visible+span{outline:3px solid var(--wash-blue-ink);outline-offset:3px}
 .hc-pick .hc-btn{justify-content:center}
-.hc-also{display:flex;gap:22px;margin:0 0 26px}
-.hc-also a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+.hc-also{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 26px}
+.hc-also a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}.hc-also a[hidden]{display:none}
 
 /* the seasonal card: a taped-in paper card (concept A), its tape and shadow in the season's tone */
 .hc-season{--t:var(--wash-blue);--ti:var(--wash-blue-ink);position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:14px;max-width:480px;padding:12px 20px 12px 12px;background:var(--hc-paper);border:1.5px solid var(--hc-ink);border-radius:4px;text-decoration:none;--s:7px;box-shadow:var(--s) var(--s) 0 var(--t);transform:rotate(-1.3deg);transition:.25s}

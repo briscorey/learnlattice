@@ -7,6 +7,7 @@ seo_description: "Free seven-week MYP acids and alkalis unit for Grades 7–9: i
 date: 2026-12-30
 url: "/sequences/acids-unit/"
 layout: "unit"
+share_image: "img/og/units/acids.jpg"
 search_subjects: ["Chemistry", "Science"]
 search_terms: ["acids unit", "acids and alkalis unit", "acids and bases unit", "acids and alkalis unit plan", "pH unit", "acids and bases unit plan"]
 math: false

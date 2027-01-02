@@ -238,3 +238,12 @@ html.dark .hf-games { --tk: #F0D48A; background: color-mix(in srgb, var(--wash-y
 .hf-trio .hf-card-c { font-size: 38px; } .hf-trio .hf-card-t { font-size: 16.5px; } .hf-trio .hf-card-k { letter-spacing: .02em; text-transform: none; font-size: 12px; } .hf-trio .hf-card-top { gap: 8px; padding-bottom: 6px; } .hf-trio .hf-rub { display: none; }
 .hf-trio .hf-face { box-shadow: 8px 8px 0 var(--t); } .hf-trio .hf-face b { font-size: clamp(32px, 3.2vw, 50px); } .hf-trio .hf-def { font-size: 16px; min-height: 4.5em; }
 @media (max-width: 960px) { .hf-trio { grid-template-columns: minmax(0, 1fr); } .hf-trio .hf-band + .hf-band { border-left: 0; border-top: 2px solid var(--i-); } }
+
+/* the whole units: the heading on one line above five picture cards */
+.hf-units { --t: var(--wash-blue); --tk: var(--wash-blue-ink); padding: clamp(36px, 4vw, 60px) 0; border-top: 2px solid var(--i-); background: color-mix(in srgb, var(--wash-blue) 22%, var(--p-)); }
+html.dark .hf-units { background: color-mix(in srgb, var(--wash-blue) 8%, var(--p-)); }
+.hf-units .hf-in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.hf-units .hf-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 4px 34px; align-items: end; }
+.hf-units .hf-k { grid-column: 1 / -1; margin: 0 0 6px; } .hf-units .hf-head h2 { font-size: clamp(25px, 2.7vw, 38px); line-height: 1.1; margin: 0; } .hf-units .hf-dek, .hf-units .hf-more { margin: 0; }
+.hf-units .uns { min-width: 0; }
+@media (max-width: 960px) { .hf-units .hf-head { grid-template-columns: minmax(0, 1fr); gap: 10px; } }

@@ -7,6 +7,7 @@ seo_description: "Free eight-week MYP homeostasis unit for Grades 9–10: reflex
 date: 2026-12-31
 url: "/sequences/body-control-unit/"
 layout: "unit"
+share_image: "img/og/units/body-control.jpg"
 search_subjects: ["Biology", "Science"]
 search_terms: ["homeostasis unit", "body control unit", "nervous system unit", "hormones unit", "homeostasis unit plan", "blood sugar unit"]
 math: false
