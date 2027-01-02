@@ -1,3 +1,4 @@
+{{- /* The list of a taxonomy's terms. /subjects/ and /year-levels/ have their own (layouts/subjects/taxonomy.html, layouts/year-levels/taxonomy.html). */ -}}
 {{ define "main" }}
 
 <div class="page-header">
@@ -9,12 +10,10 @@
   <div class="taxonomy-grid">
     {{ range .Data.Terms.Alphabetical }}
       {{ $page := .Page }}
-      {{- $art := cond (eq $.Data.Plural "subjects") (partial "subject-art.html" $page.Title) "" }}
-      <a class="taxonomy-card{{ with $art }} taxonomy-card--art{{ end }}" href="{{ $page.RelPermalink }}">
-        {{- with $art }}<div class="taxonomy-card-art">{{ partial "art.html" (dict "name" . "page" $) }}</div>{{ end }}
-        <div class="taxonomy-card-count">{{ .Count }} resources</div>
+      <a class="taxonomy-card" href="{{ $page.RelPermalink }}">
+        <div class="taxonomy-card-count">{{ .Count }} resource{{ if ne .Count 1 }}s{{ end }}</div>
         <h2>{{ $page.Title }}</h2>
-        <p>{{ $page.Description | default "Browse this collection of inquiry-based resources." }}</p>
+        {{ with $page.Description }}<p>{{ . }}</p>{{ end }}
       </a>
     {{ end }}
   </div>

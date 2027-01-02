@@ -1,5 +1,5 @@
 {{- /* A worksheet generator skill page (/worksheets/<branch>/<skill>/), in the order of the plan's "Anatomy of a
-       worksheet page": title, promise, generator, ad slot 1, worked examples, curriculum tags, ad slot 2, related
+       worksheet page": title, promise, generator (Print right under the level), save button, ad slot 1, worked examples, curriculum tags, ad slot 2, related
        skills and the paid pack box, newsletter. Data: front matter + data/worksheets.yaml. */ -}}
 {{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/maths-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/worksheet-generator.css") }}{{ partial "css.html" (dict "page" . "href" "/css/worksheet-offers.css") }}{{ partial "worksheets/skill-css.html" . }}{{ partial "eal/head.html" . }}{{ end }}
 {{ define "main" }}
@@ -14,14 +14,12 @@
 <div class="mh ws b-{{ $bk }}">
 <div class="ws-wrap">
   <div class="breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $sub.subject_url }}">{{ $sub.name }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $sub.hub }}">{{ $sub.label }}</a><span class="bc-sep" aria-hidden="true">›</span><a href="{{ $b.url }}">{{ $b.short }}</a><span class="bc-sep" aria-hidden="true">›</span><span aria-current="page">{{ $s.title }}</span></div>
-  <header class="ws-hero{{ if $hasVis }} ws-hero--vis{{ end }}">
+  <header class="ws-hero ws-hero--gen{{ if $hasVis }} ws-hero--vis{{ end }}">
     <div class="mh-symbols" aria-hidden="true">{{ range $b.symbols }}<i>{{ . }}</i>{{ end }}</div>
     <p class="mh-kicker">Free generator · {{ $s.grades }} · no login</p>
     <h1>{{ .Title }}</h1>
     <p class="ws-promise">{{ .Params.promise }}</p>
     {{ partial "checked-by.html" . }}
-    <ul class="ws-chips" aria-label="Curriculum">{{ range $s.tags }}<li>{{ . }}</li>{{ end }}<li class="ws-chip-lv">Bronze · Silver · Gold</li></ul>
-    {{ partial "keep-share.html" (dict "page" . "type" "Worksheet generator") }}
     {{- if $hasVis }}{{ partial $vis . }}{{ end }}
   </header>
 </div>
@@ -29,6 +27,13 @@
 {{ partial "worksheets/generator.html" (dict "page" . "skill" $s) }}
 
 <div class="ws-wrap">
+  {{- if $hasVis }}
+  {{- /* narrow screens: the diagram moves below the generator, so Print is near the top. It is hidden in the hero there
+         (worksheet-generator.css), so nothing jumps; on a wide screen it goes back to the hero. */}}
+  <div class="ws-vis-below" data-vis-below></div>
+  <script>(function(){var d=document.querySelector('[data-vis-below]'),h=document.querySelector('.ws-hero--vis'),v=h&&h.querySelector('.ws-vis');if(!d||!v||!window.matchMedia)return;var m=matchMedia('(max-width:900px)');function f(){var t=m.matches?d:h;if(v.parentNode!==t)t.appendChild(v)}f();if(m.addEventListener)m.addEventListener('change',f)})()</script>
+  {{- end }}
+  {{ partial "keep-share.html" (dict "page" . "type" "Worksheet generator") }}
   {{ partial "worksheets/more-in.html" $s }}
   {{ partial "topic-row.html" (dict "page" .) }}
   {{ partial "worksheets/ad-slot.html" "below-generator" }}

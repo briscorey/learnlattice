@@ -104,7 +104,7 @@ function num(s){ // a number expression: digits, . + − × / ^ ( ) √; returns
 }
 function norm(s,v){
   return String(s==null?'':s).toLowerCase().replace(/[−–—﹣－]/g,'-').replace(/\+\s*\/?\s*-/g,'±').replace(/square root of|sqrt|root/g,'√').replace(/[×·]/g,'*').replace(/÷/g,'/')
-    .replace(/(?<![a-z])(cm²|cm2|cm|mm|metres?|meters?|m|seconds?|secs?|s|units?|integers?|numbers?)(?![a-z])/g,' ').replace(/≈/g,'=');
+    .replace(/(^|[^a-z])(cm²|cm2|cm|mm|metres?|meters?|m|seconds?|secs?|s|units?|integers?|numbers?)(?![a-z])/g,'$1 ').replace(/≈/g,'=');
 }
 function readVals(input,v){ // -> {vals:[{v,dp,surd,rads}]} or {err}
   var s=norm(input,v).replace(/\s+(or|and)\s+|[,;&]|\s+(or|and)$/g,'|').replace(/\s+/g,'');

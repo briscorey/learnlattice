@@ -57,7 +57,6 @@
 
   {{ block "scripts" . }}{{ end }}
   <script src="{{ partialCached "asset.html" "/js/micro-interactions.js" "/js/micro-interactions.js" }}" defer></script>
-  {{ if eq .Section "resources" }}<script src="{{ partialCached "asset.html" "/js/curiosity.js" "/js/curiosity.js" }}" defer></script>{{ end }}
 
   <!-- KaTeX auto-render (only on pages that contain maths) -->
   {{ if .Store.Get "hasMaths" }}

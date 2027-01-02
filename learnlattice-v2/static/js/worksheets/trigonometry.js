@@ -293,7 +293,7 @@ function hit(q,n,V){
 const YES=(q,h)=>({correct:true,feedback:h===2?'Correct!':`Correct. To ${q.m==='s'?'3 s.f.':'1 d.p.'} it is ${q.answerText}: keep the full calculator value until the end.`});
 function check(q,s0){
   var s=String(s0==null?'':s0).toLowerCase().replace(/[−–—]/g,'-').replace(/[≈~]/g,'=')
-    .replace(/(?<![a-z])(cm|mm|km|m|metres?|meters?|centimetres?|millimetres?|kilometres?|units?|degrees?|deg|sq|square)(?![a-z])(\^?2)?/g,' ').replace(/[°²]/g,' ')
+    .replace(/(^|[^a-z])(cm|mm|km|m|metres?|meters?|centimetres?|millimetres?|kilometres?|units?|degrees?|deg|sq|square)(?![a-z])(\^?2)?/g,'$1 ').replace(/[°²]/g,' ')
     .replace(/(θ|theta|x|h|d|area|angle|bearing|b)\s*[₁₂12]?\s*=/g,' ').replace(/^\s*=/,'').replace(/\s+/g,' ').trim();
   if(!s) return no('parse','Type your answer first.');
   if(q.m==='aa'){

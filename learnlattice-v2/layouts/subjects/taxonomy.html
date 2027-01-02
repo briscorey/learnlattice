@@ -1,0 +1,31 @@
+{{- /* /subjects/: two subjects, each with its topics as picture tiles. The topics, their names and one-line lists come from
+       data/subject_topics.yaml; a topic that joins two subject pages (Biology and Ecology, Earth and Space) gets one tile for
+       each page. Only the index page uses this file (kind "taxonomy"); the subject pages keep their own layouts. */ -}}
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "page" . "tone" "green" "kicker" "Maths and science · Grades 6–10" "title" .Title "lead" "Pick a subject, or go straight to a topic." "art" "mathematics") }}
+<style>.sj{max-width:1200px;margin:0 auto;padding:10px 20px 56px;box-sizing:border-box}.sj-s{margin:26px 0 0}.sj-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:0 0 14px}.sj-h h2{margin:0;font:700 30px/1.15 'Fraunces','Fraunces Fallback',serif;letter-spacing:-.02em;color:var(--ink)}
+.sj-h .btn-primary{font-size:16px;padding:8px 24px}
+.sj-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}.sj-g--6{grid-template-columns:repeat(6,minmax(0,1fr))}.sj-g li{margin:0}
+.sj-t{display:grid;grid-template-rows:auto auto 1fr;gap:4px;height:100%;box-sizing:border-box;padding:14px 16px 16px;border:1.5px solid var(--ink-pen,#1F2A2E);border-radius:6px;background:var(--surface-card,#fff);box-shadow:4px 4px 0 var(--k);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.sj .sj-t .art{display:block;width:100%;max-width:130px;height:auto}.sj-t b{font:700 20px/1.2 'Fraunces','Fraunces Fallback',serif}.sj-t small{font-size:14.5px;line-height:1.45;color:var(--ink-light)}
+.sj-t:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--k)}.sj-t:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}html.dark .sj-t{box-shadow:4px 4px 0 color-mix(in srgb,var(--k) 50%,#1F2A2E)}
+@media (max-width:1060px){.sj-g,.sj-g--6{grid-template-columns:repeat(6,minmax(0,1fr))}.sj-g li{grid-column:span 2}.sj-g--5 li:nth-last-child(-n+2){grid-column:span 3}}
+@media (max-width:640px){.sj{padding:4px 14px 40px}.sj-g,.sj-g--6{display:block}.sj-t{grid-template-columns:72px 1fr;grid-template-rows:auto 1fr;column-gap:14px;height:auto;padding:12px 14px;margin:0 0 12px}.sj .sj-t .art{grid-row:1/span 2;width:72px}.sj-t b{align-self:end}}
+@media (prefers-reduced-motion:reduce){.sj-t{transition:none}.sj-t:hover{transform:none}}</style>
+<div class="sj">
+  {{- $tone := dict "number-sense" "#A9D3F5" "fractions" "#FBD3A6" "algebra" "#D9C6F5" "geometry" "#A9E2CB" "statistics" "#F6C3D8" "physics" "#A9D3F5" "chemistry" "#FBD3A6" "biology" "#A9E2CB" "ecology" "#C9E4DE" "earth-science" "#FFE48A" "space-science" "#D9C6F5" -}}
+  {{- /* a topic with two pages: the one-line list is split between its two tiles */ -}}
+  {{- $own := dict "biology" "Cells, body systems, plants, genetics and evolution" "ecology" "Food webs, ecosystems and the living world around us" "earth-science" "Rocks, plate tectonics and climate" "space-science" "The solar system, seasons and stars" -}}
+  {{- range site.Data.subject_topics.subjects }}{{ $S := . }}
+  {{- $tiles := slice }}{{ range $T := .topics }}{{ $many := gt (len .see_all) 1 }}{{ range .see_all }}{{ $k := path.Base . }}{{ with site.GetPage . }}{{ $tiles = $tiles | append (dict "k" $k "u" .RelPermalink "t" (cond $many .Title $T.label) "s" (index $own $k | default $T.subtitle)) }}{{ end }}{{ end }}{{ end }}
+  <section class="sj-s" aria-labelledby="sj-{{ .key }}">
+    <div class="sj-h"><h2 id="sj-{{ .key }}">{{ .label }}</h2><a class="btn-primary" href="{{ .page }}">All {{ cond (eq .key "mathematics") "maths" (lower .label) }}</a></div>
+    <ul class="sj-g sj-g--{{ len $tiles }}">
+      {{- range $tiles }}
+      <li><a class="sj-t" href="{{ .u }}" style="--k:{{ index $tone .k | default "#A9D3F5" }}">{{ with partial "subject-art.html" .k }}{{ partial "art-use.html" (dict "name" . "page" $) }}{{ end }}<b>{{ .t }}</b><small>{{ .s }}</small></a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

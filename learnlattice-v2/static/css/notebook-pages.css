@@ -281,9 +281,6 @@ body:has(.games-showcase) { background-color: var(--paper) !important; }
 .abn .nb-sticky h2 { font-size: 26px; }
 .blog-margin #TableOfContents { position: static !important; top: auto !important; width: auto !important; max-height: none !important; overflow: visible !important; }
 .gcard::before, .gcard::after { content: none !important; }
-.curiosity-icon.ink-icon { width: 34px; height: 34px; flex: none; color: var(--ink-pen); --icon-accent: var(--iodine); }
-.curiosity-card { border: 1.5px solid var(--ink-pen) !important; border-radius: 4px !important; box-shadow: 4px 4px 0 var(--iodine) !important; background: var(--surface-card) !important; }
-.curiosity-label { font: 600 22px/1 var(--hand) !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--iodine) !important; }
 
 /* fixes from phone and dark-mode screenshots */
 @media (max-width: 640px) {

@@ -2,7 +2,10 @@
 
 {{ partial "page-hero.html" (dict "page" . "tone" "blue" "kicker" "Choose your grade" "title" (partial "grades/range-text.html" .) "lead" "Everything for one grade in one place: lessons, labs, worksheets, tests and games." "art" "grade-8") }}
 
-<section style="max-width:1200px;margin:32px auto;padding:0 24px;">
+<style>.yl{max-width:1200px;margin:24px auto 32px;padding:0 20px;box-sizing:border-box}.yl .taxonomy-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.yl .taxonomy-card{padding:20px 18px}.yl .taxonomy-card h2{font-size:25px;margin-bottom:6px}.yl .taxonomy-card p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-light)}.yl .taxonomy-card-count{margin-bottom:8px;font-size:13px;letter-spacing:.04em}.yl .k-card-art{max-width:150px}
+@media (max-width:1060px){.yl .taxonomy-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.yl .taxonomy-card{grid-column:span 2}.yl .taxonomy-card:nth-last-child(-n+2){grid-column:span 3}}
+@media (max-width:640px){.yl{padding:0 14px}.yl .taxonomy-grid{display:block}.yl .taxonomy-card{display:grid;grid-template-columns:84px 1fr;column-gap:14px;align-items:start;margin:0 0 14px;padding:14px}.yl .k-card-art{grid-row:1/span 3;width:84px;margin:0}.yl .taxonomy-card-count{margin:0}.yl .taxonomy-card h2{margin:0 0 2px}}</style>
+<section class="yl">
   <div class="taxonomy-grid">
     {{/* one card per LIVE grade in data/grades.yaml (label, slug, blurb) */}}
     {{ range $reg := partial "grades/list.html" "live" }}

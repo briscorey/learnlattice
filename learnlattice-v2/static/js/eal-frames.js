@@ -285,7 +285,7 @@
       var models = $$('.ef-model', c);
       var mine = models.filter(function (m) { return m.getAttribute('data-subject') === state.subj; });
       models.forEach(function (m) { m.hidden = mine.length > 0 && mine.indexOf(m) < 0; });
-      $$('.ef-tag', c).forEach(function (t) { t.style.opacity = t.getAttribute('data-subj') === state.subj ? '' : '.45'; });
+      $$('.ef-tag', c).forEach(function (t) { t.classList.toggle('is-other', t.getAttribute('data-subj') !== state.subj); });
     });
     // writing genres follow the support level
     $$('.ef-genre', page).forEach(function (g) {
