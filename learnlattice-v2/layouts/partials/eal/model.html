@@ -3,7 +3,8 @@
        Returns nil when the page names no unit or none of its units has data/eal/terms/<id>.yaml (then nothing renders),
        else a dict:
          units  [{id title colour icon subject url chips}]  url: the built /eal/<id>/ page or ""; chips: the tier-3 terms used on this page, at most 8
-                                                    (with fewer than 5, other terms of the unit fill up to 5)
+                                                    (then tier-2 terms used on this page, up to 6; then other terms of the
+                                                    unit, up to 5)
          words  for the inline tooltip JSON: "id|term|family form|..." for tier-3 and tier-2 terms (or family forms)
                 found in the page text, plus the chips (all the browser needs to underline words). Tier-1 general words
                 are never underlined (they stay in the unit's word file and on /eal/ pages).
@@ -41,6 +42,7 @@
     {{- end -}}
     {{- $chips := slice -}}
     {{- range $used }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 8) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
+    {{- range $used }}{{ if and (eq (int (.tier | default 0)) 2) (lt (len $chips) 6) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
     {{- range $unused }}{{ if and (eq (int (.tier | default 0)) 3) (lt (len $chips) 5) }}{{ $chips = $chips | append . }}{{ end }}{{ end -}}
     {{- $units = $units | append (dict "id" $u "title" ($info.title | default (humanize $u)) "colour" ($info.colour | default "") "icon" ($info.icon | default "book") "subject" ($info.subject | default "Science") "url" $url "chips" $chips) -}}
     {{- range $used | append $chips -}}
