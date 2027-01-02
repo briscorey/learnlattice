@@ -21,6 +21,7 @@ maths:
 science:
   - {id: particles, strand: Chemistry, art: [where-did-the-sugar-go, 7, 60]}
   - {id: ecosystems, strand: Biology, art: [are-rabbits-better-off-without-foxes, 1, 95]}
+  - {id: body, strand: Biology, art: [is-your-blood-blue-inside, 4, 95]}
   - {id: energy, strand: Physics, art: [why-does-metal-feel-colder, 1, 95]}
   - {id: rocks, strand: Earth and space, art: [is-there-a-sea-of-lava-under-your-feet, 7, 24]}
   - {id: space, strand: Earth and space, art: [is-it-earths-shadow-on-the-moon, 1, 60]}

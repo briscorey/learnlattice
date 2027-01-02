@@ -169,6 +169,6 @@ All four are on one page, with student papers and teacher copies: [the cells ass
 - **Grade 7 classes:** in week 6, use [The Sunrise Drink Challenge](/resources/the-sunrise-drink-diffusion-challenge/), a Criterion B task on diffusion for Grades 7–8, and open the diffusion lab only after the plans are in. For Criterion D, [Salt in the Fields](/resources/salt-in-the-fields-criterion-d/) is written for Grades 7–8.
 - **Grade 8 and 9 classes:** the cube investigation in week 5 has a Year 3 rubric, so you can use it for Criterion C in place of Measuring Cells.
 - **Grade 9 classes:** add [Catching Cells in the Act](/resources/grade-9-cell-division-and-reproduction-companion-investigation-pack/), on how cells divide, before the Criterion D task.
-- **What comes next:** photosynthesis and respiration. Start with the comic [What do plants eat?](/comics/what-do-plants-eat/), the [photosynthesis lab](/labs/photosynthesis/) and the [yeast lab](/labs/yeast/).
+- **What comes next:** [the body at work](/sequences/body-unit/), where cells build organs and systems, or photosynthesis and respiration. Start with the comic [What do plants eat?](/comics/what-do-plants-eat/), the [photosynthesis lab](/labs/photosynthesis/) and the [yeast lab](/labs/yeast/).
 - **For Grades 9–10:** the [body control unit](/sequences/body-control-unit/) for Grades 9–10 shows how nerve cells and hormones keep the body in balance.
 - **Multilingual learners:** the [cells word bank](/eal/cells/) has pictures, simple meanings and read-aloud. Every lab has four key words with a picture.

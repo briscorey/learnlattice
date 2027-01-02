@@ -217,6 +217,23 @@
     - { label: "Germination lab", url: "/labs/germination/" }
     - { label: "Photosynthesis and respiration compared", url: "/resources/photosynthesis-and-cellular-respiration-comparison/" }
 
+- id: body-at-work
+  title: Body Systems
+  subject: Science
+  grades: [6, 7, 8]
+  colour: "#B3264A"
+  icon: "🫁"
+  summary: "Words for digestion, breathing, the heart and the blood: saliva, intestine, absorb, diaphragm, artery, vein, capillary and platelet."
+  big_idea: "Food and oxygen travel in the blood to every cell, and no system can do this alone."
+  links:
+    - { label: "The Body at Work unit (Grades 6 to 8)", url: "/sequences/body-unit/" }
+    - { label: "Comic: Is your blood blue inside?", url: "/comics/is-your-blood-blue-inside/" }
+    - { label: "Food tests lab", url: "/labs/food-tests/" }
+    - { label: "Heart rate lab", url: "/labs/heart-rate/" }
+    - { label: "Game: Blood Run", url: "/games/blood-run/" }
+    - { label: "The Body at Work Test (Criterion A)", url: "/resources/the-body-at-work-test-criterion-a/" }
+    - { label: "The Blood Bus (Criterion D)", url: "/resources/the-blood-bus-criterion-d/" }
+
 - id: genetics-and-evolution
   title: Genetics and Evolution
   subject: Science

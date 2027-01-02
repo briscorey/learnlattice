@@ -16,7 +16,8 @@ science:
   - {id: energy, t: "Energy", icon: bolt, colour: frac, see: {help: energy}, words: energy-and-heat, example: energy-numbers, labs: [bouncing-ball, insulation, fuels], practise: energy, check: {quick: energy}}
   - {id: waves, t: "Waves and sound", icon: wave, colour: num, see: {help: waves}, words: waves, example: wave-equation, labs: [sound-waves], practise: waves, check: {url: /games/wave-match/, t: "Wave Match game"}}
   - {id: cells, t: "Cells", icon: cell, colour: geo, see: {help: cells}, words: cells, labs: [microscope, osmosis], practise: magnification, check: {quick: cells}}
-  - {id: life, t: "Life processes", icon: heart-organ, colour: stat, words: life-processes, labs: [photosynthesis, heart-rate, yeast, enzymes], check: {url: /games/blood-run/, t: "Blood Run game"}}
+  - {id: life, t: "Life processes", icon: heart-organ, colour: stat, words: life-processes, labs: [photosynthesis, yeast, enzymes], check: {url: /games/topics/life/, t: "Life processes review games"}}
+  - {id: body, t: "Body systems", icon: lungs, colour: alg, see: {help: body}, words: body-at-work, example: body-numbers, labs: [heart-rate, food-tests], check: {url: /games/blood-run/, t: "Blood Run game"}}
   - {id: body-control, t: "Body control", icon: brain, colour: alg, see: {help: body-control}, words: body-control, example: control-loops, check: {url: /games/topics/body-control/, t: "Body control review games"}}
   - {id: ecosystems, t: "Ecosystems", icon: leaf, colour: geo, see: {help: food-webs}, words: ecosystems, example: ecosystem-numbers, labs: [quadrats], check: {url: /games/topics/ecosystems/, t: "Ecosystems review games"}}
   - {id: climate, t: "Energy and climate", icon: globe, colour: num, see: {help: climate}, words: climate, example: climate-numbers, check: {url: /games/topics/climate/, t: "Climate review games"}}

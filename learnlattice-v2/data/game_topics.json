@@ -1049,6 +1049,180 @@
    }
   ]
  },
+ "body": {
+  "id": "body",
+  "name": "Body systems",
+  "subject": "science",
+  "icon": "lungs",
+  "tone": "orange",
+  "grades": "6 to 8",
+  "cats": [
+   "Food on its way",
+   "Air in, air out",
+   "Heart and vessels",
+   "Inside the blood",
+   "Systems as a team"
+  ],
+  "n": 70,
+  "makers": 0,
+  "words": [
+   {
+    "t": "Gullet",
+    "d": "The tube of muscle that pushes food from the mouth to the stomach."
+   },
+   {
+    "t": "Saliva",
+    "d": "The liquid in your mouth that makes food wet and starts to cut starch."
+   },
+   {
+    "t": "Fibre",
+    "d": "The part of plant food that your body cannot cut."
+   },
+   {
+    "t": "Windpipe",
+    "d": "The tube that takes air to the lungs."
+   },
+   {
+    "t": "Ribs",
+    "d": "The bones that protect your heart and lungs and move when you breathe."
+   },
+   {
+    "t": "Vein",
+    "d": "A vessel that brings blood back to the heart."
+   },
+   {
+    "t": "Valve",
+    "d": "A small door that lets blood go in only one direction."
+   },
+   {
+    "t": "Red blood cell",
+    "d": "A cell with no nucleus that carries oxygen."
+   },
+   {
+    "t": "White blood cell",
+    "d": "A cell in the blood that fights germs."
+   },
+   {
+    "t": "Platelet",
+    "d": "A tiny part of the blood that helps to close a cut."
+   },
+   {
+    "t": "Organ",
+    "d": "A part of the body with its own job, such as the heart."
+   },
+   {
+    "t": "Sweat",
+    "d": "The water on your skin that cools you down."
+   }
+  ],
+  "qs": [
+   {
+    "c": "Food on its way",
+    "l": 1,
+    "q": "Protein is a long chain. What are its small parts called?",
+    "a": "Amino acids",
+    "x": "Your body takes the amino acids and builds its own proteins with them."
+   },
+   {
+    "c": "Food on its way",
+    "l": 2,
+    "q": "Your friend eats an apple. What can you NOT find out when you only listen?",
+    "a": "If starch becomes sugar",
+    "x": "A change into a new substance needs a chemical test, for example with Benedict’s solution."
+   },
+   {
+    "c": "Food on its way",
+    "l": 3,
+    "q": "A cow has a stomach with four parts and a very long gut. Why does it need them?",
+    "a": "Grass is very hard to digest",
+    "x": "Grass is full of cellulose. Bacteria in the stomach cut it slowly, so the cow needs time and space."
+   },
+   {
+    "c": "Air in, air out",
+    "l": 1,
+    "q": "What do your ribs do when you take a deep breath in?",
+    "a": "They move up and out",
+    "x": "Small muscles between the ribs pull them up and out. The space in the chest gets larger."
+   },
+   {
+    "c": "Air in, air out",
+    "l": 2,
+    "q": "Why must you not put food in your mouth when you run and laugh?",
+    "a": "It can go into the windpipe",
+    "x": "A small lid closes the windpipe when you swallow. If you breathe in at that moment, food can go the wrong way."
+   },
+   {
+    "c": "Air in, air out",
+    "l": 3,
+    "q": "Smoke kills the tiny hairs in the windpipe that move mucus up. What happens then?",
+    "a": "Dust and mucus go down into the lungs",
+    "x": "That is one reason why many smokers cough in the morning."
+   },
+   {
+    "c": "Heart and vessels",
+    "l": 1,
+    "q": "What can you feel on your wrist?",
+    "a": "Your pulse",
+    "x": "Each heartbeat sends a wave of blood through the arteries. You feel it where an artery is near the skin."
+   },
+   {
+    "c": "Heart and vessels",
+    "l": 2,
+    "q": "A heart pumps 70 mL with each beat and beats 60 times a minute. How much blood is that in one minute?",
+    "a": "4.2 litres",
+    "x": "70 × 60 = 4,200 mL = 4.2 litres. That is nearly all the blood in the body."
+   },
+   {
+    "c": "Heart and vessels",
+    "l": 3,
+    "q": "A trained runner has a resting heart rate of 45. Her friend has 70. Both hearts pump about 5 litres a minute. What is true?",
+    "a": "The runner’s heart pumps more with each beat",
+    "x": "5,000 ÷ 45 is about 111 mL, and 5,000 ÷ 70 is about 71 mL."
+   },
+   {
+    "c": "Inside the blood",
+    "l": 1,
+    "q": "What happens when platelets reach a cut in the skin?",
+    "a": "They stick together and close it",
+    "x": "With a net of protein they make a clot. It dries and becomes a scab."
+   },
+   {
+    "c": "Inside the blood",
+    "l": 2,
+    "q": "Why do blood services keep red cells in a fridge, but not for ever?",
+    "a": "The cells get old and stop working",
+    "x": "In many countries red cells can be used for 35 or 42 days."
+   },
+   {
+    "c": "Inside the blood",
+    "l": 3,
+    "q": "Carbon monoxide from a broken heater sticks to haemoglobin much more strongly than oxygen. Why is it so dangerous?",
+    "a": "The red cells cannot carry enough oxygen",
+    "x": "That is why homes with a gas heater need an alarm for this gas."
+   },
+   {
+    "c": "Systems as a team",
+    "l": 1,
+    "q": "What does sweat do for the body when you exercise?",
+    "a": "It cools the skin",
+    "x": "The water takes energy from the skin when it evaporates."
+   },
+   {
+    "c": "Systems as a team",
+    "l": 2,
+    "q": "Your breathing stays fast for some minutes after a sprint. Why?",
+    "a": "The muscles still need extra oxygen",
+    "x": "The body also has to take away carbon dioxide and other waste."
+   },
+   {
+    "c": "Systems as a team",
+    "l": 3,
+    "q": "On a hot day, you run at the same speed as on a cold day, but your heart beats faster. Why?",
+    "a": "Blood goes to the skin as well as to the muscles",
+    "x": "The body has to lose heat too. So the heart must send more blood each minute."
+   }
+  ]
+ },
  "life": {
   "id": "life",
   "name": "Life processes",

@@ -32,8 +32,19 @@ sets:
       - {criterion: B, slug: thirsty-cells-osmosis-challenge}
       - {criterion: C, slug: measuring-cells-microscope-criterion-c}
       - {criterion: D, slug: meat-without-the-animal-criterion-d}
-  genetics:
+  body:
     order: 3
+    title: "Body systems"
+    subject: science
+    grades: "Grades 6–8"
+    url: /assessment/body/
+    papers:
+      - {criterion: A, slug: the-body-at-work-test-criterion-a}
+      - {criterion: B, slug: lunchbox-detectives-food-tests-challenge}
+      - {criterion: C, slug: exercise-and-heart-rate-criterion-c}
+      - {criterion: D, slug: the-blood-bus-criterion-d}
+  genetics:
+    order: 4
     title: "Genetics"
     subject: science
     grades: "Grades 8–10"
@@ -44,7 +55,7 @@ sets:
       - {criterion: C, slug: pea-plant-ratios-criterion-c}
       - {criterion: D, slug: reading-every-babys-genome-criterion-d}
   ecology:
-    order: 4
+    order: 5
     title: "Ecosystems"
     subject: science
     grades: "Grades 6–9"
@@ -55,7 +66,7 @@ sets:
       - {criterion: C, slug: daisies-by-the-path-criterion-c}
       - {criterion: D, slug: the-beaver-question-criterion-d}
   light:
-    order: 5
+    order: 6
     title: "Light"
     subject: science
     grades: "Grades 7–9"
@@ -66,7 +77,7 @@ sets:
       - {criterion: C, slug: catching-the-picture-criterion-c}
       - {criterion: D, slug: lights-out-streetlights-criterion-d}
   forces:
-    order: 6
+    order: 7
     title: "Forces"
     subject: science
     grades: "Grades 7–9"
@@ -77,7 +88,7 @@ sets:
       - {criterion: C, slug: stretching-a-spring-criterion-c}
       - {criterion: D, slug: slower-streets-speed-limit-criterion-d}
   energy:
-    order: 7
+    order: 8
     title: "Energy and waves"
     subject: science
     grades: "Grades 6–10"
@@ -96,7 +107,7 @@ sets:
       - {criterion: C, slug: ripples-in-a-tank-criterion-c, topic: "Waves and sound"}
       - {criterion: D, slug: quiet-the-sea-criterion-d, topic: "Waves and sound"}
   electricity:
-    order: 8
+    order: 9
     title: "Electricity and magnets"
     subject: science
     grades: "Grades 7–10"
@@ -107,7 +118,7 @@ sets:
       - {criterion: C, slug: resistance-of-a-wire-criterion-c}
       - {criterion: D, slug: magnets-at-the-recycling-centre-criterion-d}
   earth-space:
-    order: 9
+    order: 10
     title: "Earth and space"
     subject: science
     grades: "Grades 6–9"
@@ -122,7 +133,7 @@ sets:
       - {criterion: D, slug: the-town-under-the-volcano-criterion-d, topic: "Volcanoes"}
       - {criterion: D, slug: nudging-an-asteroid-criterion-d, topic: "Asteroids"}
   body-control:
-    order: 10
+    order: 11
     title: "Body control"
     subject: science
     grades: "Grades 9–10"
@@ -133,7 +144,7 @@ sets:
       - {criterion: C, slug: the-sugar-curve-criterion-c}
       - {criterion: D, slug: the-energy-drink-law-criterion-d}
   climate:
-    order: 11
+    order: 12
     title: "Energy and climate"
     subject: science
     grades: "Grades 9–10"
@@ -1106,3 +1117,29 @@ pages:
     need: "Pen. A calculator from Part B."
     space: {1: "lines 3", 2: "table 0.8", 3: "lines 4", 4: "lines 5", 5: "blank 6", 6: "blank 4", 7: "blank 4", 8: "blank 4", 9: "lines 10", 10: "blank 6", 11: "blank 3.4", 12: "blank 3.4", 13: "blank 3.4", 14: "blank 4"}
     break: ["The Choice", "Part B", "Part C", "Part D", "Part E"]
+  the-body-at-work-test-criterion-a:
+    set: body
+    score: parts
+    need: "Pen and calculator."
+    space: {1: none, 2: none, 3: none, 4: none, 5: none, 6: "lines 3", 7: "lines 4", 8: "lines 5", 9: line, 10: "lines 2", 11: "lines 3", 12: "work 0.6", 13: "lines 3", 14: "lines 9", 15: "lines 9"}
+  lunchbox-detectives-food-tests-challenge:
+    set: body
+    score: strands
+    strands: ["Question", "Prediction", "Variables and data", "Method"]
+    need: "Pen, pencil and ruler."
+    space: {1: "lines 5", 2: "lines 3", 3: "lines 5", 4: "lines 8", 5: "table 2.6", 6: "lines 8", 7: "lines 4", 8: "lines 13", 9: "blank 6", 10: "table 1.9 3", 11: "lines 5"}
+    break: ["Part A", "Part C", "Part D", "Part E"]
+  exercise-and-heart-rate-criterion-c:
+    set: body
+    score: strands
+    strands: ["Present data", "Interpret", "Prediction", "Method", "Improve"]
+    need: "Pen, coloured pencils, ruler and calculator."
+    space: {1: "blank 5.5 + lines 2", 2: "lines 5", 3: "work 1.6", 4: "grid 14", 5: "blank 4", 6: "lines 4", 7: "lines 5", 8: "lines 6", 9: "lines 7", 10: "lines 9", 11: "lines 11", 12: "lines 11"}
+    break: ["The Investigation", "Part A", "Part B", "Part C", "Part D", "Part E"]
+  the-blood-bus-criterion-d:
+    set: body
+    score: strands
+    strands: ["Science and problem", "Implications", "Science words", "Sources"]
+    need: "Pen and calculator."
+    space: {1: "lines 8", 2: "blank 3.6", 3: "lines 6", 4: "blank 4.4", 5: "table 3.6", 6: "lines 6", 7: "lines 21", 8: "lines 8", 9: "lines 8"}
+    break: ["The Situation", "Source Cards", "Part A", "Part B", "Part C", "Part D"]

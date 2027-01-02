@@ -1,0 +1,430 @@
+# The body at work: EAL word bank. Schema: data/eal/README.md. Checked by tools/check_eal.py.
+# Words match the Body Explorer, the blue blood comic, the game Blood Run and the body papers for Grades 6 to 8. Translations need native-speaker review (review: true).
+
+- id: digestion
+  term: digestion
+  pos: noun
+  tier: 3
+  def: "The work of cutting food into pieces that are small enough for the blood."
+  example: "Digestion starts in the mouth."
+  family: [digest, digestive]
+  picture: bd-dig
+  zh_hans: "消化"
+  zh_hant: "消化"
+  ko: "소화"
+  ja: "消化"
+  review: true
+
+- id: chew
+  term: chew
+  pos: verb
+  tier: 2
+  def: "To cut and press food with your teeth."
+  example: "If you chew bread for a long time, it tastes sweet."
+  family: [chewing]
+  picture: bd-che
+  zh_hans: "咀嚼"
+  zh_hant: "咀嚼"
+  ko: "씹다"
+  ja: "かむ"
+  review: true
+
+- id: swallow
+  term: swallow
+  pos: verb
+  tier: 2
+  def: "To move food from your mouth down to your stomach."
+  example: "A small lid closes the windpipe when you swallow."
+  family: [swallowing]
+  confusion: "A swallow is also a small bird."
+  picture: bd-swa
+  zh_hans: "吞咽"
+  zh_hant: "吞嚥"
+  ko: "삼키다"
+  ja: "飲み込む"
+  review: true
+
+- id: saliva
+  term: saliva
+  pos: noun
+  tier: 3
+  def: "The liquid in your mouth that makes food wet."
+  example: "Saliva starts to cut the starch."
+  picture: bd-sal
+  zh_hans: "唾液"
+  zh_hant: "唾液"
+  ko: "침"
+  ja: "だ液"
+  review: true
+
+- id: gullet
+  term: gullet
+  pos: noun
+  tier: 3
+  def: "The tube of muscle from your mouth to your stomach."
+  example: "The gullet pushes the food down."
+  family: [oesophagus]
+  confusion: "The gullet is for food. The windpipe is for air."
+  picture: bd-gul
+  zh_hans: "食道"
+  zh_hant: "食道"
+  ko: "식도"
+  ja: "食道"
+  review: true
+
+- id: stomach
+  term: stomach
+  pos: noun
+  tier: 1
+  def: "The bag of muscle where food mixes with acid."
+  example: "The food stays in the stomach for two to four hours."
+  confusion: "In daily life, people say stomach for the whole belly."
+  picture: bd-sto
+  zh_hans: "胃"
+  zh_hant: "胃"
+  ko: "위"
+  ja: "胃"
+  review: true
+
+- id: small-intestine
+  term: small intestine
+  pos: noun
+  tier: 3
+  def: "The long, thin tube where food goes into the blood."
+  example: "The small intestine of an adult is about six metres long."
+  family: [intestines]
+  confusion: "Small means thin here. It is longer than the large intestine."
+  picture: bd-smi
+  zh_hans: "小肠"
+  zh_hant: "小腸"
+  ko: "작은창자"
+  ja: "小腸"
+  review: true
+
+- id: large-intestine
+  term: large intestine
+  pos: noun
+  tier: 3
+  def: "The wide tube where the body takes back water."
+  example: "Fibre goes through the large intestine."
+  family: [intestines]
+  picture: bd-lgi
+  zh_hans: "大肠"
+  zh_hant: "大腸"
+  ko: "큰창자"
+  ja: "大腸"
+  review: true
+
+- id: nutrient
+  term: nutrient
+  pos: noun
+  tier: 3
+  def: "A part of food that the body needs, such as protein."
+  example: "Starch is a nutrient in bread."
+  family: [nutrition]
+  picture: bd-nut
+  zh_hans: "营养素"
+  zh_hant: "營養素"
+  ko: "영양소"
+  ja: "栄養素"
+  review: true
+
+- id: fibre
+  term: fibre
+  pos: noun
+  tier: 2
+  def: "The part of plant food that your body cannot cut."
+  example: "Beans and brown bread have a lot of fibre."
+  family: [dietary fibre, fiber]
+  picture: bd-fib
+  zh_hans: "膳食纤维"
+  zh_hant: "膳食纖維"
+  ko: "식이섬유"
+  ja: "食物繊維"
+  review: true
+
+- id: absorb-food
+  term: absorb
+  pos: verb
+  tier: 3
+  def: "To take something in through a wall or a surface."
+  example: "The small intestine absorbs sugars."
+  family: [absorption]
+  confusion: "A sponge absorbs water too."
+  picture: bd-abs
+  zh_hans: "吸收"
+  zh_hant: "吸收"
+  ko: "흡수하다"
+  ja: "吸収する"
+  review: true
+
+- id: villi
+  term: villi
+  pos: noun
+  tier: 3
+  def: "Millions of very small folds on the wall of the small intestine."
+  example: "The villi give the wall a large surface."
+  family: [villus]
+  confusion: "One villus, two villi."
+  picture: bd-vil
+  zh_hans: "小肠绒毛"
+  zh_hant: "小腸絨毛"
+  ko: "융털"
+  ja: "柔毛"
+  review: true
+
+- id: breathe
+  term: breathe
+  pos: verb
+  tier: 1
+  def: "To move air into your lungs and out again."
+  example: "We breathe faster when we run."
+  family: [breathing, breath]
+  confusion: "To breathe is a verb. A breath is a noun."
+  picture: bd-bre
+  zh_hans: "呼吸"
+  zh_hant: "呼吸"
+  ko: "숨쉬다"
+  ja: "呼吸する"
+  review: true
+
+- id: lungs
+  term: lung
+  pos: noun
+  tier: 2
+  def: "One of the two organs in your chest that take in oxygen."
+  example: "Each lung has millions of tiny air sacs."
+  family: [lungs]
+  picture: bd-lun
+  zh_hans: "肺"
+  zh_hant: "肺"
+  ko: "폐"
+  ja: "肺"
+  review: true
+
+- id: windpipe
+  term: windpipe
+  pos: noun
+  tier: 3
+  def: "The tube that brings air to your lungs."
+  example: "The windpipe divides into two smaller tubes."
+  family: [trachea]
+  picture: bd-win
+  zh_hans: "气管"
+  zh_hant: "氣管"
+  ko: "기관"
+  ja: "気管"
+  review: true
+
+- id: diaphragm
+  term: diaphragm
+  pos: noun
+  tier: 3
+  def: "The flat muscle under your lungs that helps you to breathe."
+  example: "The diaphragm moves down when you breathe in."
+  picture: bd-dia
+  zh_hans: "膈肌"
+  zh_hant: "橫膈膜"
+  ko: "가로막"
+  ja: "横隔膜"
+  review: true
+
+- id: rib
+  term: rib
+  pos: noun
+  tier: 2
+  def: "One of the long bones around your chest."
+  example: "The ribs protect the heart and the lungs."
+  family: [ribs, rib cage]
+  picture: bd-rib
+  zh_hans: "肋骨"
+  zh_hant: "肋骨"
+  ko: "갈비뼈"
+  ja: "ろっ骨"
+  review: true
+
+- id: air-sac
+  term: air sac
+  pos: noun
+  tier: 3
+  def: "A tiny bag in the lung where oxygen goes into the blood."
+  example: "The wall of an air sac is very thin."
+  family: [alveolus, alveoli]
+  picture: bd-air
+  zh_hans: "肺泡"
+  zh_hant: "肺泡"
+  ko: "허파꽈리"
+  ja: "肺胞"
+  review: true
+
+- id: heart-organ
+  term: heart
+  pos: noun
+  tier: 1
+  def: "The muscle in your chest that pumps blood."
+  example: "Your heart beats about 100,000 times each day."
+  family: [heartbeat]
+  picture: bd-hea
+  zh_hans: "心脏"
+  zh_hant: "心臟"
+  ko: "심장"
+  ja: "心臓"
+  review: true
+
+- id: blood-vessel
+  term: blood vessel
+  pos: noun
+  tier: 3
+  def: "A tube that blood moves through."
+  example: "An artery is a blood vessel with a thick wall."
+  family: [vessels]
+  confusion: "A vessel can also be a ship or a cup."
+  picture: bd-ves
+  zh_hans: "血管"
+  zh_hant: "血管"
+  ko: "혈관"
+  ja: "血管"
+  review: true
+
+- id: artery
+  term: artery
+  pos: noun
+  tier: 3
+  def: "A tube that takes blood away from the heart."
+  example: "You can feel an artery in your wrist."
+  family: [arteries]
+  picture: bd-art
+  zh_hans: "动脉"
+  zh_hant: "動脈"
+  ko: "동맥"
+  ja: "動脈"
+  review: true
+
+- id: vein
+  term: vein
+  pos: noun
+  tier: 3
+  def: "A tube that brings blood back to the heart."
+  example: "The blood in a vein is dark red."
+  family: [veins]
+  confusion: "Books show veins in blue, but the blood is never blue."
+  picture: bd-vei
+  zh_hans: "静脉"
+  zh_hant: "靜脈"
+  ko: "정맥"
+  ja: "静脈"
+  review: true
+
+- id: capillary
+  term: capillary
+  pos: noun
+  tier: 3
+  def: "The thinnest kind of blood vessel."
+  example: "Oxygen goes through the wall of a capillary into the cells."
+  family: [capillaries]
+  picture: bd-cap
+  zh_hans: "毛细血管"
+  zh_hant: "微血管"
+  ko: "모세혈관"
+  ja: "毛細血管"
+  review: true
+
+- id: valve
+  term: valve
+  pos: noun
+  tier: 3
+  def: "A small door that lets blood go in only one direction."
+  example: "A valve in a vein stops the blood from going back."
+  family: [valves]
+  confusion: "A bicycle tyre has a valve too."
+  picture: bd-val
+  zh_hans: "瓣膜"
+  zh_hant: "瓣膜"
+  ko: "판막"
+  ja: "弁"
+  review: true
+
+- id: pump
+  term: pump
+  pos: verb
+  tier: 2
+  def: "To push a liquid or a gas through a tube."
+  example: "The left side of the heart pumps blood to the whole body."
+  family: [pumping]
+  confusion: "A pump is also the machine that does this."
+  picture: bd-pum
+  zh_hans: "泵送"
+  zh_hant: "泵送"
+  ko: "펌프질하다"
+  ja: "送り出す"
+  review: true
+
+- id: plasma
+  term: plasma
+  pos: noun
+  tier: 3
+  def: "The yellow liquid part of the blood."
+  example: "Plasma carries sugars and carbon dioxide."
+  confusion: "In physics, plasma is a very hot gas."
+  picture: bd-pla
+  zh_hans: "血浆"
+  zh_hant: "血漿"
+  ko: "혈장"
+  ja: "血しょう"
+  review: true
+
+- id: platelet
+  term: platelet
+  pos: noun
+  tier: 3
+  def: "A tiny part of the blood that helps to close a cut."
+  example: "A platelet sticks to other platelets in a cut."
+  family: [platelets]
+  picture: bd-plt
+  zh_hans: "血小板"
+  zh_hant: "血小板"
+  ko: "혈소판"
+  ja: "血小板"
+  review: true
+
+- id: red-blood-cell
+  term: red blood cell
+  pos: noun
+  tier: 3
+  def: "A round, flat cell that carries oxygen."
+  example: "A red blood cell lives for about four months."
+  family: [red cells]
+  picture: bd-rbc
+  zh_hans: "红细胞"
+  zh_hant: "紅血球"
+  ko: "적혈구"
+  ja: "赤血球"
+  review: true
+
+- id: white-blood-cell
+  term: white blood cell
+  pos: noun
+  tier: 3
+  def: "A cell in the blood that fights germs."
+  example: "A white blood cell can eat bacteria."
+  family: [white cells]
+  picture: bd-wbc
+  zh_hans: "白细胞"
+  zh_hant: "白血球"
+  ko: "백혈구"
+  ja: "白血球"
+  review: true
+
+- id: donor
+  term: donor
+  pos: noun
+  tier: 2
+  def: "A person who gives something, such as blood."
+  example: "A blood donor waits for some weeks before the next time."
+  family: [donate, donation]
+  picture: bd-don
+  zh_hans: "捐献者"
+  zh_hant: "捐贈者"
+  ko: "기증자"
+  ja: "提供者"
+  review: true

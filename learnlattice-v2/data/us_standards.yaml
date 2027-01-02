@@ -105,7 +105,7 @@ groups:
       - {code: "MS-PS4-2", say: "Model how light is reflected, absorbed or let through", also: "refraction transmitted lens color", sheets: [light], labs: [reflection, refraction, colour, lenses], games: [mirror-maze]}
       - {code: "MS-LS1-1", say: "Find evidence that living things are made of cells", sheets: [magnification], labs: [microscope]}
       - {code: "MS-LS1-2", say: "Model a cell and the job of each part", also: "organelles", labs: [microscope, osmosis], games: [cell-city], comics: [do-big-animals-have-big-cells]}
-      - {code: "MS-LS1-3", say: "Show how body systems work together", also: "circulatory heart", labs: [heart-rate], games: [blood-run]}
+      - {code: "MS-LS1-3", say: "Show how body systems work together", also: "circulatory heart", labs: [heart-rate], games: [blood-run], comics: [is-your-blood-blue-inside]}
       - {code: "MS-LS1-5", say: "Explain what affects how living things grow", labs: [germination]}
       - {code: "MS-LS1-6", say: "Explain how plants make food with light", also: "photosynthesis", labs: [photosynthesis], comics: [what-do-plants-eat]}
       - {code: "MS-LS1-7", say: "Model how food releases energy in cells", also: "cellular respiration", labs: [yeast]}

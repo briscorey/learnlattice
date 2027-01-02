@@ -1,0 +1,43 @@
+# The Body at Work unit (January 2027): the answers of the test and the Criterion D task.
+- page: resources/the-body-at-work-test-criterion-a
+  what: "Blood flow to the muscles: how many times more"
+  compute: "12/1.2"
+  fmt: ".0f"
+  expect: "10"
+  contains: ["= 10 times more"]
+- page: resources/the-body-at-work-test-criterion-a
+  what: "Quick check: beats per minute"
+  compute: "20*4"
+  fmt: ".0f"
+  expect: "80"
+  contains: ["20 × 4 = 80"]
+- page: resources/the-blood-bus-criterion-d
+  what: "Weeks until 2,000 bags are left"
+  compute: "(3000-2000)/(1000-900)"
+  fmt: ".0f"
+  expect: "10"
+  contains: ["= 10 weeks"]
+- page: resources/the-blood-bus-criterion-d
+  what: "Plan 1: donations"
+  compute: "900*1.16"
+  fmt: ",.0f"
+  expect: "1,044"
+  contains: ["900 × 1.16 = 1,044"]
+- page: resources/the-blood-bus-criterion-d
+  what: "Plan 1: cost each week"
+  compute: "900*1.16*10"
+  fmt: ",.0f"
+  expect: "10,440"
+  contains: ["€10,440"]
+- page: resources/the-blood-bus-criterion-d
+  what: "Plan 2: extra donations"
+  compute: "30*5"
+  fmt: ".0f"
+  expect: "150"
+  contains: ["30 × 5 = 150"]
+- page: resources/the-blood-bus-criterion-d
+  what: "Quick check: bags after 5 weeks"
+  compute: "500-5*(80-70)"
+  fmt: ".0f"
+  expect: "450"
+  contains: ["= 450 bags"]
