@@ -1,16 +1,16 @@
 {{- /* "Do it online" (student) page for a worksheet skill. Students, many under 13, use it: no ad slots, no newsletter,
        no tracking, nothing stored, noindex (front matter). The sheet comes from the URL (?seed=&level=&n=&ver=), so a
-       teacher can share one link and the class gets the same questions. tools/check_built.py guards all of this. */ -}}
+       teacher can share one link and the class gets the same questions. ?class=1 (from /class-results/) ends with a result code. tools/check_built.py guards all of this. */ -}}
 {{ define "head" }}{{/* PERF-01: until the engine builds the questions, hold the space of a default sheet (10 rows) so the footer
      is not painted in view and then pushed away. Inline, so it holds whatever the stylesheets do. */}}
 <style>html:not(.no-js) .ws-preview--online:has(>noscript){min-height:1040px}@media (max-width:600px){html:not(.no-js) .ws-preview--online:has(>noscript){min-height:1450px}}</style>
-<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}">{{ partial "worksheets/skill-css.html" . }}{{ end }}
+<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css" }}">{{ partial "worksheets/skill-css.html" . }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/class-code.css" "/css/class-code.css" }}">{{ end }}
 {{ define "main" }}
 {{- $s := index (where site.Data.worksheets.skills "id" .Params.skill) 0 -}}
 {{- /* branch colours from data/worksheet_branches.yaml */ -}}
 {{- $bk := (partial "worksheets/branch-of.html" $s.branch).key -}}
 <div class="mh ws ws-onlinepage b-{{ $bk }}">
-<section class="ws-gen ws-gen--online" aria-labelledby="ws-on-h" data-ws-app data-skill="{{ $s.id }}" data-mode="online">
+<section class="ws-gen ws-gen--online" aria-labelledby="ws-on-h" data-ws-app data-skill="{{ $s.id }}" data-mode="online" data-code="{{ partialCached "asset.html" "/js/class-code.js" "/js/class-code.js" }}">
   <header class="ws-on-top">
     <div>
       <p class="mh-kicker">Practise online · your answers stay in this tab</p>

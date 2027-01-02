@@ -211,8 +211,8 @@ for (let s = 0; s < 60; s++) for (const level of L.LEVELS) {
 // ── 5. small, private, offline ────────────────────────────────────────────
 const src = ['engine.js', 'expanding-brackets.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8'));
 const bytes = src.reduce((a, s) => a + Buffer.byteLength(s), 0);
-// budget (unminified): the shared engine 36 KB on its own, each skill file 16 KB
-ok(Buffer.byteLength(src[0]) <= 36 * 1024, `size: engine.js is ${Buffer.byteLength(src[0])} bytes (budget 36 KB unminified)`);
+// budget (unminified): the shared engine 37 KB on its own (36 -> 37 in Jan 2027: class quizzes, ?class=1), each skill file 16 KB
+ok(Buffer.byteLength(src[0]) <= 37 * 1024, `size: engine.js is ${Buffer.byteLength(src[0])} bytes (budget 37 KB unminified)`);
 // Exceptions (KB): rearranging-formulas.js carries its own expression parser (fractions, roots, π), which the
 // polynomial-only engine parser cannot read; tests/worksheets-rearranging.test.js holds it to the same figure.
 // fractions.js draws its own pictures in every worked solution (fraction bars, area models, "how many ½ in 3?"

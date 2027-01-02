@@ -42,6 +42,7 @@
     box.setAttribute('data-url', url); box.querySelector('h2').textContent = title; box.querySelector('.ksd-u').textContent = url.replace(/^https?:\/\//, ''); box.querySelector('[data-c]').textContent = 'Copy the link'; box.querySelector('[data-g]').href = classroom(url); box.querySelector('[data-q]').innerHTML = '';
     box.showModal(); qr(url, function (h) { box.querySelector('[data-q]').innerHTML = h; });
   }
+  API.share = share; // also the board button of /class-results/
   /* worksheet maker: read the sheet on the screen at the press */
   var gc = document.querySelector('[data-gc]');
   if (gc) gc.onpointerdown = gc.onclick = function () { gc.href = classroom(document.querySelector('[data-online]').href); };

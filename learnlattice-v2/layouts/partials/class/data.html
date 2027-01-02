@@ -1,0 +1,40 @@
+{{- /* class/data.html: what /class-results/ and /students/quiz/ load on demand, as a dict (static/js/class-code.js explains the quiz).
+       js    versioned script URLs (worksheet engine, units, games engine)      css  the worksheet styles
+       t     review topics: {id: {n: name, s: subject, j: pack, l: [{t: label, u: url}, ...] what to do next}}
+       w     worksheet skills: {id: {n, s, b: branch, u: page, o: online page, j: script, c: style, m: files of a mixed skill, v: [levels], l}} */ -}}
+{{- $short := .short | default false -}}
+{{- $v := newScratch -}}
+{{- $asset := dict -}}
+{{- $next := newScratch -}}
+{{- /* links for a topic: the explainer and worked example of the student home, the first comic and the first lab */ -}}
+{{- $st := dict }}{{ range slice "maths" "science" }}{{ range index site.Data.student_topics . }}{{ $st = merge $st (dict .id .) }}{{ end }}{{ end -}}
+{{- $skillTopic := newScratch -}}
+{{- range $subj := slice "maths" "science" }}{{ range $t := index site.Data.topic_sets $subj -}}
+  {{- $l := slice }}{{ $s := index $st $t.id -}}
+  {{- with $s }}{{ with .see }}{{ with .help }}{{ $l = $l | append (dict "t" "See it move" "u" (printf "/interactives/%s.html" .)) }}{{ else }}{{ with .url }}{{ $l = $l | append (dict "t" "See it move" "u" .) }}{{ end }}{{ end }}{{ end -}}
+  {{- with .example }}{{ $l = $l | append (dict "t" "Worked example" "u" (printf "/worked-examples/%s.html" .)) }}{{ end }}{{ end -}}
+  {{- with $t.comics }}{{ with site.GetPage (printf "/comics/%s" (index . 0)) }}{{ $l = $l | append (dict "t" (printf "Comic: %s" .Params.short_title) "u" .RelPermalink) }}{{ end }}{{ end -}}
+  {{- with $t.labs }}{{ with site.GetPage (printf "/labs/%s" (index . 0)) }}{{ $l = $l | append (dict "t" (printf "Virtual lab: %s" .Title) "u" .RelPermalink) }}{{ end }}{{ end -}}
+  {{- $next.Set $t.id $l -}}
+  {{- range $t.sheets }}{{ if not ($skillTopic.Get .) }}{{ $skillTopic.Set . $t.id }}{{ end }}{{ end -}}
+{{- end }}{{ end -}}
+{{- $topics := dict -}}
+{{- range $id, $t := site.Data.game_topics -}}
+  {{- $j := printf "/js/games/packs/%s.js" $id }}{{ $e := dict "n" $t.name "s" $t.subject "j" (partialCached "asset.html" $j $j) -}}
+  {{- if not $short }}{{ $e = merge $e (dict "l" (($next.Get $id | default slice) | append (dict "t" "Review games" "u" (printf "/games/topics/%s/" $id)))) }}{{ end -}}
+  {{- $topics = merge $topics (dict $id $e) -}}
+{{- end -}}
+{{- $w := slice -}}
+{{- if not $short }}{{ range where site.Data.worksheets.skills "status" "live" -}}
+  {{- $j := printf "/js/worksheets/%s.js" .id }}{{ $c := printf "/css/ws-%s.css" .id -}}
+  {{- $p := site.GetPage (strings.TrimSuffix "/" .url) -}}
+  {{- $e := dict "id" .id "n" .title "s" (.subject | default "maths") "b" .branch "u" .url "o" (printf "%sonline/" .url) "v" .levels "j" (partialCached "asset.html" $j $j) "l" ($next.Get ($skillTopic.Get .id | default "none") | default slice) -}}
+  {{- $css := slice }}{{ range $p.Params.skill_css_also | default slice }}{{ $a := printf "/css/ws-%s.css" . }}{{ if fileExists (printf "static%s" $a) }}{{ $css = $css | append (partialCached "asset.html" $a $a) }}{{ end }}{{ end -}}
+  {{- if fileExists (printf "static%s" $c) }}{{ $css = $css | append (partialCached "asset.html" $c $c) }}{{ end -}}
+  {{- with $css }}{{ $e = merge $e (dict "c" .) }}{{ end -}}
+  {{- with $p }}{{ with .Params.mix }}{{ $e = merge $e (dict "m" (partial "worksheets/mix-files.html" $p)) }}{{ end }}{{ end -}}
+  {{- $w = $w | append $e -}}
+{{- end }}{{ end -}}
+{{- $js := dict "g" (partialCached "asset.html" "/js/games/engine.js" "/js/games/engine.js") -}}
+{{- if not $short }}{{ $js = merge $js (dict "w" (partialCached "asset.html" "/js/worksheets/engine.js" "/js/worksheets/engine.js") "u" (partialCached "asset.html" "/js/worksheets/units.js" "/js/worksheets/units.js") "c" (partialCached "asset.html" "/css/worksheet-generator.css" "/css/worksheet-generator.css")) }}{{ end -}}
+{{- return (dict "js" $js "t" $topics "w" $w) -}}

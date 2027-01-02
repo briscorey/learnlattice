@@ -18,6 +18,7 @@
       - {"label": "US standards", "url": "/us-standards/"}
       - {"label": "Whole units", "url": "/sequences/"}
       - {"label": "Games", "url": "/games/"}
+      - {"label": "Class results", "url": "/class-results/"}
       - {"label": "Comics", "url": "/comics/"}
       - {"label": "Find a resource", "url": "/resources/"}
       - {"label": "My shelf", "url": "/resources/#my-shelf"}
