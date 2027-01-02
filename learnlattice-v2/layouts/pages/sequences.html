@@ -66,8 +66,8 @@ html.dark .ul-head{background:color-mix(in srgb,var(--wash-yellow,#FBE27D) 13%,v
 </div></details>
 </div>
 <script>
-(function(){var r=document.querySelector('[data-ul]'),f=r.querySelector('[data-ul-f]'),s='',g='',all=[].slice.call;f.hidden=false;
-function q(x,o){return all.call((o||r).querySelectorAll(x))}
+(function(){var r=document.querySelector('[data-ul]'),f=r.querySelector('[data-ul-f]'),s='',g='';f.hidden=false;
+function q(x,o){return Array.prototype.slice.call((o||r).querySelectorAll(x))}
 function draw(first){var t=0;q('.ul-g').forEach(function(b){var c=0;q('li[data-g]',b).forEach(function(l){var ok=(!s||l.dataset.s===s)&&(!g||l.dataset.g.split(' ').indexOf(g)>-1);l.hidden=!ok;if(ok)c++});
 q('[data-ask]',b)[0].hidden=!!g;q('[data-ul-c]',b)[0].textContent=c;b.hidden=!c;t+=c});
 q('button',f).forEach(function(b){b.setAttribute('aria-pressed',String('s' in b.dataset?b.dataset.s===s:b.dataset.g===g))});

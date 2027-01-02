@@ -247,3 +247,4 @@ html.dark .hf-units { background: color-mix(in srgb, var(--wash-blue) 8%, var(--
 .hf-units .hf-k { grid-column: 1 / -1; margin: 0 0 6px; } .hf-units .hf-head h2 { font-size: clamp(25px, 2.7vw, 38px); line-height: 1.1; margin: 0; } .hf-units .hf-dek, .hf-units .hf-more { margin: 0; }
 .hf-units .uns { min-width: 0; }
 @media (max-width: 960px) { .hf-units .hf-head { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+.hf-trio .hf-k { color: var(--i-); }

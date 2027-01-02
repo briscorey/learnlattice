@@ -149,7 +149,7 @@ html.dark .lab-bench .bench-top{fill:#3a3226}
 .lab-tile-v b{font-size:1.55rem;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
 .lab-tile-v small{font-size:.85rem;font-weight:700;opacity:.85}
 .lab-tile-l{display:block;font-size:.74rem;font-weight:700;color:var(--lab-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.dark .lab-tile-v{filter:brightness(1.6)}
+html.dark .lab-tile-v{color:color-mix(in srgb,var(--tile) 50%,#fff)}
 .lab-flash .lab-tile{animation:labFlash .6s ease}
 @keyframes labFlash{0%{box-shadow:0 0 0 0 var(--glow)}40%{box-shadow:0 0 0 4px var(--glow);transform:translateY(-2px)}100%{box-shadow:none;transform:none}}
 /* zoom lens */
