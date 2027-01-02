@@ -1,0 +1,22 @@
+/* The "MYP now / Enhanced MYP" switch (layouts/partials/myp/*.html) and the "two sets of words" block. Ink line, offset shadow. */
+.myp-sw{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 18px;font:400 16px/1.5 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;color:var(--ink)}.myp-sw[hidden]{display:none}
+.myp-sw-r{display:inline-flex;flex:none;padding:4px;gap:4px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:999px;background:var(--surface-card);box-shadow:3px 3px 0 #FFC93C}
+html[data-myp=e] .myp-sw-r{box-shadow:3px 3px 0 #C4A5EE}html.dark .myp-sw-r{border-color:#8C9BA1}
+.myp-sw-r button{min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:700 16px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;cursor:pointer}
+.myp-sw-r button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}.myp-sw-r button:focus-visible{outline:3px solid #1F6FB2;outline-offset:2px}
+.myp-sw-r button[aria-pressed=true][data-v=n]{background:#FFD86B;color:#1F2A2E}.myp-sw-r button[aria-pressed=true][data-v=e]{background:#D9C6F5;color:#1F2A2E}
+.myp-sw-t{flex:1 1 300px;margin:0;color:var(--ink-light)}.myp-sw-t b{color:var(--ink)}.myp-sw-t a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.myp-sw--s{gap:8px;margin:0 0 12px;font-size:15px}.myp-sw--s .myp-sw-r button{padding:5px 12px;font-size:15px}.myp-sw--s .myp-sw-t{flex-basis:100%;line-height:1.45}
+/* unit pages */
+.myp-q{display:block;margin:0 0 12px;font:600 1.12em/1.4 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif}
+.myp-was{display:inline-block;padding:0 8px;border-radius:999px;background:#D9C6F5;color:#1F2A2E;font-style:normal;white-space:nowrap}
+.myp-copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:16px 0 0;padding:8px 20px;border:2px solid var(--ink-pen,#1F2A2E);border-radius:999px;background:var(--surface-card);color:var(--ink);font:700 16px/1.2 'Atkinson Hyperlegible','Atkinson Fallback',sans-serif;cursor:pointer}.myp-copy[hidden]{display:none}.myp-copy .icon,.myp-copy svg{width:20px;height:20px}.myp-copy:focus-visible{outline:3px solid #1F6FB2;outline-offset:3px}html.dark .myp-copy{border-color:#8C9BA1}
+.myp-to{display:inline-block;padding:1px 10px;border-radius:999px;background:#D9C6F5;color:#1F2A2E;font-weight:700}
+/* two sets of words: today's word, what it asks, the reported word */
+.myp-w{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 20px;margin:6px 8px 26px 0;padding:0;list-style:none}
+.myp-w>li{margin:0;padding:16px 18px 14px;border:2px solid #1F2A2E;border-radius:16px;background:var(--surface-card);box-shadow:5px 5px 0 var(--k);color:var(--ink)}html.dark .myp-w>li{border-color:#8C9BA1}
+.myp-w .myp-l{display:block;font:700 1.34rem/1.2 'Fraunces','Fraunces Fallback',serif}.myp-w small{display:block;margin:2px 0 8px;font-size:.95rem;color:var(--ink-light)}.myp-w p{margin:0;font-size:1.02rem;line-height:1.5}
+.myp-w a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.myp-th{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}.myp-th li{margin:0;padding:6px 14px;border:2px solid #1F2A2E;border-radius:999px;background:var(--k);color:#1F2A2E;font-weight:700;line-height:1.35}
+@media (max-width:600px){.myp-sw-r{display:flex;width:100%;box-sizing:border-box}.myp-sw-r button{flex:1;padding:6px 8px}.myp-sw-t{flex-basis:100%}}
+@media print{.myp-sw,.myp-copy{display:none}}

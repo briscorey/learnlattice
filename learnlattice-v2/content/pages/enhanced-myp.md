@@ -6,17 +6,19 @@ seo_description: "The Enhanced MYP for maths and science teachers: the reported 
 seo_title: "Enhanced MYP 2028: Timeline, Changes, Crosswalk & Converter"
 url: "/enhanced-myp/"
 layout: "hub"
+myp_switch: true
 hub: true
 hub_card: "enhanced"
 eyebrow: "Enhanced MYP · living guide"
 hero_title: "The Enhanced MYP, without the panic"
 lead: "The reported dates and changes, each with its source, plus free tools to get your units ready for September 2028."
-lastmod: 2026-12-27
+lastmod: 2027-01-02
 art_icon: "compass"
 color: "ll-c-sun"
 jump:
   - { label: "Timeline", url: "#timeline" }
   - { label: "What's reported", url: "#reported" }
+  - { label: "Switch the site", url: "#words" }
   - { label: "Scroll story", url: "#story" }
   - { label: "Crosswalk", url: "#crosswalk" }
   - { label: "Converter", url: "#converter" }
@@ -45,6 +47,12 @@ The IB has not yet said how students who are already in MYP 4 or MYP 5 when the 
 These come from people who attended the 2026 IB Global Conferences or work with IB schools. They are **reported, not final**: the official names and wording arrive with the guides.
 
 {{< enhanced-reported >}}
+
+## Switch LearnLattice to the new words {#words}
+
+Press once. Our unit plans, lesson pages and assessment sets show the reported words until you switch back. To show a colleague, add `?myp=enhanced` to the end of any unit link.
+
+{{< myp-words >}}
 
 ## The whole change in five scrolls {#story}
 

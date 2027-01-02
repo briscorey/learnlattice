@@ -5,7 +5,7 @@
      of small cards for each topic. PDFs and page pictures: tools/gen_papers.py, small copies: tools/gen_paper_thumbs.py.
      On a phone: short cards (small picture left, three buttons in one row), and the two long blocks below the cards are folded
      (.pst-fold: open in the HTML and on a laptop, closed by a small script on a phone). */ -}}
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/rubric-pack.css") }}{{ partial "myp/head.html" . }}
 <style>
 .pst{max-width:1180px;margin:0 auto;padding:22px 24px 40px;color:var(--ink)}
 .pst-crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-light)}.pst-crumbs a{color:inherit}
@@ -61,6 +61,7 @@
 {{ define "main" }}
 {{- $set := index site.Data.papers.sets .Params.set -}}
 {{- $names := cond (eq $set.subject "math") (dict "A" "Knowing and understanding" "B" "Investigating patterns" "C" "Communicating" "D" "Real-life contexts") (dict "A" "Knowing and understanding" "B" "Inquiring and designing" "C" "Processing and evaluating" "D" "Impacts of science") -}}
+{{- $to := dict }}{{ range (cond (eq $set.subject "math") site.Data.enhanced_myp.crosswalk.math site.Data.enhanced_myp.crosswalk.science) }}{{ $to = merge $to (dict (substr .from 0 1) .to) }}{{ end -}}
 <article class="pst" data-pagefind-body>
   <div class="pst-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/assessment/">Assessment</a><span aria-hidden="true">›</span><span aria-current="page">{{ $set.title }}</span></div>
   <header class="pst-hero">
@@ -68,6 +69,7 @@
     <p>{{ .Params.lede }}</p>
     <ul class="pst-jump" aria-label="Jump to a paper">{{ if $set.groups }}{{ $seen := slice }}{{ range $set.papers }}{{ if not (in $seen .topic) }}{{ $seen = $seen | append .topic }}<li><a class="pst-g" href="#{{ urlize .topic }}">{{ .topic }}</a></li>{{ end }}{{ end }}{{ else }}{{ range $set.papers }}<li><a href="#{{ with .topic }}{{ urlize . }}{{ else }}criterion-{{ lower .criterion }}{{ end }}" data-c="{{ .criterion }}"><b>{{ .criterion }}</b>{{ .topic | default (index $names .criterion) }}</a></li>{{ end }}{{ end }}</ul>
   </header>
+  {{ partial "myp/switch.html" (dict "note" "The papers still use criteria A to D. The matches are our suggestions.") }}
   {{- $vb := slice }}{{ $topics := slice "" }}
   {{- if $set.groups }}{{ $topics = slice }}{{ range $set.papers }}{{ if not (in $topics .topic) }}{{ $topics = $topics | append .topic }}{{ end }}{{ end }}{{ end }}
   {{- range $t := $topics }}
@@ -82,7 +84,7 @@
   <section class="pst-card" id="{{ $id }}" data-c="{{ $c }}" aria-labelledby="pst-{{ $id }}">
     <a class="pst-pages" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ range slice 3 2 1 }}<img src="/img/papers/mid/{{ $slug }}-{{ . }}.webp" width="196" height="277" alt="" {{ if ne $c "A" }}loading="lazy" {{ end }}decoding="async">{{ end }}</a>
     <div class="pst-c">
-      <p class="pst-k"><span class="pst-l">{{ $c }}</span><span>{{ if not $set.groups }}{{ with $topic }}{{ . }} · {{ end }}{{ end }}Criterion {{ $c }}<span class="pst-cn">: {{ index $names $c }}</span></span></p>
+      <p class="pst-k"><span class="pst-l">{{ $c }}</span><span>{{ if not $set.groups }}{{ with $topic }}{{ . }} · {{ end }}{{ end }}Criterion {{ $c }}<span class="pst-cn">: {{ index $names $c }}</span> <span class="myp-to my-e">→ {{ index $to $c }}</span></span></p>
       {{ $h := cond (eq $set.groups true) "h3" "h2" }}{{ printf "<%s id=\"pst-%s\">" $h $id | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $name }}</a>{{ printf "</%s>" $h | safeHTML }}
       <p class="pst-hook">{{ $p.Params.hook }}</p>
       <ul class="pst-chips"><li>{{ partial "grades/label.html" (partial "grades/of.html" $p) }}</li>{{ with $p.Params.duration }}<li>{{ . }}</li>{{ end }}<li>{{ $b.student_pages }} pages</li></ul>

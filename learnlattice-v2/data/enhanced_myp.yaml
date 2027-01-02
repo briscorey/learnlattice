@@ -5,9 +5,9 @@
 # (ManageBac+ cites the IB Transition Guide and IB conference material), and `reported` lists the reported changes.
 # Move a date to "confirmed" wording only when an open IB page states it. Research notes:
 # research_notes/Grade 10 MYP Year 5 expansion/criteria_change_timeline.md
-last_checked: "2026-12-27"
+last_checked: "2027-01-02"
 # the date this page's facts were last changed (shown as "Last updated" on the hub, the timeline and the update box)
-last_updated: "2026-12-27"
+last_updated: "2027-01-02"
 
 dates:
   - date: "2028-02"
@@ -51,6 +51,16 @@ reported:
     enhanced: "Community engagement"
     source: "ManageBac+, The Enhanced MYP: what we know"
     url: "https://www.managebac.com/blog/the-enhanced-myp-what-we-know"
+
+# The six reported MYP Themes, used by the "MYP now / Enhanced MYP" switch. The names are reported by Alison Yang (checked
+# 2 Jan 2027); `from` (today's global context) is LearnLattice's own suggestion: no open page gives a one-to-one match.
+themes:
+  growing: {name: "Growing through experiences and belonging", from: "Identities and Relationships", c: "#F7B2CC"}
+  time: {name: "Connecting time, place and space", from: "Orientation in Space and Time", c: "#A9D3F5"}
+  perspectives: {name: "Expressing diverse perspectives", from: "Personal and Cultural Expression", c: "#D9C6F5"}
+  innovations: {name: "Exploring innovations and impacts", from: "Scientific and Technical Innovation", c: "#FFD86B"}
+  systems: {name: "Examining complexity in systems", from: "Globalization and Sustainability", c: "#A8DDB5"}
+  hope: {name: "Shaping the future with hope", from: "Fairness and Development", c: "#FFC59E"}
 
 # LearnLattice's provisional reading of how today's strands map onto the reported
 # three criteria. NOT IB guidance; revisit when the guides publish in Feb 2028.

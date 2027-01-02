@@ -32,10 +32,10 @@
       <p class="tn-meta">
         {{ with $p.duration }}<strong>Duration:</strong> {{ . }} · {{ end }}
         {{ with $p.difficulty }}<strong>Level:</strong> {{ . | humanize }} · {{ end }}
-        {{ with index $p "key-concepts" }}{{ range . }}<strong>Key concept:</strong> <a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal)">{{ . }}</a> · {{ end }}{{ end }}
-        {{ with index $p "global-contexts" }}{{ range . }}<strong>Global context:</strong> <a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal)">{{ . }}</a>{{ end }}{{ end }}
+        {{ with index $p "key-concepts" }}{{ range . }}<strong><span class="my-n">Key concept</span><span class="my-e">Specified concept</span>:</strong> <a href="/key-concepts/{{ . | urlize }}/" style="color:var(--teal)">{{ . }}</a> · {{ end }}{{ end }}
+        {{ with index $p "global-contexts" }}{{ range . }}{{ $gc := . }}<span class="my-n"><strong>Global context:</strong> <a href="/global-contexts/{{ . | urlize }}/" style="color:var(--teal)">{{ . }}</a></span>{{ range site.Data.enhanced_myp.themes }}{{ if eq (lower .from) (lower $gc) }}<span class="my-e"><strong>MYP Theme:</strong> {{ .name }}</span>{{ end }}{{ end }}{{ end }}{{ end }}
       </p>
-      {{ with $p.statement_of_inquiry }}<p class="tn-soi"><em>Statement of inquiry: {{ . }}</em></p>{{ end }}
+      {{ with $p.statement_of_inquiry }}<p class="tn-soi"><em><span class="my-n">Statement of inquiry</span><span class="my-e">Central idea</span>: {{ . }}</em></p>{{ end }}
     </div>
 
     {{/* WARM-UP */}}

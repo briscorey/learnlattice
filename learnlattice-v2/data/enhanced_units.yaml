@@ -1,0 +1,39 @@
+# The Enhanced MYP view of each whole unit (/sequences/<id>-unit/, the "Enhanced MYP" side of layouts/partials/myp/switch.html).
+# These are LearnLattice's own suggestions, not IB guidance. The six theme names are REPORTED (data/enhanced_myp.yaml `themes`),
+# and no open page says which global context becomes which theme, so `theme` was picked unit by unit from the name alone.
+#   theme     a key of `themes` in data/enhanced_myp.yaml
+#   why       one short sentence: why this theme fits. Missing = the unit page's own myp_global_context_why
+#   question  the unit's central idea as an open question (a central idea is reported to be a statement or an open question;
+#             the statement is the unit's `soi`)
+# A unit without a line here fails the build (layouts/sequences/unit.html). Revisit everything when the guides publish.
+numbers: {theme: time, question: "How do rules for numbers help us to describe a place or a time?"}
+fractions: {theme: growing, why: "Sharing food and comparing prices fairly are part of living with other people.", question: "When is an equal share not a fair share?"}
+ratio: {theme: time, why: "Maps, money and recipes stay in proportion when people and things travel.", question: "What must stay the same when an amount gets larger or smaller?"}
+angles: {theme: innovations, question: "How can a few facts tell us an angle that we cannot measure?"}
+area: {theme: innovations, question: "How does the shape of a space change what we can do with it?"}
+algebra: {theme: innovations, question: "How can one rule say the same thing in different ways?"}
+statistics: {theme: perspectives, why: "Two graphs of the same data can tell two different stories.", question: "How does the way we show data change what people believe?"}
+transformations: {theme: perspectives, why: "People everywhere use tiles, patterns and logos to show who they are.", question: "What stays the same when a shape moves or grows?"}
+powers: {theme: time, question: "How does a new way of writing a number change what we can compare?"}
+graphs: {theme: innovations, question: "What can a steady change tell us about what comes next?"}
+quadratics: {theme: innovations, question: "What does each form of a rule show us that the other forms hide?"}
+trigonometry: {theme: time, question: "How can we measure something that we cannot reach?"}
+probability: {theme: innovations, question: "What should new information change, and what should it not?"}
+particles: {theme: innovations, question: "How can a model explain something that we cannot watch?"}
+ecosystems: {theme: systems, why: "One change in a habitat travels through the whole food web.", question: "How far can one change travel through a living system?"}
+body: {theme: systems, why: "The lungs, the heart, the blood and the gut only work together.", question: "What happens to the whole when one part stops?"}
+energy: {theme: hope, why: "Coats, lamps and homes that waste less energy are choices for the future.", question: "Where does energy go when we say that it is lost?"}
+rocks: {theme: time, question: "What can slow changes in the past tell us about sudden changes today?"}
+space: {theme: time, question: "How do the movements of Earth and the Moon shape our days?"}
+cells: {theme: systems, why: "Trillions of small parts, each with its own job, make one living thing.", question: "How does the shape of a part help it to do its job?"}
+reactions: {theme: innovations, question: "What stays the same when everything seems to change?"}
+acids: {theme: innovations, question: "When we can change something on purpose, what are we responsible for?"}
+forces: {theme: innovations, question: "What has to happen before something changes how it moves?"}
+electricity: {theme: innovations, question: "How does one small change affect a whole system?"}
+light: {theme: innovations, question: "How does the way light behaves shape what we can see and build?"}
+atoms: {theme: innovations, question: "How can we trust a model of something that our eyes cannot see?"}
+genetics: {theme: growing, question: "How do small changes in a code make living things different?"}
+body-control: {theme: systems, why: "Signals, organs and answers keep one body in balance.", question: "How does a body stay the same while everything around it changes?"}
+waves: {theme: innovations, question: "How can energy and information travel while matter stays behind?"}
+moles: {theme: innovations, question: "How can we count things that are too small to see?"}
+climate: {theme: hope, why: "What people choose now decides what the next people will live with.", question: "What keeps a system in balance, and who must act when it changes?"}

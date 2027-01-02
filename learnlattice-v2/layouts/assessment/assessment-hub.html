@@ -1,6 +1,6 @@
 {{- /* /assessment/: three doors (print, understand, report), then a short section for each. The level ladders, marked
        examples and command terms moved to /assessment/levels/ in December 2026; old #links are sent on below. */ -}}
-{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}
+{{ define "head" }}{{ partial "css.html" (dict "page" . "href" "/css/shelf-hub.css") }}{{ partial "css.html" (dict "page" . "href" "/css/assess-hub.css") }}{{ partial "myp/head.html" . }}
 <script>(function(h){if(['#ladders','#exemplars-interactive','#three-answers','#command-terms'].indexOf(h)>-1)location.replace('/assessment/levels/'+h)})(location.hash)</script>{{ end }}
 {{ define "scripts" }}<script src="{{ partialCached "asset.html" "/js/paper-picker.js" "/js/paper-picker.js" }}" defer></script>{{ end }}
 {{ define "main" }}
@@ -31,10 +31,12 @@
 
 <section class="ah-sec" id="criteria" aria-labelledby="ah-c">
   <h2 id="ah-c">Understand a criterion</h2><p class="ah-lead">Each guide explains the levels and starts with a ready-to-use task for your grade.</p>
+  {{ partial "myp/switch.html" (dict "note" "The guides and papers still use criteria A to D. The matches are our suggestions.") }}
   <div class="ah-crit">
   {{- range $k := slice "math" "science" }}
+    {{- $to := dict }}{{ range index site.Data.enhanced_myp.crosswalk $k }}{{ $to = merge $to (dict (substr .from 0 1) .to) }}{{ end }}
     <div class="ah-subj"><h3>{{ cond (eq $k "math") "Maths" "Science" }}</h3><ul>
-    {{- range slice "A" "B" "C" "D" }}<li><a class="ah-k ah-k--{{ lower . }}" href="/blog/myp-{{ $k }}-criterion-{{ lower . }}-complete-guide/"><i>{{ . }}</i><span>{{ (index (where (index site.Data.criteria $k) "criterion" .) 0).name }}</span></a></li>{{ end }}
+    {{- range slice "A" "B" "C" "D" }}<li><a class="ah-k ah-k--{{ lower . }}" href="/blog/myp-{{ $k }}-criterion-{{ lower . }}-complete-guide/"><i>{{ . }}</i><span>{{ (index (where (index site.Data.criteria $k) "criterion" .) 0).name }} <span class="myp-to my-e">→ {{ index $to . }}</span></span></a></li>{{ end }}
     </ul></div>
   {{- end }}
   </div>

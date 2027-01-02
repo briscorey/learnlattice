@@ -1,4 +1,4 @@
-{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/unit.css" "/css/unit.css" }}">{{ end }}
+{{ define "head" }}<link rel="stylesheet" href="{{ partialCached "asset.html" "/css/maths-hub.css" "/css/maths-hub.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/worksheet-offers.css" "/css/worksheet-offers.css" }}"><link rel="stylesheet" href="{{ partialCached "asset.html" "/css/unit.css" "/css/unit.css" }}">{{ partial "myp/head.html" . }}{{ end }}
 {{ define "main" }}
 {{- /* A full teaching unit (content/sequences/<unit>.md, layout: unit): MYP framing, a route map, weeks -> lessons ->
        step cards that link real pages, and a preview of the matching paid pack (data/shop.yaml) with its waitlist form.
@@ -154,35 +154,53 @@
   </ol>
 </section>
 
+{{- /* The planner notes in two sets of words: .my-n today's MYP, .my-e the reported Enhanced MYP (partials/myp/switch.html). */ -}}
+{{- $uid := strings.TrimSuffix "-unit" .File.ContentBaseName }}{{ $en := index site.Data.enhanced_units $uid }}
+{{- if not $en }}{{ errorf "data/enhanced_units.yaml has no line for %s" $uid }}{{ end }}
+{{- $th := index site.Data.enhanced_myp.themes $en.theme }}{{ if not $th }}{{ errorf "data/enhanced_units.yaml %s: theme %q is not in data/enhanced_myp.yaml" $uid $en.theme }}{{ end }}
+{{- $why := $en.why | default .Params.myp_global_context_why }}
+{{- $isM := in (apply site.Data.units.maths "index" "." "id") $uid }}
+{{- $to := dict }}{{ range (cond $isM site.Data.enhanced_myp.crosswalk.math site.Data.enhanced_myp.crosswalk.science) }}{{ $to = merge $to (dict (substr .from 0 1) .to) }}{{ end -}}
 <section class="mh-sec au-plan" id="overview" aria-labelledby="au-ov-h">
+  {{ partial "myp/switch.html" (dict "note" "The theme, the question and the matches are our suggestions. The tasks still use criteria A to D.") }}
   <figure class="au-soi">
-    <span class="au-fk">Statement of inquiry</span>
+    <span class="au-fk"><span class="my-n">Statement of inquiry</span><span class="my-e">Central idea</span></span>
     <blockquote>{{ .Params.soi }}</blockquote>
-    <figcaption>Key concept + related concepts + global context in one transferable sentence. <a href="/statement-of-inquiry/">How to write your own, with the builder and 40 examples →</a></figcaption>
+    <span class="myp-q my-e">Or as an open question: {{ $en.question }}</span>
+    <figcaption class="my-e">A central idea is reported to be a statement or an open question. <a href="/enhanced-myp/#converter">Turn your own statement into a draft →</a></figcaption>
+    <figcaption class="my-n">Key concept + related concepts + global context in one transferable sentence. <a href="/statement-of-inquiry/">How to write your own, with the builder and 40 examples →</a></figcaption>
   </figure>
-  <details class="au-fold" data-au-fold><summary>{{ partial "icon.html" "compass" }}<span><b id="au-ov-h">Notes for your MYP unit planner</b><small>Concepts, global context, inquiry questions and criteria</small></span></summary><div>
+  <details class="au-fold" data-au-fold><summary>{{ partial "icon.html" "compass" }}<span><b id="au-ov-h">Notes for your MYP unit planner</b><small><span class="my-n">Concepts, global context, inquiry questions and criteria</span><span class="my-e">Concepts, theme, lines of inquiry and criteria</span></small></span></summary><div>
   <p class="mh-sec-lead">{{ .Params.grades }} ({{ .Params.myp_years }}), {{ .Params.length | lower }}, {{ .Params.lessons_per_week }}. Adapt the concepts and questions to your own unit planner.</p>
   <div class="au-frame">
     <a class="au-fcard f-kc" href="{{ partial "term-url.html" (dict "tax" "key-concepts" "term" .Params.myp_key_concept) }}">
-      <span class="au-fk">Key concept</span><b>{{ .Params.myp_key_concept }}</b><small>{{ .Params.myp_key_concept_why }}</small></a>
+      <span class="au-fk"><span class="my-n">Key concept</span><span class="my-e">Specified concept</span></span><b>{{ .Params.myp_key_concept }}</b><small>{{ .Params.myp_key_concept_why }}</small></a>
     <div class="au-fcard f-rc">
-      <span class="au-fk">Related concepts</span>
+      <span class="au-fk"><span class="my-n">Related concepts</span><span class="my-e">More specified concepts</span></span>
       <span class="au-chips">{{ range .Params.related_concepts }}<i>{{ . }}</i>{{ end }}</span>
       <small>{{ $ui.concepts_note }}</small></div>
-    <a class="au-fcard f-gc" href="{{ partial "term-url.html" (dict "tax" "global-contexts" "term" .Params.myp_global_context) }}">
+    <a class="au-fcard f-gc my-n" href="{{ partial "term-url.html" (dict "tax" "global-contexts" "term" .Params.myp_global_context) }}">
       <span class="au-fk">Global context</span><b>{{ .Params.myp_global_context }}</b><small>{{ .Params.myp_global_context_why }}</small></a>
+    <div class="au-fcard f-gc my-e"><span class="au-fk">MYP Theme</span><b>{{ $th.name }}</b><small>{{ $why }}</small></div>
   </div>
+  <h3 class="mh-sub au-sub my-e">Lines of inquiry</h3>
   <div class="au-iq">
     {{- range slice (dict "k" "factual" "n" "Factual") (dict "k" "conceptual" "n" "Conceptual") (dict "k" "debatable" "n" "Debatable") }}
-    <div class="au-iq-col iq-{{ .k }}"><h3>{{ .n }} questions</h3><ul>{{ range index $.Params.inquiry_questions .k }}<li>{{ . }}</li>{{ end }}</ul></div>
+    <div class="au-iq-col iq-{{ .k }}"><h3 class="my-n">{{ .n }} questions</h3><ul>{{ range index $.Params.inquiry_questions .k }}<li>{{ . }}</li>{{ end }}</ul></div>
     {{- end }}
   </div>
   <h3 class="mh-sub au-sub">Assessment criteria in this unit</h3>
   <div class="au-crit">
     {{- range .Params.criteria }}
-    <div class="au-crit-c cr-{{ lower .letter }}"><b>{{ .letter }}</b><span><strong>{{ .name }}</strong>{{ .how }}</span></div>
+    <div class="au-crit-c cr-{{ lower .letter }}"><b>{{ .letter }}</b><span><strong class="my-n">{{ .name }}</strong><strong class="my-e">{{ index $to .letter }} <i class="myp-was">{{ .letter }} today</i></strong>{{ .how }}</span></div>
     {{- end }}
   </div>
+  {{- $iq := slice }}{{ $iqe := slice }}{{ range slice "factual" "conceptual" "debatable" }}{{ $k := . }}{{ range index $.Params.inquiry_questions . }}{{ $iq = $iq | append (printf "- %s (%s)" . $k) }}{{ $iqe = $iqe | append (printf "- %s" .) }}{{ end }}{{ end }}
+  {{- $cr := slice }}{{ $cre := slice }}{{ range .Params.criteria }}{{ $cr = $cr | append (printf "- %s, %s: %s" .letter .name .how) }}{{ $cre = $cre | append (printf "- %s (%s today): %s" (index $to .letter) .letter .how) }}{{ end }}
+  {{- $top := printf "%s\n%s, %s\n%s\n" (.Params.card_title | default .Title) .Params.grades (lower .Params.length) .Permalink }}{{ $rc := delimit .Params.related_concepts ", " }}
+  <button type="button" class="myp-copy" data-myp-copy hidden>{{ partial "icon.html" "clipboard" }}<span aria-live="polite">Copy these notes</span></button>
+  <script type="application/json" id="myp-text-n">{{ printf "%s\nStatement of inquiry: %s\n\nKey concept: %s\nRelated concepts: %s\nGlobal context: %s. %s\n\nInquiry questions\n%s\n\nCriteria\n%s\n" $top .Params.soi .Params.myp_key_concept $rc .Params.myp_global_context .Params.myp_global_context_why (delimit $iq "\n") (delimit $cr "\n") | jsonify | safeJS }}</script>
+  <script type="application/json" id="myp-text-e">{{ printf "%s\nEnhanced MYP words are reported, not final. Theme, question and criteria matches are suggestions from LearnLattice.\n\nCentral idea: %s\nOr as a question: %s\n\nSpecified concepts: %s, %s\nMYP Theme: %s. %s\n\nLines of inquiry\n%s\n\nCriteria\n%s\n" $top .Params.soi $en.question .Params.myp_key_concept $rc $th.name $why (delimit $iqe "\n") (delimit $cre "\n") | jsonify | safeJS }}</script>
   </div></details>
 </section>
 

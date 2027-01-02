@@ -5,6 +5,7 @@ description: "Plan MYP Maths and Science units faster: statement of inquiry buil
 seo_description: "Plan MYP maths and science units faster: a statement of inquiry builder, key concepts and global contexts with examples, and unit plans."
 url: "/unit-planning/"
 layout: "hub"
+myp_switch: true
 hub: true
 hub_card: "default"
 eyebrow: "Unit planning hub"
@@ -13,6 +14,7 @@ lead: "Concepts, contexts, statements of inquiry and ready-made unit plans, all 
 art_icon: "clipboard"
 color: "ll-c-teal"
 jump:
+  - { label: "Planner words", url: "#words" }
   - { label: "Tools", url: "#tools" }
   - { label: "Concept galaxy", url: "#galaxy" }
   - { label: "Worked example", url: "#worked" }
@@ -25,6 +27,12 @@ tools:
   - { title: "Concept map", url: "/concept-map/", icon: "atom", desc: "An interactive map of how every resource connects.", color: "ll-c-pink" }
   - { title: "Unit sequences", url: "/sequences/", icon: "clipboard", desc: "Lessons in order, from hook to summative.", color: "ll-c-indigo" }
 ---
+
+## What goes in a unit plan? {#words}
+
+Six parts. Choose the words that your school uses, and the unit pages and assessment pages follow.
+
+{{< myp-words >}}
 
 ## Planning tools {#tools}
 
